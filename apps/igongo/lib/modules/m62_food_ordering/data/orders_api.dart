@@ -3,8 +3,8 @@
 
 import '../../../shared/api/api_client.dart';
 import '../../../shared/api/history_pages.dart';
-import '../domain/cart_line.dart';
-import '../domain/cart_quote.dart';
+import '../domain/dish_line.dart';
+import '../domain/order_quote.dart';
 import '../domain/delivery_track.dart';
 import '../domain/delivery_zone.dart';
 import '../domain/item_stars.dart';
@@ -38,8 +38,8 @@ class OrdersApi {
   /// Delivery zones.
   Future<List<DeliveryZone>> zones() async => _items(await _api.get('/api/delivery/zones'), DeliveryZone.fromJson);
 
-  /// The server's price for the cart [body] (with any promo code), without ordering.
-  Future<CartQuote> quote(Json body) async => CartQuote.fromJson(await _api.post('/api/orders/quote', body));
+  /// The server's price for the order [body] (with any promo code), without placing it.
+  Future<OrderQuote> quote(Json body) async => OrderQuote.fromJson(await _api.post('/api/orders/quote', body));
 
   /// Each dish's average stars, for the menu.
   Future<Map<String, ItemStars>> stars() async => {
@@ -50,11 +50,11 @@ class OrdersApi {
   Future<void> rate(String id, {required int food, int? delivery, String? comment}) =>
       _api.post('/api/orders/$id/rating', {'food': food, 'delivery': ?delivery, 'comment': ?comment});
 
-  /// My order [id] again at today's prices: the outlet, type, cart lines and dishes no longer on the menu.
-  Future<({String outlet, String type, List<CartLine> lines, List<String> missing})> reorder(String id) async {
+  /// My order [id] again at today's prices: the outlet, type, dish lines and dishes no longer on the menu.
+  Future<({String outlet, String type, List<DishLine> lines, List<String> missing})> reorder(String id) async {
     final json = await _api.get('/api/orders/$id/reorder');
     final quote = json['quote'] as Json?;
-    final lines = [for (final l in quote?['lines'] as List<dynamic>? ?? const []) _cartLineOf(l as Json)];
+    final lines = [for (final l in quote?['lines'] as List<dynamic>? ?? const []) _dishLineOf(l as Json)];
     return (
       outlet: '${json['outlet']}',
       type: '${json['type']}',
@@ -63,8 +63,8 @@ class OrdersApi {
     );
   }
 
-  /// A priced order line from the API as a cart line (its options back as `group:choice` picks).
-  static CartLine _cartLineOf(Json l) => CartLine(
+  /// A priced order line from the API as a dish line (its options back as `group:choice` picks).
+  static DishLine _dishLineOf(Json l) => DishLine(
     itemId: '${l['itemId']}',
     name: '${l['name']}',
     quantity: (l['quantity'] as num?)?.toInt() ?? 1,
@@ -72,7 +72,7 @@ class OrdersApi {
     options: [for (final o in l['options'] as List<dynamic>? ?? const []) '${(o as Json)['group']}:${o['key']}'],
   );
 
-  /// Places an order; [body] is the cart and details as the API takes them.
+  /// Places an order; [body] is the dishes and details as the API takes them.
   Future<Order> place(Json body) async => Order.fromJson(await _api.post('/api/orders', body));
 
   /// My orders, newest first, across every page of my history.

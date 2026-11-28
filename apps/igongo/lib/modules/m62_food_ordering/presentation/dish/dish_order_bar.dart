@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../shared/format/ugx.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
-import '../cart/quantity_stepper.dart';
+import 'quantity_stepper.dart';
 
 /// The stepper and the Order now button, with the total.
 class DishOrderBar extends StatelessWidget {
@@ -34,7 +34,7 @@ class DishOrderBar extends StatelessWidget {
   /// Called with the new count from the stepper.
   final ValueChanged<int> onQuantity;
 
-  /// Orders the dish now: checkout opens for it, skipping the cart.
+  /// Opens checkout for this dish.
   final VoidCallback onOrder;
 
   @override

@@ -1,6 +1,5 @@
 // The Food tab's top bar, drawn as one row in the red bar: the pin with the
-// venue the order is for. The cart is not here, because the bottom bar already
-// has Cart.
+// venue the order is for.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';

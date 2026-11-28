@@ -1,18 +1,17 @@
-// The page for one dish, opened by tapping it. Top to bottom: the photo (with
-// prep time), the overview card (section, name, price, description, tags and
-// allergens), the customisation sections the restaurant set up (radio or
-// checkbox), a note for the kitchen, and a bottom bar with the quantity and
-// Order now, which opens checkout for this dish. Every word and price comes from the menu API; the total is
-// worked out from the picks and the quantity on this screen.
+// The info page for one dish, opened by tapping its card. Top to bottom: the
+// photo (with prep time), the overview card (section, name, price, description,
+// tags and allergens), the customisation sections the restaurant set up (radio
+// or checkbox), a note for the kitchen, and a bottom bar with the quantity and
+// the Order now button. Order now checks the required picks, then opens
+// checkout for this one dish: there is no cart. Every word and price comes from
+// the menu API; the total is worked out from the picks and the quantity here.
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/theme/theme.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
-import '../domain/cart_line.dart';
+import '../domain/dish_line.dart';
 import '../domain/dish_pricing.dart';
 import '../domain/menu_item.dart';
 import '../domain/option_group.dart';
@@ -24,30 +23,34 @@ import 'dish/dish_order_bar.dart';
 import 'dish/dish_overview_card.dart';
 import 'dish/dish_top_bar.dart';
 
-/// Opens [item]'s page over the current screen (it has a Back arrow).
-Future<void> openItemPage(BuildContext context, MenuItem item) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ItemPage(item: item)));
+/// Opens [item]'s info page over the current screen (it has a Back arrow).
+/// [outlet] is the venue the dish is ordered from.
+Future<void> openItemPage(BuildContext context, MenuItem item, String outlet) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ItemPage(item: item, outlet: outlet)));
 
-/// The page for [item].
-class ItemPage extends ConsumerStatefulWidget {
-  /// Creates the page.
-  const ItemPage({super.key, required this.item});
+/// The info page for [item].
+class ItemPage extends StatefulWidget {
+  /// Creates the page for [item] from [outlet].
+  const ItemPage({super.key, required this.item, required this.outlet});
 
   /// The dish.
   final MenuItem item;
 
+  /// The venue the dish is ordered from.
+  final String outlet;
+
   @override
-  ConsumerState<ItemPage> createState() => _ItemPageState();
+  State<ItemPage> createState() => _ItemPageState();
 }
 
-class _ItemPageState extends ConsumerState<ItemPage> {
+class _ItemPageState extends State<ItemPage> {
   /// Height of the photo, in logical pixels.
   static const _heroHeight = 300.0;
 
   /// How far the guest must scroll (pixels) before the dish name appears in the top bar.
   static const _titleAfter = 180.0;
 
-  /// The most dishes one line may hold.
+  /// The most dishes one order may hold for this dish.
   static const _maxQuantity = 20;
 
   /// Scroll position of the page, to show the name in the top bar.
@@ -96,37 +99,28 @@ class _ItemPageState extends ConsumerState<ItemPage> {
   /// Flips [choice] in a multi-choice (checkbox) group.
   void _toggle(OptionGroup group, String choice) => setState(() => _picks = dishTogglePick(_picks, group, choice));
 
-  /// Orders the dish now, once every required group has a pick: the cart holds just this
-  /// dish with its picks and note, this page closes, and the checkout sheet opens (no cart step).
-  void _orderNow() {
+  /// Order now: checks every required group has a pick, then opens checkout for this dish alone.
+  Future<void> _orderNow() async {
     final item = widget.item;
     // Step 1: stop and say which required group still needs a pick.
     final missing = dishMissingRequired(item, _picks);
-    if (missing.isNotEmpty) return showIgongoToast(context, 'Pick ${missing.first.name}.');
-    // Step 2: the venue was set when this page was opened from the food shop; without one there is nothing to order from.
-    final outlet = ref.read(cartProvider).outlet;
-    if (outlet == null) return showIgongoToast(context, 'Choose a venue first.');
-    // Step 3: the cart becomes this one dish with its picks, the unit price with them, and the note (or none).
+    if (missing.isNotEmpty) {
+      showIgongoToast(context, 'Pick ${missing.first.name}.');
+      return;
+    }
+    // Step 2: the one-dish order: the count, the picks, the unit price with them, and the note (or none).
     final note = _note.text.trim();
-    final navigator = Navigator.of(context);
-    ref
-        .read(cartProvider.notifier)
-        .refill(
-          outlet,
-          [
-            CartLine(
-              itemId: item.id,
-              name: item.name,
-              quantity: _quantity,
-              options: dishCartOptions(_picks),
-              unitPrice: dishUnitPrice(item, _picks),
-              notes: note.isEmpty ? null : note,
-            ),
-          ],
-        );
-    // Step 4: close this page, then open checkout over the food screen.
-    navigator.pop();
-    openCheckoutSheet(navigator.context);
+    final line = DishLine(
+      itemId: item.id,
+      name: item.name,
+      quantity: _quantity,
+      options: dishOrderOptions(_picks),
+      unitPrice: dishUnitPrice(item, _picks),
+      notes: note.isEmpty ? null : note,
+    );
+    // Step 3: checkout opens over this page. When the order is placed, this page closes too.
+    final placed = await openCheckoutSheet(context, outlet: widget.outlet, lines: [line]);
+    if (placed == true && mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -172,11 +166,7 @@ class _ItemPageState extends ConsumerState<ItemPage> {
             top: 0,
             left: 0,
             right: 0,
-            child: DishTopBar(
-              name: item.name,
-              titleShown: _titleShown,
-              onBack: () => Navigator.of(context).maybePop(),
-            ),
+            child: DishTopBar(name: item.name, titleShown: _titleShown, onBack: () => Navigator.of(context).maybePop()),
           ),
           // Layer 3: the order bar sits at the bottom.
           Positioned(

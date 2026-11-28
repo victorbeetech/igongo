@@ -1,7 +1,7 @@
 // One venue in the Resort Venues row: its picture (a placeholder until it has
 // one), a Featured tag slot, its name, a short line, the opening hours and the
 // rating. Ratings, hours and the tag are placeholders until the API provides
-// them. The chosen venue has a red edge. Tapping it makes it the cart's venue.
+// them. The chosen venue has a red edge. Tapping it shows that venue's menu.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,7 +38,7 @@ class VenueCard extends StatelessWidget {
   /// Order-type words shown as small tags, such as "Dine-in".
   final List<String> badges;
 
-  /// True for the venue the cart is using.
+  /// True for the venue shown on the Food tab.
   final bool selected;
 
   /// The picture's address or asset path, or null for the placeholder.

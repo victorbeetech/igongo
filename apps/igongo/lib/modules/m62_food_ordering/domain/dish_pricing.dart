@@ -1,8 +1,7 @@
 // The dish page's money and rules, kept out of the screen so they can be tested:
-// the price of one dish with its picks, the total for a quantity, the cart's
+// the price of one dish with its picks, the total for a quantity, the order's
 // option keys, and which required groups still need a pick.
 
-import 'cart_line.dart';
 import 'menu_item.dart';
 import 'option_group.dart';
 
@@ -26,8 +25,8 @@ int dishUnitPrice(MenuItem item, DishPicks picks) {
 /// The total for [quantity] of the dish with [picks]: one price times how many.
 int dishTotal(MenuItem item, DishPicks picks, int quantity) => dishUnitPrice(item, picks) * quantity;
 
-/// The picks as cart option keys, `group:choice`, the form the cart and the API use.
-List<String> dishCartOptions(DishPicks picks) => [
+/// The picks as option keys, `group:choice`, the form the API takes.
+List<String> dishOrderOptions(DishPicks picks) => [
   for (final entry in picks.entries)
     for (final choice in entry.value) '${entry.key}:$choice',
 ];
@@ -37,18 +36,6 @@ List<OptionGroup> dishMissingRequired(MenuItem item, DishPicks picks) => [
   for (final group in item.options)
     if (group.required && (picks[group.key]?.isEmpty ?? true)) group,
 ];
-
-/// True when the restaurant requires a pick in some group, so the dish cannot be ordered without the dish page.
-bool dishNeedsPicks(MenuItem item) => item.options.any((group) => group.required);
-
-/// A one-dish cart line with no picks (a quick order from a food card): one dish at the base price.
-CartLine quickCartLine(MenuItem item) => CartLine(
-  itemId: item.id,
-  name: item.name,
-  quantity: 1,
-  options: const [],
-  unitPrice: item.price,
-);
 
 /// Picks or unpicks [choice] in [group]: a single-choice group keeps only the newest pick.
 DishPicks dishTogglePick(DishPicks picks, OptionGroup group, String choice) {

@@ -11,7 +11,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/format/ugx.dart';
-import '../../../../m62_food_ordering/application/cart_controller.dart';
+import '../../../../m62_food_ordering/application/selected_outlet_provider.dart';
 import '../../../../m62_food_ordering/application/orders_providers.dart';
 import '../../../../m62_food_ordering/domain/menu_item.dart';
 import '../../../../m62_food_ordering/presentation/item_page.dart';
@@ -108,9 +108,9 @@ class _GuestDishRowState extends ConsumerState<GuestDishRow> {
           rating: _placeholderRating,
           prepTime: _placeholderPrepTime,
           onTap: () {
-            // Opening a dish sets its outlet as the cart's, then opens the dish page.
-            ref.read(cartProvider.notifier).useOutlet(outlet!.key);
-            openItemPage(context, item);
+            // Opening a dish shows its venue on the Food tab, then opens the dish's info page.
+            ref.read(selectedOutletProvider.notifier).choose(outlet!.key);
+            openItemPage(context, item, outlet.key);
           },
         ),
     ];
