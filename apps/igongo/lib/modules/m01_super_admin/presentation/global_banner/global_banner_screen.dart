@@ -18,6 +18,7 @@ import '../../../../shared/ui/card/igongo_card.dart';
 import '../../../../shared/ui/section/section_header.dart';
 import '../../../../shared/ui/toast/igongo_toast.dart';
 import 'banner_edit_dialog.dart';
+import 'greeting_words_card.dart';
 
 /// The Global banner screen: the list of banners and the controls to change them.
 class GlobalBannerScreen extends ConsumerWidget {
@@ -91,6 +92,12 @@ class _BannerBody extends ConsumerWidget {
     final banners = _banners;
     return ScreenListView(
       children: [
+        // Step 1: the home greeting words, above the banners.
+        const SectionHeader('Home greeting words'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
+          child: GreetingWordsCard(document: document),
+        ),
         const SectionHeader('Banners'),
         // Step 2: no banner yet: say so, and offer to add the first one.
         if (banners.isEmpty)
