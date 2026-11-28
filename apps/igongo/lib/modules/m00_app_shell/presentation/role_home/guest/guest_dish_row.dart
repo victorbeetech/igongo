@@ -127,7 +127,7 @@ class _GuestDishRowState extends ConsumerState<GuestDishRow> {
                 onTap: () {
                   // Opening a dish shows its venue on the Food tab, then opens the dish's info page.
                   ref.read(selectedOutletProvider.notifier).choose(outlet!.key);
-                  openItemPage(context, item, outlet!.key);
+                  openItemPage(context, item, outlet.key);
                 },
               ),
           ];
