@@ -42,6 +42,10 @@ export const useCancelBooking = (p: BookingPlace) =>
 export const useAssignUnit = (p: BookingPlace) =>
   useApiMutation((v: { id: string; unit: string }) => api<Booking>(`${p.path}/bookings/${v.id}/unit`, { method: "PATCH", body: { unit: v.unit.trim() || null } }), { done: "Room saved", refresh: [[p.path]] });
 
+/** Staff set (or clear, with an empty value) the gate code of a booking. */
+export const useSetGateCode = (p: BookingPlace) =>
+  useApiMutation((v: { id: string; gateCode: string }) => api<Booking>(`${p.path}/bookings/${v.id}/gate`, { method: "PATCH", body: { gateCode: v.gateCode.trim() || null } }), { done: "Gate saved", refresh: [[p.path]] });
+
 export const useApprove = (p: BookingPlace) =>
   useApiMutation((v: { id: string; total?: number }) => api<Booking>(`${p.path}/bookings/${v.id}/approve`, { method: "POST", body: v.total === undefined ? {} : { total: v.total } }), { done: "Approved", refresh: [[p.path]] });
 

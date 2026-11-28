@@ -84,3 +84,14 @@ export async function assignUnit(deps: BookingsDeps, id: string, unit: string | 
   const label = unit ?? "none";
   return save(deps, { ...b, unit }, "booking.unit_assigned", `room set to ${label} (was ${b.unit ?? "none"})`);
 }
+
+/**
+ * Staff set (or clear) the gate code of a booking. The guest sees it on the receipt and the ticket.
+ * Recorded in the audit trail with the old and new code.
+ */
+export async function assignGateCode(deps: BookingsDeps, id: string, gateCode: string | null): Promise<Booking> {
+  const b = await bookingOf(deps, id);
+  if (b.status === "cancelled") throw new AppError("conflict", "A cancelled booking cannot be given a gate code.");
+  const label = gateCode ?? "none";
+  return save(deps, { ...b, gateCode }, "booking.gate_assigned", `gate code set to ${label} (was ${b.gateCode ?? "none"})`);
+}

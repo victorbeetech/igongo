@@ -287,6 +287,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "ALTER TABLE \"rooms\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
  },
  {
+  "module": "room-bookings",
+  "name": "0002_booking_gate_code",
+  "checksum": "572f39e693c8676a",
+  "sql": "ALTER TABLE \"rooms\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "booking-calendar",
   "name": "0000_loving_piledriver",
   "checksum": "8d5fb90b5dd54eee",
@@ -305,6 +311,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "ALTER TABLE \"museum\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
  },
  {
+  "module": "museum",
+  "name": "0002_booking_gate_code",
+  "checksum": "60be8be5f0331e18",
+  "sql": "ALTER TABLE \"museum\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "events-conferences",
   "name": "0000_init",
   "checksum": "f803a417bdb07a10",
@@ -315,6 +327,12 @@ export const MIGRATIONS: Migration[] = [
   "name": "0001_booking_unit",
   "checksum": "63208b80a6b66626",
   "sql": "ALTER TABLE \"events\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "events-conferences",
+  "name": "0002_booking_gate_code",
+  "checksum": "c3c871e15b341baf",
+  "sql": "ALTER TABLE \"events\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "pool",
@@ -329,6 +347,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "ALTER TABLE \"pool\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
  },
  {
+  "module": "pool",
+  "name": "0002_booking_gate_code",
+  "checksum": "0e822009a5e920b7",
+  "sql": "ALTER TABLE \"pool\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "crafts-bookshop",
   "name": "0000_init",
   "checksum": "cdc7b3c0c9e55167",
@@ -339,6 +363,12 @@ export const MIGRATIONS: Migration[] = [
   "name": "0001_booking_unit",
   "checksum": "d09e386c61f8145b",
   "sql": "ALTER TABLE \"shop\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "crafts-bookshop",
+  "name": "0002_booking_gate_code",
+  "checksum": "dacbcb2f190500d1",
+  "sql": "ALTER TABLE \"shop\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "files-media",
@@ -653,6 +683,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "ALTER TABLE \"spa\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
  },
  {
+  "module": "spa",
+  "name": "0002_booking_gate_code",
+  "checksum": "4d4241ab16e8fc59",
+  "sql": "ALTER TABLE \"spa\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "venues-equipment",
   "name": "0000_init",
   "checksum": "57bf5334089d595f",
@@ -665,6 +701,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "ALTER TABLE \"venues\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
  },
  {
+  "module": "venues-equipment",
+  "name": "0002_booking_gate_code",
+  "checksum": "6769bf79c53bcd51",
+  "sql": "ALTER TABLE \"venues\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "tables-dinein",
   "name": "0000_init",
   "checksum": "43352be2083131e2",
@@ -675,6 +717,12 @@ export const MIGRATIONS: Migration[] = [
   "name": "0001_booking_unit",
   "checksum": "46b4c8aaaf06bd5e",
   "sql": "ALTER TABLE \"tables\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "tables-dinein",
+  "name": "0002_booking_gate_code",
+  "checksum": "2c3a3a6d0b639a2b",
+  "sql": "ALTER TABLE \"tables\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "app-builder",

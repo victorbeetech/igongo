@@ -14,7 +14,7 @@ import { StatusChip } from "@/shared/ui/chip/StatusChip";
 import { TextInput } from "@/shared/ui/field/TextInput";
 import { ScanEntry } from "@/shared/ui/scan/ScanEntry";
 import { DataTable } from "@/shared/ui/table/DataTable";
-import { useApprove, useAssignUnit, useCheckIn, useDayBookings } from "../data/bookingsApi";
+import { useApprove, useAssignUnit, useCheckIn, useDayBookings, useSetGateCode } from "../data/bookingsApi";
 import type { BookingPlace } from "../types/bookingPlace";
 import { whenOf } from "./MyBookingsPage";
 
@@ -24,9 +24,12 @@ export function StaffBookingsPage({ screen, place, allDays }: { screen: ScreenCo
   const checkIn = useCheckIn(place);
   const approve = useApprove(place);
   const assignUnit = useAssignUnit(place);
+  const setGate = useSetGateCode(place);
   const [quote, setQuote] = useState<Record<string, string>>({});
   // The room or cottage number being typed for each booking (starts as the saved number).
   const [room, setRoom] = useState<Record<string, string>>({});
+  // The gate code being typed for each booking (starts as the saved code).
+  const [gate, setGateInput] = useState<Record<string, string>>({});
   return (
     <>
       <PurposeText text={screen.spec.purpose} />
@@ -54,6 +57,16 @@ export function StaffBookingsPage({ screen, place, allDays }: { screen: ScreenCo
                       <span className="flex items-end gap-2">
                         <TextInput label="Room or cottage" value={room[b.id] ?? b.unit ?? ""} onChange={(v) => setRoom({ ...room, [b.id]: v })} />
                         <Button variant="secondary" onClick={() => assignUnit.mutate({ id: b.id, unit: room[b.id] ?? b.unit ?? "" })}>Save room</Button>
+                      </span>
+                    ),
+                },
+                {
+                  label: "Gate",
+                  cell: (b) =>
+                    b.status === "cancelled" ? (b.gateCode ?? "-") : (
+                      <span className="flex items-end gap-2">
+                        <TextInput label="Gate code" value={gate[b.id] ?? b.gateCode ?? ""} onChange={(v) => setGateInput({ ...gate, [b.id]: v })} />
+                        <Button variant="secondary" onClick={() => setGate.mutate({ id: b.id, gateCode: gate[b.id] ?? b.gateCode ?? "" })}>Save gate</Button>
                       </span>
                     ),
                 },
