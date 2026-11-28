@@ -12,6 +12,8 @@ import { AppError, hotelDate, newId, recordChange } from "@igongo/core";
 import type { Booking } from "../../domain/booking";
 import { bookingCode, priceOf, startingStatus } from "../../domain/booking-math";
 import type { BookingsDeps } from "../bookings-deps";
+import { receivedMessage } from "../messages/booking-messages";
+import { tellGuest } from "../tell-guest";
 import { checkTime, unitsLeft, type WantedTime } from "./check-availability";
 
 export interface BookInput extends WantedTime {
@@ -42,12 +44,14 @@ export async function makeBooking(deps: BookingsDeps, input: BookInput): Promise
   const total = priceOf(offering, input.units, time.nights);
   const booking: Booking = {
     id: newId("bkg"), code: bookingCode(deps.module.prefix), offeringId: offering.id, offeringName: offering.name, kind: offering.kind,
-    userId: input.guest.userId, guestName: input.guest.name, guestPhone: input.guest.phone, date: time.date, endDate: time.endDate, slot: time.slot,
+    userId: input.guest.userId, guestName: input.guest.name, guestPhone: input.guest.phone, date: time.date, endDate: time.endDate, slot: time.slot, unit: null,
     units: input.units, total, paid: 0, status: startingStatus(rules, offering.kind, total, false), notes: input.notes ?? null,
     createdBy: input.byStaff ? deps.change.actorId : null, cancelReason: null, checkedInAt: null, createdAt: now, updatedAt: now,
   };
   // 5. Save and record.
   await deps.bookings.add(booking);
   await recordChange(deps.change, { module: deps.module.key, action: "booking.created", recordType: "booking", recordId: booking.id, summary: `${booking.code}: ${offering.name} x${booking.units} for ${booking.guestName}, ${total} UGX` });
+  // The guest hears their booking was received (walk-ins have no account, so nothing is sent).
+  await tellGuest(deps, booking, receivedMessage(booking));
   return booking;
 }

@@ -24,11 +24,20 @@ import '../../../shared/ui/toast/igongo_toast.dart';
 import '../application/last_delivery_provider.dart';
 import '../application/orders_providers.dart';
 import '../application/saved_pin_providers.dart';
+import '../../m57_loyalty/points/application/points_providers.dart';
+import '../../m57_loyalty/points/presentation/points_use_switch.dart';
 import '../domain/delivery_pin.dart';
 import '../domain/dish_line.dart';
 import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
 import 'map/delivery_pin_map.dart';
+
+/// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
+Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) => showModalBottomSheet<bool>(
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+);
 
 /// The checkout sheet for the dishes being ordered now at [outlet].
 class CheckoutSheet extends ConsumerStatefulWidget {
@@ -56,6 +65,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// The server's price for the chosen order type, once "Apply" has asked for it.
   OrderQuote? _quote;
+  /// Whether the guest wants to spend points on this order (only offered while the programme is on).
+  bool _usePoints = false;
 
   /// The order type the guest chose, or null until one is chosen.
   String? _type;
@@ -192,7 +203,11 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     setState(() => _busy = true);
     try {
       // Step 2: place it; the API prices it again and applies the rules and the code.
-      final order = await ref.read(ordersApiProvider).place({..._body(type), 'requestKey': _requestKey});
+      // Points: only when the guest switched them on, and never more than the quoted total allows.
+      final wallet = ref.read(pointsWalletProvider).valueOrNull;
+      final quote = _quote;
+      final points = _usePoints && wallet != null && quote != null ? wallet.pointsFor(quote.total) : 0;
+      final order = await ref.read(ordersApiProvider).place({..._body(type), 'requestKey': _requestKey, if (points > 0) 'pointsToSpend': points});
       if (type == 'delivery') ref.read(lastDeliveryProvider.notifier).set(_zone, _text(_place) ?? '');
       ref.invalidate(myOrdersProvider);
       if (!mounted) return;
@@ -344,6 +359,9 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                 IgongoButton(label: 'Apply', variant: ButtonVariant.secondary, onPressed: _applyCode),
               ],
             ),
+            // The points switch appears once the order is quoted, and only while the programme is on.
+            if (_quote case final q?)
+              PointsUseSwitch(total: q.total, on: _usePoints, onChanged: (v) => setState(() => _usePoints = v)),
             if (_quote case final q?)
               Text(
                 [

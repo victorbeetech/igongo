@@ -18,3 +18,4 @@ export type { LocationRepository } from "./application/ports/location-repository
 export type { SavedLocation } from "./domain/saved-location";
 export { readSavedLocation, saveLocation, clearSavedLocation } from "./application/use-cases/guest-location";
 export { orderKpis } from "./infrastructure/order-kpis";
+export { foodSummary, type FoodSummary } from "./application/use-cases/guest-summary";

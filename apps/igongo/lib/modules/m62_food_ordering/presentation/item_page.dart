@@ -119,11 +119,7 @@ class _ItemPageState extends State<ItemPage> {
       notes: note.isEmpty ? null : note,
     );
     // Step 3: checkout opens over this page. When the order is placed, this page closes too.
-    final placed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => CheckoutSheet(outlet: widget.outlet, lines: [line]),
-    );
+    final placed = await openCheckoutSheet(context, outlet: widget.outlet, lines: [line]);
     if (placed == true && mounted) Navigator.of(context).pop();
   }
 
@@ -180,9 +176,9 @@ class _ItemPageState extends State<ItemPage> {
             child: DishOrderBar(
               quantity: _quantity,
               total: total,
-              canOrder: item.available,
+              canAdd: item.available,
               onQuantity: _setQuantity,
-              onOrderNow: _orderNow,
+              onOrder: _orderNow,
             ),
           ),
         ],

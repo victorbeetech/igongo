@@ -1,6 +1,6 @@
-// The bar pinned to the bottom of the dish info page: the quantity stepper on
-// the left and the Order now button on the right, showing the live total. It
-// respects the phone's bottom safe area.
+// The bar pinned to the bottom of the dish page: the quantity stepper on the
+// left and Order now on the right, showing the live total. It respects the
+// phone's bottom safe area.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,25 +17,25 @@ class DishOrderBar extends StatelessWidget {
     super.key,
     required this.quantity,
     required this.total,
-    required this.canOrder,
+    required this.canAdd,
     required this.onQuantity,
-    required this.onOrderNow,
+    required this.onOrder,
   });
 
-  /// How many dishes are wanted.
+  /// How many dishes are chosen.
   final int quantity;
 
   /// The total for [quantity], with the picked options.
   final int total;
 
   /// False when the dish is out today: the button is then disabled.
-  final bool canOrder;
+  final bool canAdd;
 
   /// Called with the new count from the stepper.
   final ValueChanged<int> onQuantity;
 
   /// Opens checkout for this dish.
-  final VoidCallback onOrderNow;
+  final VoidCallback onOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +55,9 @@ class DishOrderBar extends StatelessWidget {
               // Step 2: Order now, with the live total; disabled when the dish is out today.
               Expanded(
                 child: IgongoButton(
-                  label: canOrder ? 'Order now  •  ${ugx(total)}' : 'Not available today',
+                  label: canAdd ? 'Order now  •  ${ugx(total)}' : 'Not available today',
                   expand: true,
-                  onPressed: canOrder ? onOrderNow : null,
+                  onPressed: canAdd ? onOrder : null,
                 ),
               ),
             ],
