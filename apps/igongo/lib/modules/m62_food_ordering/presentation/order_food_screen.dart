@@ -1,10 +1,12 @@
-// S62-01..08 The Food tab, live: pick a venue, then tap a dish to open its info
-// page, where it is customised and ordered now. There is no cart.
-// Layout, top to bottom: the venue top bar, the search row, the section pills,
-// the venues strip, the dish grid, out-of-stock dishes, a farm note. The app
-// shell already shows the WhatsApp button on guest screens, so this screen does
-// not add another one. Every venue, dish, price and section comes from the
-// menu API; nothing here is sample data. Signed out, the prototype design shows.
+// S62-01..08 The Food tab, live, built from the approved design. Layout, top to
+// bottom: the top bar with the venue and a Switch button, the search row with the
+// filter button, the Resort Venues row, the section pills, then each section's
+// meals (photo, name, description, prep time, price and a View dish button) and
+// the out-of-stock dishes. Tapping a meal opens its info page, where it is
+// customised and ordered. The app shell already shows the WhatsApp button on guest
+// screens, so this screen does not add another one. Every venue, meal, price,
+// prep time and section comes from the menu API; nothing here is sample data. When
+// no venue takes app orders, the Food empty design shows instead.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -13,29 +15,31 @@ import 'package:material_ui/material_ui.dart';
 import '../../../shared/catalog/catalog.dart';
 import '../../../shared/format/ugx.dart';
 import '../../../shared/live/live_view.dart';
-import '../../../shared/screens/home/tile_grid.dart';
 import '../../../shared/screens/parts/screen_list_view.dart';
 import '../../../shared/screens/screen_layout.dart';
 import '../../../shared/ui/card/igongo_card.dart';
+import '../../../shared/ui/message/state_message.dart';
 import '../../../shared/ui/photo/guest_photos.dart';
+import '../../../shared/theme/theme.dart';
 import '../../../shared/ui/section/section_header.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
 import '../application/menu_filter_providers.dart';
 import '../application/orders_providers.dart';
 import '../application/selected_outlet_provider.dart';
+import '../domain/item_stars.dart';
+import '../domain/menu_item.dart';
 import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
 import 'food_home/category_pills.dart';
-import 'food_home/dish_card.dart';
 import 'food_home/empty/food_empty_view.dart';
-import 'food_home/farm_tip.dart';
-import 'food_home/pre_order_card.dart';
-import 'food_home/food_top_bar.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
+import 'food_home/food_top_bar.dart';
+import 'food_home/meal_card.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
+import 'food_home/venue_switch_sheet.dart';
 import 'item_page.dart';
 
 /// The guest's food ordering screen.
@@ -45,6 +49,10 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// The screen's context.
   final ScreenContext screen;
+
+  /// Opens [sheet] from the bottom.
+  static Future<void> _open(BuildContext context, Widget sheet) =>
+      showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
   /// A venue's photo: the thumbnail the restaurant set in Menus first. Until a
   /// restaurant has one, Kaahwa Kanuzire shows its built-in photo, and any other venue shows the placeholder.
@@ -58,8 +66,7 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// Words for the order types a venue takes, shown as small tags on its card.
   static List<String> _badgesOf(Outlet o, OrderingRules? rules) => [
-    for (final t in rules?.typesAt(o.key) ?? const <String>[])
-      orderTypeWords(t),
+    for (final t in rules?.typesAt(o.key) ?? const <String>[]) orderTypeWords(t),
   ];
 
   @override
@@ -69,26 +76,39 @@ class OrderFoodScreen extends ConsumerWidget {
     onRetry: () => ref.invalidate(outletsProvider),
     sample: (_) => screenLayout(screen),
     builder: (context, outlets, _) {
-      // Step 0: no outlet takes app orders yet, so show the template design waiting for the menu.
+      // Step 1: no outlet takes app orders yet, so the Food empty design shows.
       if (outlets.isEmpty) return const FoodEmptyView();
-      // Step 1: the venue on screen (the guest's pick, or the first venue until a choice is made).
+      // Step 2: the venue on screen (the guest's pick, or the first venue until a choice is made).
       final chosen = ref.watch(selectedOutletProvider);
-      final outlet = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
-      final venueName = outlets.firstWhere((o) => o.key == outlet, orElse: () => outlets.first).name;
-      // Step 2: the live menu for that venue, the guests' stars, and the search and section choices.
-      final menu = ref.watch(menuProvider(outlet));
-      final stars = ref.watch(starsProvider).valueOrNull ?? const {};
+      final outletKey = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
+      final venue = outlets.firstWhere((o) => o.key == outletKey, orElse: () => outlets.first);
+      // Step 3: the live menu for that venue, the guests' stars, the search, the section choice and the venue rules.
+      final menu = ref.watch(menuProvider(outletKey));
+      final stars = ref.watch(starsProvider).valueOrNull ?? const <String, ItemStars>{};
       final query = ref.watch(menuSearchProvider).trim().toLowerCase();
       final category = ref.watch(menuCategoryProvider);
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 3: the one-row top bar (venue, wish list, WhatsApp).
-          FoodTopBar(venue: venueName),
+          // Step 4: the top bar; Switch opens the venue list and the chosen venue shows its menu.
+          FoodTopBar(
+            venue: venue.name,
+            onSwitch: () => _open(
+              context,
+              VenueSwitchSheet(
+                venues: outlets,
+                selected: outletKey,
+                onPick: (key) {
+                  ref.read(menuCategoryProvider.notifier).set(null);
+                  ref.read(selectedOutletProvider.notifier).choose(key);
+                },
+              ),
+            ),
+          ),
           Expanded(
             child: ScreenListView(
               children: [
-                // Step 3b: the search row and the section pills.
+                // Step 5: the search row with the filter button.
                 Padding(
                   padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
                   child: FoodSearchBar(
@@ -96,133 +116,43 @@ class OrderFoodScreen extends ConsumerWidget {
                     onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
                   ),
                 ),
+                // Step 6: the Resort Venues row, from the real outlets; tapping one shows its menu.
+                Padding(
+                  padding: const EdgeInsets.only(top: IgongoSpace.lg),
+                  child: VenueRow(
+                    itemCount: outlets.length,
+                    itemBuilder: (_, i, _) {
+                      final o = outlets[i];
+                      return VenueCard(
+                        name: o.name,
+                        detail: 'Open for app orders',
+                        badges: _badgesOf(o, rules),
+                        selected: o.key == outletKey,
+                        photo: _venuePhoto(o),
+                        onTap: () {
+                          ref.read(menuCategoryProvider.notifier).set(null);
+                          ref.read(selectedOutletProvider.notifier).choose(o.key);
+                        },
+                      );
+                    },
+                  ),
+                ),
+                // Step 7: the menu under the venues: the pills, the sections, or the coming-soon and no-match states.
                 ...menu.when(
                   loading: () => [const LinearProgressIndicator()],
                   error: (e, _) => [Padding(padding: const EdgeInsets.all(IgongoSpace.lg), child: Text('$e'))],
-                  data: (all) {
-                    // Step 4: the sections (the pills), then only the dishes that match the pill and the search.
-                    final sections = [
-                      for (final s in {
-                        for (final i in all)
-                          if (!i.isContainer) i.section,
-                      })
-                        s,
-                    ];
-                    final items = [
-                      for (final i in all)
-                        if (!i.isContainer &&
-                            (category == null || i.section == category) &&
-                            (query.isEmpty || i.name.toLowerCase().contains(query)))
-                          i,
-                    ];
-                    // Step 5: dishes on today first; out-of-stock dishes go last.
-                    final onToday = [
-                      for (final i in items)
-                        if (i.available) i,
-                    ];
-                    final outToday = [
-                      for (final i in items)
-                        if (!i.available) i,
-                    ];
-                    return [
-                      if (sections.length > 1)
-                        Padding(
-                          padding: const EdgeInsets.only(top: IgongoSpace.md),
-                          child: CategoryPills(
-                            labels: ['All', ...sections],
-                            selected: category ?? 'All',
-                            onSelected: (l) => ref.read(menuCategoryProvider.notifier).set(l == 'All' ? null : l),
-                          ),
-                        ),
-                      // Step 6: the venues, from the real outlets; tapping one shows its menu.
-                      Padding(
-                        padding: const EdgeInsets.only(top: IgongoSpace.lg),
-                        child: VenueRow(
-                          itemCount: outlets.length,
-                          itemBuilder: (_, i, highlighted) {
-                            final o = outlets[i];
-                            return VenueCard(
-                              name: o.name,
-                              detail: 'Open for app orders',
-                              badges: _badgesOf(o, rules),
-                              selected: highlighted,
-                              photo: _venuePhoto(o),
-                              onTap: () {
-                                ref.read(menuCategoryProvider.notifier).set(null);
-                                ref.read(selectedOutletProvider.notifier).choose(o.key);
-                              },
-                            );
-                          },
-                        ),
-                      ),
-                      if (all.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(IgongoSpace.lg),
-                          child: Text('Nothing on this menu yet.'),
-                        ),
-                      if (all.isNotEmpty && items.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(IgongoSpace.lg),
-                          child: Text('No dish matches your search.'),
-                        ),
-                      // Step 7: the dish grid, two to a row, under the chosen section's name.
-                      if (onToday.isNotEmpty) ...[
-                        FoodSectionTitle(
-                          title: category ?? "Chef's Signatures",
-                          subtitle: 'Freshly prepared to order • Executive Chef —',
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-                          child: TileGrid(
-                            children: [
-                              for (final i in onToday)
-                                DishCard(
-                                  name: i.name,
-                                  price: ugx(i.price),
-                                  description: i.description ?? stars[i.id]?.words,
-                                  photo: i.photoUrl,
-                                  onOpen: () => openItemPage(context, i, outlet),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
-                      // Tomorrow's special: layout only, until the API has pre-orders.
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
-                        child: PreOrderCard(),
-                      ),
-                      // Step 8: out-of-stock dishes, dimmed and last, in a "Not available" card.
-                      if (outToday.isNotEmpty) ...[
-                        const SectionHeader('Not available'),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-                          child: IgongoCard(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                for (final i in outToday)
-                                  Opacity(
-                                    opacity: 0.5,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: IgongoSpace.xs),
-                                      child: Text('${i.name} · ${ugx(i.price)}'),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                      // Step 9: the farm note, then room so the last card clears the bottom bar.
-                      const Padding(
-                        padding: EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.xl, IgongoSpace.lg, 0),
-                        child: FarmTip(),
-                      ),
-                      const SizedBox(height: 120),
-                    ];
-                  },
+                  data: (all) => _menuChildren(
+                    context,
+                    ref,
+                    all,
+                    outletKey: outletKey,
+                    query: query,
+                    category: category,
+                    stars: stars,
+                  ),
                 ),
+                // Step 8: a little room under the last card.
+                const SizedBox(height: IgongoSpace.xl),
               ],
             ),
           ),
@@ -230,4 +160,142 @@ class OrderFoodScreen extends ConsumerWidget {
       );
     },
   );
+
+  /// The widgets under the venues: the section pills, then each section's meals,
+  /// then the unavailable dishes. Returns the "menu coming soon" state when the
+  /// menu has no dishes yet.
+  static List<Widget> _menuChildren(
+    BuildContext context,
+    WidgetRef ref,
+    List<MenuItem> all, {
+    required String outletKey,
+    required String query,
+    required String? category,
+    required Map<String, ItemStars> stars,
+  }) {
+    // Step 1: keep only real dishes; containers are sold at takeaway checkout, not shown here.
+    final dishes = [
+      for (final i in all)
+        if (!i.isContainer) i,
+    ];
+    // Step 2: a menu with no dishes yet shows the "Menu coming soon" state.
+    if (dishes.isEmpty) {
+      return [
+        StateMessage(
+          icon: Icons.menu_book_outlined,
+          colour: context.palette.textMuted,
+          title: 'Menu coming soon',
+          message: 'Our chefs are curating seasonal treats for you. Check back soon.',
+        ),
+      ];
+    }
+    // Step 3: the section names in menu order, which become the pills.
+    final sections = {for (final i in dishes) i.section}.toList();
+    // Step 4: the dishes that match the chosen pill and the search words.
+    final matched = [
+      for (final i in dishes)
+        if ((category == null || i.section == category) && (query.isEmpty || i.name.toLowerCase().contains(query))) i,
+    ];
+    final unavailable = [
+      for (final i in matched)
+        if (!i.available) i,
+    ];
+    return [
+      // Step 5: the section pills, when there is more than one section.
+      if (sections.length > 1)
+        Padding(
+          padding: const EdgeInsets.only(top: IgongoSpace.md),
+          child: CategoryPills(
+            labels: ['All', ...sections],
+            selected: category ?? 'All',
+            onSelected: (l) => ref.read(menuCategoryProvider.notifier).set(l == 'All' ? null : l),
+          ),
+        ),
+      if (matched.isEmpty)
+        const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: Text('No dish matches your search.')),
+      // Step 6: each section's meals that are on today, under the section's own heading.
+      for (final section in sections.where((s) => category == null || s == category))
+        ..._sectionWidgets(
+          context,
+          section,
+          [
+            for (final i in matched)
+              if (i.section == section) i,
+          ],
+          outletKey,
+          stars,
+        ),
+      // Step 7: out-of-stock dishes last, dimmed, in a "Not available" card.
+      ..._unavailableWidgets(unavailable),
+    ];
+  }
+
+  /// One section: its heading with the count of dishes on today, then a meal card
+  /// for each. Returns nothing when no dish in the section is on today.
+  static List<Widget> _sectionWidgets(
+    BuildContext context,
+    String section,
+    List<MenuItem> items,
+    String outletKey,
+    Map<String, ItemStars> stars,
+  ) {
+    // Step 1: only the dishes on today are shown as meal cards.
+    final onToday = [
+      for (final i in items)
+        if (i.available) i,
+    ];
+    if (onToday.isEmpty) return const [];
+    final n = onToday.length;
+    return [
+      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'item' : 'items'}'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
+        child: Column(
+          children: [
+            // Step 2: one meal card per dish; View dish opens the dish's info page for this venue.
+            for (final i in onToday)
+              Padding(
+                padding: const EdgeInsets.only(bottom: IgongoSpace.sm),
+                child: MealCard(
+                  name: i.name,
+                  price: ugx(i.price),
+                  description: i.description ?? stars[i.id]?.words,
+                  photo: i.photoUrl,
+                  prepMinutes: i.prepMinutes,
+                  onView: () => openItemPage(context, i, outletKey),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  /// The "Not available" card for dishes that are out for today; empty when none are.
+  static List<Widget> _unavailableWidgets(List<MenuItem> unavailable) {
+    // Step 1: nothing to show when every matched dish is on today.
+    if (unavailable.isEmpty) return const [];
+    return [
+      const SectionHeader('Not available'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
+        child: IgongoCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Step 2: each out-of-stock dish, dimmed, with its price.
+              for (final i in unavailable)
+                Opacity(
+                  opacity: 0.5,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: IgongoSpace.xs),
+                    child: Text('${i.name} · ${ugx(i.price)}'),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
 }

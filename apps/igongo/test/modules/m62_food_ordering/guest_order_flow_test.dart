@@ -31,7 +31,7 @@ class _Guest extends SessionController {
   Future<Session?> build() async => const Session(
     token: 't',
     userId: 'acc_guest_test',
-    name: 'Victor Bee',
+    name: 'Test Guest',
     isStaff: false,
     permissions: [],
     roleKeys: ['guest'],
@@ -68,7 +68,7 @@ const _menu = <MenuItem>[
   MenuItem(
     id: 'test-rolex',
     section: 'Snacks',
-    name: 'Rolex',
+    name: 'Test snack',
     price: 5000,
     available: true,
     options: [_drinkAddOn],
@@ -120,8 +120,16 @@ class _OneVenueApi extends OrdersApi {
   Future<OrderQuote> quote(Json body) async {
     // The container fee is added only for takeaway, as the server does.
     final container = body['type'] == 'takeaway' ? 1000 : 0;
-    return OrderQuote(subtotal: 5000, discount: 0, deliveryFee: 0, containerFee: container, total: 5000 + container, readyAt: '');
+    return OrderQuote(
+      subtotal: 5000,
+      discount: 0,
+      deliveryFee: 0,
+      containerFee: container,
+      total: 5000 + container,
+      readyAt: '',
+    );
   }
+
   @override
   Future<Order> place(Json body) async => Order.fromJson({
     'id': 'ord_test_1',
@@ -152,7 +160,7 @@ Future<void> _settle(WidgetTester tester, {int seconds = 1}) async {
   }
 }
 
-/// Opens the food shop as a guest, opens the Rolex, and taps Order now, which opens checkout.
+/// Opens the food shop as a guest, opens the Test snack, and taps Order now, which opens checkout.
 Future<void> _openCheckout(WidgetTester tester) async {
   usePhoneWindow(tester);
   await openApp(
@@ -162,7 +170,7 @@ Future<void> _openCheckout(WidgetTester tester) async {
     overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_OneVenueApi())],
   );
   await _settle(tester);
-  await tester.tap(find.text('Rolex'));
+  await tester.tap(find.text('Test snack'));
   await _settle(tester);
   // The dish's info page: Order now opens checkout for this dish.
   await tester.tap(find.textContaining('Order now'));
@@ -191,13 +199,13 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 500));
     // Step 1: the menu shows its dishes, with the guest bar (4 tabs, no Cart).
-    expect(find.text('Rolex'), findsOneWidget);
+    expect(find.text('Test snack'), findsOneWidget);
     for (final tab in ['Home', 'Food', 'Bookings', 'Me']) {
       expect(find.text(tab), findsWidgets);
     }
     expect(find.text('Cart'), findsNothing);
     // Step 2: tapping the card opens the dish's info page; Order now opens checkout for it.
-    await tester.tap(find.text('Rolex'));
+    await tester.tap(find.text('Test snack'));
     await _settle(tester);
     await tester.tap(find.textContaining('Order now'));
     await _settle(tester);
@@ -222,7 +230,7 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'Drinks'));
     await _settle(tester);
     expect(find.text('Fresh passion juice'), findsOneWidget);
-    expect(find.text('Rolex'), findsNothing);
+    expect(find.text('Test snack'), findsNothing);
     // A search with no match says so.
     await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
     await tester.enterText(find.byType(TextField), 'zzzz');
@@ -248,7 +256,7 @@ void main() {
     // The Food tab, opened from the bar: no arrow.
     await tester.tap(find.text('Food').last);
     await _settle(tester);
-    expect(find.text('Rolex'), findsOneWidget);
+    expect(find.text('Test snack'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
     // A pushed page (Spa, opened from the Explore tile below the quick actions) keeps its Back arrow.
     await tester.tap(find.text('Home').last);
@@ -273,10 +281,9 @@ void main() {
       overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_OneVenueApi())],
     );
     await _settle(tester);
-    // Two dishes sit side by side in the grid (same row).
-    final a = tester.getTopLeft(find.text('Grilled tilapia')).dy;
-    final b = tester.getTopLeft(find.text('Rolex')).dy;
-    expect(a, b);
+    // Both dishes are listed on the Food tab, each as its own meal card.
+    expect(find.text('Grilled tilapia'), findsOneWidget);
+    expect(find.text('Test snack'), findsOneWidget);
     // The item page has a Back arrow, optional add-ons and an optional note. Tapping the card opens its info page.
     await tester.tap(find.text('Grilled tilapia'));
     await _settle(tester);
