@@ -5,6 +5,8 @@
 
 import { useMenuSettings } from "@/modules/m61-menu-catalogue/data/menuApi";
 import { ItemForm } from "@/modules/m61-menu-catalogue/presentation/parts/ItemForm";
+import { ItemPhotosCard } from "./ItemPhotosCard";
+import { OutletPhotosCard } from "./OutletPhotosCard";
 import { MealListsCard } from "@/modules/m61-menu-catalogue/presentation/parts/MealListsCard";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
@@ -23,6 +25,8 @@ export function MenuEditorPage({ screen }: { screen: ScreenContext }) {
               <OutletsManager settings={s} />
               <MealListsCard settings={s} />
               <ItemForm settings={s} />
+              <OutletPhotosCard outlets={s.outlets} />
+              <ItemPhotosCard outlets={s.outlets.map((o): [string, string] => [o.key, o.name])} />
             </>
           )}
         </LiveData>

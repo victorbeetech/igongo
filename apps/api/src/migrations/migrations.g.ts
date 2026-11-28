@@ -203,6 +203,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"menu\";\n--> statement-breakpoint\nCREATE TABLE \"menu\".\"items\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"outlet\" text NOT NULL,\n\t\"section\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"prep_minutes\" integer NOT NULL,\n\t\"options\" jsonb NOT NULL,\n\t\"tags\" jsonb NOT NULL,\n\t\"allergens\" jsonb NOT NULL,\n\t\"photo_url\" text,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"out_of_stock_on\" text,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"menu\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE INDEX \"items_outlet_idx\" ON \"menu\".\"items\" USING btree (\"outlet\",\"section\",\"sort_order\");"
  },
  {
+  "module": "menu-catalogue",
+  "name": "0001_menu_photos",
+  "checksum": "5fbff8542fa6f5eb",
+  "sql": "CREATE TABLE \"menu\".\"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"owner_kind\" text NOT NULL,\n\t\"owner_key\" text NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"key\" text NOT NULL,\n\t\"thumbnail\" boolean NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE INDEX \"photos_owner_idx\" ON \"menu\".\"photos\" USING btree (\"owner_kind\",\"owner_key\",\"sort_order\");"
+ },
+ {
   "module": "guest-content",
   "name": "0000_orange_maximus",
   "checksum": "5b1b591b6b12efc1",
