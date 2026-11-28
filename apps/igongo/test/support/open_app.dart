@@ -17,7 +17,10 @@ final _pinnedClock = clockProvider.overrideWithValue(() => DateTime.utc(2026, 11
 
 // Tests run with no content from the super admin, so the app shows its built-in words and no network call is made.
 // Shared with every test that builds the app.
-final emptyGuestContentOverride = guestContentProvider.overrideWith((ref) async => const GuestContent());
+final emptyGuestContentOverrides = [
+  guestContentProvider.overrideWith((ref) async => const GuestContent()),
+  adminContentProvider.overrideWith((ref) async => <String, dynamic>{'banners': <dynamic>[]}),
+];
 
 /// Sets a [width] by [height] window (logical pixels) at [ratio] device pixels each.
 void usePhoneWindow(WidgetTester tester, {double width = 390, double height = 844, double ratio = 3}) {
@@ -49,7 +52,7 @@ Future<void> openApp(
   if (role != null) prefs.roleKey = role;
   // Step 2: a fresh app each time, so nothing carries over between screens.
   await tester.pumpWidget(
-    IgongoApp(key: UniqueKey(), initialLocation: location, preferences: prefs, overrides: [_pinnedClock, emptyGuestContentOverride, ...overrides]),
+    IgongoApp(key: UniqueKey(), initialLocation: location, preferences: prefs, overrides: [_pinnedClock, ...emptyGuestContentOverrides, ...overrides]),
   );
   // Step 3: a few frames for the theme; animations are not waited for (they loop).
   await tester.pump(const Duration(milliseconds: 50));

@@ -36,7 +36,7 @@ void main() {
             key: UniqueKey(),
             initialLocation: CatalogIndex.instance.locationOf(screen),
             preferences: prefs,
-            overrides: [emptyGuestContentOverride],
+            overrides: emptyGuestContentOverrides,
           ),
         );
         await tester.pump(const Duration(milliseconds: 50));
