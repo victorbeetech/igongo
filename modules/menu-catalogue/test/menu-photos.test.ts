@@ -19,7 +19,7 @@ const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0
 const WEBP = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50]);
 
 /** A dish with no photo yet. */
-const item: MenuItem = { id: "itm_1", outlet: "main", section: "Grill", name: "Fried beef", description: null, price: 18000, prepMinutes: 40, options: [], tags: [], allergens: [], active: true, visibleToClients: true, outOfStockOn: null, sortOrder: 0, updatedAt: new Date() };
+const item: MenuItem = { id: "itm_1", outlet: "main", section: "Grill", name: "Fried beef", description: null, price: 18000, prepMinutes: 40, options: [], tags: [], allergens: [], photoUrl: null, active: true, visibleToClients: true, outOfStockOn: null, sortOrder: 0, updatedAt: new Date() };
 const dish: PhotoOwner = { kind: "item", key: item.id };
 const outlet: PhotoOwner = { kind: "outlet", key: "main" };
 

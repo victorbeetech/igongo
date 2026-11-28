@@ -50,7 +50,7 @@ export function matchItems(items: MenuItem[], words: string[], now: Date, thumbs
       name: item.name,
       price: item.price,
       available: isAvailable(item, now),
-      photoUrl: thumbs.get(item.id) ?? null,
+      photoUrl: thumbs.get(item.id) ?? item.photoUrl,
     }));
 }
 

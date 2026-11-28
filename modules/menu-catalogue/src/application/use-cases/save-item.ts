@@ -11,7 +11,7 @@ import { itemOf } from "../item-of";
 import type { MenuDeps } from "../menu-deps";
 
 /** The fields staff fill in on the item editor. Photos are added from the gallery, never typed. */
-export type ItemFields = Omit<MenuItem, "id" | "outOfStockOn" | "updatedAt">;
+export type ItemFields = Omit<MenuItem, "id" | "outOfStockOn" | "updatedAt" | "photoUrl">;
 
 /** @throws AppError when [outlet] is not one of the hotel's outlets */
 async function checkOutlet(deps: MenuDeps, outlet: string) {
@@ -21,7 +21,7 @@ async function checkOutlet(deps: MenuDeps, outlet: string) {
 
 export async function addItem(deps: MenuDeps, fields: ItemFields): Promise<MenuItem> {
   await checkOutlet(deps, fields.outlet);
-  const item: MenuItem = { ...fields, id: newId("itm"), outOfStockOn: null, updatedAt: deps.change.now };
+  const item: MenuItem = { ...fields, id: newId("itm"), photoUrl: null, outOfStockOn: null, updatedAt: deps.change.now };
   await deps.items.save(item);
   await recordChange(deps.change, { module: "menu-catalogue", action: "item.created", recordType: "menu_item", recordId: item.id, summary: `Added ${item.name} at ${item.price} UGX` });
   return item;

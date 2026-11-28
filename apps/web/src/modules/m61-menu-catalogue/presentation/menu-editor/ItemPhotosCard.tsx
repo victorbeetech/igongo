@@ -38,7 +38,7 @@ export function ItemPhotosCard({ outlets }: { outlets: [string, string][] }) {
               ) : (
                 <SelectInput label="Dish" value={itemId} onChange={setItemId} options={[["", "Choose a dish"], ...d.items.map((i): [string, string] => [i.id, i.name])]} />
               )}
-              {item ? <PhotoGallery base={`/api/menu/items/${item.id}`} name={item.name} photos={item.photos} /> : null}
+              {item ? <PhotoGallery photosPath={`/api/menu/items/${item.id}/photos`} name={item.name} photos={item.photos} /> : null}
             </>
           );
         }}

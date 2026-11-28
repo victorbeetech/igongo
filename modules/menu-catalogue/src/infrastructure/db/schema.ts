@@ -23,6 +23,7 @@ export const items = menuSchema.table(
     options: jsonb("options").$type<OptionGroup[]>().notNull(),
     tags: jsonb("tags").$type<string[]>().notNull(),
     allergens: jsonb("allergens").$type<string[]>().notNull(),
+    photoUrl: text("photo_url"),
     active: boolean("active").notNull(),
     visibleToClients: boolean("visible_to_clients").notNull(),
     outOfStockOn: text("out_of_stock_on"),

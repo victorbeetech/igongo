@@ -21,6 +21,11 @@ export interface MenuItem {
   /** Dietary tags, such as `vegetarian`, `halal`, `spicy`. */
   tags: string[];
   allergens: string[];
+  /**
+   * A photo address set before galleries existed. Kept so old data is not lost;
+   * a dish's gallery thumbnail is shown in preference to it.
+   */
+  photoUrl: string | null;
   /** Switched on for sale at all. */
   active: boolean;
   /** Shown in the client view (some items are for waiters only). */

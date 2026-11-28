@@ -9,15 +9,15 @@ import type { MenuPhoto } from "@/shared/api/types/menuPhoto";
 import { showToast } from "@/shared/ui/toast/toast";
 import { PhotoTile } from "./PhotoTile";
 
-/** The gallery at [base] (the owner's API path), named [name], showing [photos]. */
-export function PhotoGallery({ base, name, photos: unsorted }: { base: string; name: string; photos: MenuPhoto[] }) {
-  const actions = usePhotoActions(base);
+/** The gallery at [photosPath] (its photos address), named [name], showing [photos]. */
+export function PhotoGallery({ photosPath, name, photos: unsorted }: { photosPath: string; name: string; photos: MenuPhoto[] }) {
+  const actions = usePhotoActions(photosPath);
   const client = useQueryClient();
   // The photos in gallery order.
   const photos = [...unsorted].sort((a, b) => a.sortOrder - b.sortOrder);
   const busy = actions.add.isPending || actions.reorder.isPending;
   // Pick a unique input ID per gallery path, so two galleries on one page never clash.
-  const inputId = `photos-${base.replace(/[^a-z0-9]/gi, "-")}`;
+  const inputId = `photos-${photosPath.replace(/[^a-z0-9]/gi, "-")}`;
 
   /** Checks the chosen files, then uploads them one after another. */
   const pick = (files: FileList | null) => {

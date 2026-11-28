@@ -1,5 +1,5 @@
 {
-  "id": "ea172e2e-9af0-4043-8d43-a1cf1371d048",
+  "id": "563e7677-5ca7-46de-95e5-6fe44c54770c",
   "prevId": "d8a645c3-e6e8-4ea1-a556-c9daec1f0ac0",
   "version": "7",
   "dialect": "postgresql",
@@ -67,6 +67,12 @@
           "type": "jsonb",
           "primaryKey": false,
           "notNull": true
+        },
+        "photo_url": {
+          "name": "photo_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "active": {
           "name": "active",

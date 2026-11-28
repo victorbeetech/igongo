@@ -175,8 +175,8 @@ export const MIGRATIONS: Migration[] = [
  {
   "module": "menu-catalogue",
   "name": "0001_menu_photos",
-  "checksum": "9cfa9eedc63fd728",
-  "sql": "CREATE TABLE \"menu\".\"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"owner_kind\" text NOT NULL,\n\t\"owner_key\" text NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"key\" text NOT NULL,\n\t\"thumbnail\" boolean NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE INDEX \"photos_owner_idx\" ON \"menu\".\"photos\" USING btree (\"owner_kind\",\"owner_key\",\"sort_order\");--> statement-breakpoint\nALTER TABLE \"menu\".\"items\" DROP COLUMN \"photo_url\";"
+  "checksum": "5fbff8542fa6f5eb",
+  "sql": "CREATE TABLE \"menu\".\"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"owner_kind\" text NOT NULL,\n\t\"owner_key\" text NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"key\" text NOT NULL,\n\t\"thumbnail\" boolean NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE INDEX \"photos_owner_idx\" ON \"menu\".\"photos\" USING btree (\"owner_kind\",\"owner_key\",\"sort_order\");"
  },
  {
   "module": "food-ordering",

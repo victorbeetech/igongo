@@ -22,7 +22,7 @@ export function OutletPhotosCard({ outlets }: { outlets: Outlet[] }) {
       ) : (
         <>
           <SelectInput label="Restaurant" value={key} onChange={setKey} options={outlets.map((o): [string, string] => [o.key, o.name])} />
-          {outlet ? <PhotoGallery base={`/api/menu/outlets/${outlet.key}`} name={outlet.name} photos={outlet.photos} /> : null}
+          {outlet ? <PhotoGallery photosPath={`/api/menu/outlets/${outlet.key}/photos`} name={outlet.name} photos={outlet.photos} /> : null}
         </>
       )}
     </Card>

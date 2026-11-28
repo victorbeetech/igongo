@@ -9,5 +9,4 @@ CREATE TABLE "menu"."photos" (
 	"created_at" timestamp with time zone NOT NULL
 );
 --> statement-breakpoint
-CREATE INDEX "photos_owner_idx" ON "menu"."photos" USING btree ("owner_kind","owner_key","sort_order");--> statement-breakpoint
-ALTER TABLE "menu"."items" DROP COLUMN "photo_url";
+CREATE INDEX "photos_owner_idx" ON "menu"."photos" USING btree ("owner_kind","owner_key","sort_order");

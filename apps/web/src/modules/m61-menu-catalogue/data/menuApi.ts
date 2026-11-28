@@ -33,29 +33,29 @@ export const useEditItem = () => useApiMutation((v: { id: string; patch: Partial
 
 export const useSetStock = () => useApiMutation((v: { id: string; inStock: boolean }) => api<MenuItem>(`/api/menu/items/${v.id}/stock`, { method: "POST", body: { inStock: v.inStock } }), { done: "Stock updated", refresh: [["menu"]] });
 
-/** Adds the photos in [files] to the gallery at [base], one after another. Returns the last gallery. */
-async function addPhotosInTurn(base: string, files: File[]): Promise<ItemGallery | null> {
+/** Adds the photos in [files] to the gallery at [photosPath], one after another. Returns the last gallery. */
+async function addPhotosInTurn(photosPath: string, files: File[]): Promise<ItemGallery | null> {
   let gallery: ItemGallery | null = null;
   for (const file of files) {
     const data = await base64Of(file);
-    gallery = await api<ItemGallery>(`${base}/photos`, { method: "POST", body: { data } });
+    gallery = await api<ItemGallery>(photosPath, { method: "POST", body: { data } });
   }
   return gallery;
 }
 
 /**
- * The photo changes of one gallery (a dish or an outlet). [base] is its API
- * path, such as `/api/menu/items/ID` or `/api/menu/outlets/KEY`.
+ * The photo changes of one gallery (a dish or an outlet). [photosPath] is the
+ * gallery's photos address, the menu route for its owner followed by /photos.
  */
-export function usePhotoActions(base: string) {
+export function usePhotoActions(photosPath: string) {
   return {
     /** Adds photos, one after another. */
-    add: useApiMutation((files: File[]) => addPhotosInTurn(base, files), { done: "Photos added", refresh: [["menu"]] }),
+    add: useApiMutation((files: File[]) => addPhotosInTurn(photosPath, files), { done: "Photos added", refresh: [["menu"]] }),
     /** Deletes one photo. */
-    remove: useApiMutation((photoId: string) => api<ItemGallery>(`${base}/photos/${photoId}`, { method: "DELETE" }), { done: "Photo deleted", refresh: [["menu"]] }),
+    remove: useApiMutation((photoId: string) => api<ItemGallery>(`${photosPath}/${photoId}`, { method: "DELETE" }), { done: "Photo deleted", refresh: [["menu"]] }),
     /** Makes one photo the card's thumbnail. */
-    thumbnail: useApiMutation((photoId: string) => api<ItemGallery>(`${base}/photos/${photoId}/thumbnail`, { method: "POST" }), { done: "Thumbnail changed", refresh: [["menu"]] }),
+    thumbnail: useApiMutation((photoId: string) => api<ItemGallery>(`${photosPath}/${photoId}/thumbnail`, { method: "POST" }), { done: "Thumbnail changed", refresh: [["menu"]] }),
     /** Saves the order: [photoIds] is every photo of the gallery, in its new order. */
-    reorder: useApiMutation((photoIds: string[]) => api<ItemGallery>(`${base}/photos/order`, { method: "PUT", body: { photoIds } }), { done: "Photo order saved", refresh: [["menu"]] }),
+    reorder: useApiMutation((photoIds: string[]) => api<ItemGallery>(`${photosPath}/order`, { method: "PUT", body: { photoIds } }), { done: "Photo order saved", refresh: [["menu"]] }),
   };
 }
