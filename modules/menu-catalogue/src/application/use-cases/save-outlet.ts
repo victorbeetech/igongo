@@ -41,7 +41,7 @@ export async function addOutlet(deps: MenuDeps, input: NewOutlet): Promise<Outle
   const key = outletKeyFor(input.name, new Set(s.outlets.map((o) => o.key)));
   const outlet: OutletRef = { key, name: input.name };
   await deps.settings.write(
-    { outlets: [...s.outlets, outlet], clientOutlets: input.clientVisible ? [...s.clientOutlets, key] : s.clientOutlets },
+    { ...s, outlets: [...s.outlets, outlet], clientOutlets: input.clientVisible ? [...s.clientOutlets, key] : s.clientOutlets },
     deps.change.actorId,
     deps.change.now,
   );
@@ -64,7 +64,7 @@ export async function editOutlet(deps: MenuDeps, key: string, patch: OutletPatch
   const clientOutlets = on ? (wasOn ? s.clientOutlets : [...s.clientOutlets, key]) : s.clientOutlets.filter((k) => k !== key);
   // Step 4: save the list with the change, then record it.
   await deps.settings.write(
-    { outlets: s.outlets.map((o) => (o.key === key ? { key, name } : o)), clientOutlets },
+    { ...s, outlets: s.outlets.map((o) => (o.key === key ? { key, name } : o)), clientOutlets },
     deps.change.actorId,
     deps.change.now,
   );
@@ -87,7 +87,7 @@ export async function removeOutlet(deps: MenuDeps, key: string): Promise<{ key: 
   if (dishes.length > 0) throw new AppError("bad_request", `${outlet.name} still has ${dishes.length} dishes. Switch it off for guests instead.`);
   // Step 3: take it off the venues list and the guest list, then save.
   await deps.settings.write(
-    { outlets: s.outlets.filter((o) => o.key !== key), clientOutlets: s.clientOutlets.filter((k) => k !== key) },
+    { ...s, outlets: s.outlets.filter((o) => o.key !== key), clientOutlets: s.clientOutlets.filter((k) => k !== key) },
     deps.change.actorId,
     deps.change.now,
   );

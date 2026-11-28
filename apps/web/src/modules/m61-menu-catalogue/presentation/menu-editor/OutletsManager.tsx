@@ -15,7 +15,7 @@ export function OutletsManager({ settings }: { settings: MenuSettings }) {
       <h2 className="text-subtitle font-bold">Venues</h2>
       <p className="text-caption text-muted">Guests order from the venues that are switched on. A venue that still has dishes can be switched off, but not removed.</p>
       {/* Step 1: an empty list says so, instead of showing nothing. */}
-      {settings.outlets.length === 0 && <p className="text-body text-muted">No venues yet. Add the first one below.</p>}
+      {settings.outlets.length === 0 && <p className="text-body text-muted">No restaurants yet. Add the first one below.</p>}
       {/* Step 2: one row per venue; the guest switch is on when its key is in the guest list. */}
       {settings.outlets.map((outlet) => (
         <OutletRow key={outlet.key} outlet={outlet} clientVisible={settings.clientOutlets.includes(outlet.key)} />

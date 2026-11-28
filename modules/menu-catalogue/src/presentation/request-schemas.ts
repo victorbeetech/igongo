@@ -53,7 +53,14 @@ export const outletPatch = z
   .refine((v) => v.name !== undefined || v.clientVisible !== undefined, { message: "Change the name or the guest switch." });
 
 /** `PUT /menu/settings`. */
-export const settingsBody = z.object({ outlets: z.array(z.object({ key, name: z.string().trim().min(2).max(60) })).max(30), clientOutlets: z.array(key).max(30) });
+export const settingsBody = z.object({
+  outlets: z.array(z.object({ key, name: z.string().trim().min(2).max(60) })).max(30),
+  clientOutlets: z.array(key).max(30),
+  // The fixed lists the meal form picks from. Optional, so an older app that sends no lists still saves.
+  sections: z.array(z.string().trim().min(2).max(40)).max(60).default([]),
+  tags: z.array(key).max(60).default([]),
+  allergens: z.array(key).max(60).default([]),
+});
 
 /** `GET /menu/search?q=`: what the guest typed in global search, 2 to 60 characters once trimmed. */
 export const searchQuery = z.object({ q: z.string().trim().min(2).max(60) });

@@ -18,6 +18,7 @@ import '../../../../shared/ui/toast/igongo_toast.dart';
 import '../../../m62_food_ordering/application/orders_providers.dart';
 import '../../../m62_food_ordering/domain/outlet.dart';
 import '../../application/menu_admin_providers.dart';
+import '../../application/menu_settings_providers.dart';
 import 'item_edit_dialog.dart';
 
 /// The Menu editor screen: every item, grouped by outlet, with its switch and edit button.
@@ -54,16 +55,28 @@ class _EditorBody extends ConsumerWidget {
       ref.invalidate(outletsProvider);
     } on Object {
       // Nothing was saved on the server; say so.
-      if (context.mounted) showIgongoToast(context, 'Could not save the item. Try again.');
+      if (context.mounted) showIgongoToast(context, 'Could not save the meal. Try again.');
     }
   }
 
   /// Opens the edit dialog for [item]; a new item defaults to the first outlet.
   Future<void> _edit(BuildContext context, WidgetRef ref, Json item, List<Outlet> outlets) async {
     final fallback = outlets.isEmpty ? '' : outlets.first.key;
+    // Step 1: the super admin's lists for the section drop-down and the tick boxes.
+    final settings = await ref.read(menuSettingsProvider.future);
+    List<String> listOf(String field) => ((settings[field] as List<dynamic>?) ?? const []).cast<String>();
+    if (!context.mounted) return;
+    // Step 2: open the dialog with those lists.
     final edited = await showDialog<Json>(
       context: context,
-      builder: (_) => ItemEditDialog(item: item, outletKey: item['outlet'] as String? ?? fallback, outlets: outlets),
+      builder: (_) => ItemEditDialog(
+        item: item,
+        outletKey: item['outlet'] as String? ?? fallback,
+        outlets: outlets,
+        sections: listOf('sections'),
+        tags: listOf('tags'),
+        allergens: listOf('allergens'),
+      ),
     );
     if (edited != null && context.mounted) await _save(context, ref, edited);
   }
@@ -74,12 +87,12 @@ class _EditorBody extends ConsumerWidget {
     final outlets = ref.watch(outletsProvider).value ?? const [];
     return ScreenListView(
       children: [
-        const SectionHeader('Menu items'),
+        const SectionHeader('Meals'),
         // Step 2: no item yet: say so plainly.
         if (items.isEmpty)
           const Padding(
             padding: EdgeInsets.all(IgongoSpace.lg),
-            child: Text('No menu items yet. Add the first one below.'),
+            child: Text('No meals yet. Add the first one below.'),
           )
         else
           Padding(
@@ -114,7 +127,7 @@ class _EditorBody extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.all(IgongoSpace.lg),
           child: IgongoButton(
-            label: 'Add item',
+            label: 'Add meal',
             icon: Icons.add,
             expand: true,
             onPressed: outlets.isEmpty ? null : () => _edit(context, ref, const {}, outlets),
