@@ -1,35 +1,40 @@
-// The title over the dish grid: the chosen section's name, or "Chef's Signatures"
-// when every section is shown, with a short line under it.
+// The heading over one section of the Food tab's menu, such as "Grills & Barbecue",
+// with the number of dishes on today on the right.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
 
-/// A title and a line under it for the dish grid.
+/// A section heading with its item count.
 class FoodSectionTitle extends StatelessWidget {
-  /// Creates the title block.
-  const FoodSectionTitle({super.key, required this.title, required this.subtitle});
+  /// Creates the heading for [title], showing [count] dishes on today.
+  const FoodSectionTitle({super.key, required this.title, required this.count});
 
-  /// The heading.
+  /// The section's name, from the menu.
   final String title;
 
-  /// The short line under the heading.
-  final String subtitle;
+  /// How many dishes in the section are on today.
+  final int count;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final text = context.text;
-    // Step 1: heading, then the muted line.
+    // Step 1: the name takes the free width on the left, and the count sits on the right on the same row.
     return Padding(
       padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.xl, IgongoSpace.lg, IgongoSpace.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(title, style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: p.text)),
-          const SizedBox(height: IgongoSpace.xxs),
-          Text(subtitle, style: text.bodySmall?.copyWith(color: p.textMuted)),
+          Expanded(
+            child: Text(
+              title,
+              style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: p.text),
+            ),
+          ),
+          const SizedBox(width: IgongoSpace.sm),
+          Text('$count ${count == 1 ? 'item' : 'items'}', style: text.bodySmall?.copyWith(color: p.textMuted)),
         ],
       ),
     );

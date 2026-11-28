@@ -1,14 +1,13 @@
-// One venue in the Resort Venues row: its picture (a placeholder until it has
-// one), a Featured tag slot, its name, a short line, the opening hours and the
-// rating. Ratings, hours and the tag are placeholders until the API provides
-// them. The chosen venue has a red edge. Tapping it makes it the cart's venue.
+// One venue in the Resort Venues row: its picture (a placeholder until it has one),
+// an "open for app orders" tag over the picture, its name and the order-type tags
+// (such as "Delivery"). Every value comes from the API. The chosen venue has a red
+// edge. Tapping it makes it the cart's venue.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/photo/photo_slot.dart';
-import 'placeholder_value.dart';
 
 /// The width of one venue card in the Resort Venues row.
 const double kVenueCardWidth = 176;
@@ -32,7 +31,7 @@ class VenueCard extends StatelessWidget {
   /// The venue's name.
   final String name;
 
-  /// A short line under the name.
+  /// The tag shown over the picture, such as "Open for app orders".
   final String detail;
 
   /// Order-type words shown as small tags, such as "Dine-in".
@@ -71,77 +70,63 @@ class VenueCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Step 2: the picture across the top, with the Featured tag slot (placeholder).
+                // Step 2: the picture across the top, with the open-for-orders tag over its corner.
                 Stack(
                   children: [
-                    PhotoSlot(width: double.infinity, height: 72, asset: photo, icon: Icons.storefront_outlined),
-                    const Positioned(
+                    PhotoSlot(width: double.infinity, height: 80, asset: photo, icon: Icons.storefront_outlined),
+                    Positioned(
                       top: IgongoSpace.xs,
                       left: IgongoSpace.xs,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: Color(0x66000000),
-                          borderRadius: BorderRadius.all(Radius.circular(IgongoRadius.sm)),
+                          color: p.text.withValues(alpha: 0.7),
+                          borderRadius: BorderRadius.circular(IgongoRadius.sm),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: IgongoSpace.xs, vertical: IgongoSpace.xxs),
-                          child: PlaceholderValue(text: 'Featured —'),
+                          padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.xs, vertical: IgongoSpace.xxs),
+                          child: Text(detail, style: text.labelSmall?.copyWith(color: p.surface)),
                         ),
                       ),
                     ),
                   ],
                 ),
-                // Step 3: the name, the line under it, the hours and rating, then the order-type tags.
-                Padding(
-                  padding: const EdgeInsets.all(IgongoSpace.sm),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: p.text),
-                            ),
-                          ),
-                          const PlaceholderValue(icon: Icons.star_outline),
-                        ],
-                      ),
-                      Text(
-                        detail,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.bodySmall?.copyWith(color: p.textMuted),
-                      ),
-                      const SizedBox(height: IgongoSpace.xxs),
-                      const PlaceholderValue(icon: Icons.schedule, text: 'Hours —'),
-                      if (badges.isNotEmpty) ...[
-                        const SizedBox(height: IgongoSpace.xs),
-                        Wrap(
-                          spacing: IgongoSpace.xs,
-                          runSpacing: IgongoSpace.xs,
-                          children: [
-                            for (final b in badges)
-                              DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: p.primaryContainer,
-                                  borderRadius: BorderRadius.circular(IgongoRadius.pill),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: IgongoSpace.xs,
-                                    vertical: IgongoSpace.xxs,
-                                  ),
-                                  child: Text(b, style: text.labelSmall?.copyWith(color: p.onPrimaryContainer)),
-                                ),
-                              ),
-                          ],
+                // Step 3: the name, then the order-type tags under it.
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(IgongoSpace.sm),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: p.text),
                         ),
+                        const Spacer(),
+                        if (badges.isNotEmpty)
+                          Wrap(
+                            spacing: IgongoSpace.xs,
+                            runSpacing: IgongoSpace.xs,
+                            children: [
+                              for (final b in badges)
+                                DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: p.primaryContainer,
+                                    borderRadius: BorderRadius.circular(IgongoRadius.pill),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: IgongoSpace.xs,
+                                      vertical: IgongoSpace.xxs,
+                                    ),
+                                    child: Text(b, style: text.labelSmall?.copyWith(color: p.onPrimaryContainer)),
+                                  ),
+                                ),
+                            ],
+                          ),
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ],
