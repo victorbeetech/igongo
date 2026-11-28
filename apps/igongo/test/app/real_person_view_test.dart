@@ -2,6 +2,7 @@
 // home with a way to sign in, no sample records anywhere, and no Preview panel.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/open_app.dart';
 
