@@ -17,7 +17,10 @@ export async function refreshPayment(deps: PaymentsDeps, payment: Payment): Prom
   // 1. The provider's own word.
   const verdict = await provider.check(payment.providerRef, payment.id);
   if (verdict.status === "pending") return payment;
-  // 2. A short payment is a failure.
+  // 2a. A "success" that names no amount is not proof of what was paid. Leave it pending
+  //     and check again later, so the full charge is never credited on the provider's word alone.
+  if (verdict.status === "succeeded" && verdict.amount === null) return payment;
+  // 2b. A short payment is a failure.
   const short = verdict.status === "succeeded" && verdict.amount !== null && verdict.amount < payment.amount;
   const status = short ? "failed" : verdict.status;
   return settle(deps, payment, status, short ? `Paid ${verdict.amount} UGX, less than ${payment.amount} UGX.` : verdict.message);

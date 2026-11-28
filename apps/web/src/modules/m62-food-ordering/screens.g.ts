@@ -53,27 +53,9 @@ export const m62FoodOrdering: ModuleSpec = {
         "public"
       ],
       "opens": [
-        "S62-04"
-      ],
-      "dialogs": [],
-      "fields": []
-    },
-    {
-      "id": "S62-04",
-      "name": "Cart",
-      "purpose": "Items, notes, order type and ready time estimate",
-      "route": "/food-ordering/cart",
-      "kind": "form",
-      "surfaces": [
-        "app",
-        "public"
-      ],
-      "opens": [
         "S62-05"
       ],
-      "dialogs": [
-        "D62-01"
-      ],
+      "dialogs": [],
       "fields": []
     },
     {
@@ -272,14 +254,6 @@ export const m62FoodOrdering: ModuleSpec = {
     }
   ],
   "dialogs": [
-    {
-      "id": "D62-01",
-      "name": "Edit cart item",
-      "purpose": "Change options or quantity",
-      "slug": "edit-cart-item",
-      "tone": "sheet",
-      "opens": []
-    },
     {
       "id": "D62-02",
       "name": "Cancel order",

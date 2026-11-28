@@ -1,7 +1,7 @@
 // S62-09..11 My orders, live: each order's number, status, what is owed and,
 // for deliveries on the way, the rider, arrival time and the code to give
 // at the door. A delivered order can be rated once, and any order can be
-// ordered again at today's prices (the cart is refilled and checkout opens).
+// ordered again at today's prices (checkout opens with those dishes).
 // Signed out, the prototype design shows.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,8 +21,8 @@ import '../../../shared/ui/button/igongo_button.dart';
 import '../../../shared/ui/card/igongo_card.dart';
 import '../../../shared/ui/chip/status_chip.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
 import '../application/orders_providers.dart';
+import 'checkout_flow/order_tracking/order_tracking_screen.dart';
 import '../domain/order.dart';
 import '../domain/order_type.dart';
 import 'checkout_sheet.dart';
@@ -47,19 +47,17 @@ class MyOrdersScreen extends ConsumerWidget {
     ref.invalidate(myOrdersProvider);
   }
 
-  /// Order again: refills the cart with what is still on the menu, at today's prices, and opens checkout.
+  /// Order again: what is still on the menu, at today's prices, goes straight to checkout.
   Future<void> _reorder(BuildContext context, WidgetRef ref, Order o) async {
     try {
       final again = await ref.read(ordersApiProvider).reorder(o.id);
       if (!context.mounted) return;
-      if (again.lines.isEmpty) return showIgongoToast(context, 'None of these dishes are on the menu today.');
-      ref.read(cartProvider.notifier).refill(again.outlet, again.lines);
+      if (again.lines.isEmpty) {
+        showIgongoToast(context, 'None of these dishes are on the menu today.');
+        return;
+      }
       if (again.missing.isNotEmpty) showIgongoToast(context, 'Not available today: ${again.missing.join(', ')}');
-      await showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        builder: (_) => const CheckoutSheet(),
-      );
+      await openCheckoutSheet(context, outlet: again.outlet, lines: again.lines);
     } on Exception catch (e) {
       if (context.mounted) showIgongoToast(context, '$e');
     }
@@ -98,7 +96,7 @@ class MyOrdersScreen extends ConsumerWidget {
                     if (o.promoCode case final code?)
                       Text('Code $code: ${ugx(o.discount)} off', style: context.text.bodySmall),
                     if (o.arriveAt case final at? when o.status != 'delivered' && o.status != 'cancelled')
-                      Text('For ${dayTime(DateTime.parse(at))}', style: context.text.bodySmall),
+                      Text('For ${DateTime.tryParse(at) == null ? at : dayTime(DateTime.parse(at).toLocal())}', style: context.text.bodySmall),
                     if (o.tracking) _Track(orderId: o.id),
                     Wrap(
                       spacing: IgongoSpace.sm,
@@ -117,6 +115,14 @@ class MyOrdersScreen extends ConsumerWidget {
                               );
                               ref.invalidate(myOrdersProvider);
                             },
+                          ),
+                        // Track: opens the live tracker for this order (not for cancelled ones).
+                        if (o.status != 'cancelled')
+                          IgongoButton(
+                            label: 'Track',
+                            icon: Icons.route_outlined,
+                            variant: ButtonVariant.secondary,
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => OrderTrackingScreen(orderId: o.id))),
                           ),
                         if (o.canRate)
                           IgongoButton(

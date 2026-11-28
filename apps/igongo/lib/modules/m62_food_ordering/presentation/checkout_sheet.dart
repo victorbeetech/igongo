@@ -1,10 +1,11 @@
-// Checkout: how the guest wants the food (only the types the super admin
-// switched on for this outlet), when (pre-orders and timed deliveries:
-// "1 kg fried beef, I'm coming at 4 PM"), where (delivery zone and place,
-// room or table), notes, allergies and a promo or voucher code ("Apply"
-// asks the server for the price; the app never works out a discount).
-// Placing it sends one checkout key, so a double tap never orders twice,
-// then opens the pay sheet when the rules ask for money first.
+// Checkout for the dish (or dishes) the guest chose to order now: how the guest
+// wants it (only the types the super admin switched on for this outlet), when
+// (pre-orders and timed deliveries: "1 kg fried beef, I'm coming at 4 PM"),
+// where (delivery zone and place, room or table), notes, allergies and a promo
+// or voucher code ("Apply" asks the server for the price; the app never works
+// out a discount). Placing it sends one checkout key, so a double tap never
+// orders twice, then opens the pay sheet when the rules ask for money first.
+// There is no cart: the lines come in from the dish page.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -20,20 +21,34 @@ import '../../../shared/theme/theme.dart';
 import '../../../shared/ui/button/igongo_button.dart';
 import '../../../shared/ui/field/igongo_field.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
+import '../application/last_delivery_provider.dart';
 import '../application/orders_providers.dart';
-import '../demo/demo_menu.dart';
-import '../demo/demo_orders.dart';
 import '../application/saved_pin_providers.dart';
-import '../domain/cart_quote.dart';
+import '../../m57_loyalty/points/application/points_providers.dart';
+import '../../m57_loyalty/points/presentation/points_use_switch.dart';
 import '../domain/delivery_pin.dart';
-import 'map/delivery_pin_map.dart';
+import '../domain/dish_line.dart';
+import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
+import 'map/delivery_pin_map.dart';
 
-/// The checkout sheet for the cart.
+/// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
+Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) => showModalBottomSheet<bool>(
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+);
+
+/// The checkout sheet for the dishes being ordered now at [outlet].
 class CheckoutSheet extends ConsumerStatefulWidget {
-  /// Creates the sheet.
-  const CheckoutSheet({super.key});
+  /// Creates the sheet for [lines] from [outlet].
+  const CheckoutSheet({super.key, required this.outlet, required this.lines});
+
+  /// The venue the order is for.
+  final String outlet;
+
+  /// The dishes being ordered (from the dish page, or a past order to order again).
+  final List<DishLine> lines;
 
   @override
   ConsumerState<CheckoutSheet> createState() => _CheckoutSheetState();
@@ -47,14 +62,29 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// This checkout's key: the same order comes back if "Place order" is tapped twice.
   final _requestKey = newRequestKey();
-  CartQuote? _quote;
+
+  /// The server's price for the chosen order type, once "Apply" has asked for it.
+  OrderQuote? _quote;
+  /// Whether the guest wants to spend points on this order (only offered while the programme is on).
+  bool _usePoints = false;
+
+  /// The order type the guest chose, or null until one is chosen.
   String? _type;
+
+  /// The delivery zone the guest chose, or null.
   String? _zone;
+
+  /// When the guest is coming (pre-order, dine-in, takeaway or delivery), or null for as soon as possible.
   DateTime? _arriveAt;
+
+  /// True while the order is being placed (the button shows "Placing…").
   bool _busy = false;
 
   /// The zone and place the guest confirmed for delivery ("zone|place"); null until confirmed.
   String? _confirmedFor;
+
+  /// The map point chosen for the delivery, or null.
+  DeliveryPin? _pin;
 
   @override
   void dispose() {
@@ -67,11 +97,12 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// Asks for a time today or tomorrow, at least [notice] minutes from now.
   Future<void> _pickTime(int notice) async {
+    // Step 1: the earliest time allowed, and the clock to start from.
     final earliest = DateTime.now().add(Duration(minutes: notice));
     final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(earliest));
     if (time == null) return;
+    // Step 2: that time today, or tomorrow when today's has passed.
     var at = DateTime(earliest.year, earliest.month, earliest.day, time.hour, time.minute);
-    // A time already past today means tomorrow.
     if (at.isBefore(earliest)) at = at.add(const Duration(days: 1));
     setState(() => _arriveAt = at);
   }
@@ -81,9 +112,6 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// True when the guest confirmed the zone and place now showing.
   bool get _isConfirmed => _confirmedFor != null && _confirmedFor == '$_zone|${_text(_place)}';
-
-  /// The map point chosen for the delivery, or null.
-  DeliveryPin? _pin;
 
   /// The map point, only while the zone and place still match the pin it was chosen for (else null).
   DeliveryPin? get _confirmedPin {
@@ -108,7 +136,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     final zone = _zone;
     if (place == null || zone == null) return showIgongoToast(context, 'Choose the zone and type where to deliver first.');
     final pin = DeliveryPin(label: place, zone: zone, lat: lat, lng: lng);
-    // Step 2: use the point for this checkout straight away.
+    // Step 2: use the point for this order straight away.
     setState(() => _pin = pin);
     // Step 3: save the point on the server so it is remembered for the guest's next order.
     try {
@@ -120,14 +148,14 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     }
   }
 
-  /// The cart and details as the API takes them.
-  Json _body(String outlet, String type) {
+  /// The dishes and details as the API takes them.
+  Json _body(String type) {
     final place = _text(_place);
     final notes = _text(_notes);
     return {
-      'outlet': outlet,
+      'outlet': widget.outlet,
       'type': type,
-      'lines': [for (final l in ref.read(cartProvider).lines) l.toJson()],
+      'lines': [for (final l in widget.lines) l.toJson()],
       // Dine-in, takeaway, delivery and pre-order all send the guest's time to the API.
       'arriveAt': ?_arriveAt?.toUtc().toIso8601String(),
       // Delivery sends the map point too, when the guest chose one on the map for this place.
@@ -141,13 +169,12 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   }
 
   /// Asks the server for the price with the code (and the delivery fee).
-  Future<void> _applyCode(String outlet) async {
-    if (isDemoOutlet(outlet)) return showIgongoToast(context, 'Codes are not used in the demo menu.');
+  Future<void> _applyCode() async {
     final type = _type;
     if (type == null) return showIgongoToast(context, 'Choose how you want it first.');
     if (type == 'delivery' && _zone == null) return showIgongoToast(context, 'Choose the zone first.');
     try {
-      final quote = await ref.read(ordersApiProvider).quote(_body(outlet, type));
+      final quote = await ref.read(ordersApiProvider).quote(_body(type));
       if (mounted) setState(() => _quote = quote);
     } on Exception catch (e) {
       if (mounted) {
@@ -158,10 +185,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   }
 
   /// Places the order, then pays when money is due now.
-  Future<void> _placeOrder(String outlet) async {
+  Future<void> _placeOrder() async {
     final type = _type;
-    final cart = ref.read(cartProvider);
-    if (cart.lines.isEmpty) return;
     // Step 1: check the form has what this order type needs.
     if (type == null) return showIgongoToast(context, 'Choose how you want it.');
     if (type == 'pre_order' && _arriveAt == null) return showIgongoToast(context, 'Choose when you are coming.');
@@ -173,27 +198,21 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       return showIgongoToast(context, type == 'dine_in' ? 'Type your table.' : 'Type your room.');
     }
     if (type == 'delivery' && !_isConfirmed) return showIgongoToast(context, 'Confirm the delivery location.');
-    // Demo menu: a local demo order only; nothing is sent or charged (demo/demo_orders.dart).
-    if (isDemoOutlet(outlet)) {
-      final order = ref.read(demoOrdersProvider.notifier).place(ref.read(cartProvider).lines, type);
-      if (type == 'delivery') ref.read(lastDeliveryProvider.notifier).set(_zone, _text(_place) ?? '');
-      ref.read(cartProvider.notifier).clear();
-      ref.invalidate(myOrdersProvider);
-      Navigator.of(context).pop();
-      return showIgongoToast(context, 'Demo order ${order.number} placed. Nothing was sent or charged.');
-    }
     // A visitor signs in first; their choices stay on screen.
     if (!signedInOrAsk(context, ref)) return;
     setState(() => _busy = true);
     try {
       // Step 2: place it; the API prices it again and applies the rules and the code.
-      final order = await ref.read(ordersApiProvider).place({..._body(outlet, type), 'requestKey': _requestKey});
-      ref.read(cartProvider.notifier).clear();
+      // Points: only when the guest switched them on, and never more than the quoted total allows.
+      final wallet = ref.read(pointsWalletProvider).valueOrNull;
+      final quote = _quote;
+      final points = _usePoints && wallet != null && quote != null ? wallet.pointsFor(quote.total) : 0;
+      final order = await ref.read(ordersApiProvider).place({..._body(type), 'requestKey': _requestKey, if (points > 0) 'pointsToSpend': points});
       if (type == 'delivery') ref.read(lastDeliveryProvider.notifier).set(_zone, _text(_place) ?? '');
       ref.invalidate(myOrdersProvider);
       if (!mounted) return;
-      Navigator.of(context).pop();
-      // Step 3: pay now when the order waits for payment.
+      // Step 3: close the sheet (the dish page then closes too) and pay now when the order waits for payment.
+      Navigator.of(context).pop(true);
       if (order.status == 'awaiting_payment' && order.owed > 0) {
         await showPaySheet(
           context,
@@ -201,7 +220,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           recordId: order.id,
           label: 'Order ${order.number}',
           owed: order.owed,
-          outlet: outlet,
+          outlet: widget.outlet,
         );
         ref.invalidate(myOrdersProvider);
       } else {
@@ -216,16 +235,13 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final cart = ref.watch(cartProvider);
-    final outlet = cart.outlet ?? '';
     final rules = ref.watch(orderingRulesProvider).valueOrNull;
-    final demo = isDemoOutlet(outlet);
-    final zones = demo ? demoZones : (ref.watch(zonesProvider).valueOrNull ?? const []);
-    // The demo outlet has its own order types; real outlets follow the server's rules.
-    final types = demo ? demoOrderTypes : (rules?.typesAt(outlet) ?? const <String>[]);
+    final zones = ref.watch(zonesProvider).valueOrNull ?? const [];
+    // The order types this outlet takes come from the server's rules.
+    final types = rules?.typesAt(widget.outlet) ?? const <String>[];
     // The takeaway container fee is the super admin's rule (0 = free); the server adds it to the total.
-    final containerCharge = _type == 'takeaway' ? (demo ? demoContainerFee : (rules?.containerFee ?? 0)) : 0;
-    final total = cart.lines.fold(0, (sum, l) => sum + l.unitPrice * l.quantity) + containerCharge;
+    final containerCharge = _type == 'takeaway' ? (rules?.containerFee ?? 0) : 0;
+    final total = widget.lines.fold(0, (sum, l) => sum + l.lineTotal) + containerCharge;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         IgongoSpace.lg,
@@ -240,24 +256,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           spacing: IgongoSpace.md,
           children: [
             Text('Your order', style: context.text.titleLarge),
-            for (final (i, l) in cart.lines.indexed)
+            for (final l in widget.lines)
               Row(
                 children: [
                   Expanded(child: Text('${l.quantity} × ${l.name}')),
-                  Text(ugx(l.unitPrice * l.quantity)),
-                  IconButton(
-                    tooltip: 'Remove',
-                    icon: const Icon(Icons.close),
-                    onPressed: () => ref.read(cartProvider.notifier).removeAt(i),
-                  ),
+                  Text(ugx(l.lineTotal)),
                 ],
               ),
             Text(
               'About ${ugx(total)} before delivery${containerCharge > 0 ? ' (container included)' : ''}',
               style: context.text.bodySmall,
             ),
-            if (rules == null && !demo) const LinearProgressIndicator(),
-            if (!demo && rules != null && types.isEmpty) const Text('This outlet takes no app orders right now.'),
+            if (rules == null) const LinearProgressIndicator(),
+            if (rules != null && types.isEmpty) const Text('This outlet takes no app orders right now.'),
             Wrap(
               spacing: IgongoSpace.sm,
               children: [
@@ -345,9 +356,12 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                 Expanded(
                   child: IgongoField(label: 'Promo or voucher code', controller: _promo),
                 ),
-                IgongoButton(label: 'Apply', variant: ButtonVariant.secondary, onPressed: () => _applyCode(outlet)),
+                IgongoButton(label: 'Apply', variant: ButtonVariant.secondary, onPressed: _applyCode),
               ],
             ),
+            // The points switch appears once the order is quoted, and only while the programme is on.
+            if (_quote case final q?)
+              PointsUseSwitch(total: q.total, on: _usePoints, onChanged: (v) => setState(() => _usePoints = v)),
             if (_quote case final q?)
               Text(
                 [
@@ -361,7 +375,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
             IgongoButton(
               label: _busy ? 'Placing…' : 'Place order',
               expand: true,
-              onPressed: _busy || cart.lines.isEmpty || types.isEmpty ? null : () => _placeOrder(outlet),
+              onPressed: _busy || widget.lines.isEmpty || types.isEmpty ? null : _placeOrder,
             ),
           ],
         ),
