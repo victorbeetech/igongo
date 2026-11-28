@@ -24,6 +24,12 @@ export interface NewOutlet {
 export interface OutletPatch {
   name?: string;
   clientVisible?: boolean;
+  /** The seven days of opening hours (Sunday first), or null to clear them (always open). */
+  hours?: OutletRef["hours"];
+  /** Shut the venue for guests right now, whatever the hours say. */
+  temporarilyClosed?: boolean;
+  /** The note guests see while it is closed. */
+  closedNote?: string | null;
 }
 
 /** A venue as the super admin sees it: its key, name and whether guests see it. */
@@ -50,26 +56,34 @@ export async function addOutlet(deps: MenuDeps, input: NewOutlet): Promise<Outle
   return { ...outlet, clientVisible: input.clientVisible };
 }
 
-/** Renames a venue or switches it on or off for guests. @throws AppError not_found */
+/** Changes a venue: its name, guest switch, opening hours, or temporary closure. @throws AppError not_found */
 export async function editOutlet(deps: MenuDeps, key: string, patch: OutletPatch): Promise<OutletView> {
   // Step 1: read the list and find the venue; refuse when it is not there.
   const s = await deps.settings.read();
   const before = s.outlets.find((o) => o.key === key);
   if (!before) throw new AppError("not_found", "Venue not found.");
-  // Step 2: the new name, if one was typed.
+  // Step 2: the new name, if one was typed; the other fields keep what they had when left out.
   const name = patch.name ?? before.name;
+  const after: OutletRef = {
+    ...before,
+    name,
+    hours: patch.hours !== undefined ? patch.hours : before.hours ?? null,
+    temporarilyClosed: patch.temporarilyClosed ?? before.temporarilyClosed ?? false,
+    closedNote: patch.closedNote !== undefined ? patch.closedNote : before.closedNote ?? null,
+  };
   // Step 3: the guest switch: add the key to the guest list to switch it on, take it out to switch it off.
   const wasOn = s.clientOutlets.includes(key);
   const on = patch.clientVisible ?? wasOn;
   const clientOutlets = on ? (wasOn ? s.clientOutlets : [...s.clientOutlets, key]) : s.clientOutlets.filter((k) => k !== key);
   // Step 4: save the list with the change, then record it.
   await deps.settings.write(
-    { ...s, outlets: s.outlets.map((o) => (o.key === key ? { key, name } : o)), clientOutlets },
+    { ...s, outlets: s.outlets.map((o) => (o.key === key ? after : o)), clientOutlets },
     deps.change.actorId,
     deps.change.now,
   );
-  await recordChange(deps.change, { module: "menu-catalogue", action: "outlet.changed", recordType: "outlet", recordId: key, summary: `Venue ${name}: ${on ? "shown to guests" : "switched off for guests"}` });
-  return { key, name, clientVisible: on };
+  const closedText = after.temporarilyClosed ? ", closed for now" : "";
+  await recordChange(deps.change, { module: "menu-catalogue", action: "outlet.changed", recordType: "outlet", recordId: key, summary: `Venue ${name}: ${on ? "shown to guests" : "switched off for guests"}${closedText}` });
+  return { ...after, clientVisible: on };
 }
 
 /**

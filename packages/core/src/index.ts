@@ -7,6 +7,7 @@ export { hasPermission, permissionMatches } from "./access/permission-matches";
 export { scopeOf } from "./access/scope-of";
 export { scopeReaches, staffScope, type ScopeSelf, type StaffScope } from "./access/staff-scope";
 export { HOTEL_TIME_ZONE, hotelDate, hotelTime } from "./time/hotel-date";
+export { isOpenAt, minutesOf, type DayHours, type WeeklyHours } from "./time/opening-hours";
 export { fromBase64, toBase64 } from "./crypto/base64";
 export { memoryBlobStore } from "./blob/memory-blob-store";
 export { r2BlobStore } from "./blob/r2-blob-store";
