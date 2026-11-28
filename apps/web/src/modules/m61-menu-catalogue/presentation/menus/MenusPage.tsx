@@ -8,6 +8,7 @@ import { useEditItem, useMenuItems, useMenuSettings, useOutlets, useSetStock } f
 import { ItemForm } from "@/modules/m61-menu-catalogue/presentation/parts/ItemForm";
 import { MealListsCard } from "@/modules/m61-menu-catalogue/presentation/parts/MealListsCard";
 import { OutletSwitches } from "@/modules/m61-menu-catalogue/presentation/parts/OutletSwitches";
+import { RestaurantHoursCard } from "@/modules/m61-menu-catalogue/presentation/parts/RestaurantHoursCard";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
 import { ugx } from "@/shared/format/ugx";
@@ -47,9 +48,11 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
             />
           )}
         </LiveData>
-        {/* Step 2: the lists meals pick from (sections, tags, allergens). */}
+        {/* Step 2: each restaurant's opening hours and any temporary closure. */}
+        <LiveData query={settings} name="Restaurant hours">{(s) => <RestaurantHoursCard settings={s} />}</LiveData>
+        {/* Step 3: the lists meals pick from (sections, tags, allergens). */}
         <LiveData query={settings} name="Meal lists">{(s) => <MealListsCard settings={s} />}</LiveData>
-        {/* Step 3: add a meal to any restaurant, right here. */}
+        {/* Step 4: add a meal to any restaurant, right here. */}
         <LiveData query={settings} name="Restaurants">{(s) => <ItemForm settings={s} />}</LiveData>
       </div>
     </>

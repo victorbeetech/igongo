@@ -2,7 +2,8 @@
 
 import { ModuleSettings, type Database } from "@igongo/core";
 import type { MenuSettingsStore } from "../../application/ports/menu-settings-store";
-import { DEFAULT_MENU_SETTINGS, type MenuSettings } from "../../domain/menu-settings";
+import type { OutletRef } from "@igongo/contracts/menu-catalogue";
+import { DEFAULT_HOURS, DEFAULT_MENU_SETTINGS, type MenuSettings, type OutletSetting } from "../../domain/menu-settings";
 import { settings } from "./schema";
 
 export class SettingsMenuStore implements MenuSettingsStore {
@@ -13,8 +14,17 @@ export class SettingsMenuStore implements MenuSettingsStore {
   }
 
   read(): Promise<MenuSettings> {
-    // Saved before the meal lists existed: fill the missing lists with empty ones.
-    return this.store.read("menu", DEFAULT_MENU_SETTINGS).then((s) => ({ ...DEFAULT_MENU_SETTINGS, ...s }));
+    // Saved before the lists and the opening hours existed: fill what is missing with the defaults.
+    return this.store.read("menu", DEFAULT_MENU_SETTINGS).then((s) => ({
+      ...DEFAULT_MENU_SETTINGS,
+      ...s,
+      outlets: (s.outlets as Array<Partial<OutletSetting> & OutletRef>).map((o) => ({
+        ...o,
+        hours: o.hours ?? DEFAULT_HOURS,
+        temporarilyClosed: o.temporarilyClosed ?? false,
+        closedNote: o.closedNote ?? "",
+      })),
+    }));
   }
 
   write(value: MenuSettings, by: string | null, now: Date): Promise<void> {

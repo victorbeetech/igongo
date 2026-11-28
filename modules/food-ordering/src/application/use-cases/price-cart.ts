@@ -49,7 +49,10 @@ export async function priceCart(deps: OrderingDeps, cart: CartInput): Promise<Pr
   const now = deps.change.now;
   const rules = await deps.rules.read();
   // 1. Type and outlet.
-  if (!(await deps.menu.outlet(cart.outlet))) throw new AppError("not_found", "That outlet was not found.");
+  // A restaurant that is closed (hours or a temporary closure) takes no orders.
+  const outlet = await deps.menu.outlet(cart.outlet);
+  if (!outlet) throw new AppError("not_found", "That outlet was not found.");
+  if (!outlet.open) throw new AppError("conflict", `${outlet.name} is closed right now.`);
   if (!typeAllowed(rules, cart.type, cart.outlet)) throw new AppError("method_disabled", `${cart.type.replace(/_/g, " ")} orders are not taken at this outlet.`);
   // 2. Items.
   const items = new Map((await deps.menu.items(cart.lines.map((l) => l.itemId))).map((i) => [i.itemId, i]));

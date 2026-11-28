@@ -7,6 +7,7 @@
 
 import { AppError, recordChange } from "@igongo/core";
 import type { OutletRef } from "@igongo/contracts/menu-catalogue";
+import { DEFAULT_HOURS, type OutletSetting } from "../../domain/menu-settings";
 import { outletKeyFor } from "../../domain/outlet-key";
 import type { MenuDeps } from "../menu-deps";
 
@@ -39,7 +40,8 @@ export async function addOutlet(deps: MenuDeps, input: NewOutlet): Promise<Outle
   if (s.outlets.length >= MAX_OUTLETS) throw new AppError("bad_request", `The menu allows up to ${MAX_OUTLETS} venues.`);
   // Step 3: make a key no venue uses, then add the venue, and add it to the guest list if it is on.
   const key = outletKeyFor(input.name, new Set(s.outlets.map((o) => o.key)));
-  const outlet: OutletRef = { key, name: input.name };
+  // A new venue starts open every day (08:00 to 22:00) and not temporarily closed.
+  const outlet: OutletSetting = { key, name: input.name, hours: DEFAULT_HOURS, temporarilyClosed: false, closedNote: "" };
   await deps.settings.write(
     { ...s, outlets: [...s.outlets, outlet], clientOutlets: input.clientVisible ? [...s.clientOutlets, key] : s.clientOutlets },
     deps.change.actorId,
@@ -47,7 +49,7 @@ export async function addOutlet(deps: MenuDeps, input: NewOutlet): Promise<Outle
   );
   // Step 4: tell the Audit Trail who added it.
   await recordChange(deps.change, { module: "menu-catalogue", action: "outlet.created", recordType: "outlet", recordId: key, summary: `Added venue ${input.name}` });
-  return { ...outlet, clientVisible: input.clientVisible };
+  return { key, name: input.name, clientVisible: input.clientVisible };
 }
 
 /** Renames a venue or switches it on or off for guests. @throws AppError not_found */
@@ -64,7 +66,8 @@ export async function editOutlet(deps: MenuDeps, key: string, patch: OutletPatch
   const clientOutlets = on ? (wasOn ? s.clientOutlets : [...s.clientOutlets, key]) : s.clientOutlets.filter((k) => k !== key);
   // Step 4: save the list with the change, then record it.
   await deps.settings.write(
-    { ...s, outlets: s.outlets.map((o) => (o.key === key ? { key, name } : o)), clientOutlets },
+    // Only the name changes here; the hours and the temporary closure keep their saved values.
+    { ...s, outlets: s.outlets.map((o) => (o.key === key ? { ...o, name } : o)), clientOutlets },
     deps.change.actorId,
     deps.change.now,
   );

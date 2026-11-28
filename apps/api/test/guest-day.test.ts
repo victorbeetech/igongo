@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 /** A date [days] from now, `YYYY-MM-DD` in hotel time. */
 const day = (days: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kampala" }).format(new Date(Date.now() + days * 86_400_000));
@@ -41,7 +41,7 @@ describe("a guest's day", () => {
   it("orders food, pays, and gets it delivered by a rider", async () => {
     const { owner, staff, guest } = await hotel();
     // The super admin sets up the restaurant, a dish with portions, and a delivery zone.
-    expect((await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant" }], clientOutlets: ["main"] })).status).toBe(200);
+    expect((await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }], clientOutlets: ["main"] })).status).toBe(200);
     const beef = (await owner("POST", "/api/menu/items", {
       outlet: "main", section: "Grill", name: "Fried beef", price: 20000, prepMinutes: 40,
       options: [{ key: "portion", name: "Portion", required: true, multiple: false, choices: [{ key: "half", name: "Half kg", priceDelta: 0 }, { key: "1kg", name: "1 kg", priceDelta: 18000 }] }],

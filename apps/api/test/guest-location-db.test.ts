@@ -5,14 +5,14 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 describe("a guest's saved delivery pin", () => {
   it("is kept for the guest alone and stored on their delivery order", async () => {
     const t = await testApi();
     const owner = await t.owner();
     // The super admin sets up the restaurant, a dish and a delivery zone.
-    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant" }], clientOutlets: ["main"] });
+    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }], clientOutlets: ["main"] });
     const dish = (await owner("POST", "/api/menu/items", { outlet: "main", section: "Grill", name: "Fried beef", price: 20000, prepMinutes: 40 })).body as { id: string };
     await owner("PUT", "/api/delivery/rules", { zones: [{ zone: "kakoba", name: "Kakoba", fee: 5000, minutes: 25 }], assignment: "dispatcher", proof: "code", ridersCarryCash: true, cashLimit: 0, payPerTrip: 2000 });
 

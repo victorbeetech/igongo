@@ -25,6 +25,9 @@ function fakeBucket(): R2Bucket {
 }
 
 /** The Worker environment for tests. */
+/** Opening hours open every day, all day, so a test restaurant is never closed by the clock. */
+export const ALWAYS_OPEN = [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, closed: false, open: "00:00", close: "23:59" }));
+
 export const testEnv: Env = {
   ENVIRONMENT: "test",
   API_BASE_URL: "http://api.test",

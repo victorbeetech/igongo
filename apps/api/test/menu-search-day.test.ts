@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 /** The hotel: one client outlet and one hidden outlet, with a few dishes. */
 async function hotel() {
@@ -14,7 +14,7 @@ async function hotel() {
   const owner = await t.owner();
   // Step 1: outlets. The pool bar exists but guests do not see it.
   await owner("PUT", "/api/menu/settings", {
-    outlets: [{ key: "main", name: "Main restaurant" }, { key: "pool-bar", name: "Pool bar" }],
+    outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }, { key: "pool-bar", name: "Pool bar" }],
     clientOutlets: ["main"],
   });
   // Step 2: dishes. Each one tests a different rule.
@@ -41,13 +41,13 @@ describe("menu search for guests", () => {
     expect(items.find((i) => i.name === "Beef tikka")?.available).toBe(false);
     expect(items.find((i) => i.name === "Fried beef")?.available).toBe(true);
     // The outlet that sells them is listed too, so the Filter & Refine outlet choices work for a dish search.
-    expect(res.body["outlets"]).toEqual([{ key: "main", name: "Main restaurant" }]);
+    expect(res.body["outlets"]).toEqual([expect.objectContaining({ key: "main", name: "Main restaurant" })]);
   });
 
   it("finds client outlets by name and leaves out the hidden one", async () => {
     const h = await hotel();
     const guest = h.phone();
-    expect(((await guest("GET", "/api/menu/search?q=restaurant")).body["outlets"] as unknown[])).toEqual([{ key: "main", name: "Main restaurant" }]);
+    expect(((await guest("GET", "/api/menu/search?q=restaurant")).body["outlets"] as unknown[])).toEqual([expect.objectContaining({ key: "main", name: "Main restaurant" })]);
     expect((await guest("GET", "/api/menu/search?q=pool")).body).toEqual({ items: [], outlets: [] });
   });
 

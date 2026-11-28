@@ -74,7 +74,8 @@ class OrderFoodScreen extends ConsumerWidget {
       // Step 1: the venue on screen (the guest's pick, or the first venue until a choice is made).
       final chosen = ref.watch(selectedOutletProvider);
       final outlet = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
-      final venueName = outlets.firstWhere((o) => o.key == outlet, orElse: () => outlets.first).name;
+      final current = outlets.firstWhere((o) => o.key == outlet, orElse: () => outlets.first);
+      final venueName = current.name;
       // Step 2: the live menu for that venue, the guests' stars, and the search and section choices.
       final menu = ref.watch(menuProvider(outlet));
       final stars = ref.watch(starsProvider).valueOrNull ?? const {};
@@ -143,7 +144,7 @@ class OrderFoodScreen extends ConsumerWidget {
                             final o = outlets[i];
                             return VenueCard(
                               name: o.name,
-                              detail: 'Open for app orders',
+                              detail: o.statusLine,
                               badges: _badgesOf(o, rules),
                               selected: highlighted,
                               photo: _venuePhoto(o),
@@ -155,6 +156,12 @@ class OrderFoodScreen extends ConsumerWidget {
                           },
                         ),
                       ),
+                      // Closed venue: say so above the dishes. The guest can still browse, but the API refuses the order.
+                      if (!current.open)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
+                          child: Text('${current.name} is closed. ${current.statusLine}'),
+                        ),
                       if (all.isEmpty)
                         const Padding(
                           padding: EdgeInsets.all(IgongoSpace.lg),

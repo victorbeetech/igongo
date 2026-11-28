@@ -29,6 +29,19 @@ export interface OutletRef {
   name: string;
 }
 
+/** One day of opening hours. `day` is 0 for Monday to 6 for Sunday; times are "HH:MM" Kampala time. */
+export interface DayHours {
+  day: number;
+  closed: boolean;
+  open: string;
+  close: string;
+}
+
+/** An outlet and whether it is open right now (Kampala time, hours and any temporary closure). */
+export interface OutletStatus extends OutletRef {
+  open: boolean;
+}
+
 /** A menu item as other modules see it. */
 export interface MenuItemRef {
   itemId: string;
@@ -47,7 +60,7 @@ export interface MenuItemRef {
 export interface MenuReader {
   /** Several items at once; unknown IDs are left out. */
   items(itemIds: string[]): Promise<MenuItemRef[]>;
-  outlet(key: string): Promise<OutletRef | null>;
+  outlet(key: string): Promise<OutletStatus | null>;
 }
 
 /** Events this module emits. */

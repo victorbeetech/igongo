@@ -7,7 +7,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 /** A hotel with a restaurant, a dish, a delivery zone, staff with pre-made roles, and two guests. */
 async function hotel() {
@@ -35,7 +35,7 @@ async function hotel() {
   }
 
   // The restaurant, a dish with portions, a chapati, and the Kakoba zone.
-  await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant" }], clientOutlets: ["main"] });
+  await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }], clientOutlets: ["main"] });
   const beef = (await owner("POST", "/api/menu/items", {
     outlet: "main", section: "Grill", name: "Fried beef", price: 20000, prepMinutes: 30,
     options: [{ key: "portion", name: "Portion", required: true, multiple: false, choices: [{ key: "half", name: "Half kg", priceDelta: 0 }, { key: "1kg", name: "1 kg", priceDelta: 18000 }] }],

@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 const RULES = { enabled: true, pointsPer1000Ugx: 1, signupBonus: 0, minimumToRedeem: 5, ugxPerPoint: 10, expiryDays: 365 };
 
@@ -16,7 +16,7 @@ describe("points at checkout", () => {
     const owner = await t.owner();
 
     // The restaurant and one dish, for a takeaway order.
-    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant" }], clientOutlets: ["main"] });
+    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }], clientOutlets: ["main"] });
     const dish = (await owner("POST", "/api/menu/items", { outlet: "main", section: "Grill", name: "Fried beef", price: 20000, prepMinutes: 30, options: [] })).body as { id: string };
 
     // The owner turns the programme on, then grants a guest 50 points by hand.

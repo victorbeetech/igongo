@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { testApi } from "./helpers";
+import { testApi, ALWAYS_OPEN } from "./helpers";
 
 /** The stats shape the app reads. */
 type Stats = { bookings: number; orders: number; points: number };
@@ -16,7 +16,7 @@ describe("the guest's profile numbers", () => {
     const t = await testApi();
     const owner = await t.owner();
     // The super admin sets up the restaurant and a dish costing 20,000 UGX (the dish is ordered below).
-    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant" }], clientOutlets: ["main"] });
+    await owner("PUT", "/api/menu/settings", { outlets: [{ key: "main", name: "Main restaurant", hours: ALWAYS_OPEN }], clientOutlets: ["main"] });
     const dish = (await owner("POST", "/api/menu/items", { outlet: "main", section: "Grill", name: "Fried beef", price: 20000, prepMinutes: 40 })).body as { id: string };
     // The super admin switches Points rewards on at 2 points per 1,000 UGX, with no sign-up bonus.
     const RULES = { enabled: true, pointsPer1000Ugx: 2, signupBonus: 0, minimumToRedeem: 1, ugxPerPoint: 10, expiryDays: 365 };
