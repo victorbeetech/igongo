@@ -7,11 +7,15 @@ import '../../../../shared/api/api_client.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/field/igongo_field.dart';
 import '../../../../shared/ui/toast/igongo_toast.dart';
+import '../../../m62_food_ordering/domain/outlet.dart';
 
 /// Edits one menu item. [item] is the item to edit, or a new one with an empty name.
 class ItemEditDialog extends StatefulWidget {
-  /// Creates the dialog for [item]; [outletKey] is the outlet a new item goes to.
-  const ItemEditDialog({super.key, required this.item, required this.outletKey});
+  /// Creates the dialog for [item]; [outlets] are the choices, and [outletKey] is the default for a new item.
+  const ItemEditDialog({super.key, required this.item, required this.outletKey, required this.outlets});
+
+  /// Every outlet the item can belong to (the super admin picks one).
+  final List<Outlet> outlets;
 
   /// The item as JSON (its id is kept on save).
   final Json item;
@@ -30,6 +34,8 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
   late final _price = TextEditingController(text: widget.item['price'] == null ? '' : '${widget.item['price']}');
   late final _prep = TextEditingController(text: widget.item['prepMinutes'] == null ? '' : '${widget.item['prepMinutes']}');
   late bool _active = widget.item['active'] as bool? ?? true;
+  // The outlet the item belongs to: its own, or the default for a new item.
+  late String _outlet = widget.item['outlet'] as String? ?? widget.outletKey;
 
   @override
   void dispose() {
@@ -53,7 +59,7 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
     // Step 2: keep the id and the other fields; replace the ones on this form.
     Navigator.of(context).pop<Json>({
       ...widget.item,
-      'outlet': widget.item['outlet'] ?? widget.outletKey,
+      'outlet': _outlet,
       'name': _name.text.trim(),
       'section': _section.text.trim(),
       'price': price,
@@ -73,6 +79,13 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // Step 3: the outlet this item is sold in.
+          DropdownButtonFormField<String>(
+            initialValue: widget.outlets.any((o) => o.key == _outlet) ? _outlet : null,
+            decoration: const InputDecoration(labelText: 'Outlet'),
+            items: [for (final o in widget.outlets) DropdownMenuItem(value: o.key, child: Text(o.name))],
+            onChanged: (v) => setState(() => _outlet = v ?? _outlet),
+          ),
           IgongoField(label: 'Name', controller: _name),
           IgongoField(label: 'Section (e.g. Mains)', controller: _section),
           IgongoField(label: 'Price (UGX)', controller: _price, keyboardType: TextInputType.number),

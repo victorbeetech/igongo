@@ -16,6 +16,7 @@ import '../../../../shared/ui/card/igongo_card.dart';
 import '../../../../shared/ui/section/section_header.dart';
 import '../../../../shared/ui/toast/igongo_toast.dart';
 import '../../../m62_food_ordering/application/orders_providers.dart';
+import '../../../m62_food_ordering/domain/outlet.dart';
 import '../../application/menu_admin_providers.dart';
 import 'item_edit_dialog.dart';
 
@@ -57,11 +58,12 @@ class _EditorBody extends ConsumerWidget {
     }
   }
 
-  /// Opens the edit dialog for [item]; a new item goes to the first outlet.
-  Future<void> _edit(BuildContext context, WidgetRef ref, Json item, String fallbackOutlet) async {
+  /// Opens the edit dialog for [item]; a new item defaults to the first outlet.
+  Future<void> _edit(BuildContext context, WidgetRef ref, Json item, List<Outlet> outlets) async {
+    final fallback = outlets.isEmpty ? '' : outlets.first.key;
     final edited = await showDialog<Json>(
       context: context,
-      builder: (_) => ItemEditDialog(item: item, outletKey: item['outlet'] as String? ?? fallbackOutlet),
+      builder: (_) => ItemEditDialog(item: item, outletKey: item['outlet'] as String? ?? fallback, outlets: outlets),
     );
     if (edited != null && context.mounted) await _save(context, ref, edited);
   }
@@ -70,7 +72,6 @@ class _EditorBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Step 1: the outlets, for the add button's default outlet and the group names.
     final outlets = ref.watch(outletsProvider).value ?? const [];
-    final fallback = outlets.isEmpty ? '' : outlets.first.key;
     return ScreenListView(
       children: [
         const SectionHeader('Menu items'),
@@ -100,7 +101,7 @@ class _EditorBody extends ConsumerWidget {
                           IconButton(
                             tooltip: 'Edit',
                             icon: const Icon(Icons.edit_outlined),
-                            onPressed: () => _edit(context, ref, item, fallback),
+                            onPressed: () => _edit(context, ref, item, outlets),
                           ),
                         ],
                       ),
@@ -109,14 +110,14 @@ class _EditorBody extends ConsumerWidget {
               ),
             ),
           ),
-        // Step 4: add an item; it goes to the first outlet until an outlet picker is added.
+        // Step 4: add an item; the dialog lets the super admin pick its outlet.
         Padding(
           padding: const EdgeInsets.all(IgongoSpace.lg),
           child: IgongoButton(
             label: 'Add item',
             icon: Icons.add,
             expand: true,
-            onPressed: outlets.isEmpty ? null : () => _edit(context, ref, const {}, fallback),
+            onPressed: outlets.isEmpty ? null : () => _edit(context, ref, const {}, outlets),
           ),
         ),
       ],
