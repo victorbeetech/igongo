@@ -56,6 +56,8 @@ class CheckoutSheet extends ConsumerStatefulWidget {
 
 class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   final _place = TextEditingController();
+  // The guest's room number for a delivery (optional).
+  final _room = TextEditingController();
   final _notes = TextEditingController();
   final _allergies = TextEditingController();
   final _promo = TextEditingController();
@@ -89,6 +91,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   @override
   void dispose() {
     _place.dispose();
+    _room.dispose();
     _notes.dispose();
     _allergies.dispose();
     _promo.dispose();
@@ -161,7 +164,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       // Dine-in, takeaway, delivery and pre-order all send the guest's time to the API.
       'arriveAt': ?_arriveAt?.toUtc().toIso8601String(),
       // Delivery sends the map point too, when the guest chose one on the map for this place.
-      if (type == 'delivery') 'deliverTo': {'label': place ?? '', 'zone': _zone, 'lat': _confirmedPin?.lat, 'lng': _confirmedPin?.lng},
+      // The room number is sent only when the guest typed one.
+      if (type == 'delivery') 'deliverTo': {'label': place ?? '', 'zone': _zone, 'lat': _confirmedPin?.lat, 'lng': _confirmedPin?.lng, 'room': ?_text(_room)},
       if (type == 'room_service') 'deliverTo': {'label': 'Room $place', 'zone': null, 'lat': null, 'lng': null},
       if (type == 'dine_in') 'table': place,
       'notes': ?notes,
@@ -319,6 +323,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                 // Redraw as the guest types, so the delivery confirmation always shows the current place.
                 onChanged: (_) => setState(() {}),
               ),
+            // A delivery to a room: the room number helps the rider find the guest. Optional.
+            if (_type == 'delivery') IgongoField(label: 'Room number (optional)', controller: _room),
             if (_type == 'pre_order' || _type == 'delivery' || _type == 'takeaway' || _type == 'dine_in')
               ListTile(
                 contentPadding: EdgeInsets.zero,

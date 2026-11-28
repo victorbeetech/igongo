@@ -7,7 +7,14 @@ import { z } from "zod";
 const key = z.string().regex(/^[a-z0-9-]{2,40}$/);
 const text = (max: number) => z.string().trim().min(1).max(max);
 
-const place = z.object({ label: text(200), zone: key.nullable(), lat: z.number().min(-90).max(90).nullable(), lng: z.number().min(-180).max(180).nullable() });
+/** Where a delivery goes. `room` is the guest's room number, optional, so older apps that send none still order. */
+const place = z.object({
+  label: text(200),
+  zone: key.nullable(),
+  lat: z.number().min(-90).max(90).nullable(),
+  lng: z.number().min(-180).max(180).nullable(),
+  room: text(20).nullable().optional(),
+});
 
 /** `GET /orders/mine` paging: `before` is the last page's `nextBefore`; `limit` is the page size. */
 export const historyQuery = z.object({
