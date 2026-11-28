@@ -17,6 +17,7 @@ function booking(status: BookingStatus, id = "bk-1", code = "RB-7KQ2MX"): Bookin
     id,
     code,
     unit: null,
+    gateCode: null,
     offeringId: "o",
     offeringName: "Standard Room",
     kind: "nights",

@@ -1,9 +1,8 @@
 // Turns one API payment (and, for a booking, its booking record) into a
 // GuestReceipt for the My receipts list and the Receipt Detail ticket. Only
-// real fields are filled in. Fields no API holds yet (unit, gate, table,
-// loyalty points, tax levy) stay empty, so the screens show nothing for them.
-// A booking's `unit` (room or cottage) and `gate` read through once the booking
-// module sends them; until then they stay empty.
+// real fields are filled in. Fields no API holds yet (table, loyalty points,
+// tax levy) stay empty, so the screens show nothing for them. A booking's `unit`
+// (room or cottage) and `gateCode` (set by staff) come from the booking record.
 
 import '../domain/guest_receipt.dart';
 import '../domain/receipt_category.dart';
@@ -61,7 +60,7 @@ GuestReceipt receiptFromPayment(
     guestName: (bookedBy != null && bookedBy.isNotEmpty) ? bookedBy : guestName,
     guestUnit: booking?['unit'] as String? ?? '',
     passNumber: code.isNotEmpty ? code : order?['number'] as String? ?? '',
-    gateCode: booking?['gate'] as String? ?? '',
+    gateCode: booking?['gateCode'] as String? ?? '',
     tableLabel: order?['table'] as String? ?? '',
     lines: booking != null ? [ReceiptLine(name: offering ?? label, detail: bookedOn, amount: total)] : orderLines,
     levy: 0,

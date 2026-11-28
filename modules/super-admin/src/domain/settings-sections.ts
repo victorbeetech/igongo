@@ -5,6 +5,7 @@
  */
 
 import { z } from "zod";
+import { HOME_DEFAULTS, homeSection } from "./home-content";
 
 /** Hotel profile (spec: "Hotel settings"). */
 const hotel = z.object({
@@ -69,7 +70,8 @@ const regional = z.object({
   financialYearStartMonth: z.number().int().min(1).max(12),
 });
 
-export const SETTINGS_SECTIONS = { hotel, branding, content, regional } as const;
+/** Every settings section: hotel, branding, content (banners, findings, trending), regional and the guest home. */
+export const SETTINGS_SECTIONS = { hotel, branding, content, regional, home: homeSection } as const;
 export type SettingsSection = keyof typeof SETTINGS_SECTIONS;
 export const SECTION_NAMES = Object.keys(SETTINGS_SECTIONS) as SettingsSection[];
 
@@ -80,7 +82,9 @@ export const SETTINGS_DEFAULTS: { [K in SettingsSection]: z.infer<(typeof SETTIN
   branding: { logo: "stacked", announcement: "", loginWelcome: "Welcome to Igongo", minimumAppVersion: "0.0.0" },
   content: { banners: [], findings: [], trending: [] },
   regional: { timeZone: "Africa/Kampala", currency: "UGX", dateFormat: "DD/MM/YYYY", businessDayCutoff: "04:00", financialYearStartMonth: 7 },
+  home: HOME_DEFAULTS,
 };
 
 /** Sections anyone may read (the login screen needs them before sign-in). */
-export const PUBLIC_SECTIONS: SettingsSection[] = ["hotel", "branding", "content"];
+/** The guest app reads these before sign-in: the content (banners) and the guest home section too. */
+export const PUBLIC_SECTIONS: SettingsSection[] = ["hotel", "branding", "content", "home"];

@@ -66,6 +66,14 @@ void main() {
     expect(r.lines.single.detail, '2026-11-27');
   });
 
+  test('a booking payment shows the gate code and room that staff set', () {
+    // The gate code and room are set by staff on the booking record.
+    final booking = <String, dynamic>{'code': 'RB-7KQ2MX', 'offeringName': 'Deluxe Cottage 04', 'total': 260000, 'gateCode': 'KHW', 'unit': '04'};
+    final r = receiptFromPayment(payment, booking: booking);
+    expect(r.gateCode, 'KHW');
+    expect(r.guestUnit, '04');
+  });
+
   test('a food payment takes its table and lines from the order', () {
     // An order as the orders API returns it (test fixture).
     final order = <String, dynamic>{

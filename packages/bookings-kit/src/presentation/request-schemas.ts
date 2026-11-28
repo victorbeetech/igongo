@@ -71,3 +71,6 @@ export const rulesBody = z.object({ depositPercent: z.number().int().min(0).max(
 
 /** Staff assign a room or cottage number (or clear it with null). */
 export const unitBody = z.object({ unit: z.string().trim().max(20).nullable() });
+
+/** Staff set a gate code (or clear it with null). */
+export const gateBody = z.object({ gateCode: z.string().trim().max(20).nullable() });
