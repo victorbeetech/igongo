@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useEditItem, useMenuItems, useMenuSettings, useOutlets, useSetStock } from "@/modules/m61-menu-catalogue/data/menuApi";
 import { ItemForm } from "@/modules/m61-menu-catalogue/presentation/parts/ItemForm";
+import { MealListsCard } from "@/modules/m61-menu-catalogue/presentation/parts/MealListsCard";
 import { OutletSwitches } from "@/modules/m61-menu-catalogue/presentation/parts/OutletSwitches";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
@@ -46,8 +47,10 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
             />
           )}
         </LiveData>
-        {/* Step 2: add an item to any outlet, right here. */}
-        <LiveData query={settings} name="Outlets">{(s) => <ItemForm outlets={s.outlets.map((o) => [o.key, o.name])} />}</LiveData>
+        {/* Step 2: the lists meals pick from (sections, tags, allergens). */}
+        <LiveData query={settings} name="Meal lists">{(s) => <MealListsCard settings={s} />}</LiveData>
+        {/* Step 3: add a meal to any restaurant, right here. */}
+        <LiveData query={settings} name="Restaurants">{(s) => <ItemForm settings={s} />}</LiveData>
       </div>
     </>
   );
