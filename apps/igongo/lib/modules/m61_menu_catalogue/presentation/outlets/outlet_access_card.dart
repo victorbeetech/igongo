@@ -33,7 +33,7 @@ class OutletAccessCard extends ConsumerWidget {
       ref.invalidate(outletsProvider);
     } on Object {
       // Nothing was saved; say so.
-      if (context.mounted) showIgongoToast(context, 'Could not save the outlets. Try again.');
+      if (context.mounted) showIgongoToast(context, 'Could not save the restaurants. Try again.');
     }
   }
 
@@ -54,7 +54,7 @@ class OutletAccessCard extends ConsumerWidget {
     final outlets = [...((settings['outlets'] as List<dynamic>?) ?? const []).cast<Json>()];
     // Step 1: a key that is already used is refused, so no outlet is overwritten.
     if (outlets.any((o) => o['key'] == key)) {
-      showIgongoToast(context, 'An outlet with that name already exists.');
+      showIgongoToast(context, 'A restaurant with that name already exists.');
       return;
     }
     // Step 2: the new outlet is added to the list; it takes app orders only when switched on.
@@ -73,7 +73,7 @@ class OutletAccessCard extends ConsumerWidget {
           if (outlets.isEmpty)
             const Padding(
               padding: EdgeInsets.all(IgongoSpace.sm),
-              child: Text('No outlet yet. Add one below, then switch on "takes app orders".'),
+              child: Text('No restaurant yet. Add one below, then switch on "takes app orders".'),
             ),
           for (final o in outlets)
             SwitchListTile(
@@ -84,7 +84,7 @@ class OutletAccessCard extends ConsumerWidget {
               onChanged: (v) => _toggle(context, ref, '${o['key']}', v),
             ),
           const SizedBox(height: IgongoSpace.sm),
-          IgongoButton(label: 'Add outlet', icon: Icons.add, variant: ButtonVariant.secondary, expand: true, onPressed: () => _add(context, ref)),
+          IgongoButton(label: 'Add restaurant', icon: Icons.add, variant: ButtonVariant.secondary, expand: true, onPressed: () => _add(context, ref)),
         ],
       ),
     );
@@ -112,8 +112,8 @@ class _NewOutletDialogState extends State<_NewOutletDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('New outlet'),
-    content: IgongoField(label: 'Outlet name (e.g. Kaahwa Kanuzire)', controller: _name),
+    title: const Text('New restaurant'),
+    content: IgongoField(label: 'Restaurant name (e.g. Kaahwa Kanuzire)', controller: _name),
     actions: [
       TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
       IgongoButton(

@@ -41,15 +41,15 @@ class MenusScreen extends ConsumerWidget {
           child: ref.watch(menuSettingsProvider).when(
             data: (settings) => OutletAccessCard(settings: settings),
             loading: () => const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: Center(child: CircularProgressIndicator())),
-            error: (_, _) => const Text('Could not load the outlets. Pull to refresh.'),
+            error: (_, _) => const Text('Could not load the restaurants. Pull to refresh.'),
           ),
         ),
-        const SectionHeader('Outlets'),
+        const SectionHeader('Restaurants'),
         // Step 1: no outlet yet, so say so plainly.
         if (outlets.isEmpty)
           const Padding(
             padding: EdgeInsets.all(IgongoSpace.lg),
-            child: Text('No outlet takes app orders yet.'),
+            child: Text('No restaurant takes app orders yet.'),
           )
         else
           // Step 2: one row per outlet, each reading its own menu.

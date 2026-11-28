@@ -28,16 +28,16 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
       <div className="grid gap-3 p-4">
         {/* Step 1: which outlets take app orders (they show in the guest Food tab). */}
         <LiveData query={settings} name="Outlets">{(s) => <OutletSwitches settings={s} />}</LiveData>
-        <SelectInput label="Outlet" value={outlet} onChange={setOutlet} options={[["", "Every outlet"], ...(outlets.data?.items ?? []).map((o): [string, string] => [o.key, o.name])]} />
+        <SelectInput label="Restaurant" value={outlet} onChange={setOutlet} options={[["", "Every restaurant"], ...(outlets.data?.items ?? []).map((o): [string, string] => [o.key, o.name])]} />
         <LiveData query={items} name="Menu items">
           {(d) => (
             <DataTable
               rows={d.items}
               rowKey={(i) => i.id}
-              empty="No items yet. Add the first one below."
+              empty="No meals yet. Add the first one below."
               columns={[
                 { label: "Section", cell: (i) => i.section },
-                { label: "Item", cell: (i) => i.name },
+                { label: "Meal", cell: (i) => i.name },
                 { label: "Price", cell: (i) => ugx(i.price) },
                 { label: "Prep", cell: (i) => `${i.prepMinutes} min` },
                 { label: "In stock today", cell: (i) => <SwitchRow label={`${i.name} in stock`} on={i.available || !i.active} disabled={!i.active} onChange={(inStock) => stock.mutate({ id: i.id, inStock })} /> },

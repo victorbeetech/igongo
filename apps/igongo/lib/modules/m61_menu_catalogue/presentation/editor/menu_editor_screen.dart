@@ -54,7 +54,7 @@ class _EditorBody extends ConsumerWidget {
       ref.invalidate(outletsProvider);
     } on Object {
       // Nothing was saved on the server; say so.
-      if (context.mounted) showIgongoToast(context, 'Could not save the item. Try again.');
+      if (context.mounted) showIgongoToast(context, 'Could not save the meal. Try again.');
     }
   }
 
@@ -74,12 +74,12 @@ class _EditorBody extends ConsumerWidget {
     final outlets = ref.watch(outletsProvider).value ?? const [];
     return ScreenListView(
       children: [
-        const SectionHeader('Menu items'),
+        const SectionHeader('Meals'),
         // Step 2: no item yet: say so plainly.
         if (items.isEmpty)
           const Padding(
             padding: EdgeInsets.all(IgongoSpace.lg),
-            child: Text('No menu items yet. Add the first one below.'),
+            child: Text('No meals yet. Add the first one below.'),
           )
         else
           Padding(
@@ -114,7 +114,7 @@ class _EditorBody extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.all(IgongoSpace.lg),
           child: IgongoButton(
-            label: 'Add item',
+            label: 'Add meal',
             icon: Icons.add,
             expand: true,
             onPressed: outlets.isEmpty ? null : () => _edit(context, ref, const {}, outlets),

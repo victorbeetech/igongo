@@ -32,13 +32,13 @@ export function OutletSwitches({ settings }: { settings: MenuSettings }) {
   return (
     <Card className="grid gap-2">
       <h2 className="text-subtitle font-bold">Takes app orders</h2>
-      {settings.outlets.length === 0 && <p className="text-caption">No outlet yet. Add one below, then switch on &ldquo;takes app orders&rdquo;.</p>}
+      {settings.outlets.length === 0 && <p className="text-caption">No restaurant yet. Add one below, then switch on &ldquo;takes app orders&rdquo;.</p>}
       {settings.outlets.map((o) => (
         <SwitchRow key={o.key} label={`${o.name}: takes app orders`} on={settings.clientOutlets.includes(o.key)} disabled={save.isPending} onChange={(on) => toggle(o.key, on)} />
       ))}
       <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
-        <TextInput label="New outlet name" value={name} onChange={setName} />
-        <Button onClick={add} disabled={save.isPending || name.trim().length < 2}>Add outlet</Button>
+        <TextInput label="New restaurant name" value={name} onChange={setName} />
+        <Button onClick={add} disabled={save.isPending || name.trim().length < 2}>Add restaurant</Button>
       </div>
     </Card>
   );

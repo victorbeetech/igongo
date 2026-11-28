@@ -48,9 +48,9 @@ function ItemForm({ outlets }: { outlets: [string, string][] }) {
     );
   return (
     <Card className="grid gap-2">
-      <h2 className="text-subtitle font-bold">Add an item</h2>
+      <h2 className="text-subtitle font-bold">Add a meal</h2>
       <div className="grid gap-2 sm:grid-cols-3">
-        <SelectInput label="Outlet" value={v.outlet} onChange={(outlet) => setV({ ...v, outlet })} options={outlets} />
+        <SelectInput label="Restaurant" value={v.outlet} onChange={(outlet) => setV({ ...v, outlet })} options={outlets} />
         <TextInput label="Section, such as Grill" value={v.section} onChange={(section) => setV({ ...v, section })} />
         <TextInput label="Name" value={v.name} onChange={(name) => setV({ ...v, name })} />
         <TextInput label="Price (UGX)" type="number" value={v.price} onChange={(price) => setV({ ...v, price })} />
@@ -60,7 +60,7 @@ function ItemForm({ outlets }: { outlets: [string, string][] }) {
       </div>
       <TextArea label="Description" value={v.description} onChange={(description) => setV({ ...v, description })} rows={2} />
       <TextArea label="Options, one group per line. Portion (required): Half kg = 0, 1 kg = 18000" value={v.options} onChange={(options) => setV({ ...v, options })} rows={3} />
-      <Button onClick={submit} disabled={add.isPending || !v.outlet || v.name.length < 2}>Add item</Button>
+      <Button onClick={submit} disabled={add.isPending || !v.outlet || v.name.length < 2}>Add meal</Button>
     </Card>
   );
 }

@@ -74,7 +74,7 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.item['id'] == null ? 'New item' : 'Edit item'),
+    title: Text(widget.item['id'] == null ? 'New meal' : 'Edit meal'),
     content: SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -82,7 +82,7 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
           // Step 3: the outlet this item is sold in.
           DropdownButtonFormField<String>(
             initialValue: widget.outlets.any((o) => o.key == _outlet) ? _outlet : null,
-            decoration: const InputDecoration(labelText: 'Outlet'),
+            decoration: const InputDecoration(labelText: 'Restaurant'),
             items: [for (final o in widget.outlets) DropdownMenuItem(value: o.key, child: Text(o.name))],
             onChanged: (v) => setState(() => _outlet = v ?? _outlet),
           ),
