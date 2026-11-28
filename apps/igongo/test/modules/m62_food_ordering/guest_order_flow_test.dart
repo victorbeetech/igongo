@@ -1,14 +1,19 @@
-// End to end as a signed-in guest on the demo menu: open the food shop, add a
-// demo dish, open the cart, check out and place the order. The session and
-// the food API are faked, so nothing is sent anywhere.
+// End to end as a signed-in guest on a faked live menu: open the Food tab, add a
+// dish, open the cart, check out and place the order. The session and the food
+// API are faked with the same JSON shapes the real API sends, so nothing is sent
+// anywhere and no sample dish is shown by the app itself.
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:igongo/modules/m62_food_ordering/application/orders_providers.dart';
 import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/cart_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_zone.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/item_stars.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/menu_item.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/ordering_rules.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/outlet.dart';
 import 'package:igongo/shared/api/api_client.dart';
 import 'package:igongo/shared/session/session.dart';
@@ -22,25 +27,111 @@ class _Guest extends SessionController {
   Future<Session?> build() async => const Session(
     token: 't',
     userId: 'acc_guest_test',
-    name: 'Victor Bee',
+    name: 'Test Guest',
     isStaff: false,
     permissions: [],
     roleKeys: ['guest'],
   );
 }
 
-/// A food API with no outlets, so the demo menu shows, and no real calls.
-class _NoOutletsApi extends OrdersApi {
-  _NoOutletsApi() : super(ApiClient(baseUrl: 'http://invalid.test', token: () => null));
+/// One outlet's menu in the API's shape: a grill dish with an optional drink
+/// add-on, a drink, and a dish that is out for today.
+const List<Json> _menuJson = [
+  {
+    'id': 'tilapia',
+    'section': 'Grill',
+    'name': 'Grilled tilapia',
+    'price': 30000,
+    'available': true,
+    'description': 'Charcoal grilled with greens',
+    'prepMinutes': 25,
+    'options': [
+      {
+        'key': 'drink',
+        'name': 'Add a drink',
+        'required': false,
+        'multiple': false,
+        'choices': [
+          {'key': 'passion', 'name': 'Passion juice', 'priceDelta': 4000},
+        ],
+      },
+    ],
+  },
+  {'id': 'lemonade', 'section': 'Drinks', 'name': 'Fresh lemonade', 'price': 5000, 'available': true},
+  {'id': 'luwombo', 'section': 'Traditional', 'name': 'Luwombo chicken', 'price': 25000, 'available': false},
+];
+
+/// The ordering rules: dine-in, takeaway and delivery are offered at the one outlet; takeaway adds a container fee.
+const Json _rulesJson = {
+  'types': {
+    'delivery': {
+      'enabled': true,
+      'outlets': ['restaurant'],
+      'payment': 'on_delivery',
+    },
+    'dine_in': {
+      'enabled': true,
+      'outlets': ['restaurant'],
+      'payment': 'at_table',
+    },
+    'takeaway': {
+      'enabled': true,
+      'outlets': ['restaurant'],
+      'payment': 'on_collection',
+    },
+  },
+  'preorderMinNoticeMinutes': 60,
+  'containerFee': 1000,
+};
+
+/// A food API that answers like the live one: one outlet, its menu, the rules and one delivery zone.
+class _LiveApi extends OrdersApi {
+  _LiveApi() : super(ApiClient(baseUrl: 'http://invalid.test', token: () => null));
+
   @override
-  Future<List<Outlet>> outlets() async => const [];
+  Future<List<Outlet>> outlets() async => [
+    Outlet.fromJson(const {'key': 'restaurant', 'name': 'Test Kitchen'}),
+  ];
+
+  @override
+  Future<List<MenuItem>> menu(String outlet) async => [for (final j in _menuJson) MenuItem.fromJson(j)];
+
+  @override
+  Future<OrderingRules> rules() async => OrderingRules.fromJson(_rulesJson);
+
+  @override
+  Future<List<DeliveryZone>> zones() async => [
+    DeliveryZone.fromJson(const {'zone': 'lodge', 'name': 'Lodge grounds', 'fee': 5000, 'minutes': 20}),
+  ];
+
   @override
   Future<List<Order>> mine() async => const [];
+
   @override
   Future<Map<String, ItemStars>> stars() async => const {};
+
   @override
-  Future<List<DeliveryZone>> zones() async => const [];
+  Future<CartQuote> quote(Json body) async => throw Exception('No promo codes in this test.');
+
+  @override
+  Future<Order> place(Json body) async => Order.fromJson({
+    'id': 'order_1',
+    'number': 'IG-0001',
+    'outlet': body['outlet'],
+    'type': body['type'],
+    'status': 'received',
+    'lines': const <Json>[],
+    'total': 5000,
+    'paid': 0,
+    'readyAt': '',
+  });
 }
+
+/// The overrides every test in this file needs: a signed-in guest and the faked food API.
+final List<Override> _overrides = [
+  sessionProvider.overrideWith(_Guest.new),
+  ordersApiProvider.overrideWithValue(_LiveApi()),
+];
 
 /// Lets screens, sheets and toasts finish moving (the app has looping
 /// animations, so pumpAndSettle would never return).
@@ -50,27 +141,7 @@ Future<void> _settle(WidgetTester tester, {int seconds = 1}) async {
   }
 }
 
-/// Opens the demo food shop as a guest, adds a Rolex, and opens checkout from the cart.
-Future<void> _openCheckout(WidgetTester tester) async {
-  usePhoneWindow(tester);
-  await openApp(
-    tester,
-    '/food-ordering/food-home',
-    preview: false,
-    overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
-  );
-  await _settle(tester);
-  await tester.tap(find.text('Rolex'));
-  await _settle(tester);
-  await tester.tap(find.textContaining('Add to Order'));
-  await _settle(tester);
-  await tester.tap(find.text('Cart').last);
-  await _settle(tester);
-  await tester.tap(find.text('Proceed to Checkout'));
-  await _settle(tester);
-}
-
-/// Scrolls [finder] into view inside the checkout sheet, then taps it.
+/// Scrolls [finder] into view, then taps it.
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.pump(const Duration(milliseconds: 200));
@@ -78,38 +149,39 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
   await _settle(tester);
 }
 
+/// Opens the Food tab as a guest, adds the lemonade, and opens checkout from the cart.
+Future<void> _openCheckout(WidgetTester tester) async {
+  usePhoneWindow(tester);
+  await openApp(tester, '/food-ordering/food-home', preview: false, overrides: _overrides);
+  await _settle(tester);
+  await _tapVisible(tester, find.text('Fresh lemonade'));
+  await _tapVisible(tester, find.textContaining('Add to Order'));
+  await _tapVisible(tester, find.text('Cart').last);
+  await _tapVisible(tester, find.text('Proceed to Checkout'));
+}
+
 void main() {
-  testWidgets('a guest adds a demo dish, checks out and the order is placed', (tester) async {
+  testWidgets('a guest adds a dish, checks out and the order is placed', (tester) async {
     usePhoneWindow(tester);
-    await openApp(
-      tester,
-      '/food-ordering/food-home',
-      preview: false,
-      overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
-    );
+    await openApp(tester, '/food-ordering/food-home', preview: false, overrides: _overrides);
     await tester.pump(const Duration(milliseconds: 500));
-    // Step 1: the demo menu shows its dishes, with the guest bar (5 tabs).
-    expect(find.text('Rolex'), findsOneWidget);
+    // Step 1: the live menu shows its dishes, with the guest bar (5 tabs).
+    expect(find.text('Grilled tilapia'), findsOneWidget);
     for (final tab in ['Home', 'Food', 'Bookings', 'Cart', 'Me']) {
       expect(find.text(tab), findsWidgets);
     }
     // Step 2: tap a dish and add it.
-    await tester.tap(find.text('Rolex'));
-    await _settle(tester);
-    await tester.tap(find.textContaining('Add to Order'));
-    await _settle(tester);
+    await _tapVisible(tester, find.text('Fresh lemonade'));
+    await _tapVisible(tester, find.textContaining('Add to Order'));
     // Step 3: the cart tab holds it.
-    await tester.tap(find.text('Cart').last);
-    await _settle(tester);
-    expect(find.text('Rolex'), findsOneWidget);
+    await _tapVisible(tester, find.text('Cart').last);
+    expect(find.text('Fresh lemonade'), findsOneWidget);
     // Step 4: check out, choose takeaway, place the order.
-    await tester.tap(find.text('Proceed to Checkout'));
-    await _settle(tester);
-    await tester.tap(find.text('Takeaway'));
-    await _settle(tester);
-    await tester.tap(find.text('Place order'));
+    await _tapVisible(tester, find.text('Proceed to Checkout'));
+    await _tapVisible(tester, find.text('Takeaway'));
+    await _tapVisible(tester, find.text('Place order'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Demo order DEMO-0001 placed'), findsOneWidget);
+    expect(find.textContaining('Order IG-0001 placed'), findsOneWidget);
     // Step 5: the cart is empty again.
     await _settle(tester, seconds: 5);
     expect(find.text('Your cart is empty'), findsOneWidget);
@@ -117,44 +189,14 @@ void main() {
 
   testWidgets('food search shows an empty state, and a section chip narrows the dishes', (tester) async {
     usePhoneWindow(tester);
-    await openApp(
-      tester,
-      '/food-ordering/food-home',
-      preview: false,
-      overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
-    );
-    await _settle(tester);
-    // A chip narrows the grid to its section (Drinks has the passion juice only).
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Drinks'));
-    await _settle(tester);
-    expect(find.text('Fresh passion juice'), findsOneWidget);
-    expect(find.text('Rolex'), findsNothing);
-    // A search with no match says so.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
-    await tester.enterText(find.byType(TextField), 'zzzz');
-    await _settle(tester);
-    expect(find.text('No dish matches your search.'), findsOneWidget);
-    // The out-of-stock dish shows last in the "Not available" card when searching for it.
-    await tester.enterText(find.byType(TextField), 'luwombo');
-    await _settle(tester);
-    expect(find.text('NOT AVAILABLE'), findsOneWidget);
-  });
-
-  testWidgets('tabs show no Back arrow; a pushed page does', (tester) async {
-    usePhoneWindow(tester);
-    await openApp(
-      tester,
-      '/home',
-      preview: false,
-      overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
-    );
+    await openApp(tester, '/home', preview: false, overrides: _overrides);
     await _settle(tester);
     // Home is a tab: no app bar, so no arrow.
     expect(find.byType(BackButton), findsNothing);
     // The Food tab, opened from the bar: no arrow.
     await tester.tap(find.text('Food').last);
     await _settle(tester);
-    expect(find.text('Rolex'), findsOneWidget);
+    expect(find.text('Grilled tilapia'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
     // The Cart tab: no arrow.
     await tester.tap(find.text('Cart').last);
@@ -173,24 +215,47 @@ void main() {
     expect(find.byType(BackButton), findsOneWidget);
   });
 
-  testWidgets('the item page previews the dish, offers optional add-ons and a note, and adds them to the cart', (
+  testWidgets('the Food tab narrows by section, shows the empty search state, and lists unavailable dishes', (
     tester,
   ) async {
     usePhoneWindow(tester);
-    await openApp(
-      tester,
-      '/food-ordering/food-home',
-      preview: false,
-      overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
-    );
+    await openApp(tester, '/food-ordering/food-home', preview: false, overrides: _overrides);
     await _settle(tester);
-    // Two dishes sit side by side in the grid (same row).
-    final a = tester.getTopLeft(find.text('Grilled tilapia')).dy;
-    final b = tester.getTopLeft(find.text('Rolex')).dy;
-    expect(a, b);
+    // A chip narrows the list to its section (Drinks has the lemonade only).
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Drinks'));
+    await _settle(tester);
+    expect(find.text('Fresh lemonade'), findsOneWidget);
+    expect(find.text('Grilled tilapia'), findsNothing);
+    // A search with no match says so.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'All'));
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await _settle(tester);
+    expect(find.text('No dish matches your search.'), findsOneWidget);
+    // The out-of-stock dish shows in the "Not available" card when searching for it.
+    await tester.enterText(find.byType(TextField), 'luwombo');
+    await _settle(tester);
+    expect(find.text('NOT AVAILABLE'), findsOneWidget);
+  });
+
+  testWidgets('tabs show no Back arrow; a pushed page does', (tester) async {
+    usePhoneWindow(tester);
+    await openApp(tester, '/food-ordering/food-home', preview: false, overrides: _overrides);
+    await _settle(tester);
+    expect(find.byType(BackButton), findsNothing);
+    await tester.tap(find.text('Cart').last);
+    await _settle(tester);
+    expect(find.byType(BackButton), findsNothing);
+  });
+
+  testWidgets('the item page offers optional add-ons and a note, and adds them to the cart', (tester) async {
+    usePhoneWindow(tester);
+    await openApp(tester, '/food-ordering/food-home', preview: false, overrides: _overrides);
+    await _settle(tester);
+    // Both dishes are on the Food tab.
+    expect(find.text('Grilled tilapia'), findsOneWidget);
+    expect(find.text('Fresh lemonade'), findsOneWidget);
     // The item page has a Back arrow, optional add-ons and an optional note.
-    await tester.tap(find.text('Grilled tilapia'));
-    await _settle(tester);
+    await _tapVisible(tester, find.text('Grilled tilapia'));
     expect(find.byType(BackButton), findsOneWidget);
     expect(find.text('Add a drink'), findsOneWidget);
     expect(find.text('Special instructions'), findsOneWidget);
@@ -200,8 +265,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.textContaining('Add to Order'));
     await _settle(tester);
-    await tester.tap(find.text('Cart').last);
-    await _settle(tester);
+    await _tapVisible(tester, find.text('Cart').last);
     expect(find.text('Grilled tilapia'), findsOneWidget);
     expect(find.text('Note: no tomatoes'), findsOneWidget);
     expect(find.textContaining('UGX 34,000'), findsWidgets);
@@ -237,6 +301,6 @@ void main() {
     // Confirm the location, then the order goes through.
     await _tapVisible(tester, find.textContaining('Confirm delivery to Lodge grounds: Pool terrace'));
     await _tapVisible(tester, find.text('Place order'));
-    expect(find.textContaining('Demo order DEMO-0001 placed'), findsOneWidget);
+    expect(find.textContaining('Order IG-0001 placed'), findsOneWidget);
   });
 }
