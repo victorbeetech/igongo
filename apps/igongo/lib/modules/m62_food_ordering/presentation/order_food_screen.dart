@@ -29,6 +29,7 @@ import '../domain/outlet.dart';
 import 'checkout_sheet.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/dish_card.dart';
+import 'food_home/empty/food_empty_view.dart';
 import 'food_home/farm_tip.dart';
 import 'food_home/pre_order_card.dart';
 import 'food_home/food_top_bar.dart';
@@ -72,7 +73,8 @@ class OrderFoodScreen extends ConsumerWidget {
     onRetry: () => ref.invalidate(outletsProvider),
     sample: (_) => screenLayout(screen),
     builder: (context, outlets, _) {
-      if (outlets.isEmpty) return const Center(child: Text('No outlet takes app orders yet.'));
+      // Step 0: no outlet takes app orders yet, so show the template design waiting for the menu.
+      if (outlets.isEmpty) return const FoodEmptyView();
       // Step 1: the cart, its dish count and total, and the venue it orders from (the first one until a choice is made).
       final cart = ref.watch(cartProvider);
       final count = ref.watch(cartCountProvider);
