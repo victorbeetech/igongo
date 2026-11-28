@@ -16,6 +16,7 @@ export const useMenuItems = (outlet: string, all = false) =>
   useQuery({ queryKey: ["menu", "items", outlet, all], queryFn: () => api<{ items: MenuItem[] }>(`/api/menu/items?${new URLSearchParams({ ...(outlet ? { outlet } : {}), ...(all ? { all: "1" } : {}) }).toString()}`) });
 
 export const useMenuSettings = () => useQuery({ queryKey: ["menu", "settings"], queryFn: () => api<MenuSettings>("/api/menu/settings") });
+export const useSaveMenuSettings = () => useApiMutation((s: MenuSettings) => api<MenuSettings>("/api/menu/settings", { method: "PUT", body: s }), { done: "Outlets saved", refresh: [["menu"]] });
 
 /** Adds a venue (super admin only). The key is made from the name by the API. */
 export const useAddOutlet = () => useApiMutation((v: { name: string; clientVisible: boolean }) => api<Outlet>("/api/menu/outlets", { method: "POST", body: v }), { done: "Venue added", refresh: [["menu"]] });
