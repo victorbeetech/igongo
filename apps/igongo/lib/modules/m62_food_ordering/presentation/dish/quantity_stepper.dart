@@ -1,12 +1,12 @@
-// The quantity control: a minus button, the count, and a plus button in a
-// rounded pill. Minus stops at one (delete removes the item instead).
+// The quantity control for a dish: a minus button, the count, and a plus button
+// in a rounded pill. Minus stops at one.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
 
-/// The +/- control for one cart line.
+/// The +/- control for the number of dishes to order.
 class QuantityStepper extends StatelessWidget {
   /// Creates the control showing [quantity].
   const QuantityStepper({super.key, required this.quantity, required this.onChanged});

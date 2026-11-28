@@ -1,6 +1,6 @@
 // Step 1 of checkout: review the order. Shows where it goes (Veranda, Cottage
 // Room or Takeaway), the service location, the items, the kitchen request and
-// the bill summary. Amounts and items are placeholders until the cart is wired.
+// the bill summary. Amounts and items are placeholders until the order is wired.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';

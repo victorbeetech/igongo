@@ -1,7 +1,7 @@
 /**
  * Delivery & Riders HTTP routes, mounted by the gateway at `/api/delivery`.
  *
- *   GET   /delivery/zones                 zones and fees, for the cart (S62-07)
+ *   GET   /delivery/zones                 zones and fees, for ordering (S62-07)
  *   GET|PUT /delivery/rules               the delivery rules (S66-02)
  *   GET   /delivery/board                 dispatch board (S66-01)
  *   GET   /delivery/riders                riders and their status (S66-11)

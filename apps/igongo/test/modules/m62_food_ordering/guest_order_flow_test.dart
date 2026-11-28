@@ -1,6 +1,6 @@
-// End to end as a signed-in guest on the demo menu: open the food shop, add a
-// demo dish, open the cart, check out and place the order. The session and
-// the food API are faked, so nothing is sent anywhere.
+// End to end as a signed-in guest on the demo menu: open the food shop, open a
+// dish, tap Order now, check out and place the order. There is no cart. The
+// session and the food API are faked, so nothing is sent anywhere.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +50,7 @@ Future<void> _settle(WidgetTester tester, {int seconds = 1}) async {
   }
 }
 
-/// Opens the demo food shop as a guest, adds a Rolex, and opens checkout from the cart.
+/// Opens the demo food shop as a guest, opens a Rolex and taps Order now, which opens checkout.
 Future<void> _openCheckout(WidgetTester tester) async {
   usePhoneWindow(tester);
   await openApp(
@@ -62,11 +62,7 @@ Future<void> _openCheckout(WidgetTester tester) async {
   await _settle(tester);
   await tester.tap(find.text('Rolex'));
   await _settle(tester);
-  await tester.tap(find.textContaining('Add to Order'));
-  await _settle(tester);
-  await tester.tap(find.text('Cart').last);
-  await _settle(tester);
-  await tester.tap(find.text('Proceed to Checkout'));
+  await tester.tap(find.textContaining('Order now'));
   await _settle(tester);
 }
 
@@ -79,7 +75,7 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  testWidgets('a guest adds a demo dish, checks out and the order is placed', (tester) async {
+  testWidgets('a guest opens a demo dish, taps Order now, checks out and the order is placed', (tester) async {
     usePhoneWindow(tester);
     await openApp(
       tester,
@@ -88,31 +84,24 @@ void main() {
       overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_NoOutletsApi())],
     );
     await tester.pump(const Duration(milliseconds: 500));
-    // Step 1: the demo menu shows its dishes, with the guest bar (5 tabs).
+    // Step 1: the demo menu shows its dishes, with the guest bar (4 tabs, no Cart).
     expect(find.text('Rolex'), findsOneWidget);
-    for (final tab in ['Home', 'Food', 'Bookings', 'Cart', 'Me']) {
+    for (final tab in ['Home', 'Food', 'Bookings', 'Me']) {
       expect(find.text(tab), findsWidgets);
     }
-    // Step 2: tap a dish and add it.
+    expect(find.text('Cart'), findsNothing);
+    // Step 2: open the dish and tap Order now: checkout opens for this dish alone.
     await tester.tap(find.text('Rolex'));
     await _settle(tester);
-    await tester.tap(find.textContaining('Add to Order'));
+    await tester.tap(find.textContaining('Order now'));
     await _settle(tester);
-    // Step 3: the cart tab holds it.
-    await tester.tap(find.text('Cart').last);
-    await _settle(tester);
-    expect(find.text('Rolex'), findsOneWidget);
-    // Step 4: check out, choose takeaway, place the order.
-    await tester.tap(find.text('Proceed to Checkout'));
-    await _settle(tester);
+    expect(find.text('Your order'), findsOneWidget);
+    // Step 3: check out, choose takeaway, place the order.
     await tester.tap(find.text('Takeaway'));
     await _settle(tester);
     await tester.tap(find.text('Place order'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('Demo order DEMO-0001 placed'), findsOneWidget);
-    // Step 5: the cart is empty again.
-    await _settle(tester, seconds: 5);
-    expect(find.text('Your cart is empty'), findsOneWidget);
   });
 
   testWidgets('food search shows an empty state, and a section chip narrows the dishes', (tester) async {
@@ -156,11 +145,6 @@ void main() {
     await _settle(tester);
     expect(find.text('Rolex'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
-    // The Cart tab: no arrow.
-    await tester.tap(find.text('Cart').last);
-    await _settle(tester);
-    expect(find.text('Your cart is empty'), findsOneWidget);
-    expect(find.byType(BackButton), findsNothing);
     // A pushed page (Spa, opened from the Explore tile below the quick actions) keeps its Back arrow.
     await tester.tap(find.text('Home').last);
     await _settle(tester);
@@ -173,7 +157,7 @@ void main() {
     expect(find.byType(BackButton), findsOneWidget);
   });
 
-  testWidgets('the item page previews the dish, offers optional add-ons and a note, and adds them to the cart', (
+  testWidgets('the item page previews the dish, offers optional add-ons and a note, and Order now checks it out', (
     tester,
   ) async {
     usePhoneWindow(tester);
@@ -194,17 +178,15 @@ void main() {
     expect(find.byType(BackButton), findsOneWidget);
     expect(find.text('Add a drink'), findsOneWidget);
     expect(find.text('Special instructions'), findsOneWidget);
-    // Nothing is compulsory: add with an add-on and a note.
+    // Nothing is compulsory: order now with an add-on and a note.
     await tester.tap(find.textContaining('Passion juice'));
     await tester.enterText(find.byType(TextField), 'no tomatoes');
     await _settle(tester);
-    await tester.tap(find.textContaining('Add to Order'));
+    await tester.tap(find.textContaining('Order now'));
     await _settle(tester);
-    await tester.tap(find.text('Cart').last);
-    await _settle(tester);
-    expect(find.text('Grilled tilapia'), findsOneWidget);
-    expect(find.text('Note: no tomatoes'), findsOneWidget);
-    expect(find.textContaining('UGX 34,000'), findsWidgets);
+    // Checkout opens for the one dish, at its price with the add-on.
+    expect(find.text('1 × Grilled tilapia'), findsOneWidget);
+    expect(find.textContaining('About UGX 34,000 before delivery'), findsOneWidget);
   });
 
   testWidgets('dine-in must ask what time before ordering', (tester) async {

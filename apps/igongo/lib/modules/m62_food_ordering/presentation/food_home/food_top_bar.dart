@@ -1,7 +1,6 @@
 // The Food tab's top bar, drawn as one row in the red bar: the pin with the
 // venue the order is for, a wish list (heart) button, and the WhatsApp chat
-// button. The cart is not here, because the bottom bar already has Cart.
-// The wish list is a placeholder until the API provides saved dishes.
+// button. The wish list is a placeholder until the API provides saved dishes.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';

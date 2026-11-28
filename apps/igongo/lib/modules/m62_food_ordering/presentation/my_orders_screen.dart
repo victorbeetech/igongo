@@ -1,7 +1,7 @@
 // S62-09..11 My orders, live: each order's number, status, what is owed and,
 // for deliveries on the way, the rider, arrival time and the code to give
 // at the door. A delivered order can be rated once, and any order can be
-// ordered again at today's prices (the cart is refilled and checkout opens).
+// ordered again at today's prices (checkout opens with those dishes).
 // Signed out, the prototype design shows.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +21,6 @@ import '../../../shared/ui/button/igongo_button.dart';
 import '../../../shared/ui/card/igongo_card.dart';
 import '../../../shared/ui/chip/status_chip.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
 import '../application/orders_providers.dart';
 import '../domain/order.dart';
 import '../domain/order_type.dart';
@@ -47,18 +46,20 @@ class MyOrdersScreen extends ConsumerWidget {
     ref.invalidate(myOrdersProvider);
   }
 
-  /// Order again: refills the cart with what is still on the menu, at today's prices, and opens checkout.
+  /// Order again: what is still on the menu, at today's prices, goes straight to checkout.
   Future<void> _reorder(BuildContext context, WidgetRef ref, Order o) async {
     try {
       final again = await ref.read(ordersApiProvider).reorder(o.id);
       if (!context.mounted) return;
-      if (again.lines.isEmpty) return showIgongoToast(context, 'None of these dishes are on the menu today.');
-      ref.read(cartProvider.notifier).refill(again.outlet, again.lines);
+      if (again.lines.isEmpty) {
+        showIgongoToast(context, 'None of these dishes are on the menu today.');
+        return;
+      }
       if (again.missing.isNotEmpty) showIgongoToast(context, 'Not available today: ${again.missing.join(', ')}');
-      await showModalBottomSheet<void>(
+      await showModalBottomSheet<bool>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => const CheckoutSheet(),
+        builder: (_) => CheckoutSheet(outlet: again.outlet, lines: again.lines),
       );
     } on Exception catch (e) {
       if (context.mounted) showIgongoToast(context, '$e');

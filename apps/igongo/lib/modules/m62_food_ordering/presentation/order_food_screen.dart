@@ -1,9 +1,9 @@
-// S62-01..08 The Food tab, live: pick a venue, tap dishes to add them, then check out.
-// Layout, top to bottom: the venue and cart row, the search row, the section pills,
-// the Resort Venues strip, the dish grid, out-of-stock dishes, a farm note. The
-// Your order bar sits at the bottom when the cart has dishes. The app shell
-// already shows the WhatsApp button on guest screens, so this screen does not add
-// another one. Every venue, dish, price and section comes from the
+// S62-01..08 The Food tab, live: pick a venue, then tap a dish to open its info
+// page, where it is customised and ordered now. There is no cart.
+// Layout, top to bottom: the venue top bar, the search row, the section pills,
+// the venues strip, the dish grid, out-of-stock dishes, a farm note. The app
+// shell already shows the WhatsApp button on guest screens, so this screen does
+// not add another one. Every venue, dish, price and section comes from the
 // menu API; nothing here is sample data. Signed out, the prototype design shows.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,13 +20,12 @@ import '../../../shared/ui/card/igongo_card.dart';
 import '../../../shared/ui/photo/guest_photos.dart';
 import '../../../shared/ui/section/section_header.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
+import '../application/menu_filter_providers.dart';
 import '../application/orders_providers.dart';
-import '../domain/cart_total.dart';
+import '../application/selected_outlet_provider.dart';
 import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
-import 'checkout_sheet.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/dish_card.dart';
 import 'food_home/farm_tip.dart';
@@ -34,7 +33,6 @@ import 'food_home/pre_order_card.dart';
 import 'food_home/food_top_bar.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
-import 'food_home/order_summary_bar.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
 import 'item_page.dart';
@@ -46,10 +44,6 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// The screen's context.
   final ScreenContext screen;
-
-  /// Opens [sheet] from the bottom.
-  static Future<void> _open(BuildContext context, Widget sheet) =>
-      showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
   /// A venue's photo: Kaahwa Kanuzire has its photo, and any other venue shows
   /// the placeholder until the server sends one.
@@ -73,11 +67,9 @@ class OrderFoodScreen extends ConsumerWidget {
     sample: (_) => screenLayout(screen),
     builder: (context, outlets, _) {
       if (outlets.isEmpty) return const Center(child: Text('No outlet takes app orders yet.'));
-      // Step 1: the cart, its dish count and total, and the venue it orders from (the first one until a choice is made).
-      final cart = ref.watch(cartProvider);
-      final count = ref.watch(cartCountProvider);
-      final total = cartTotalOf(cart);
-      final outlet = outlets.any((o) => o.key == cart.outlet) ? cart.outlet! : outlets.first.key;
+      // Step 1: the venue on screen (the guest's pick, or the first venue until a choice is made).
+      final chosen = ref.watch(selectedOutletProvider);
+      final outlet = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
       final venueName = outlets.firstWhere((o) => o.key == outlet, orElse: () => outlets.first).name;
       // Step 2: the live menu for that venue, the guests' stars, and the search and section choices.
       final menu = ref.watch(menuProvider(outlet));
@@ -87,7 +79,7 @@ class OrderFoodScreen extends ConsumerWidget {
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 3: the one-row top bar (venue, wish list, WhatsApp); the cart is in the bottom bar.
+          // Step 3: the one-row top bar (venue, wish list, WhatsApp).
           FoodTopBar(venue: venueName),
           Expanded(
             child: ScreenListView(
@@ -138,7 +130,7 @@ class OrderFoodScreen extends ConsumerWidget {
                             onSelected: (l) => ref.read(menuCategoryProvider.notifier).set(l == 'All' ? null : l),
                           ),
                         ),
-                      // Step 6: the venues, from the real outlets; tapping one makes it the cart's venue.
+                      // Step 6: the venues, from the real outlets; tapping one shows its menu.
                       Padding(
                         padding: const EdgeInsets.only(top: IgongoSpace.lg),
                         child: VenueRow(
@@ -153,7 +145,7 @@ class OrderFoodScreen extends ConsumerWidget {
                               photo: _venuePhoto(o),
                               onTap: () {
                                 ref.read(menuCategoryProvider.notifier).set(null);
-                                ref.read(cartProvider.notifier).useOutlet(o.key);
+                                ref.read(selectedOutletProvider.notifier).choose(o.key);
                               },
                             );
                           },
@@ -185,10 +177,7 @@ class OrderFoodScreen extends ConsumerWidget {
                                   price: ugx(i.price),
                                   description: i.description ?? stars[i.id]?.words,
                                   photo: i.photoUrl,
-                                  onAdd: () {
-                                    ref.read(cartProvider.notifier).useOutlet(outlet);
-                                    openItemPage(context, i);
-                                  },
+                                  onOpen: () => openItemPage(context, i, outlet),
                                 ),
                             ],
                           ),
@@ -221,7 +210,7 @@ class OrderFoodScreen extends ConsumerWidget {
                           ),
                         ),
                       ],
-                      // Step 9: the farm note, then room so the last card clears the Your order bar.
+                      // Step 9: the farm note, then room so the last card clears the bottom bar.
                       const Padding(
                         padding: EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.xl, IgongoSpace.lg, 0),
                         child: FarmTip(),
@@ -233,9 +222,6 @@ class OrderFoodScreen extends ConsumerWidget {
               ],
             ),
           ),
-          // Step 11: the Your order bar, only while the cart has dishes.
-          if (count > 0)
-            OrderSummaryBar(count: count, total: total, onView: () => _open(context, const CheckoutSheet())),
         ],
       );
     },

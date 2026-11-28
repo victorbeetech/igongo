@@ -7,7 +7,6 @@ import type { DeliveryPlace } from "@igongo/contracts/food-ordering";
 import { moduleSettingsTable } from "@igongo/core";
 import { boolean, doublePrecision, index, integer, jsonb, pgSchema, smallint, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import type { OrderLine } from "../../domain/order-line";
-import type { SavedCartLine } from "../../domain/saved-cart";
 import type { StatusChange } from "../../domain/status-change";
 
 export const ordersSchema = pgSchema("orders");
@@ -74,14 +73,14 @@ export const ratings = ordersSchema.table(
 );
 
 /**
- * Each guest's saved cart: one row per guest (their user ID is the key), so
- * a guest only ever reads and writes their own. Lines are the app's last
- * picks; checkout prices them again.
+ * RETIRED: the guest cart was removed. The table is kept only so that
+ * drizzle-kit does not generate a DROP on its own. No code reads or writes it.
+ * The owner decides when to drop `orders.carts`. Remove this block then.
  */
 export const carts = ordersSchema.table("carts", {
   userId: text("user_id").primaryKey(),
   outlet: text("outlet"),
-  lines: jsonb("lines").$type<SavedCartLine[]>().notNull(),
+  lines: jsonb("lines").$type<unknown[]>().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull(),
 });
 

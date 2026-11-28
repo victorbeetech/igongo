@@ -1,13 +1,13 @@
-// The server's price for a cart before ordering: the food, any promo or
+// The server's price for an order before it is placed: the food, any promo or
 // voucher discount, the delivery fee and the total, worked out by the API
 // (the app never decides a price).
 
 import '../../../shared/api/api_client.dart';
 
-/// A priced cart.
-class CartQuote {
+/// A priced order.
+class OrderQuote {
   /// Creates a quote.
-  const CartQuote({
+  const OrderQuote({
     required this.subtotal,
     required this.discount,
     required this.deliveryFee,
@@ -18,7 +18,7 @@ class CartQuote {
   });
 
   /// Reads one from the API's JSON.
-  factory CartQuote.fromJson(Json json) => CartQuote(
+  factory OrderQuote.fromJson(Json json) => OrderQuote(
     subtotal: (json['subtotal'] as num?)?.toInt() ?? 0,
     discount: (json['discount'] as num?)?.toInt() ?? 0,
     deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,

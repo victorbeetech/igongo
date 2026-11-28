@@ -1,6 +1,6 @@
-// The bar pinned to the bottom of the dish page: the quantity stepper on the
-// left and Add to Order on the right, showing the live total. It respects the
-// phone's bottom safe area.
+// The bar pinned to the bottom of the dish info page: the quantity stepper on
+// the left and the Order now button on the right, showing the live total. It
+// respects the phone's bottom safe area.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,34 +8,34 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../shared/format/ugx.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
-import '../cart/quantity_stepper.dart';
+import 'quantity_stepper.dart';
 
-/// The stepper and the Add to Order button, with the total.
+/// The stepper and the Order now button, with the total.
 class DishOrderBar extends StatelessWidget {
   /// Creates the bar.
   const DishOrderBar({
     super.key,
     required this.quantity,
     required this.total,
-    required this.canAdd,
+    required this.canOrder,
     required this.onQuantity,
-    required this.onAdd,
+    required this.onOrderNow,
   });
 
-  /// How many dishes are chosen.
+  /// How many dishes are wanted.
   final int quantity;
 
   /// The total for [quantity], with the picked options.
   final int total;
 
   /// False when the dish is out today: the button is then disabled.
-  final bool canAdd;
+  final bool canOrder;
 
   /// Called with the new count from the stepper.
   final ValueChanged<int> onQuantity;
 
-  /// Adds the dish to the cart.
-  final VoidCallback onAdd;
+  /// Opens checkout for this dish.
+  final VoidCallback onOrderNow;
 
   @override
   Widget build(BuildContext context) {
@@ -52,12 +52,12 @@ class DishOrderBar extends StatelessWidget {
               // Step 1: how many (the stepper stops at one).
               QuantityStepper(quantity: quantity, onChanged: onQuantity),
               const SizedBox(width: IgongoSpace.md),
-              // Step 2: Add to Order, with the live total; disabled when the dish is out today.
+              // Step 2: Order now, with the live total; disabled when the dish is out today.
               Expanded(
                 child: IgongoButton(
-                  label: canAdd ? 'Add to Order  •  ${ugx(total)}' : 'Not available today',
+                  label: canOrder ? 'Order now  •  ${ugx(total)}' : 'Not available today',
                   expand: true,
-                  onPressed: canAdd ? onAdd : null,
+                  onPressed: canOrder ? onOrderNow : null,
                 ),
               ),
             ],

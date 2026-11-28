@@ -62,7 +62,6 @@ class AppShell extends ConsumerWidget {
       title: spec.id == 'S00-21' ? 'Home' : spec.name,
       banners: banners,
       // The Bookings home (S67-01) draws its own slideshow at the top, so a guest sees no app bar there.
-      // The Cart (S62-04) blends its photo banner into the top of the screen, so it has no app bar either.
       showAppBar:
           !guestHome &&
           !guestProfile &&
