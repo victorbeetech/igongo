@@ -7,7 +7,16 @@ import { api } from "@/shared/api/apiClient";
 import { useApiMutation } from "@/shared/api/useApiMutation";
 import type { MenuItem } from "@/shared/api/types/menuItem";
 import type { MenuSettings } from "@/shared/api/types/menuSettings";
-import type { Outlet } from "@/shared/api/types/outlet";
+import type { DayHours, Outlet } from "@/shared/api/types/outlet";
+
+/** What the super admin may change on one restaurant (only the fields sent change). */
+export interface OutletPatch {
+  name?: string;
+  clientVisible?: boolean;
+  hours?: (DayHours | null)[] | null;
+  temporarilyClosed?: boolean;
+  closedNote?: string | null;
+}
 import type { ItemGallery } from "@/shared/api/types/itemGallery";
 import { base64Of } from "@/shared/files/uploadPhoto";
 
@@ -33,7 +42,7 @@ export const useSaveMenuSettings = () => useApiMutation((s: OutletsToSave) => ap
 export const useAddOutlet = () => useApiMutation((v: { name: string; clientVisible: boolean }) => api<Outlet>("/api/menu/outlets", { method: "POST", body: v }), { done: "Restaurant added", refresh: [["menu"]] });
 
 /** Renames a venue or switches it on or off for guests (super admin only). */
-export const useEditOutlet = () => useApiMutation((v: { key: string; patch: { name?: string; clientVisible?: boolean } }) => api<Outlet>(`/api/menu/outlets/${v.key}`, { method: "PATCH", body: v.patch }), { done: "Restaurant saved", refresh: [["menu"]] });
+export const useEditOutlet = () => useApiMutation((v: { key: string; patch: OutletPatch }) => api<Outlet>(`/api/menu/outlets/${v.key}`, { method: "PATCH", body: v.patch }), { done: "Restaurant saved", refresh: [["menu"]] });
 
 /** Removes a venue that has no dishes (super admin only). */
 export const useRemoveOutlet = () => useApiMutation((key: string) => api<{ key: string }>(`/api/menu/outlets/${key}`, { method: "DELETE" }), { done: "Restaurant removed", refresh: [["menu"]] });

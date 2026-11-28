@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useEditItem, useMenuItems, useMenuSettings, useOutlets, useSetStock } from "@/modules/m61-menu-catalogue/data/menuApi";
 import { ItemForm } from "@/modules/m61-menu-catalogue/presentation/parts/ItemForm";
 import { MealListsCard } from "@/modules/m61-menu-catalogue/presentation/parts/MealListsCard";
+import { OutletHoursCard } from "@/modules/m61-menu-catalogue/presentation/parts/OutletHoursCard";
 import { OutletSwitches } from "@/modules/m61-menu-catalogue/presentation/parts/OutletSwitches";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
@@ -29,6 +30,8 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
       <div className="grid gap-3 p-4">
         {/* Step 1: which outlets take app orders (they show in the guest Food tab). */}
         <LiveData query={settings} name="Outlets">{(s) => <OutletSwitches settings={s} />}</LiveData>
+        {/* Step 1b: each restaurant's opening hours and temporary closure. */}
+        <LiveData query={settings} name="Opening hours">{(s) => <OutletHoursCard outlets={s.outlets} />}</LiveData>
         <SelectInput label="Restaurant" value={outlet} onChange={setOutlet} options={[["", "Every restaurant"], ...(outlets.data?.items ?? []).map((o): [string, string] => [o.key, o.name])]} />
         <LiveData query={items} name="Menu items">
           {(d) => (

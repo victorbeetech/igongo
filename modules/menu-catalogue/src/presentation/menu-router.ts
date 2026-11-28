@@ -44,7 +44,7 @@ const originOf = (c: Context<ActorEnv>) => new URL(c.req.url).origin;
 async function settingsView(d: MenuDeps, origin: string, outlets: MenuSettings) {
   const photos = await d.photos.forOwners("outlet", outlets.outlets.map((o) => o.key));
   // Keeps every saved field (the guest switches and the meal lists) and swaps in the outlets with their photos.
-  return { ...outlets, outlets: outletsView(outlets, photos, origin) };
+  return { ...outlets, outlets: outletsView(outlets, photos, origin, new Date()) };
 }
 
 export function menuRouter(deps: (c: Context<ActorEnv>) => MenuDeps) {

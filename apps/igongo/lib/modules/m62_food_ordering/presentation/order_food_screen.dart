@@ -31,6 +31,7 @@ import '../domain/menu_item.dart';
 import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
+import 'dish/dish_gallery.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/empty/food_empty_view.dart';
 import 'food_home/food_search_bar.dart';
@@ -116,6 +117,20 @@ class OrderFoodScreen extends ConsumerWidget {
                     onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
                   ),
                 ),
+                // Step 5b: the chosen restaurant's photos (swipe to see each), and a notice when it is shut for now.
+                if (venue.photos.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
+                    child: DishGallery(photoUrls: venue.photos, height: 180),
+                  ),
+                if (!venue.open)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
+                    child: Text(
+                      venue.closedNote ?? '${venue.name} is closed right now. You can schedule an order for when it opens.',
+                      style: context.text.bodyMedium,
+                    ),
+                  ),
                 // Step 6: the Resort Venues row, from the real outlets; tapping one shows its menu.
                 Padding(
                   padding: const EdgeInsets.only(top: IgongoSpace.lg),
@@ -125,7 +140,7 @@ class OrderFoodScreen extends ConsumerWidget {
                       final o = outlets[i];
                       return VenueCard(
                         name: o.name,
-                        detail: 'Open for app orders',
+                        detail: o.open ? 'Open for app orders' : 'Closed now',
                         badges: _badgesOf(o, rules),
                         selected: o.key == outletKey,
                         photo: _venuePhoto(o),
