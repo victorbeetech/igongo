@@ -134,7 +134,9 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     // Step 1: a map point needs a zone and a place, since the rider reads the place.
     final place = _text(_place);
     final zone = _zone;
-    if (place == null || zone == null) return showIgongoToast(context, 'Choose the zone and type where to deliver first.');
+    if (place == null || zone == null) {
+      return showIgongoToast(context, 'Choose the zone and type where to deliver first.');
+    }
     final pin = DeliveryPin(label: place, zone: zone, lat: lat, lng: lng);
     // Step 2: use the point for this order straight away.
     setState(() => _pin = pin);
