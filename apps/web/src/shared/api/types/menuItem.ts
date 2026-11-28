@@ -1,6 +1,7 @@
 // A menu item, as the Menus API returns it (modules/menu-catalogue).
 // Shared because the menu pages (61) and the food ordering pages (62) both show it.
 
+import type { MenuPhoto } from "./menuPhoto";
 import type { OptionGroup } from "./optionGroup";
 
 export interface MenuItem {
@@ -14,7 +15,10 @@ export interface MenuItem {
   options: OptionGroup[];
   tags: string[];
   allergens: string[];
+  /** The thumbnail the dish card shows (full address), or null. */
   photoUrl: string | null;
+  /** Every photo of the dish, in gallery order. */
+  photos: MenuPhoto[];
   active: boolean;
   visibleToClients: boolean;
   /** On sale and not out of stock today. */

@@ -137,7 +137,7 @@ class _ItemPageState extends State<ItemPage> {
             controller: _scroll,
             padding: const EdgeInsets.only(bottom: IgongoSpace.xxl * 4),
             children: [
-              DishHero(photoUrl: item.photoUrl, prepMinutes: item.prepMinutes, height: _heroHeight),
+              DishHero(photoUrls: item.galleryUrls, prepMinutes: item.prepMinutes, height: _heroHeight),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
                 child: Column(
