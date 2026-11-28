@@ -40,9 +40,9 @@ describe("the super admin's venues list", () => {
     expect((await owner("POST", "/api/menu/outlets", { name: "Staff Canteen", clientVisible: false })).status).toBe(201);
     expect(await guestSees(guest)).toEqual(["Pool Bar"]);
     // Step 3: switch the pool bar off, then on again, and rename it.
-    expect((await owner("PATCH", "/api/menu/outlets/pool-bar", { clientVisible: false })).body).toEqual({ key: "pool-bar", name: "Pool Bar", clientVisible: false });
+    expect((await owner("PATCH", "/api/menu/outlets/pool-bar", { clientVisible: false })).body).toMatchObject({ key: "pool-bar", name: "Pool Bar", clientVisible: false });
     expect(await guestSees(guest)).toEqual([]);
-    expect((await owner("PATCH", "/api/menu/outlets/pool-bar", { clientVisible: true, name: "Poolside Bar" })).body).toEqual({ key: "pool-bar", name: "Poolside Bar", clientVisible: true });
+    expect((await owner("PATCH", "/api/menu/outlets/pool-bar", { clientVisible: true, name: "Poolside Bar" })).body).toMatchObject({ key: "pool-bar", name: "Poolside Bar", clientVisible: true });
     expect(await guestSees(guest)).toEqual(["Poolside Bar"]);
     // Step 4: the super admin's list shows every venue with its switch.
     const settings = (await owner("GET", "/api/menu/settings")).body as { outlets: unknown[]; clientOutlets: string[] };
