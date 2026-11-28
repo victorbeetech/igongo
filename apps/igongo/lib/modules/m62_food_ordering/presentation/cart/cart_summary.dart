@@ -1,7 +1,6 @@
-// The cart summary: subtotal, any discount, the service charge and the total.
-// The subtotal, discount and total come from the server's quote (the app never
-// decides a price). The service charge is a PLACEHOLDER line until the super
-// admin's service charge is built (docs/WAIT-LIST.md, item 8).
+// The cart summary: subtotal, any discount and the total.
+// Every amount comes from the server's quote (the app never decides a price).
+// No service charge line is shown: the API has no service charge rate yet.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -12,7 +11,6 @@ import '../../../../shared/theme/theme.dart';
 import '../../application/cart_quote_provider.dart';
 import '../../domain/cart_line.dart';
 import '../../domain/cart_quote.dart';
-import '../../domain/service_charge_placeholder.dart';
 
 /// The totals card for [lines], priced by the server.
 class CartSummary extends ConsumerWidget {
@@ -42,18 +40,12 @@ class CartSummary extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          // Step 3: subtotal, then any discount, then the service charge.
+          // Step 3: subtotal, then any discount.
           _Row(label: 'Subtotal', value: loading ? '…' : amount(quote?.subtotal)),
           if (quote != null && quote.discount > 0) ...[
             const SizedBox(height: IgongoSpace.sm),
             _Row(label: quote.promoLabel ?? 'Discount', value: '− ${ugx(quote.discount)}'),
           ],
-          const SizedBox(height: IgongoSpace.sm),
-          // PLACEHOLDER service charge line (see domain/service_charge_placeholder.dart); not calculated yet.
-          _Row(
-            label: 'Service charge ($serviceChargeRatePlaceholder%)',
-            value: ugx(serviceChargeAmountPlaceholder),
-          ),
           const SizedBox(height: IgongoSpace.md),
           Divider(color: palette.border, height: 1),
           const SizedBox(height: IgongoSpace.md),

@@ -1,4 +1,4 @@
-// One quick-action card under the hero, as the super admin entered it.
+// One quick-action card under the hero banners, as the super admin entered it.
 
 import 'home_json_readers.dart';
 

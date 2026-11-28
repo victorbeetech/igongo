@@ -3,7 +3,7 @@
  * section. Every item can be switched off or removed, so the app shows only what
  * the hotel has entered. Nothing here is sample data: the defaults hold only the
  * five quick actions the home has always shown (their words and screens) and
- * empty lists for stories and hero slides.
+ * an empty list of stories. The hero banners are in the "content" section.
  *
  * Images are web addresses (https://...) or an empty string for no picture.
  * Screen IDs use the catalogue form S00-00; an empty screen ID opens the
@@ -31,18 +31,7 @@ export const homeStory = z.object({
   imageUrl,
 });
 
-/** One slide of the hero carousel. */
-export const homeHeroSlide = z.object({
-  enabled: z.boolean(),
-  tag: z.string().max(30),
-  eyebrow: z.string().max(30),
-  title: z.string().min(1).max(60),
-  description: z.string().max(120),
-  price: z.string().max(60),
-  imageUrl,
-});
-
-/** One quick-action card under the hero. */
+/** One quick-action card under the hero banners. */
 export const homeQuickAction = z.object({
   enabled: z.boolean(),
   title: z.string().min(1).max(20),
@@ -54,7 +43,6 @@ export const homeQuickAction = z.object({
 /** The whole "home" section: each block has its own switch, and the lists have a size limit. */
 export const homeSection = z.object({
   stories: z.object({ enabled: z.boolean(), items: z.array(homeStory).max(12) }),
-  hero: z.object({ enabled: z.boolean(), slides: z.array(homeHeroSlide).max(6) }),
   quickActions: z.object({ enabled: z.boolean(), items: z.array(homeQuickAction).max(6) }),
   /** The "From our kitchen" row. Its dishes come from the menu; this switch only shows or hides the row. */
   restaurant: z.object({ enabled: z.boolean() }),
@@ -67,7 +55,6 @@ export type HomeSection = z.infer<typeof homeSection>;
 /** The starting home content: the five quick actions as the home has always shown them, and nothing else. */
 export const HOME_DEFAULTS: HomeSection = {
   stories: { enabled: true, items: [] },
-  hero: { enabled: true, slides: [] },
   quickActions: {
     enabled: true,
     items: [

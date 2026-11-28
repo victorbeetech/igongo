@@ -1,21 +1,19 @@
 // The guest home's content, as the super admin set it in the "home" settings
 // section and read from the public settings. Items switched off are dropped here,
-// so the screens only ever see what should show.
+// so the screens only ever see what should show. The hero banners are not here:
+// they come from the "content" section through the hotel content providers.
 
 import '../../api/api_client.dart';
-import 'home_hero_slide.dart';
 import 'home_json_readers.dart';
 import 'home_quick_action.dart';
 import 'home_story.dart';
 
-/// The whole home content: each block's switch and its visible items.
+/// The guest home's own content: the stories, the quick actions and the two switches for the dish row and the WhatsApp button.
 class HomeContent {
   /// Creates the content from already-checked parts.
   const HomeContent({
     required this.storiesOn,
     required this.stories,
-    required this.heroOn,
-    required this.slides,
     required this.quickActionsOn,
     required this.quickActions,
     required this.restaurantOn,
@@ -23,12 +21,10 @@ class HomeContent {
   });
 
   /// What the home shows before the server answers or when it cannot be reached:
-  /// the five quick actions the home has always had, and no stories or slides.
+  /// the five quick actions the home has always had, and no stories.
   static const fallback = HomeContent(
     storiesOn: true,
     stories: [],
-    heroOn: true,
-    slides: [],
     quickActionsOn: true,
     quickActions: [
       HomeQuickAction(title: 'Book stay', subtitle: 'Rooms and huts', icon: 'hotel', screenId: 'S67-01'),
@@ -46,13 +42,10 @@ class HomeContent {
   factory HomeContent.fromJson(Json? json) {
     if (json == null) return fallback;
     final stories = _block(json, 'stories');
-    final hero = _block(json, 'hero');
     final quick = _block(json, 'quickActions');
     return HomeContent(
       storiesOn: readSwitch(stories?['enabled']),
-      stories: [for (final s in readObjects(stories?['items'])) HomeStory.fromJson(s)]..removeWhere((s) => s.title.isEmpty),
-      heroOn: readSwitch(hero?['enabled']),
-      slides: [for (final s in readObjects(hero?['slides'])) HomeHeroSlide.fromJson(s)],
+      stories: [for (final s in readObjects(stories?['items'])) if (readSwitch(s['enabled'])) HomeStory.fromJson(s)],
       quickActionsOn: readSwitch(quick?['enabled']),
       quickActions: quick == null
           ? fallback.quickActions
@@ -64,29 +57,20 @@ class HomeContent {
     );
   }
 
-  /// The stories block as a JSON object, or null when the server did not send it.
+  /// One block of the section as a JSON object, or null when the server did not send it.
   static Json? _block(Json json, String key) => json[key] is Map<String, dynamic> ? json[key] as Json : null;
 
   /// Whether the stories row shows: its switch is on and at least one story is listed.
   bool get showStories => storiesOn && stories.isNotEmpty;
 
-  /// Whether the hero carousel shows: its switch is on and at least one slide is listed.
-  bool get showHero => heroOn && slides.isNotEmpty;
-
   /// Whether the quick-action row shows: its switch is on and at least one action is listed.
   bool get showQuickActions => quickActionsOn && quickActions.isNotEmpty;
 
-  /// Whether the stories switch is on (kept for the stories list, which may be empty).
+  /// Whether the stories switch is on.
   final bool storiesOn;
 
   /// The stories switched on, in the order the super admin set.
   final List<HomeStory> stories;
-
-  /// Whether the hero switch is on.
-  final bool heroOn;
-
-  /// The hero slides switched on, in order.
-  final List<HomeHeroSlide> slides;
 
   /// Whether the quick-action switch is on.
   final bool quickActionsOn;

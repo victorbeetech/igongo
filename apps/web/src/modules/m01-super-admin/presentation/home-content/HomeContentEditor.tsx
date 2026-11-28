@@ -10,7 +10,7 @@ import { SwitchRow } from "@/shared/ui/switch/SwitchRow";
 import { TextInput } from "@/shared/ui/field/TextInput";
 import { SelectInput } from "@/shared/ui/field/SelectInput";
 import { HomeBlock } from "./HomeBlock";
-import { HOME_ICON_OPTIONS, HOME_LIMITS, NEW_ACTION, NEW_SLIDE, NEW_STORY, type HomeHeroSlide, type HomeQuickAction, type HomeSettings, type HomeStory } from "./home-content-types";
+import { HOME_ICON_OPTIONS, HOME_LIMITS, NEW_ACTION, NEW_STORY, type HomeQuickAction, type HomeSettings, type HomeStory } from "./home-content-types";
 
 /** The editor for the whole guest home section. */
 export function HomeContentEditor({ initial }: { initial: HomeSettings }) {
@@ -20,7 +20,7 @@ export function HomeContentEditor({ initial }: { initial: HomeSettings }) {
   return (
     <section className="grid gap-4 rounded-md border border-line bg-surface p-3">
       <SectionHeader title="Guest home" />
-      <p className="text-caption text-muted">Turn each block or item on or off, and add, change or remove items. A block with no items does not show in the app.</p>
+      <p className="text-caption text-muted">Turn each block or item on or off, and add, change or remove items. A block with no items does not show in the app. Hero banners are set under Branding and banner.</p>
 
       {/* Step 2: stories, the round bubbles under the title. */}
       <HomeBlock<HomeStory>
@@ -42,29 +42,7 @@ export function HomeContentEditor({ initial }: { initial: HomeSettings }) {
         )}
       />
 
-      {/* Step 3: the hero carousel of featured stays. */}
-      <HomeBlock<HomeHeroSlide>
-        title="featured stays (hero)"
-        enabled={home.hero.enabled}
-        onEnabled={(on) => setHome({ ...home, hero: { ...home.hero, enabled: on } })}
-        items={home.hero.slides}
-        max={HOME_LIMITS.slides}
-        newItem={NEW_SLIDE}
-        onItems={(slides) => setHome({ ...home, hero: { ...home.hero, slides } })}
-        itemTitle={(s) => s.title}
-        renderFields={(s, change) => (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <TextInput label="Tag (top left)" value={s.tag} onChange={(v) => change({ ...s, tag: v })} />
-            <TextInput label="Line above the title" value={s.eyebrow} onChange={(v) => change({ ...s, eyebrow: v })} />
-            <TextInput label="Title" value={s.title} onChange={(v) => change({ ...s, title: v })} />
-            <TextInput label="Description" value={s.description} onChange={(v) => change({ ...s, description: v })} />
-            <TextInput label="Price line" value={s.price} onChange={(v) => change({ ...s, price: v })} />
-            <TextInput label="Picture address (https)" value={s.imageUrl} onChange={(v) => change({ ...s, imageUrl: v })} />
-          </div>
-        )}
-      />
-
-      {/* Step 4: the quick-action cards under the hero. */}
+      {/* Step 3: the quick-action cards under the hero banners. */}
       <HomeBlock<HomeQuickAction>
         title="quick actions"
         enabled={home.quickActions.enabled}
@@ -84,11 +62,11 @@ export function HomeContentEditor({ initial }: { initial: HomeSettings }) {
         )}
       />
 
-      {/* Step 5: the dish row reads the menu, so only its switch is here; the floating WhatsApp button is switched here too. */}
+      {/* Step 4: the dish row reads the menu, so only its switch is here; the floating WhatsApp button is switched here too. */}
       <SwitchRow label="Show From our kitchen (dishes from the menu)" on={home.restaurant.enabled} onChange={(on) => setHome({ ...home, restaurant: { enabled: on } })} />
       <SwitchRow label="Show the floating WhatsApp button" hint="The number is set under Hotel profile." on={home.whatsappButton.enabled} onChange={(on) => setHome({ ...home, whatsappButton: { enabled: on } })} />
 
-      {/* Step 6: one Save for the whole section. */}
+      {/* Step 5: one Save for the whole section. */}
       <Button onClick={() => save.mutate({ section: "home", values: home })} disabled={save.isPending}>Save guest home</Button>
     </section>
   );

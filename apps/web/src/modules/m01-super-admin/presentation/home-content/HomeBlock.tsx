@@ -1,5 +1,5 @@
 // One block of the guest home editor: its on/off switch, its list of items with
-// Add and Remove, and each item's own switch and fields. Used for stories, slides
+// Add and Remove, and each item's own switch and fields. Used for stories
 // and quick actions, so all three behave the same way.
 
 import type { ReactNode } from "react";

@@ -1,7 +1,7 @@
 // S00-21 Role home: built from the person's role at run time. The tiles come
 // from the role (the super admin edits them in the layout editor), so a new
 // role works without an app update. Guests get the redesigned home (the guest/ folder),
-// whose stories, hero, quick actions and dish row follow the super admin's home settings.
+// whose stories, quick actions and dish row follow the super admin's home settings, and whose hero follows the banners.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -21,7 +21,7 @@ import '../../../../shared/ui/tile/home_tile.dart';
 import 'area_card.dart';
 import 'guest/guest_did_you_know.dart';
 import 'guest/guest_dish_row.dart';
-import 'guest/guest_hero_card.dart';
+import 'guest/guest_hero_section.dart';
 import 'guest/guest_quick_actions.dart';
 import 'guest/guest_section_title.dart';
 import 'guest/guest_status_strip.dart';
@@ -83,14 +83,14 @@ class RoleHomeScreen extends ConsumerWidget {
             ),
           ),
         if (role.isClient) ...[
-          // Step 2: the stories row, then the featured stays. Each shows only when the super admin has switched it on and added items.
+          // Step 2: the stories row (only when the super admin has switched it on and added stories),
+          // then the banner carousel the super admin fills from the banners.
           if (home.showStories) GuestStoriesRow(stories: home.stories),
-          if (home.showHero)
-            Padding(
-              padding: const EdgeInsets.only(top: IgongoSpace.sm),
-              child: GuestHeroCard(slides: home.slides, onBook: () => screen.open('S67-01')),
-            ),
-          // Step 3: the quick actions, set by the super admin.
+          Padding(
+            padding: const EdgeInsets.only(top: IgongoSpace.sm),
+            child: GuestHeroSection(screen: screen),
+          ),
+          // Step 3: the quick actions, set by the super admin (hidden when off or empty).
           if (home.showQuickActions)
             Padding(
               padding: const EdgeInsets.only(top: IgongoSpace.lg),

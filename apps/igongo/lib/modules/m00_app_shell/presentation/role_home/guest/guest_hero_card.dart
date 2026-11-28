@@ -1,27 +1,28 @@
-// The hero card on the guest home: a carousel of the featured stays the super admin
-// switched on. It moves to the next slide every 2 seconds, wraps back to the first,
-// and can be swiped by hand. Dots under the card show which slide is on screen.
-// The parent hides the card when there are no slides.
+// The hero card on the guest home: a carousel of the super admin's banners.
+// It moves to the next slide every 2 seconds, wraps back to the first, and can
+// be swiped by hand. Dots under the card show which slide is on screen. With no
+// active banner the card shows an empty-state picture instead.
 
 import 'dart:async';
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../shared/home_content/domain/home_hero_slide.dart';
+import '../../../../../shared/hotel/domain/hotel_content_item.dart';
+import '../../../../../shared/ui/photo/guest_photo.dart';
 import 'guest_hero_dots.dart';
 import 'guest_hero_slide.dart';
 
-/// The featured stays carousel. [onBook] opens the room list.
+/// The banner carousel. [banners] come from the admin; [onTap] runs a banner's button.
 class GuestHeroCard extends StatefulWidget {
-  /// Creates the carousel from the slides the super admin switched on.
-  const GuestHeroCard({super.key, required this.slides, required this.onBook});
+  /// Creates the carousel.
+  const GuestHeroCard({super.key, required this.banners, required this.onTap});
 
-  /// The slides to show, in order.
-  final List<HomeHeroSlide> slides;
+  /// The active banners, in the admin's order.
+  final List<HotelContentItem> banners;
 
-  /// Called when the Book a room button is tapped.
-  final VoidCallback onBook;
+  /// Called with the banner whose button is tapped.
+  final void Function(HotelContentItem banner) onTap;
 
   @override
   State<GuestHeroCard> createState() => _GuestHeroCardState();
@@ -53,10 +54,10 @@ class _GuestHeroCardState extends State<GuestHeroCard> {
     _timer = Timer.periodic(_interval, (_) => _advance());
   }
 
-  /// Moves to the next slide, going back to the first after the last.
+  /// Moves to the next slide, going back to the first after the last. Does nothing with fewer than two banners.
   void _advance() {
-    if (!_controller.hasClients || widget.slides.length < 2) return;
-    final next = (_index + 1) % widget.slides.length;
+    if (!_controller.hasClients || widget.banners.length < 2) return;
+    final next = (_index + 1) % widget.banners.length;
     _controller.animateToPage(next, duration: _slideDuration, curve: Curves.easeInOut);
   }
 
@@ -73,31 +74,34 @@ class _GuestHeroCardState extends State<GuestHeroCard> {
 
   @override
   Widget build(BuildContext context) {
-    final slides = widget.slides;
+    final banners = widget.banners;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(IgongoSpace.xl),
         child: SizedBox(
           height: _height,
-          child: Stack(
-            children: [
-              // Step 3: the slides, swipeable, one full card each.
-              PageView.builder(
-                controller: _controller,
-                onPageChanged: _onPageChanged,
-                itemCount: slides.length,
-                itemBuilder: (_, i) => GuestHeroSlide(slide: slides[i], onBook: widget.onBook),
-              ),
-              // Step 4: the dots at the very bottom, the current slide's dot wide.
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: IgongoSpace.xs,
-                child: GuestHeroDots(count: slides.length, current: _index),
-              ),
-            ],
-          ),
+          // Step 3: no active banner yet, so the card shows the shared empty picture.
+          child: banners.isEmpty
+              ? const GuestPhoto(label: 'No banners yet')
+              : Stack(
+                  children: [
+                    // Step 3a: the slides, swipeable, one full card each.
+                    PageView.builder(
+                      controller: _controller,
+                      onPageChanged: _onPageChanged,
+                      itemCount: banners.length,
+                      itemBuilder: (_, i) => GuestHeroSlide(banner: banners[i], onTap: () => widget.onTap(banners[i])),
+                    ),
+                    // Step 3b: the dots at the very bottom, the current slide's dot wide.
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: IgongoSpace.xs,
+                      child: GuestHeroDots(count: banners.length, current: _index.clamp(0, banners.length - 1)),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

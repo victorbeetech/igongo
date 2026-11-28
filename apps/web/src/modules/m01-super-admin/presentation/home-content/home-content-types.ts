@@ -30,17 +30,6 @@ export interface HomeStory {
   imageUrl: string;
 }
 
-/** One hero slide. */
-export interface HomeHeroSlide {
-  enabled: boolean;
-  tag: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  price: string;
-  imageUrl: string;
-}
-
 /** One quick action. An empty screen ID opens the coming-soon page. */
 export interface HomeQuickAction {
   enabled: boolean;
@@ -50,19 +39,34 @@ export interface HomeQuickAction {
   screenId: string;
 }
 
-/** The whole guest home section. A type alias (not an interface) so it can be sent as the save body. */
+/** The whole guest home section (the hero banners are in the content section). A type alias (not an interface) so it can be sent as the save body. */
 export type HomeSettings = {
   stories: { enabled: boolean; items: HomeStory[] };
-  hero: { enabled: boolean; slides: HomeHeroSlide[] };
   quickActions: { enabled: boolean; items: HomeQuickAction[] };
   restaurant: { enabled: boolean };
   whatsappButton: { enabled: boolean };
 };
 
 /** The most items the API keeps in each list. */
-export const HOME_LIMITS = { stories: 12, slides: 6, quickActions: 6 } as const;
+export const HOME_LIMITS = { stories: 12, quickActions: 6 } as const;
 
 /** The blank item each Add button creates. */
 export const NEW_STORY: HomeStory = { enabled: true, title: "", subtitle: "", icon: "star", imageUrl: "" };
-export const NEW_SLIDE: HomeHeroSlide = { enabled: true, tag: "", eyebrow: "", title: "", description: "", price: "", imageUrl: "" };
 export const NEW_ACTION: HomeQuickAction = { enabled: true, title: "", subtitle: "", icon: "star", screenId: "" };
+
+/** One home banner, as the content section stores it (the hero carousel's slide). */
+export type ContentBanner = {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageFileId: string;
+  screen: string;
+  active: boolean;
+};
+
+/** The content section: banners (the hero), and the search screen's findings and trending lists (kept as they are). */
+export type ContentSettings = {
+  banners: ContentBanner[];
+  findings: ContentBanner[];
+  trending: ContentBanner[];
+};
