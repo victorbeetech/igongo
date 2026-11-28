@@ -18,13 +18,13 @@ import type { PromoDesk } from "@igongo/contracts/promotions-vouchers";
 import type { Payable } from "@igongo/contracts/payments";
 import type { ModuleSwitchReader, SecretReader } from "@igongo/contracts/super-admin";
 import { bookingPayable, type BookingsDeps } from "@igongo/bookings-kit";
-import { AppError, type ChangeContext, type Database } from "@igongo/core";
+import { AppError, type BlobStore, type ChangeContext, type Database } from "@igongo/core";
 import { craftsBookshopDeps } from "@igongo/crafts-bookshop";
 import { DrizzleProfileRepository, SettingsCrmStore, type CrmDeps } from "@igongo/crm-guests";
 import { deliveryDesk, DrizzleJobRepository, DrizzleRiderRepository, SettingsDeliveryRulesStore, type DeliveryDeps } from "@igongo/delivery-riders";
 import { eventsConferencesDeps } from "@igongo/events-conferences";
 import { DrizzleCartRepository, DrizzleLocationRepository, DrizzleOrderRepository, DrizzleRatingRepository, orderPayable, orderTracker, SettingsRulesStore, type OrderingDeps } from "@igongo/food-ordering";
-import { DrizzleItemRepository, menuReader, SettingsMenuStore, type MenuDeps } from "@igongo/menu-catalogue";
+import { DrizzleItemRepository, DrizzleMenuPhotoRepository, menuReader, SettingsMenuStore, type MenuDeps } from "@igongo/menu-catalogue";
 import { museumDeps } from "@igongo/museum";
 import { DrizzlePaymentRepository, paymentProviders, resendReceiptMailer, SettingsMethodStore, type PaymentsDeps } from "@igongo/payments";
 import { loginUser } from "@igongo/users-login";
@@ -63,6 +63,8 @@ export class GuestServices {
     private readonly receiptMail: { apiKey?: string; from?: string } = {},
     /** The secret that signs booking tickets (TICKET_SIGNING_KEY). Null means ticket checks are off. */
     private readonly ticketKey: string | null = null,
+    /** Where menu photos are kept (R2 or memory); null means photo uploads say "not set up". */
+    private readonly blobs: BlobStore | null = null,
   ) {}
 
   /** True when the super admin has [key] on and not in maintenance. */
@@ -76,7 +78,7 @@ export class GuestServices {
   }
 
   menu(): MenuDeps {
-    return { items: new DrizzleItemRepository(this.db), settings: new SettingsMenuStore(this.db), change: this.change };
+    return { items: new DrizzleItemRepository(this.db), photos: new DrizzleMenuPhotoRepository(this.db), blobs: this.blobs, settings: new SettingsMenuStore(this.db), change: this.change };
   }
 
   ordering(): OrderingDeps {

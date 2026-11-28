@@ -10,10 +10,9 @@ import { stockDeps, stockDeskDeps, type StockDeps } from "@igongo/stock-inventor
 import type { RecordModuleEntry } from "./operations/record-modules";
 import { SettingsLayoutStore } from "@igongo/app-builder";
 import { auditRecorder, DrizzleAuditStore } from "@igongo/audit-trail";
-import { memoryBlobStore, r2BlobStore, type BlobStore } from "@igongo/files-media";
 import type { AuditRecorder } from "@igongo/contracts/audit-trail";
 import type { StaffAccountCheck } from "@igongo/contracts/roles-permissions";
-import { AppError, createLogger, SecretBox, type ChangeContext, type Database } from "@igongo/core";
+import { AppError, createLogger, memoryBlobStore, r2BlobStore, SecretBox, type BlobStore, type ChangeContext, type Database } from "@igongo/core";
 import { accessService, DrizzleAssignmentRepository, DrizzleRoleRepository } from "@igongo/roles-permissions";
 import { DrizzleConsoleStore, moduleSwitchReader, secretReader } from "@igongo/super-admin";
 import {
@@ -158,7 +157,7 @@ export class RequestServices {
   /** The guest modules for [actor]'s change context. */
   guestModules(actor: { userId: string; name: string } | undefined): GuestServices {
     const cfg = this.config;
-    return new GuestServices(this.db, this.changeContext(actor), this.modules(), this.secrets(), { api: cfg.baseURL, web: cfg.webOrigins[0] ?? cfg.baseURL }, this.notifier(), { apiKey: this.env.RESEND_API_KEY, from: this.env.RECEIPT_FROM }, this.env.TICKET_SIGNING_KEY ?? null);
+    return new GuestServices(this.db, this.changeContext(actor), this.modules(), this.secrets(), { api: cfg.baseURL, web: cfg.webOrigins[0] ?? cfg.baseURL }, this.notifier(), { apiKey: this.env.RESEND_API_KEY, from: this.env.RECEIPT_FROM }, this.env.TICKET_SIGNING_KEY ?? null, this.blobs());
   }
 
   // --- Managers and money (files, faults, checkups, payroll, advances, bonuses, earnings, reports, chat, records) ---

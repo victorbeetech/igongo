@@ -7,22 +7,16 @@
 
 import { AppError, hotelDate, newId, recordChange } from "@igongo/core";
 import type { MenuItem } from "../../domain/menu-item";
+import { itemOf } from "../item-of";
 import type { MenuDeps } from "../menu-deps";
 
-/** The fields staff fill in on the item editor. */
+/** The fields staff fill in on the item editor. Photos are added from the gallery, never typed. */
 export type ItemFields = Omit<MenuItem, "id" | "outOfStockOn" | "updatedAt">;
 
 /** @throws AppError when [outlet] is not one of the hotel's outlets */
 async function checkOutlet(deps: MenuDeps, outlet: string) {
   const { outlets } = await deps.settings.read();
   if (!outlets.some((o) => o.key === outlet)) throw new AppError("bad_request", `Add the outlet "${outlet}" in the menu settings first.`);
-}
-
-/** The item [id]. @throws AppError not_found */
-async function itemOf(deps: MenuDeps, id: string): Promise<MenuItem> {
-  const item = await deps.items.byId(id);
-  if (!item) throw new AppError("not_found", "Menu item not found.");
-  return item;
 }
 
 export async function addItem(deps: MenuDeps, fields: ItemFields): Promise<MenuItem> {

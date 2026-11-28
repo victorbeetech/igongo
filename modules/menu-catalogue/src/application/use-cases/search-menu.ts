@@ -6,6 +6,7 @@
  * or staff-only is ever returned.
  */
 
+import { photoPath } from "../../domain/menu-photo";
 import { matchItems, matchOutlets, menuSearchResult, searchWords } from "../../domain/menu-search";
 import type { MenuSearchResult } from "../../domain/menu-search-result";
 import type { MenuDeps } from "../menu-deps";
@@ -23,5 +24,7 @@ export async function searchMenu(deps: MenuDeps, text: string): Promise<MenuSear
   // Step 4: the outlets the client view shows.
   const outlets = settings.outlets.filter((o) => clientOutlets.has(o.key));
   // Step 5: match the words, rank, and cut each list to its limit.
-  return menuSearchResult(matchItems(visible, words, deps.change.now), matchOutlets(outlets, words));
+  // Step 6: each shown dish's thumbnail address, for the result cards.
+  const thumbs = new Map((await deps.photos.forOwners("item", visible.map((i) => i.id))).filter((p) => p.thumbnail).map((p) => [p.owner.key, photoPath(p.id)]));
+  return menuSearchResult(matchItems(visible, words, deps.change.now, thumbs), matchOutlets(outlets, words));
 }

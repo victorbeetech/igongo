@@ -38,7 +38,7 @@ function rank(item: MenuItem, words: string[]): number {
  * The dishes that match [words], best match first, then by name. Only the
  * dishes passed in are looked at, so callers filter to the client view first.
  */
-export function matchItems(items: MenuItem[], words: string[], now: Date): MenuSearchItem[] {
+export function matchItems(items: MenuItem[], words: string[], now: Date, thumbs: Map<string, string> = new Map()): MenuSearchItem[] {
   return items
     .map((item) => ({ item, score: rank(item, words) }))
     .filter((m) => m.score >= 0)
@@ -50,7 +50,7 @@ export function matchItems(items: MenuItem[], words: string[], now: Date): MenuS
       name: item.name,
       price: item.price,
       available: isAvailable(item, now),
-      photoUrl: item.photoUrl,
+      photoUrl: thumbs.get(item.id) ?? null,
     }));
 }
 

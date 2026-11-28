@@ -51,10 +51,12 @@ class OrderFoodScreen extends ConsumerWidget {
   static Future<void> _open(BuildContext context, Widget sheet) =>
       showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
-  /// A venue's photo: Kaahwa Kanuzire has its photo, and any other venue shows
-  /// the placeholder until the server sends one.
+  /// A venue's photo: the thumbnail the restaurant set in Menus first. Until a
+  /// restaurant has one, Kaahwa Kanuzire shows its built-in photo, and any other venue shows the placeholder.
   static String? _venuePhoto(Outlet o) {
-    // Step 1: Kaahwa Kanuzire is matched by name (the real outlet has no photo field yet).
+    // Step 1: the thumbnail from the server, when the restaurant has one.
+    if (o.photoUrl != null) return o.photoUrl;
+    // Step 2: Kaahwa Kanuzire is matched by name, until its own photo is uploaded.
     if (o.name.toLowerCase().contains('kaahwa')) return GuestPhotos.hotelKaahwaKanuzire;
     return null;
   }

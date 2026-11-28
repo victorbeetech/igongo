@@ -7,6 +7,8 @@ import { useState } from "react";
 import { useAddItem, useMenuSettings, useSaveMenuSettings } from "@/modules/m61-menu-catalogue/data/menuApi";
 import type { MenuSettings } from "@/shared/api/types/menuSettings";
 import { parseOptions } from "@/modules/m61-menu-catalogue/domain/parseOptions";
+import { ItemPhotosCard } from "./ItemPhotosCard";
+import { OutletPhotosCard } from "./OutletPhotosCard";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
 import { PurposeText } from "@/shared/screens/parts/PurposeText";
@@ -27,6 +29,8 @@ export function MenuEditorPage({ screen }: { screen: ScreenContext }) {
             <>
               <OutletsForm initial={s} />
               <ItemForm outlets={s.outlets.map((o) => [o.key, o.name])} />
+              <OutletPhotosCard outlets={s.outlets} />
+              <ItemPhotosCard outlets={s.outlets.map((o): [string, string] => [o.key, o.name])} />
             </>
           )}
         </LiveData>

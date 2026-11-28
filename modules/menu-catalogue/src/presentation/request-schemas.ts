@@ -24,12 +24,19 @@ export const itemBody = z.object({
   options: z.array(optionGroup).max(10).default([]),
   tags: z.array(key).max(10).default([]),
   allergens: z.array(key).max(15).default([]),
-  photoUrl: z.url().nullable().default(null),
   active: z.boolean().default(true),
   visibleToClients: z.boolean().default(true),
   sortOrder: z.number().int().min(0).max(10_000).default(0),
 });
 export const itemPatch = itemBody.partial();
+
+/** `POST /menu/items/:id/photos`: one photo as base64, so the web sends plain JSON. The type is re-checked from the bytes. */
+export const photoBody = z.object({
+  data: z.string().min(4).max(8_000_000),
+});
+
+/** `PUT /menu/items/:id/photos/order`: every photo of the item, in its new gallery order. */
+export const photoOrderBody = z.object({ photoIds: z.array(z.string().min(1).max(80)).max(30) });
 
 /** `GET /menu/items`. */
 export const itemsQuery = z.object({ outlet: key.optional(), all: z.enum(["1"]).optional() });

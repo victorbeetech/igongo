@@ -21,7 +21,6 @@ export interface MenuItem {
   /** Dietary tags, such as `vegetarian`, `halal`, `spicy`. */
   tags: string[];
   allergens: string[];
-  photoUrl: string | null;
   /** Switched on for sale at all. */
   active: boolean;
   /** Shown in the client view (some items are for waiters only). */
