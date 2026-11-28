@@ -18,6 +18,7 @@ import '../../../../shared/ui/toast/igongo_toast.dart';
 import '../../../m62_food_ordering/application/orders_providers.dart';
 import '../../../m62_food_ordering/domain/outlet.dart';
 import '../../application/menu_admin_providers.dart';
+import '../../application/menu_settings_providers.dart';
 import 'item_edit_dialog.dart';
 
 /// The Menu editor screen: every item, grouped by outlet, with its switch and edit button.
@@ -61,9 +62,21 @@ class _EditorBody extends ConsumerWidget {
   /// Opens the edit dialog for [item]; a new item defaults to the first outlet.
   Future<void> _edit(BuildContext context, WidgetRef ref, Json item, List<Outlet> outlets) async {
     final fallback = outlets.isEmpty ? '' : outlets.first.key;
+    // Step 1: the super admin's lists for the section drop-down and the tick boxes.
+    final settings = await ref.read(menuSettingsProvider.future);
+    List<String> listOf(String field) => ((settings[field] as List<dynamic>?) ?? const []).cast<String>();
+    if (!context.mounted) return;
+    // Step 2: open the dialog with those lists.
     final edited = await showDialog<Json>(
       context: context,
-      builder: (_) => ItemEditDialog(item: item, outletKey: item['outlet'] as String? ?? fallback, outlets: outlets),
+      builder: (_) => ItemEditDialog(
+        item: item,
+        outletKey: item['outlet'] as String? ?? fallback,
+        outlets: outlets,
+        sections: listOf('sections'),
+        tags: listOf('tags'),
+        allergens: listOf('allergens'),
+      ),
     );
     if (edited != null && context.mounted) await _save(context, ref, edited);
   }
