@@ -28,6 +28,7 @@ import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/dish_card.dart';
+import 'food_home/empty/food_empty_view.dart';
 import 'food_home/farm_tip.dart';
 import 'food_home/pre_order_card.dart';
 import 'food_home/food_top_bar.dart';
@@ -66,7 +67,8 @@ class OrderFoodScreen extends ConsumerWidget {
     onRetry: () => ref.invalidate(outletsProvider),
     sample: (_) => screenLayout(screen),
     builder: (context, outlets, _) {
-      if (outlets.isEmpty) return const Center(child: Text('No outlet takes app orders yet.'));
+      // Step 0: no outlet takes app orders yet, so show the template design waiting for the menu.
+      if (outlets.isEmpty) return const FoodEmptyView();
       // Step 1: the venue on screen (the guest's pick, or the first venue until a choice is made).
       final chosen = ref.watch(selectedOutletProvider);
       final outlet = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
