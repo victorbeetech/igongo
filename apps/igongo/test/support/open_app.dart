@@ -8,6 +8,8 @@ import 'package:igongo/shared/clock/app_clock.dart';
 import 'package:igongo/shared/preferences/preferences.dart';
 import 'package:igongo/shared/states/view_state.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:igongo/modules/m01_super_admin/application/services_providers.dart';
+import 'package:igongo/modules/m01_super_admin/data/services_api.dart';
 import 'package:igongo/modules/m61_menu_catalogue/application/menu_admin_providers.dart';
 import 'package:igongo/shared/content/application/content_providers.dart';
 import 'package:igongo/shared/content/domain/guest_content.dart';
@@ -22,6 +24,7 @@ final emptyGuestContentOverrides = [
   guestContentProvider.overrideWith((ref) async => const GuestContent()),
   adminContentProvider.overrideWith((ref) async => <String, dynamic>{'banners': <dynamic>[]}),
   menuAdminItemsProvider.overrideWith((ref) async => <Map<String, dynamic>>[]),
+  servicesProvider.overrideWith((ref) async => const <ServiceRow>[]),
 ];
 
 /// Sets a [width] by [height] window (logical pixels) at [ratio] device pixels each.
