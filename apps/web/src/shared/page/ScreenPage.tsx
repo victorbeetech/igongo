@@ -43,7 +43,8 @@ export function ScreenPage({ id }: { id: string }) {
     </>
   );
 
-  // Step 4: the frame.
+  // Step 4: the frame. A page with its own frame (the two-step check) is drawn as it is.
+  if (frame === "own") return content;
   if (frame === "auth") return <AuthShell title={spec.name}>{content}</AuthShell>;
   if (frame === "public") return <PublicShell>{content}</PublicShell>;
   return <PortalShell spec={spec} role={role} offline={prefs.state === "offline"}>{content}</PortalShell>;

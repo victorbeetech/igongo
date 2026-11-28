@@ -2,41 +2,39 @@
 // spa, the restaurant and the other services, sliding from one to the next, with page dots. The
 // pictures are placeholders where the hotel has not sent one yet.
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../content/application/content_providers.dart';
+import '../../content/domain/guest_banner.dart';
 import '../../theme/theme.dart';
 import '../../ui/bar/wavy_bottom_clipper.dart';
-import '../../ui/photo/guest_photos.dart';
 import '../../ui/photo/photo_slot.dart';
 import '../../ui/slides/auto_slides.dart';
 
-/// The Bookings home hero.
-class BookingHero extends StatefulWidget {
+/// The Bookings home hero: the super admin's banners as a slideshow.
+/// With no banner yet, one plain placeholder shows (no demo pictures).
+class BookingHero extends ConsumerStatefulWidget {
   /// Creates the hero, [height] tall in all, status bar included (the picture runs under the clock).
   const BookingHero({super.key, this.height = 215});
 
   /// The hero's total height.
   final double height;
 
-  /// The slides: hotel, spa, restaurant and other services (null photo = placeholder).
-  static const _slides = <(String?, IconData)>[
-    (GuestPhotos.hotelEntrance, Icons.hotel_outlined),
-    (null, Icons.spa_outlined),
-    (GuestPhotos.hotelKaahwaKanuzire, Icons.restaurant_outlined),
-    (GuestPhotos.hotelPool, Icons.pool_outlined),
-  ];
-
   @override
-  State<BookingHero> createState() => _BookingHeroState();
+  ConsumerState<BookingHero> createState() => _BookingHeroState();
 }
 
-class _BookingHeroState extends State<BookingHero> {
+class _BookingHeroState extends ConsumerState<BookingHero> {
   /// The slide showing now (for the dots).
   int _index = 0;
 
   @override
   Widget build(BuildContext context) {
+    // Step 1: the active banners from the super admin, as their picture addresses (one null placeholder when empty).
+    final banners = ref.watch(guestContentProvider).value?.banners ?? const <GuestBanner>[];
+    final slides = banners.isEmpty ? const <String?>[null] : [for (final b in banners) b.imageUrl];
     final p = context.palette;
     return ClipPath(
       // The bottom edge is a soft wave, so the cream page curves up into the picture.
@@ -51,8 +49,7 @@ class _BookingHeroState extends State<BookingHero> {
               height: widget.height,
               onPageChanged: (i) => setState(() => _index = i),
               slides: [
-                for (final s in BookingHero._slides)
-                  PhotoSlot(width: double.infinity, height: double.infinity, asset: s.$1, icon: s.$2),
+                for (final url in slides) PhotoSlot(width: double.infinity, height: double.infinity, asset: url),
               ],
             ),
             // The page dots, centred above the wave: the slide showing is red, the others white.
@@ -64,7 +61,7 @@ class _BookingHeroState extends State<BookingHero> {
                   mainAxisSize: MainAxisSize.min,
                   spacing: IgongoSpace.xs,
                   children: [
-                    for (var i = 0; i < BookingHero._slides.length; i++)
+                    for (var i = 0; i < slides.length; i++)
                       Container(
                         width: 8,
                         height: 8,

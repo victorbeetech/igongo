@@ -1,11 +1,12 @@
 // S62-01..08 The Food tab, live, built from the approved design. Layout, top to
-// bottom: the location strip with Switch, the search row with the filter button,
-// the Resort Venues row, the section pills, then each section's meals with a View
-// dish button, the out-of-stock dishes, and the Your order bar while the cart has
-// dishes. The app shell already shows the WhatsApp button on guest screens, so
-// this screen does not add another one. Every venue, meal, price, prep time and
-// section comes from the menu API. The design's sample dishes, prices, hours and
-// image placeholders are never shown. Signed out, the prototype design shows.
+// bottom: the top bar with the venue and a Switch button, the search row with the
+// filter button, the Resort Venues row, the section pills, then each section's
+// meals (photo, name, description, prep time, price and a View dish button) and
+// the out-of-stock dishes. Tapping a meal opens its info page, where it is
+// customised and ordered. The app shell already shows the WhatsApp button on guest
+// screens, so this screen does not add another one. Every venue, meal, price,
+// prep time and section comes from the menu API; nothing here is sample data. When
+// no venue takes app orders, the Food empty design shows instead.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -16,27 +17,26 @@ import '../../../shared/format/ugx.dart';
 import '../../../shared/live/live_view.dart';
 import '../../../shared/screens/parts/screen_list_view.dart';
 import '../../../shared/screens/screen_layout.dart';
-import '../../../shared/theme/theme.dart';
 import '../../../shared/ui/card/igongo_card.dart';
 import '../../../shared/ui/message/state_message.dart';
 import '../../../shared/ui/photo/guest_photos.dart';
+import '../../../shared/theme/theme.dart';
 import '../../../shared/ui/section/section_header.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
-import '../application/cart_controller.dart';
+import '../application/menu_filter_providers.dart';
 import '../application/orders_providers.dart';
-import '../domain/cart_total.dart';
+import '../application/selected_outlet_provider.dart';
 import '../domain/item_stars.dart';
 import '../domain/menu_item.dart';
-import '../domain/ordering_rules.dart';
 import '../domain/order_type.dart';
+import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
-import 'checkout_sheet.dart';
 import 'food_home/category_pills.dart';
-import 'food_home/food_location_strip.dart';
+import 'food_home/empty/food_empty_view.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
+import 'food_home/food_top_bar.dart';
 import 'food_home/meal_card.dart';
-import 'food_home/order_summary_bar.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
 import 'food_home/venue_switch_sheet.dart';
@@ -54,12 +54,12 @@ class OrderFoodScreen extends ConsumerWidget {
   static Future<void> _open(BuildContext context, Widget sheet) =>
       showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
-  /// A venue's photo: the venue's own photo from the API when it has one. Kaahwa
-  /// Kanuzire falls back to the hotel photo until its photo is set in the API.
+  /// A venue's photo: the thumbnail the restaurant set in Menus first. Until a
+  /// restaurant has one, Kaahwa Kanuzire shows its built-in photo, and any other venue shows the placeholder.
   static String? _venuePhoto(Outlet o) {
-    // Step 1: the photo from the API wins.
+    // Step 1: the thumbnail from the server, when the restaurant has one.
     if (o.photoUrl != null) return o.photoUrl;
-    // Step 2: the one venue without an API photo keeps the hotel photo, matched by name.
+    // Step 2: Kaahwa Kanuzire is matched by name, until its own photo is uploaded.
     if (o.name.toLowerCase().contains('kaahwa')) return GuestPhotos.hotelKaahwaKanuzire;
     return null;
   }
@@ -76,20 +76,11 @@ class OrderFoodScreen extends ConsumerWidget {
     onRetry: () => ref.invalidate(outletsProvider),
     sample: (_) => screenLayout(screen),
     builder: (context, outlets, _) {
-      // Step 1: no venue takes app orders yet, so the screen shows the "resting" state only.
-      if (outlets.isEmpty) {
-        return StateMessage(
-          icon: Icons.storefront_outlined,
-          colour: context.palette.textMuted,
-          title: 'Kitchens rest & prep',
-          message: 'Restaurants will appear here once the hotel opens them for app orders.',
-        );
-      }
-      // Step 2: the cart, its dish count and total, and the venue it orders from (the first one until a choice is made).
-      final cart = ref.watch(cartProvider);
-      final count = ref.watch(cartCountProvider);
-      final total = cartTotalOf(cart);
-      final outletKey = outlets.any((o) => o.key == cart.outlet) ? cart.outlet! : outlets.first.key;
+      // Step 1: no outlet takes app orders yet, so the Food empty design shows.
+      if (outlets.isEmpty) return const FoodEmptyView();
+      // Step 2: the venue on screen (the guest's pick, or the first venue until a choice is made).
+      final chosen = ref.watch(selectedOutletProvider);
+      final outletKey = outlets.any((o) => o.key == chosen) ? chosen! : outlets.first.key;
       final venue = outlets.firstWhere((o) => o.key == outletKey, orElse: () => outlets.first);
       // Step 3: the live menu for that venue, the guests' stars, the search, the section choice and the venue rules.
       final menu = ref.watch(menuProvider(outletKey));
@@ -99,8 +90,8 @@ class OrderFoodScreen extends ConsumerWidget {
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 4: the location strip; Switch opens the venue list and makes the chosen venue the cart's venue.
-          FoodLocationStrip(
+          // Step 4: the top bar; Switch opens the venue list and the chosen venue shows its menu.
+          FoodTopBar(
             venue: venue.name,
             onSwitch: () => _open(
               context,
@@ -109,7 +100,7 @@ class OrderFoodScreen extends ConsumerWidget {
                 selected: outletKey,
                 onPick: (key) {
                   ref.read(menuCategoryProvider.notifier).set(null);
-                  ref.read(cartProvider.notifier).useOutlet(key);
+                  ref.read(selectedOutletProvider.notifier).choose(key);
                 },
               ),
             ),
@@ -125,7 +116,7 @@ class OrderFoodScreen extends ConsumerWidget {
                     onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
                   ),
                 ),
-                // Step 6: the Resort Venues row, from the real outlets; tapping one makes it the cart's venue.
+                // Step 6: the Resort Venues row, from the real outlets; tapping one shows its menu.
                 Padding(
                   padding: const EdgeInsets.only(top: IgongoSpace.lg),
                   child: VenueRow(
@@ -140,13 +131,13 @@ class OrderFoodScreen extends ConsumerWidget {
                         photo: _venuePhoto(o),
                         onTap: () {
                           ref.read(menuCategoryProvider.notifier).set(null);
-                          ref.read(cartProvider.notifier).useOutlet(o.key);
+                          ref.read(selectedOutletProvider.notifier).choose(o.key);
                         },
                       );
                     },
                   ),
                 ),
-                // Step 7: the menu under the venues, or the menu-coming-soon and no-match states.
+                // Step 7: the menu under the venues: the pills, the sections, or the coming-soon and no-match states.
                 ...menu.when(
                   loading: () => [const LinearProgressIndicator()],
                   error: (e, _) => [Padding(padding: const EdgeInsets.all(IgongoSpace.lg), child: Text('$e'))],
@@ -160,14 +151,11 @@ class OrderFoodScreen extends ConsumerWidget {
                     stars: stars,
                   ),
                 ),
-                // Step 8: room so the last card clears the Your order bar.
-                const SizedBox(height: 120),
+                // Step 8: a little room under the last card.
+                const SizedBox(height: IgongoSpace.xl),
               ],
             ),
           ),
-          // Step 9: the Your order bar, only while the cart has dishes.
-          if (count > 0)
-            OrderSummaryBar(count: count, total: total, onView: () => _open(context, const CheckoutSheet())),
         ],
       );
     },
@@ -229,7 +217,6 @@ class OrderFoodScreen extends ConsumerWidget {
       for (final section in sections.where((s) => category == null || s == category))
         ..._sectionWidgets(
           context,
-          ref,
           section,
           [
             for (final i in matched)
@@ -243,11 +230,10 @@ class OrderFoodScreen extends ConsumerWidget {
     ];
   }
 
-  /// One section: its heading, then a meal card for each dish that is on today.
-  /// Returns nothing when no dish in the section is on today.
+  /// One section: its heading with the count of dishes on today, then a meal card
+  /// for each. Returns nothing when no dish in the section is on today.
   static List<Widget> _sectionWidgets(
     BuildContext context,
-    WidgetRef ref,
     String section,
     List<MenuItem> items,
     String outletKey,
@@ -259,13 +245,14 @@ class OrderFoodScreen extends ConsumerWidget {
         if (i.available) i,
     ];
     if (onToday.isEmpty) return const [];
+    final n = onToday.length;
     return [
-      FoodSectionTitle(title: section, count: onToday.length),
+      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'item' : 'items'}'),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
         child: Column(
           children: [
-            // Step 2: one meal card per dish; View dish makes the venue the cart's and opens the dish page.
+            // Step 2: one meal card per dish; View dish opens the dish's info page for this venue.
             for (final i in onToday)
               Padding(
                 padding: const EdgeInsets.only(bottom: IgongoSpace.sm),
@@ -275,10 +262,7 @@ class OrderFoodScreen extends ConsumerWidget {
                   description: i.description ?? stars[i.id]?.words,
                   photo: i.photoUrl,
                   prepMinutes: i.prepMinutes,
-                  onView: () {
-                    ref.read(cartProvider.notifier).useOutlet(outletKey);
-                    openItemPage(context, i);
-                  },
+                  onView: () => openItemPage(context, i, outletKey),
                 ),
               ),
           ],

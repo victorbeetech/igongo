@@ -1,7 +1,7 @@
-// One venue in the Resort Venues row: its picture (a placeholder until it has one),
-// an "open for app orders" tag over the picture, its name and the order-type tags
-// (such as "Delivery"). Every value comes from the API. The chosen venue has a red
-// edge. Tapping it makes it the cart's venue.
+// One venue in the Resort Venues row: its picture (or a placeholder until it has
+// one), an "open for app orders" tag over the picture, its name and the order-type
+// tags (such as "Delivery"). Every value comes from the API; nothing is a
+// placeholder. The chosen venue has a red edge. Tapping it shows that venue's menu.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +37,7 @@ class VenueCard extends StatelessWidget {
   /// Order-type words shown as small tags, such as "Dine-in".
   final List<String> badges;
 
-  /// True for the venue the cart is using.
+  /// True for the venue shown on the Food tab.
   final bool selected;
 
   /// The picture's address or asset path, or null for the placeholder.
@@ -90,7 +90,7 @@ class VenueCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Step 3: the name, then the order-type tags under it.
+                // Step 3: the name, then the order-type tags under it; the tags wrap, and the card scrolls inside its fixed height.
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(IgongoSpace.sm),

@@ -93,6 +93,16 @@ describe("paying once", () => {
     await expect(t.pay()).rejects.toThrow(/already paid/);
   });
 
+  it("never credits the full charge when the provider names no amount", async () => {
+    const t = setUp();
+    const p = await t.pay();
+    // The provider says "paid" but gives no amount: stay pending rather than trust the full price.
+    t.setVerdict({ status: "succeeded", amount: null, message: "Paid" });
+    const seen = await refreshPayment(t.deps, p);
+    expect(seen.status).toBe("pending");
+    expect(t.paidCalls).toEqual([]);
+  });
+
   it("never counts a short payment as paid", async () => {
     const t = setUp();
     const p = await t.pay();
