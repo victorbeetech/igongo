@@ -2,6 +2,8 @@
 // largest and smallest text sizes, and fails if any screen throws or overflows.
 
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/open_app.dart';
 import 'package:igongo/app/catalog/catalog_index.dart';
 import 'package:igongo/app/igongo_app.dart';
 import 'package:igongo/shared/preferences/preferences.dart';
@@ -30,7 +32,12 @@ void main() {
           ..themeMode = mode
           ..textSize = size;
         await tester.pumpWidget(
-          IgongoApp(key: UniqueKey(), initialLocation: CatalogIndex.instance.locationOf(screen), preferences: prefs),
+          IgongoApp(
+            key: UniqueKey(),
+            initialLocation: CatalogIndex.instance.locationOf(screen),
+            preferences: prefs,
+            overrides: [emptyGuestContentOverride],
+          ),
         );
         await tester.pump(const Duration(milliseconds: 50));
         // Step 2: any build error or overflow fails the test, naming the screen.

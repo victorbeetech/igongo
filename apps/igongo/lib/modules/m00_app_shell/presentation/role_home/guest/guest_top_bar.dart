@@ -7,7 +7,9 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/clock/app_clock.dart';
+import '../../../../../shared/content/application/content_providers.dart';
 import '../../../../../shared/format/greeting.dart';
+import '../../../../../shared/content/domain/guest_texts.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/icons/round_icon_button.dart';
 
@@ -33,6 +35,8 @@ class GuestTopBar extends ConsumerWidget {
     final p = context.palette;
     // Step 1: the time now, from the app clock (pinned in tests).
     final now = ref.watch(clockProvider)();
+    // Step 1b: the greeting words from the super admin; built-in words until they load.
+    final texts = ref.watch(guestContentProvider).value?.texts ?? const GuestTexts();
     return Row(
       children: [
         // Step 2: the greeting on one line (cut with an ellipsis if long), then the place.
@@ -41,7 +45,7 @@ class GuestTopBar extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                greetingFor(now, name),
+                greetingFor(now, name, texts: texts),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.titleLarge?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
