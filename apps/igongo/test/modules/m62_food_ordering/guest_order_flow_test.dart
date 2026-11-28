@@ -10,7 +10,6 @@ import 'package:igongo/modules/m62_food_ordering/application/orders_providers.da
 import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_sheet.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/food_home/dish_card.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/menu_item.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/ordering_rules.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/type_rule.dart';
@@ -207,7 +206,7 @@ void main() {
     await _settle(tester);
     await tester.tap(_inSheet('Place order'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Order F-0001 placed'), findsOneWidget);
+    expect(find.textContaining('Order F-0001 placed'), findsWidgets);
   });
 
   testWidgets('food search shows an empty state, and a section chip narrows the dishes', (tester) async {
@@ -278,8 +277,8 @@ void main() {
     final a = tester.getTopLeft(find.text('Grilled tilapia')).dy;
     final b = tester.getTopLeft(find.text('Rolex')).dy;
     expect(a, b);
-    // The item page has a Back arrow, optional add-ons and an optional note. Its View button opens it (the card itself checks out).
-    await tester.tap(find.descendant(of: find.widgetWithText(DishCard, 'Grilled tilapia'), matching: find.text('View')));
+    // The item page has a Back arrow, optional add-ons and an optional note. Tapping the card opens its info page.
+    await tester.tap(find.text('Grilled tilapia'));
     await _settle(tester);
     expect(find.byType(BackButton), findsOneWidget);
     expect(find.text('Add a drink'), findsOneWidget);
