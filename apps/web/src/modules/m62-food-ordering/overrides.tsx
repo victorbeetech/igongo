@@ -11,7 +11,7 @@ const order = (s: Parameters<ScreenOverrides[string]>[0]) => <OrderFoodPage scre
 
 /** Module 62's hand-made web pages. */
 export const m62Overrides: ScreenOverrides = {
-  "S62-01": order, "S62-02": order, "S62-03": order, "S62-04": order, "S62-05": order, "S62-06": order, "S62-07": order, "S62-08": order,
+  "S62-01": order, "S62-02": order, "S62-03": order, "S62-05": order, "S62-06": order, "S62-07": order, "S62-08": order,
   "S62-09": (s) => <MyOrdersPage screen={s} />,
   "S62-10": (s) => <MyOrdersPage screen={s} />,
   "S62-11": (s) => <MyOrdersPage screen={s} />,

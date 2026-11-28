@@ -4,7 +4,9 @@
 // next day) and the on-sale switch.
 
 import { useState } from "react";
-import { useEditItem, useMenuItems, useOutlets, useSetStock } from "@/modules/m61-menu-catalogue/data/menuApi";
+import { useEditItem, useMenuItems, useMenuSettings, useOutlets, useSetStock } from "@/modules/m61-menu-catalogue/data/menuApi";
+import { ItemForm } from "@/modules/m61-menu-catalogue/presentation/parts/ItemForm";
+import { OutletSwitches } from "@/modules/m61-menu-catalogue/presentation/parts/OutletSwitches";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
 import { ugx } from "@/shared/format/ugx";
@@ -19,17 +21,20 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
   const items = useMenuItems(outlet, true);
   const stock = useSetStock();
   const edit = useEditItem();
+  const settings = useMenuSettings();
   return (
     <>
       <PurposeText text={screen.spec.purpose} />
       <div className="grid gap-3 p-4">
+        {/* Step 1: which outlets take app orders (they show in the guest Food tab). */}
+        <LiveData query={settings} name="Outlets">{(s) => <OutletSwitches settings={s} />}</LiveData>
         <SelectInput label="Outlet" value={outlet} onChange={setOutlet} options={[["", "Every outlet"], ...(outlets.data?.items ?? []).map((o): [string, string] => [o.key, o.name])]} />
         <LiveData query={items} name="Menu items">
           {(d) => (
             <DataTable
               rows={d.items}
               rowKey={(i) => i.id}
-              empty="No items yet. Add them on the menu editor."
+              empty="No items yet. Add the first one below."
               columns={[
                 { label: "Section", cell: (i) => i.section },
                 { label: "Item", cell: (i) => i.name },
@@ -41,6 +46,8 @@ export function MenusPage({ screen }: { screen: ScreenContext }) {
             />
           )}
         </LiveData>
+        {/* Step 2: add an item to any outlet, right here. */}
+        <LiveData query={settings} name="Outlets">{(s) => <ItemForm outlets={s.outlets.map((o) => [o.key, o.name])} />}</LiveData>
       </div>
     </>
   );
