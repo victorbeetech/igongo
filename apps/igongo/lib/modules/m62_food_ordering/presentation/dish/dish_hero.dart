@@ -12,13 +12,16 @@ import 'dish_gallery.dart';
 /// The photo at the top of the dish page.
 class DishHero extends StatelessWidget {
   /// Creates the hero for a dish with [photoUrls] (empty shows the placeholder) and [prepMinutes] (0 hides the prep badge).
-  const DishHero({super.key, required this.photoUrls, required this.prepMinutes, required this.height});
+  const DishHero({super.key, required this.photoUrls, required this.prepMinutes, required this.height, this.calories});
 
   /// The dish's photos' addresses, in gallery order; empty shows the placeholder.
   final List<String> photoUrls;
 
   /// Minutes to prepare; the badge is hidden when zero.
   final int prepMinutes;
+
+  /// Kilocalories per portion, shown beside the prep time; null when the menu has none.
+  final int? calories;
 
   /// The photo's height in logical pixels.
   final double height;
@@ -49,13 +52,16 @@ class DishHero extends StatelessWidget {
               ),
             ),
           ),
-          // Step 3: the prep-time badge, only when the menu has a time for this dish.
-          if (prepMinutes > 0)
+          // Step 3: the prep time and calories badge, only when the menu has either for this dish.
+          if (prepMinutes > 0 || calories != null)
             Positioned(
               right: IgongoSpace.lg,
               bottom: IgongoSpace.lg,
               child: DishBadge(
-                label: 'Prep: $prepMinutes mins',
+                label: [
+                  if (prepMinutes > 0) 'Prep: $prepMinutes mins',
+                  if (calories != null) '$calories kcal',
+                ].join(' • '),
                 icon: Icons.schedule,
                 background: palette.surface.withValues(alpha: 0.92),
                 foreground: palette.text,

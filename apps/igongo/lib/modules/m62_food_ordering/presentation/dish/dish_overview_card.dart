@@ -34,19 +34,46 @@ class DishOverviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Step 1: the menu section in the red accent (the kitchen and serves are not in the menu yet, so they are not shown).
-          Text(
-            item.section.toUpperCase(),
-            style: text.labelSmall?.copyWith(color: palette.primaryText, letterSpacing: 1.2),
+          // Step 1: the menu section in the red accent, with how many it serves on the right when the menu says so.
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item.section.toUpperCase(),
+                  style: text.labelSmall?.copyWith(color: palette.primaryText, letterSpacing: 1.2),
+                ),
+              ),
+              if (item.serves case final s?) ...[
+                const SizedBox(width: IgongoSpace.sm),
+                DishBadge(label: 'Serves $s', background: palette.surfaceAlt, foreground: palette.textMuted),
+              ],
+            ],
           ),
           const SizedBox(height: IgongoSpace.xs),
           // Step 3: the name, in the brand face.
           Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.headlineSmall),
           const SizedBox(height: IgongoSpace.sm),
-          // Step 4: the price, from the menu.
-          Text(
-            ugx(item.price),
-            style: text.titleLarge?.copyWith(color: palette.primaryText, fontWeight: FontWeight.w700),
+          // Step 4: the price from the menu, and when the menu has a higher 'was' price, that struck through with the percent off.
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: IgongoSpace.sm,
+            children: [
+              Text(
+                ugx(item.price),
+                style: text.titleLarge?.copyWith(color: palette.primaryText, fontWeight: FontWeight.w700),
+              ),
+              if (item.compareAtPrice case final was? when was > item.price) ...[
+                Text(
+                  ugx(was),
+                  style: text.bodyMedium?.copyWith(color: palette.textMuted, decoration: TextDecoration.lineThrough),
+                ),
+                DishBadge(
+                  label: '-${((was - item.price) * 100 / was).round()}% OFF',
+                  background: palette.primaryContainer,
+                  foreground: palette.onPrimaryContainer,
+                ),
+              ],
+            ],
           ),
           // Step 5: the description, when the restaurant wrote one.
           if (item.description case final d? when d.isNotEmpty) ...[
