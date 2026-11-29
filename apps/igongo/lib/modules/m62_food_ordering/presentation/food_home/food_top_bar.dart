@@ -35,7 +35,7 @@ class FoodTopBar extends StatelessWidget {
     final text = context.text;
     // Step 1: the bar, with the status bar's space kept clear above it.
     return ColoredBox(
-      color: p.surface,
+      color: p.surfaceAlt,
       child: SafeArea(
         bottom: false,
         child: SizedBox(
