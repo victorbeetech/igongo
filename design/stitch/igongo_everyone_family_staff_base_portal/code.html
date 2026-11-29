@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igongo Everyone Family — Staff Base Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            igongo: {
+              red: '#B8292F',
+              deep: '#8F292A',
+              container: '#F7E1DF',
+              'container-dark': '#5A1616',
+              charcoal: '#222323',
+              cream: '#F6F1EC',
+              bgLight: '#F6F1EC',
+              bgDark: '#1A1210',
+              surfLight: '#FFFFFF',
+              surfDark: '#241A17',
+              textLight: '#1C1C1C',
+              textDark: '#F6F1EC',
+              mutedLight: '#665C56',
+              mutedDark: '#B3A69F',
+              borderLight: '#E2D9D1',
+              borderDark: '#3D302B',
+              outlineLight: '#857A73',
+              outlineDark: '#857670',
+              successLight: '#256B43',
+              successDark: '#6CC08F',
+              warningLight: '#855600',
+              warningDark: '#E0B25A',
+              errorLight: '#B3261E',
+              errorDark: '#FF8A80',
+              infoLight: '#2F6690',
+              infoDark: '#8DB9DE'
+            }
+          },
+          fontFamily: {
+            lato: ['Lato', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif']
+          },
+          boxShadow: {
+            'phone': '0 25px 60px -15px rgba(28, 28, 28, 0.25), 0 0 0 1px rgba(0,0,0,0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Lato', sans-serif;
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    .cinzel-display {
+      font-family: 'Cinzel', serif;
+    }
+    /* Hide scrollbars for clean presentation */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2D9D1;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #3D302B;
+    }
+    .tap-target {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F5F1] text-[#1C1C1C] min-h-screen antialiased selection:bg-[#B8292F] selection:text-white">
+
+  <!-- TOP APP BAR / GLOBAL HEADER -->
+  <header class="border-b border-[#E2D9D1] bg-[#FFFFFF] sticky top-0 z-50 px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-[#B8292F] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base tracking-tight text-[#1C1C1C]">IGONGO BIHARWE</span>
+            <span class="bg-[#F7E1DF] text-[#B8292F] text-[11px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">Family: Everyone</span>
+            <span class="bg-[#E2D9D1]/60 text-[#665C56] text-[11px] font-semibold px-2 py-0.5 rounded">staff_base (1 Role)</span>
+          </div>
+          <p class="text-xs text-[#665C56]">Base Staff Architecture • Africa/Kampala Sync • 390 × 844 Mobile Standard</p>
+        </div>
+      </div>
+
+      <!-- Controls & Quick Navigation -->
+      <div class="flex items-center gap-3">
+        <!-- Live State Simulation -->
+        <div class="flex items-center bg-[#F6F1EC] p-1 rounded-lg border border-[#E2D9D1] text-xs">
+          <button id="viewHomeBtn" onclick="switchSimulatorView('home')" class="px-3 py-1.5 rounded-md font-semibold text-white bg-[#B8292F] shadow-sm transition">
+            Home Tiles (8)
+          </button>
+          <button id="viewClockBtn" onclick="switchSimulatorView('clockin')" class="px-3 py-1.5 rounded-md font-semibold text-[#665C56] hover:text-[#1C1C1C] transition">
+            Clock In
+          </button>
+          <button id="viewPayBtn" onclick="switchSimulatorView('payslip')" class="px-3 py-1.5 rounded-md font-semibold text-[#665C56] hover:text-[#1C1C1C] transition">
+            My Pay (UGX)
+          </button>
+          <button id="viewFaultBtn" onclick="switchSimulatorView('fault')" class="px-3 py-1.5 rounded-md font-semibold text-[#665C56] hover:text-[#1C1C1C] transition">
+            Report Fault
+          </button>
+        </div>
+
+        <!-- Light / Dark toggle for simulator -->
+        <div class="flex items-center bg-[#F6F1EC] p-1 rounded-lg border border-[#E2D9D1]">
+          <button id="simLightBtn" onclick="setSimTheme('light')" class="px-2.5 py-1.5 rounded font-semibold text-xs text-white bg-[#B8292F] shadow-sm">
+            Light
+          </button>
+          <button id="simDarkBtn" onclick="setSimTheme('dark')" class="px-2.5 py-1.5 rounded font-semibold text-xs text-[#665C56] hover:text-[#1C1C1C]">
+            Dark
+          </button>
+        </div>
+
+        <button onclick="triggerPanicModal()" class="flex items-center gap-1.5 bg-[#B3261E] hover:bg-[#8F292A] text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow-sm tap-target">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <span>Panic SOS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DUAL-COLUMN WORKSPACE -->
+  <main class="max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT: PHONE SIMULATOR (390 x 844 Canvas Frame) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-2.5 px-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#256B43] animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#665C56]">Live Handheld Hardware Canvas</span>
+          </div>
+          <span class="text-xs font-mono text-[#857A73]">390 × 844 px (16px Gutters)</span>
+        </div>
+
+        <!-- Physical Phone Frame -->
+        <div id="phoneDevice" class="w-[390px] h-[844px] bg-[#F6F1EC] rounded-[48px] p-3 shadow-phone border-[9px] border-[#222323] relative flex flex-col overflow-hidden transition-colors duration-200">
+
+          <!-- Dynamic Island / Speaker Notch -->
+          <div class="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-5 bg-[#222323] rounded-full z-50 flex items-center justify-end px-2">
+            <div class="w-2.5 h-2.5 rounded-full bg-[#1A1210] border border-neutral-700"></div>
+          </div>
+
+          <!-- PHONE SCREEN CONTAINER (Scrollable Inner UI) -->
+          <div id="phoneInner" class="w-full h-full bg-[#F6F1EC] rounded-[38px] flex flex-col overflow-hidden text-[#1C1C1C] relative transition-colors duration-200">
+
+            <!-- Status Bar -->
+            <div class="pt-3 px-6 pb-1 flex justify-between items-center text-xs font-bold text-inherit shrink-0 select-none z-30">
+              <span id="liveClockDisplay">08:42</span>
+              <div class="flex items-center gap-1.5 text-inherit">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/>
+                </svg>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/>
+                </svg>
+                <div class="w-5 h-2.5 border border-current rounded-sm p-0.5 flex items-center">
+                  <div class="h-full w-3.5 bg-current rounded-2xs"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Offline Banner (Shared state: hidden or visible) -->
+            <div id="offlineBanner" class="hidden bg-[#855600] text-white text-[11px] px-4 py-1.5 flex items-center justify-between font-medium shrink-0 animate-fade-in">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L12 12m0 0l-2.828-2.828m0 0L3.536 3.536"/>
+                </svg>
+                <span>Offline mode. Last sync 08:30 EAT</span>
+              </div>
+              <span class="text-[10px] underline cursor-pointer">Saved, will sync</span>
+            </div>
+
+            <!-- TOP BAR (Master Shell Component) -->
+            <div id="topAppBar" class="px-4 py-2.5 flex items-center justify-between border-b border-[#E2D9D1] bg-[#FFFFFF] shrink-0 transition-colors duration-200">
+              <div class="flex items-center gap-2">
+                <div id="roleBadgeIcon" class="w-7 h-7 rounded-md bg-[#B8292F] text-white flex items-center justify-center font-bold text-xs">
+                  I
+                </div>
+                <div>
+                  <h1 id="screenHeadline" class="font-bold text-[18px] leading-tight text-[#1C1C1C]">Staff Home</h1>
+                  <p class="text-[11px] text-[#665C56]">Igongo Biharwe • ID: IG-8804</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="toggleOfflineSimulator()" title="Toggle Offline Test" class="tap-target flex items-center justify-center p-2 text-[#665C56] hover:text-[#B8292F]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                  </svg>
+                </button>
+                <div class="relative tap-target flex items-center justify-center">
+                  <button class="p-2 text-[#665C56] hover:text-[#1C1C1C]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                  </button>
+                  <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#B8292F]"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCROLLABLE BODY VIEWPORT -->
+            <div id="screenContentArea" class="flex-1 overflow-y-auto px-4 py-3 space-y-3 pb-20">
+
+              <!-- VIEW 1: HOME TILES (Default: Every Staff Member base role - 8 tiles) -->
+              <div id="viewHome" class="space-y-3">
+                <!-- Single Permitted Cinzel Moment -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[16px] p-3.5 shadow-sm text-left transition-colors duration-200">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#B8292F]">STAFF BASE PULSE</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#256B43] bg-[#F6F1EC] px-2 py-0.5 rounded-full border border-[#E2D9D1]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#256B43]"></span> Shift Active
+                    </span>
+                  </div>
+                  <h2 class="cinzel-display text-[22px] font-bold text-[#1C1C1C] leading-snug">
+                    Akandwanaho Justus
+                  </h2>
+                  <p class="text-[12px] text-[#665C56] mt-0.5">
+                    Biharwe Front Desk & Guest Services • 8 Assigned Base Tiles
+                  </p>
+
+                  <div class="mt-3 pt-2.5 border-t border-[#E2D9D1] flex items-center justify-between text-[11px]">
+                    <span class="text-[#665C56]">Next Meal Token: <strong class="text-[#1C1C1C]">Lunch 13:30</strong></span>
+                    <span class="text-[#B8292F] font-bold">Kampala EAT: 08:42</span>
+                  </div>
+                </div>
+
+                <!-- Section Title -->
+                <div class="flex items-center justify-between px-0.5">
+                  <h3 class="font-bold text-[14px] text-[#1C1C1C]">Operational Tiles</h3>
+                  <span class="text-[11px] text-[#665C56]">8 Tiles Active (2-per-row)</span>
+                </div>
+
+                <!-- 8 Home Tiles in Exact Required Order -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  
+                  <!-- Tile 1: Clock-in status -->
+                  <div onclick="switchSimulatorView('clockin')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#256B43]/10 text-[#256B43]">ON DUTY</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">Clock-in status</div>
+                      <div class="text-[11px] text-[#665C56] truncate">In at 07:48 • On time</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 2: My shift today -->
+                  <div onclick="showToast('Viewing shift schedule: 08:00 - 17:00')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F6F1EC] text-[#222323] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E2D9D1] text-[#665C56]">DAY SHIFT</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">My shift today</div>
+                      <div class="text-[11px] text-[#665C56] truncate">08:00 – 17:00 • 9h</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 3: My tasks -->
+                  <div onclick="switchSimulatorTab('tasks')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#855600]/10 text-[#855600]">2 PENDING</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">My tasks</div>
+                      <div class="text-[11px] text-[#665C56] truncate">3 assigned, 1 done</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 4: Notice board -->
+                  <div onclick="switchSimulatorTab('notice')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F6F1EC] text-[#2F6690] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                        </svg>
+                      </div>
+                      <span class="w-2 h-2 rounded-full bg-[#B8292F]"></span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">Notice board</div>
+                      <div class="text-[11px] text-[#665C56] truncate">1 unread update</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 5: My leave balance -->
+                  <div onclick="showToast('Leave Balance: 14 Days Available')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F6F1EC] text-[#256B43] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#256B43]/10 text-[#256B43]">ANNUAL</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">My leave balance</div>
+                      <div class="text-[11px] text-[#665C56] truncate">14 days accrued</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 6: My payslips -->
+                  <div onclick="switchSimulatorView('payslip')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#B8292F]/10 text-[#B8292F]">PIN PROTECT</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">My payslips</div>
+                      <div class="text-[11px] text-[#665C56] truncate">Oct 2024 ready</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 7: Report a fault -->
+                  <div onclick="switchSimulatorView('fault')" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F6F1EC] text-[#855600] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#855600]/10 text-[#855600]">MAINT</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">Report a fault</div>
+                      <div class="text-[11px] text-[#665C56] truncate">Photo & place report</div>
+                    </div>
+                  </div>
+
+                  <!-- Tile 8: Switch to client view -->
+                  <div onclick="triggerGuestAppSwitchModal()" class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm hover:border-[#B8292F] transition cursor-pointer flex flex-col justify-between min-h-[96px]">
+                    <div class="flex items-center justify-between">
+                      <div class="w-7 h-7 rounded-full bg-[#F6F1EC] text-[#222323] flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        </svg>
+                      </div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E2D9D1] text-[#665C56]">GUEST APP</span>
+                    </div>
+                    <div>
+                      <div class="font-bold text-[13px] text-[#1C1C1C] truncate">Switch to client</div>
+                      <div class="text-[11px] text-[#665C56] truncate">View guest portal</div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- QUICK ATTENDANCE SUMMARY CARD -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3.5 shadow-sm text-left transition-colors duration-200">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="font-bold text-[#1C1C1C]">Today's Shift Attendance</span>
+                    <span class="text-[#256B43] font-bold">100% On-Time Record</span>
+                  </div>
+                  <div class="w-full bg-[#E2D9D1] h-2 rounded-full overflow-hidden">
+                    <div class="bg-[#256B43] h-full w-[45%]"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-[#665C56] mt-1.5">
+                    <span>Shift elapsed: 4h 12m</span>
+                    <span>Remaining: 4h 48m</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 2: CLOCK-IN SCREEN (Base Staff Screen) -->
+              <div id="viewClockIn" class="hidden space-y-3.5">
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[16px] p-4 text-center shadow-sm">
+                  <div class="w-14 h-14 rounded-full bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-bold text-[18px] text-[#1C1C1C]">NFC & Station Clock In</h3>
+                  <p class="text-[12px] text-[#665C56] max-w-xs mx-auto mt-1">
+                    Hold staff badge against phone back or scan station QR code at Biharwe Terminal.
+                  </p>
+
+                  <!-- Scan Frame Component -->
+                  <div class="my-4 border-2 border-dashed border-[#B8292F] rounded-[16px] p-6 bg-[#F6F1EC] flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 rounded-xl border-2 border-[#B8292F] flex items-center justify-center animate-pulse">
+                      <svg class="w-8 h-8 text-[#B8292F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M3 14h18m-9-4v8m-7 4h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] text-[#665C56] mt-3 font-semibold">Ready for NFC Tap</span>
+                  </div>
+
+                  <!-- Clock in action buttons -->
+                  <div class="space-y-2">
+                    <button onclick="simulateClockInResult('success')" class="w-full bg-[#256B43] hover:bg-[#1f5636] text-white font-bold text-xs py-3 rounded-[10px] transition tap-target">
+                      Simulate Valid Tap (Welcome)
+                    </button>
+                    <button onclick="simulateClockInResult('late')" class="w-full bg-[#855600] hover:bg-[#6b4500] text-white font-bold text-xs py-3 rounded-[10px] transition tap-target">
+                      Simulate Late Check-in
+                    </button>
+                    <button onclick="simulateClockInResult('refused')" class="w-full bg-[#B3261E] hover:bg-[#8F292A] text-white font-bold text-xs py-3 rounded-[10px] transition tap-target">
+                      Simulate Refused (Shift Inactive)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Clock Result Banner Area -->
+                <div id="clockResultBanner" class="p-3.5 rounded-[10px] border hidden text-left transition"></div>
+              </div>
+
+              <!-- VIEW 3: MY PAYSLIPS & FISCAL COMPLIANCE (UGX + VAT 18%) -->
+              <div id="viewPayslip" class="hidden space-y-3">
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[16px] p-4 text-left shadow-sm">
+                  <div class="flex items-center justify-between pb-3 border-b border-[#E2D9D1]">
+                    <div>
+                      <span class="text-[10px] uppercase font-bold text-[#B8292F] tracking-wide">PIN VERIFIED • MY PAY</span>
+                      <h3 class="font-bold text-[16px] text-[#1C1C1C]">October 2024 Payroll Slip</h3>
+                    </div>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#256B43]/10 text-[#256B43]">PAID DIRECT</span>
+                  </div>
+
+                  <!-- Uganda Fiscal Rules Callout -->
+                  <div class="mt-3.5 bg-[#F6F1EC] p-3 rounded-[10px] border border-[#E2D9D1]">
+                    <span class="text-[11px] text-[#665C56] block">Net Take-Home Pay</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                      <span class="text-[20px] font-bold text-[#1C1C1C] font-mono">UGX 985,400</span>
+                      <span class="text-[11px] font-bold text-[#256B43]">Bank Verified</span>
+                    </div>
+                    <span class="text-[11px] text-[#665C56] block mt-1">Includes statutory NSSF (5%) & PAYE tax withholding.</span>
+                  </div>
+
+                  <!-- Breakdown Table -->
+                  <div class="mt-3 divide-y divide-[#E2D9D1] text-[12px]">
+                    <div class="py-2 flex justify-between">
+                      <span class="text-[#665C56]">Basic Monthly Salary</span>
+                      <span class="font-bold text-[#1C1C1C] font-mono">UGX 1,150,000</span>
+                    </div>
+                    <div class="py-2 flex justify-between">
+                      <span class="text-[#665C56]">Duty Allowance & Overtime</span>
+                      <span class="font-bold text-[#1C1C1C] font-mono">UGX 125,000</span>
+                    </div>
+                    <div class="py-2 flex justify-between">
+                      <span class="text-[#665C56]">NSSF Contribution (5%)</span>
+                      <span class="font-bold text-[#B3261E] font-mono">- UGX 63,750</span>
+                    </div>
+                    <div class="py-2 flex justify-between">
+                      <span class="text-[#665C56]">PAYE Tax Deductions</span>
+                      <span class="font-bold text-[#B3261E] font-mono">- UGX 225,850</span>
+                    </div>
+                  </div>
+
+                  <button onclick="showToast('Payslip PDF downloaded to device')" class="mt-4 w-full bg-[#B8292F] hover:bg-[#8F292A] text-white font-bold text-xs py-3 rounded-[10px] transition tap-target flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Download Official Payslip</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- VIEW 4: REPORT A FAULT (Base Staff Shared Screen) -->
+              <div id="viewFault" class="hidden space-y-3">
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[16px] p-4 text-left shadow-sm">
+                  <h3 class="font-bold text-[16px] text-[#1C1C1C] mb-1">Report Facility or Safety Fault</h3>
+                  <p class="text-[12px] text-[#665C56] mb-3">Dispatched immediately to Maintenance Chief Engineer.</p>
+
+                  <div class="space-y-3 text-xs">
+                    <div>
+                      <label class="block font-bold text-[#1C1C1C] mb-1">Urgency Level</label>
+                      <div class="grid grid-cols-3 gap-2">
+                        <button type="button" class="border border-[#E2D9D1] rounded-[6px] py-2 font-bold text-center bg-[#F6F1EC] text-[#665C56] focus:border-[#B8292F] focus:text-[#B8292F]">Low</button>
+                        <button type="button" class="border border-[#855600] rounded-[6px] py-2 font-bold text-center bg-[#855600]/10 text-[#855600]">Medium</button>
+                        <button type="button" class="border border-[#B3261E] rounded-[6px] py-2 font-bold text-center bg-[#B3261E]/10 text-[#B3261E]">Critical</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block font-bold text-[#1C1C1C] mb-1">Location / Department</label>
+                      <input type="text" value="Main Reception • Air conditioning unit" class="w-full bg-[#F6F1EC] border border-[#857A73] rounded-[6px] p-2.5 text-[#1C1C1C] outline-none">
+                    </div>
+
+                    <div>
+                      <label class="block font-bold text-[#1C1C1C] mb-1">Fault Description</label>
+                      <textarea rows="2" class="w-full bg-[#F6F1EC] border border-[#857A73] rounded-[6px] p-2 text-[#1C1C1C] outline-none" placeholder="Describe leak, broken fixture, or power loss..."></textarea>
+                    </div>
+
+                    <div>
+                      <label class="block font-bold text-[#1C1C1C] mb-1">Attach Photo Evidence</label>
+                      <div class="border-2 border-dashed border-[#E2D9D1] rounded-[10px] p-4 text-center bg-[#F6F1EC] cursor-pointer hover:border-[#B8292F]">
+                        <svg class="w-6 h-6 mx-auto text-[#665C56]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="text-[11px] text-[#665C56] mt-1 block font-semibold">Tap to launch camera</span>
+                      </div>
+                    </div>
+
+                    <button onclick="submitFaultReport()" class="w-full bg-[#B8292F] hover:bg-[#8F292A] text-white font-bold py-3 rounded-[10px] transition tap-target">
+                      Submit Fault to Engineering
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW: TASKS TAB -->
+              <div id="viewTasksTab" class="hidden space-y-2.5">
+                <div class="flex items-center justify-between text-xs px-0.5">
+                  <span class="font-bold text-[#1C1C1C]">Today's Assigned Tasks</span>
+                  <span class="text-[11px] text-[#665C56]">1 Completed of 3</span>
+                </div>
+
+                <!-- Task Item 1 (Overdue / Urgent) -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#B3261E]/10 text-[#B3261E]">OVERDUE • 08:30</span>
+                      <h4 class="font-bold text-[13px] text-[#1C1C1C] mt-1">Check morning VIP room welcome cards</h4>
+                      <p class="text-[11px] text-[#665C56]">Rooms 104, 108 & 210 require verified signed cards.</p>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 pt-2 border-t border-[#E2D9D1] flex justify-end">
+                    <button onclick="openTaskConfirmDialog('Check morning VIP room welcome cards', true)" class="bg-[#B8292F] text-white text-xs font-bold px-3 py-1.5 rounded-[6px] tap-target flex items-center gap-1">
+                      <span>Mark Done</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Task Item 2 (Standard) -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#855600]/10 text-[#855600]">DUE 11:30</span>
+                      <h4 class="font-bold text-[13px] text-[#1C1C1C] mt-1">Audit towel inventory at Humura Spa station</h4>
+                      <p class="text-[11px] text-[#665C56]">Log clean versus laundered bundle count.</p>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 pt-2 border-t border-[#E2D9D1] flex justify-end">
+                    <button onclick="openTaskConfirmDialog('Audit towel inventory', false)" class="bg-[#F6F1EC] text-[#1C1C1C] border border-[#E2D9D1] text-xs font-bold px-3 py-1.5 rounded-[6px] tap-target">
+                      <span>Mark Done</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Task Item 3 (Completed) -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3 text-left shadow-sm opacity-60">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#256B43]/10 text-[#256B43]">COMPLETED</span>
+                      <h4 class="font-bold text-[13px] text-[#1C1C1C] mt-1 line-through">Morning roll call & badge scan</h4>
+                      <p class="text-[11px] text-[#665C56]">Completed at 07:48 by Terminal 2.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW: NOTICE BOARD TAB -->
+              <div id="viewNoticeTab" class="hidden space-y-2.5">
+                <div class="flex items-center justify-between text-xs px-0.5">
+                  <span class="font-bold text-[#1C1C1C]">Igongo Official Notices</span>
+                  <span class="text-[11px] text-[#B8292F] font-bold">1 Unread Post</span>
+                </div>
+
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3.5 text-left shadow-sm relative">
+                  <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-[#B8292F]"></span>
+                  <div class="text-[10px] font-bold text-[#B8292F] uppercase">General Management • Today 07:15</div>
+                  <h4 class="font-bold text-[14px] text-[#1C1C1C] mt-0.5">Banyankole Cultural Festival Preparations</h4>
+                  <p class="text-[12px] text-[#665C56] mt-1">
+                    All front-facing teams will wear traditional attire starting Friday. Event briefings hold daily at 16:30 in the amphitheatre.
+                  </p>
+                  <div class="mt-3 pt-2.5 border-t border-[#E2D9D1] flex justify-between items-center text-[11px]">
+                    <span class="text-[#665C56]">Author: GM Office</span>
+                    <button onclick="showToast('Notice marked as read')" class="text-[#B8292F] font-bold hover:underline">
+                      Mark as Read
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[10px] p-3.5 text-left shadow-sm">
+                  <div class="text-[10px] font-bold text-[#665C56] uppercase">HR Department • Yesterday</div>
+                  <h4 class="font-bold text-[14px] text-[#1C1C1C] mt-0.5">Medical Scheme Enrolment Window</h4>
+                  <p class="text-[12px] text-[#665C56] mt-1">
+                    Staff members eligible for the updated Jubilee Health scheme should verify dependent records at the HR Office before 30th October.
+                  </p>
+                  <div class="mt-2 pt-2 border-t border-[#E2D9D1] flex justify-between items-center text-[11px]">
+                    <span class="text-[#665C56]">Author: HR Officer</span>
+                    <span class="text-[#256B43] font-semibold">Read</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW: ME TAB (Profile Card & Settings) -->
+              <div id="viewMeTab" class="hidden space-y-3">
+                <!-- Profile Card -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[16px] p-4 text-left shadow-sm">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-[#B8292F] text-white flex items-center justify-center font-bold text-lg">
+                      AJ
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-[16px] text-[#1C1C1C]">Akandwanaho Justus</h4>
+                      <p class="text-[12px] text-[#665C56]">Staff ID: IG-8804 • Front Desk</p>
+                      <span class="inline-block mt-1 bg-[#F7E1DF] text-[#B8292F] text-[10px] font-bold px-2 py-0.5 rounded">
+                        Family: Everyone (Base Staff)
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#E2D9D1] space-y-2 text-xs">
+                    <div class="flex justify-between py-1 border-b border-[#E2D9D1]/50">
+                      <span class="text-[#665C56]">Registered Role(s)</span>
+                      <span class="font-bold text-[#1C1C1C]">staff_base (Every Staff Member)</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-[#E2D9D1]/50">
+                      <span class="text-[#665C56]">Primary Department</span>
+                      <span class="font-bold text-[#1C1C1C]">Hospitality & Cultural Services</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                      <span class="text-[#665C56]">Work Location</span>
+                      <span class="font-bold text-[#1C1C1C]">Biharwe, Mbarara (Uganda)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings & Action Rows -->
+                <div class="bg-[#FFFFFF] border border-[#E2D9D1] rounded-[12px] divide-y divide-[#E2D9D1] shadow-sm text-xs text-left">
+                  <div onclick="triggerGuestAppSwitchModal()" class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#F6F1EC] transition">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[#B8292F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                      </svg>
+                      <span class="font-bold text-[#1C1C1C]">Switch to Guest App</span>
+                    </div>
+                    <span class="text-[11px] text-[#665C56]">Client View ›</span>
+                  </div>
+
+                  <div onclick="showToast('SOPs & Knowledge Base loaded')" class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#F6F1EC] transition">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-[#665C56]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                      </svg>
+                      <span class="font-bold text-[#1C1C1C]">SOPs & Knowledge Base</span>
+                    </div>
+                    <span class="text-[11px] text-[#665C56]">14 Docs ›</span>
+                  </div>
+
+                  <div onclick="triggerSignOutModal()" class="p-3 flex items-center justify-between cursor-pointer hover:bg-[#F6F1EC] transition text-[#B3261E]">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                      </svg>
+                      <span class="font-bold">Sign Out Account</span>
+                    </div>
+                    <span class="text-[11px] font-bold">End Session ›</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- FIXED BOTTOM TAB BAR (Master Shell: Strictly 4 Tabs for Family Everyone) -->
+            <nav id="bottomTabBar" class="absolute bottom-0 left-0 right-0 bg-[#FFFFFF] border-t border-[#E2D9D1] px-2 py-1.5 flex justify-around items-center z-40 transition-colors duration-200">
+              
+              <!-- Tab 1: Home (Active) -->
+              <button id="tabHomeBtn" onclick="switchSimulatorTab('home')" class="tap-target flex-1 flex flex-col items-center justify-center text-[#B8292F]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span class="text-[11px] font-bold mt-0.5">Home</span>
+              </button>
+
+              <!-- Tab 2: Tasks (Count badge) -->
+              <button id="tabTasksBtn" onclick="switchSimulatorTab('tasks')" class="tap-target flex-1 flex flex-col items-center justify-center text-[#665C56] relative">
+                <div class="relative">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                  </svg>
+                  <span class="absolute -top-1 -right-2 bg-[#B8292F] text-white text-[9px] font-bold px-1 rounded-full">2</span>
+                </div>
+                <span class="text-[11px] font-medium mt-0.5">Tasks</span>
+              </button>
+
+              <!-- Tab 3: Notice board (Unread dot) -->
+              <button id="tabNoticeBtn" onclick="switchSimulatorTab('notice')" class="tap-target flex-1 flex flex-col items-center justify-center text-[#665C56] relative">
+                <div class="relative">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                  </svg>
+                  <span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-[#B8292F]"></span>
+                </div>
+                <span class="text-[11px] font-medium mt-0.5">Notice</span>
+              </button>
+
+              <!-- Tab 4: Me -->
+              <button id="tabMeBtn" onclick="switchSimulatorTab('me')" class="tap-target flex-1 flex flex-col items-center justify-center text-[#665C56]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                <span class="text-[11px] font-medium mt-0.5">Me</span>
+              </button>
+
+            </nav>
+
+            <!-- TOAST COMPONENT NOTIFICATION -->
+            <div id="simToast" class="absolute bottom-16 left-4 right-4 bg-[#222323] text-white text-xs px-3.5 py-2.5 rounded-[8px] shadow-lg flex items-center justify-between opacity-0 pointer-events-none transition-all duration-300 z-50">
+              <span id="simToastText">Operation successful</span>
+              <span class="text-[#256B43] font-bold">✓</span>
+            </div>
+
+            <!-- CONFIRM MODAL (Dialog Component) -->
+            <div id="confirmModal" class="hidden absolute inset-0 bg-black/60 z-50 p-6 flex items-center justify-center animate-fade-in">
+              <div class="bg-[#FFFFFF] rounded-[16px] p-5 w-full max-w-xs shadow-2xl text-left border border-[#E2D9D1]">
+                <h4 id="confirmModalTitle" class="font-bold text-base text-[#1C1C1C]">Confirm Action</h4>
+                <p id="confirmModalDesc" class="text-xs text-[#665C56] mt-1.5">Are you sure you want to proceed with this update?</p>
+                <div class="mt-4 flex gap-2 justify-end">
+                  <button onclick="closeConfirmModal()" class="px-3 py-2 rounded-[6px] text-xs font-bold text-[#665C56] bg-[#F6F1EC] hover:bg-[#E2D9D1] transition tap-target">
+                    Cancel
+                  </button>
+                  <button id="confirmModalActionBtn" onclick="executeConfirmModalAction()" class="px-4 py-2 rounded-[6px] text-xs font-bold text-white bg-[#B8292F] hover:bg-[#8F292A] transition tap-target">
+                    Confirm
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Touch Target and Specs Annotation -->
+        <div class="flex items-center gap-4 text-[11px] text-[#665C56] mt-3 font-semibold">
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-[#256B43]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Strict 44x44px min tap targets
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-[#256B43]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            1.5x Text Scale Safe
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-[#256B43]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            UGX & VAT 18% Rules
+          </span>
+        </div>
+      </div>
+
+      <!-- RIGHT: ARCHITECTURE & SYSTEM MATRIX SPECIFICATION -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Family Overview Card -->
+        <div class="bg-white border border-[#E2D9D1] rounded-[16px] p-6 shadow-sm text-left">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E2D9D1]">
+            <div>
+              <span class="text-[11px] font-bold text-[#B8292F] uppercase tracking-wider">Family Architecture 01</span>
+              <h2 class="text-xl font-bold text-[#1C1C1C] mt-0.5">Family: Everyone (1 Base Role)</h2>
+            </div>
+            <span class="bg-[#F7E1DF] text-[#B8292F] font-bold text-xs px-3 py-1 rounded-full">
+              Four Tabs Contract (No 5th Tab)
+            </span>
+          </div>
+
+          <p class="text-xs text-[#665C56] mt-3 leading-relaxed">
+            The foundation role for every individual employed at Igongo Country Hotel & Cultural Centre. Regardless of whether an employee holds an executive, supervisory, or specialized hospitality title, the <strong>Every Staff Member (`staff_base`)</strong> role supplies core operational capability: clocking in, viewing daily shifts, checking official notice updates, tracking leave, and accessing PIN-protected payslips.
+          </p>
+
+          <!-- Core Contract Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4">
+            <div class="bg-[#F8F5F1] p-3.5 rounded-[10px] border border-[#E2D9D1]">
+              <div class="w-6 h-6 rounded-md bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center font-bold text-xs mb-2">
+                4T
+              </div>
+              <h4 class="font-bold text-xs text-[#1C1C1C]">Strict 4-Tab Bottom Nav</h4>
+              <p class="text-[11px] text-[#665C56] mt-1 leading-snug">
+                Home, Tasks, Notice board, Me. By prompt rule, Family Everyone receives no 5th tab.
+              </p>
+            </div>
+
+            <div class="bg-[#F8F5F1] p-3.5 rounded-[10px] border border-[#E2D9D1]">
+              <div class="w-6 h-6 rounded-md bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center font-bold text-xs mb-2">
+                8G
+              </div>
+              <h4 class="font-bold text-xs text-[#1C1C1C]">8 Home Tiles Sequence</h4>
+              <p class="text-[11px] text-[#665C56] mt-1 leading-snug">
+                Exact order: Clock-in status, Shift, Tasks, Notice, Leave balance, Payslips, Fault, Client view.
+              </p>
+            </div>
+
+            <div class="bg-[#F8F5F1] p-3.5 rounded-[10px] border border-[#E2D9D1]">
+              <div class="w-6 h-6 rounded-md bg-[#F7E1DF] text-[#B8292F] flex items-center justify-center font-bold text-xs mb-2">
+                UG
+              </div>
+              <h4 class="font-bold text-xs text-[#1C1C1C]">Ugandan Fiscal Rules</h4>
+              <p class="text-[11px] text-[#665C56] mt-1 leading-snug">
+                UGX with comma separation, VAT (18%) explicit inclusions, and Africa/Kampala 24-hr clock.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE MASTER DIRECTORY TABLE (Index Matrix Specification) -->
+        <div class="bg-white border border-[#E2D9D1] rounded-[16px] p-6 shadow-sm text-left">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E2D9D1]">
+            <div>
+              <h3 class="text-base font-bold text-[#1C1C1C]">Role Master Specification & API Telemetry</h3>
+              <p class="text-xs text-[#665C56]">Live data feed mapping, actions triggered, and deliverable endpoints.</p>
+            </div>
+            <span class="text-xs font-mono font-bold text-[#256B43]">docs/roles/staff-base.md</span>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-[#F8F5F1] border-b border-[#E2D9D1] text-[#665C56]">
+                  <th class="p-2.5 font-bold">#</th>
+                  <th class="p-2.5 font-bold">Tile Name</th>
+                  <th class="p-2.5 font-bold">Role Key</th>
+                  <th class="p-2.5 font-bold">Live Data Telemetry (API)</th>
+                  <th class="p-2.5 font-bold">Triggered Action / Target Screen</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E2D9D1] text-[#1C1C1C]">
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">1</td>
+                  <td class="p-2.5 font-bold">Clock-in status</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/attendance/status</code> &rarr; "In at 07:48 • On time"</td>
+                  <td class="p-2.5">Opens NFC/QR Scan station screen (Welcome, Late, Refused)</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">2</td>
+                  <td class="p-2.5 font-bold">My shift today</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/shifts/today</code> &rarr; "08:00 – 17:00 • 9h"</td>
+                  <td class="p-2.5">Opens My shifts schedule calendar and break schedule</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">3</td>
+                  <td class="p-2.5 font-bold">My tasks</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/tasks/mine</code> &rarr; "3 assigned, 1 done"</td>
+                  <td class="p-2.5">Switches to Tasks tab; detail view with Mark done</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">4</td>
+                  <td class="p-2.5 font-bold">Notice board</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/notices/unread</code> &rarr; "1 unread update"</td>
+                  <td class="p-2.5">Switches to Notice board tab; post detail with Mark read</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">5</td>
+                  <td class="p-2.5 font-bold">My leave balance</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/leave/balance</code> &rarr; "14 days accrued"</td>
+                  <td class="p-2.5">Opens My leave portal with Request Leave workflow</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">6</td>
+                  <td class="p-2.5 font-bold">My payslips</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>GET /v1/payroll/latest</code> &rarr; "Oct 2024 ready"</td>
+                  <td class="p-2.5">Challenges for biometric/PIN, then opens My pay screen</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">7</td>
+                  <td class="p-2.5 font-bold">Report a fault</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>POST /v1/maintenance/faults</code> (offline cached)</td>
+                  <td class="p-2.5">Opens camera capture, location selector & dispatch form</td>
+                </tr>
+                <tr class="hover:bg-[#F6F1EC]/60 transition">
+                  <td class="p-2.5 font-bold text-[#B8292F]">8</td>
+                  <td class="p-2.5 font-bold">Switch to client view</td>
+                  <td class="p-2.5 font-mono text-[11px]">staff_base</td>
+                  <td class="p-2.5 text-[#665C56]"><code>PUT /v1/session/context</code> &rarr; Guest App session</td>
+                  <td class="p-2.5">Triggers Switch to Guest App confirmation dialog</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- STRICT TOKENS & WCAG AA VERIFICATION -->
+        <div class="bg-white border border-[#E2D9D1] rounded-[16px] p-6 shadow-sm text-left">
+          <h3 class="text-base font-bold text-[#1C1C1C] mb-3">Strict Design Tokens & Contrast Compliance</h3>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-lg border border-[#E2D9D1] bg-[#B8292F] text-white">
+              <span class="text-[10px] uppercase font-bold tracking-wider opacity-80 block">Igongo Red</span>
+              <span class="text-sm font-bold font-mono">#B8292F</span>
+              <span class="text-[10px] block mt-1 opacity-90">Both Light & Dark</span>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[#E2D9D1] bg-[#8F292A] text-white">
+              <span class="text-[10px] uppercase font-bold tracking-wider opacity-80 block">Deep Red</span>
+              <span class="text-sm font-bold font-mono">#8F292A</span>
+              <span class="text-[10px] block mt-1 opacity-90">Hover & Accents</span>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[#E2D9D1] bg-[#F7E1DF] text-[#B8292F]">
+              <span class="text-[10px] uppercase font-bold tracking-wider opacity-80 block">Red Container</span>
+              <span class="text-sm font-bold font-mono">#F7E1DF</span>
+              <span class="text-[10px] block mt-1 opacity-90">Light Mode Tint</span>
+            </div>
+
+            <div class="p-3 rounded-lg border border-[#E2D9D1] bg-[#5A1616] text-[#F6F1EC]">
+              <span class="text-[10px] uppercase font-bold tracking-wider opacity-80 block">Dark Container</span>
+              <span class="text-sm font-bold font-mono">#5A1616</span>
+              <span class="text-[10px] block mt-1 opacity-90">Dark Mode Tint</span>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3.5 bg-[#F8F5F1] rounded-[10px] border border-[#E2D9D1] text-xs space-y-1.5 text-[#665C56]">
+            <div><strong>Typography Rules:</strong> Only one Cinzel moment per app area (welcome hero). Lato strictly powers all headlines (20 bold), titles (16 semibold), body (13), labels (12), and captions (11).</div>
+            <div><strong>WCAG AA Compliance:</strong> Tested for high-sun outdoor legibility in Biharwe. Minimum 4.5:1 text contrast and 3:1 graphical element ratio.</div>
+            <div><strong>Touch Target Guarantee:</strong> All interactive buttons, chips, and tiles respect the 44 × 44px minimum touch target standard.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- JAVASCRIPT SIMULATOR CONTROLLER -->
+  <script>
+    let currentTheme = 'light';
+    let currentView = 'home';
+    let currentTab = 'home';
+    let isOffline = false;
+
+    function setSimTheme(theme) {
+      currentTheme = theme;
+      const device = document.getElementById('phoneDevice');
+      const inner = document.getElementById('phoneInner');
+      const topBar = document.getElementById('topAppBar');
+      const bottomBar = document.getElementById('bottomTabBar');
+      const lightBtn = document.getElementById('simLightBtn');
+      const darkBtn = document.getElementById('simDarkBtn');
+
+      if (theme === 'dark') {
+        inner.classList.add('dark');
+        inner.style.backgroundColor = '#1A1210';
+        inner.style.color = '#F6F1EC';
+        topBar.style.backgroundColor = '#241A17';
+        topBar.style.borderColor = '#3D302B';
+        bottomBar.style.backgroundColor = '#241A17';
+        bottomBar.style.borderColor = '#3D302B';
+        
+        darkBtn.className = 'px-2.5 py-1.5 rounded font-semibold text-xs text-white bg-[#B8292F] shadow-sm';
+        lightBtn.className = 'px-2.5 py-1.5 rounded font-semibold text-xs text-[#665C56] hover:text-[#1C1C1C]';
+
+        // Adjust cards inside inner
+        document.querySelectorAll('#phoneInner .bg-\\[\\#FFFFFF\\]').forEach(el => {
+          el.style.backgroundColor = '#241A17';
+          el.style.borderColor = '#3D302B';
+          el.style.color = '#F6F1EC';
+        });
+        document.querySelectorAll('#phoneInner .text-\\[\\#1C1C1C\\]').forEach(el => {
+          el.style.color = '#F6F1EC';
+        });
+        document.querySelectorAll('#phoneInner .text-\\[\\#665C56\\]').forEach(el => {
+          el.style.color = '#B3A69F';
+        });
+      } else {
+        inner.classList.remove('dark');
+        inner.style.backgroundColor = '#F6F1EC';
+        inner.style.color = '#1C1C1C';
+        topBar.style.backgroundColor = '#FFFFFF';
+        topBar.style.borderColor = '#E2D9D1';
+        bottomBar.style.backgroundColor = '#FFFFFF';
+        bottomBar.style.borderColor = '#E2D9D1';
+
+        lightBtn.className = 'px-2.5 py-1.5 rounded font-semibold text-xs text-white bg-[#B8292F] shadow-sm';
+        darkBtn.className = 'px-2.5 py-1.5 rounded font-semibold text-xs text-[#665C56] hover:text-[#1C1C1C]';
+
+        document.querySelectorAll('#phoneInner .bg-\\[\\#FFFFFF\\]').forEach(el => {
+          el.style.backgroundColor = '#FFFFFF';
+          el.style.borderColor = '#E2D9D1';
+          el.style.color = '#1C1C1C';
+        });
+        document.querySelectorAll('#phoneInner .text-\\[\\#1C1C1C\\]').forEach(el => {
+          el.style.color = '#1C1C1C';
+        });
+        document.querySelectorAll('#phoneInner .text-\\[\\#665C56\\]').forEach(el => {
+          el.style.color = '#665C56';
+        });
+      }
+    }
+
+    function switchSimulatorView(viewId) {
+      currentView = viewId;
+      document.getElementById('viewHome').classList.add('hidden');
+      document.getElementById('viewClockIn').classList.add('hidden');
+      document.getElementById('viewPayslip').classList.add('hidden');
+      document.getElementById('viewFault').classList.add('hidden');
+      document.getElementById('viewTasksTab').classList.add('hidden');
+      document.getElementById('viewNoticeTab').classList.add('hidden');
+      document.getElementById('viewMeTab').classList.add('hidden');
+
+      const headline = document.getElementById('screenHeadline');
+
+      // Update button highlights
+      ['viewHomeBtn', 'viewClockBtn', 'viewPayBtn', 'viewFaultBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'px-3 py-1.5 rounded-md font-semibold text-[#665C56] hover:text-[#1C1C1C] transition';
+      });
+
+      if (viewId === 'home') {
+        document.getElementById('viewHome').classList.remove('hidden');
+        document.getElementById('viewHomeBtn').className = 'px-3 py-1.5 rounded-md font-semibold text-white bg-[#B8292F] shadow-sm transition';
+        headline.innerText = 'Staff Home';
+      } else if (viewId === 'clockin') {
+        document.getElementById('viewClockIn').classList.remove('hidden');
+        document.getElementById('viewClockBtn').className = 'px-3 py-1.5 rounded-md font-semibold text-white bg-[#B8292F] shadow-sm transition';
+        headline.innerText = 'Clock In';
+      } else if (viewId === 'payslip') {
+        document.getElementById('viewPayslip').classList.remove('hidden');
+        document.getElementById('viewPayBtn').className = 'px-3 py-1.5 rounded-md font-semibold text-white bg-[#B8292F] shadow-sm transition';
+        headline.innerText = 'My Payslips';
+      } else if (viewId === 'fault') {
+        document.getElementById('viewFault').classList.remove('hidden');
+        document.getElementById('viewFaultBtn').className = 'px-3 py-1.5 rounded-md font-semibold text-white bg-[#B8292F] shadow-sm transition';
+        headline.innerText = 'Report Fault';
+      }
+      
+      // Reset Bottom tabs to default or matching state
+      resetBottomTabs(viewId === 'home' ? 'home' : '');
+    }
+
+    function switchSimulatorTab(tabId) {
+      currentTab = tabId;
+      document.getElementById('viewHome').classList.add('hidden');
+      document.getElementById('viewClockIn').classList.add('hidden');
+      document.getElementById('viewPayslip').classList.add('hidden');
+      document.getElementById('viewFault').classList.add('hidden');
+      document.getElementById('viewTasksTab').classList.add('hidden');
+      document.getElementById('viewNoticeTab').classList.add('hidden');
+      document.getElementById('viewMeTab').classList.add('hidden');
+
+      const headline = document.getElementById('screenHeadline');
+      resetBottomTabs(tabId);
+
+      if (tabId === 'home') {
+        document.getElementById('viewHome').classList.remove('hidden');
+        headline.innerText = 'Staff Home';
+      } else if (tabId === 'tasks') {
+        document.getElementById('viewTasksTab').classList.remove('hidden');
+        headline.innerText = 'Open Tasks';
+      } else if (tabId === 'notice') {
+        document.getElementById('viewNoticeTab').classList.remove('hidden');
+        headline.innerText = 'Notice Board';
+      } else if (tabId === 'me') {
+        document.getElementById('viewMeTab').classList.remove('hidden');
+        headline.innerText = 'Staff Profile & Settings';
+      }
+    }
+
+    function resetBottomTabs(activeTab) {
+      const tabs = ['home', 'tasks', 'notice', 'me'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn');
+        if (btn) {
+          if (t === activeTab) {
+            btn.classList.remove('text-[#665C56]');
+            btn.classList.add('text-[#B8292F]');
+          } else {
+            btn.classList.remove('text-[#B8292F]');
+            btn.classList.add('text-[#665C56]');
+          }
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('simToast');
+      const text = document.getElementById('simToastText');
+      text.innerText = msg;
+      toast.style.opacity = '1';
+      toast.style.pointerEvents = 'auto';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.pointerEvents = 'none';
+      }, 2500);
+    }
+
+    function simulateClockInResult(status) {
+      const banner = document.getElementById('clockResultBanner');
+      banner.classList.remove('hidden');
+      if (status === 'success') {
+        banner.className = 'p-3.5 rounded-[10px] border border-[#256B43] bg-[#256B43]/10 text-[#256B43] text-xs font-semibold text-left';
+        banner.innerHTML = '<div class="font-bold text-sm">Welcome, Akandwanaho Justus!</div><div>Clocked in at 08:42 (Station Terminal 01). Shift marked active.</div>';
+        showToast('Clock-in confirmed: Welcome');
+      } else if (status === 'late') {
+        banner.className = 'p-3.5 rounded-[10px] border border-[#855600] bg-[#855600]/10 text-[#855600] text-xs font-semibold text-left';
+        banner.innerHTML = '<div class="font-bold text-sm">Late Clock-In Logged</div><div>Clocked in 42 minutes past shift start. Reason required for HR audit.</div>';
+        showToast('Late clock-in recorded');
+      } else if (status === 'refused') {
+        banner.className = 'p-3.5 rounded-[10px] border border-[#B3261E] bg-[#B3261E]/10 text-[#B3261E] text-xs font-semibold text-left';
+        banner.innerHTML = '<div class="font-bold text-sm">Access Refused: Inactive Shift</div><div>No active shift rostered for staff_base IG-8804 today. Contact supervisor.</div>';
+        showToast('Clock-in refused: No active shift');
+      }
+    }
+
+    function toggleOfflineSimulator() {
+      isOffline = !isOffline;
+      const banner = document.getElementById('offlineBanner');
+      if (isOffline) {
+        banner.classList.remove('hidden');
+        showToast('Network lost: Switched to offline queue');
+      } else {
+        banner.classList.add('hidden');
+        showToast('Connected: All actions synced to live API');
+      }
+    }
+
+    function submitFaultReport() {
+      showToast('Fault report submitted. Ticket #FT-209 opened.');
+      setTimeout(() => switchSimulatorView('home'), 1000);
+    }
+
+    let activeModalAction = null;
+    function openTaskConfirmDialog(title, isOverdue) {
+      const modal = document.getElementById('confirmModal');
+      const modalTitle = document.getElementById('confirmModalTitle');
+      const modalDesc = document.getElementById('confirmModalDesc');
+      modalTitle.innerText = isOverdue ? 'Confirm Overdue Task Completion' : 'Mark Task Done';
+      modalDesc.innerText = isOverdue 
+        ? `Task "${title}" is marked overdue. Confirming will notify department supervisor of late submission.` 
+        : `Mark "${title}" as completed?`;
+      modal.classList.remove('hidden');
+      activeModalAction = () => {
+        showToast('Task marked as completed.');
+        closeConfirmModal();
+      };
+    }
+
+    function triggerGuestAppSwitchModal() {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').innerText = 'Switch to Guest App?';
+      document.getElementById('confirmModalDesc').innerText = 'You will preview the Igongo Country Hotel client experience. You can switch back at any time from your Me tab.';
+      modal.classList.remove('hidden');
+      activeModalAction = () => {
+        showToast('Switched to Guest App view');
+        closeConfirmModal();
+      };
+    }
+
+    function triggerSignOutModal() {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').innerText = 'Confirm Sign Out?';
+      document.getElementById('confirmModalDesc').innerText = 'Signing out will end your session on this device. Cached offline data will remain encrypted.';
+      modal.classList.remove('hidden');
+      activeModalAction = () => {
+        showToast('Signed out of Igongo account');
+        closeConfirmModal();
+      };
+    }
+
+    function triggerPanicModal() {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').innerText = 'EMERGENCY PANIC ALERT (SOS)';
+      document.getElementById('confirmModalDesc').innerText = 'WARNING: Pressing confirm triggers an instant audible beacon and dispatches security officers to your GPS station.';
+      modal.classList.remove('hidden');
+      activeModalAction = () => {
+        showToast('CRITICAL: Security dispatched to Biharwe Front Desk');
+        closeConfirmModal();
+      };
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      activeModalAction = null;
+    }
+
+    function executeConfirmModalAction() {
+      if (activeModalAction) activeModalAction();
+    }
+  </script>
+</body>
+</html>

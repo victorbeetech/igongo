@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "on-surface-variant": "#5a403f",
+        "background": "#fef8f3",
+        "surface-tint": "#b4262d",
+        "on-secondary-fixed": "#1b1c1c",
+        "surface-variant": "#e6e2dd",
+        "error-container": "#ffdad6",
+        "outline-variant": "#e2bebc",
+        "surface-container-highest": "#e6e2dd",
+        "tertiary-fixed": "#ffdad7",
+        "on-tertiary-fixed": "#410005",
+        "inverse-on-surface": "#f5f0eb",
+        "on-primary-fixed-variant": "#910518",
+        "on-tertiary-fixed-variant": "#852224",
+        "primary": "#950a1a",
+        "on-error-container": "#93000a",
+        "on-surface": "#1d1b19",
+        "surface-dim": "#ded9d4",
+        "on-tertiary-container": "#ffd3d0",
+        "surface-container-lowest": "#ffffff",
+        "secondary-container": "#e3e2e2",
+        "surface-container-high": "#ece7e2",
+        "on-primary-container": "#ffd3d0",
+        "inverse-primary": "#ffb3af",
+        "on-secondary-container": "#646464",
+        "secondary-fixed": "#e3e2e2",
+        "surface-container-low": "#f8f3ee",
+        "secondary": "#5e5e5e",
+        "surface-bright": "#fef8f3",
+        "primary-container": "#b8292f",
+        "surface": "#fef8f3",
+        "primary-fixed-dim": "#ffb3af",
+        "on-background": "#1d1b19",
+        "surface-container": "#f2ede8",
+        "secondary-fixed-dim": "#c7c6c6",
+        "on-secondary": "#ffffff",
+        "tertiary": "#892426",
+        "tertiary-container": "#a93c3b",
+        "on-primary": "#ffffff",
+        "primary-fixed": "#ffdad7",
+        "on-secondary-fixed-variant": "#464747",
+        "on-tertiary": "#ffffff",
+        "tertiary-fixed-dim": "#ffb3af",
+        "on-error": "#ffffff",
+        "outline": "#8e706e",
+        "on-primary-fixed": "#410005",
+        "error": "#ba1a1a",
+        "inverse-surface": "#32302d"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "space-xl": "1.5rem",
+        "gutter": "1rem",
+        "margin": "1rem",
+        "space-sm": "0.5rem",
+        "space-xs": "0.375rem",
+        "space-lg": "1rem",
+        "space-md": "0.75rem",
+        "margin-desktop": "2rem",
+        "margin-tablet": "1.5rem",
+        "gutter-mobile": "1rem",
+        "margin-mobile": "1rem"
+      },
+      "fontFamily": {
+        "body": [
+          "\"Source Sans 3\""
+        ],
+        "headline": [
+          "\"Source Sans 3\""
+        ],
+        "label": [
+          "\"Source Sans 3\""
+        ],
+        "caption": [
+          "\"Source Sans 3\""
+        ],
+        "subtitle": [
+          "\"Source Sans 3\""
+        ],
+        "display": [
+          "Domine"
+        ],
+        "title": [
+          "\"Source Sans 3\""
+        ]
+      },
+      "fontSize": {
+        "body": [
+          "13px",
+          {
+            "lineHeight": "18px",
+            "fontWeight": "400"
+          }
+        ],
+        "headline": [
+          "20px",
+          {
+            "lineHeight": "26px",
+            "fontWeight": "700"
+          }
+        ],
+        "label": [
+          "12px",
+          {
+            "lineHeight": "16px",
+            "letterSpacing": "0.01em",
+            "fontWeight": "500"
+          }
+        ],
+        "caption": [
+          "11px",
+          {
+            "lineHeight": "14px",
+            "fontWeight": "400"
+          }
+        ],
+        "subtitle": [
+          "14px",
+          {
+            "lineHeight": "20px",
+            "fontWeight": "600"
+          }
+        ],
+        "display": [
+          "26px",
+          {
+            "lineHeight": "34px",
+            "letterSpacing": "0.02em",
+            "fontWeight": "700"
+          }
+        ],
+        "title": [
+          "16px",
+          {
+            "lineHeight": "22px",
+            "fontWeight": "600"
+          }
+        ]
+      }
+    }
+  }
+}</script></head><body class="bg-background font-body text-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col h-full"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-display font-bold text-title shadow-sm">I</div><div class="flex flex-col min-w-0"><span class="font-display text-subtitle text-on-surface font-bold tracking-tight truncate leading-tight">Igongo Heritage</span><span class="font-label text-caption text-on-surface-variant uppercase tracking-wider">Super Admin Platform</span></div></div><div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-md"><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Today</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-xs transition-all bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm" data-path="console-home" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Console Home</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="dual-approvals" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">verified_user</span><span>Dual Approvals</span></div><span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-caption font-bold">4</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="audit-alerts" href="#"><span class="material-symbols-outlined text-[18px]">notifications_active</span><span>Audit Alerts</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">People</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="staff-enrolment" href="#"><span class="material-symbols-outlined text-[18px]">person_add</span><span>Staff Enrolment</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="hr-records" href="#"><span class="material-symbols-outlined text-[18px]">badge</span><span>HR Records</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="payroll-and-nssf" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span>Payroll &amp; NSSF</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="attendance-and-shifts" href="#"><span class="material-symbols-outlined text-[18px]">schedule</span><span>Attendance &amp; Shifts</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="leave" href="#"><span class="material-symbols-outlined text-[18px]">event_busy</span><span>Leave</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Guests</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="room-bookings" href="#"><span class="material-symbols-outlined text-[18px]">king_bed</span><span>Room Bookings</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="crm-profiles" href="#"><span class="material-symbols-outlined text-[18px]">contact_page</span><span>CRM Profiles</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="guest-requests" href="#"><span class="material-symbols-outlined text-[18px]">room_service</span><span>Guest Requests</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="feedback" href="#"><span class="material-symbols-outlined text-[18px]">reviews</span><span>Feedback</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Food &amp; Drink</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="menus-and-dishes" href="#"><span class="material-symbols-outlined text-[18px]">restaurant_menu</span><span>Menus &amp; Dishes</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="kitchen-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span>Kitchen POS</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="tables-and-dining" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span>Tables &amp; Dining</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="stock-and-inventory" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Stock &amp; Inventory</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Experiences</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="eriijukiro-museum" href="#"><span class="material-symbols-outlined text-[18px]">museum</span><span>Eriijukiro Museum</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="events-and-banquets" href="#"><span class="material-symbols-outlined text-[18px]">festival</span><span>Events &amp; Banquets</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="swimming-pool" href="#"><span class="material-symbols-outlined text-[18px]">pool</span><span>Swimming Pool</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="humura-spa" href="#"><span class="material-symbols-outlined text-[18px]">spa</span><span>Humura Spa</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="venues" href="#"><span class="material-symbols-outlined text-[18px]">location_city</span><span>Venues</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Operations</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="frontline-tasks" href="#"><span class="material-symbols-outlined text-[18px]">checklist</span><span>Frontline Tasks</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="housekeeping" href="#"><span class="material-symbols-outlined text-[18px]">cleaning_services</span><span>Housekeeping</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="security-and-patrols" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span>Security &amp; Patrols</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="fleet-and-transport" href="#"><span class="material-symbols-outlined text-[18px]">commute</span><span>Fleet &amp; Transport</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="faults-and-maintenance" href="#"><span class="material-symbols-outlined text-[18px]">build</span><span>Faults &amp; Maintenance</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Money</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="payments-and-efris" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Payments &amp; EFRIS VAT</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="cash-up-and-reconcile" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span><span>Cash-up &amp; Reconcile</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="receipts-and-invoicing" href="#"><span class="material-symbols-outlined text-[18px]">request_quote</span><span>Receipts &amp; Invoicing</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="accounting-export" href="#"><span class="material-symbols-outlined text-[18px]">output</span><span>Accounting Export</span></a></nav></div><div class="space-y-space-xs"><span class="px-space-md font-label text-caption font-bold tracking-wider text-outline uppercase">Platform</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-subtitle shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="module-health" href="#"><span class="material-symbols-outlined text-[18px]">health_and_safety</span><span>Module Health &amp; Scope</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="change-sets" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span>Change Sets &amp; Rollback</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="background-jobs" href="#"><span class="material-symbols-outlined text-[18px]">sync_alt</span><span>Background Jobs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="sandbox-and-flags" href="#"><span class="material-symbols-outlined text-[18px]">toggle_on</span><span>Sandbox &amp; Flags</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="break-glass" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span>Break-Glass</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="settings-and-keys" href="#"><span class="material-symbols-outlined text-[18px]">key</span><span>Settings &amp; Keys</span></a></nav></div></div><div class="p-space-sm space-y-space-xs bg-surface-container-low"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body" data-path="preview-client-view" href="#"><span class="material-symbols-outlined text-[18px]">visibility</span><span>Preview Client View</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-lg text-primary hover:bg-surface-container-high transition-all font-body font-subtitle" data-path="logout" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span>Sign Out</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-xs text-caption font-label uppercase tracking-wider text-outline"><span class="hover:text-on-surface transition-colors cursor-pointer">Role Home</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="font-subtitle text-on-surface tracking-normal capitalize text-body font-bold">Super Admin Console</span></div></div><div class="flex items-center gap-space-md flex-shrink-0"><div class="hidden xl:flex items-center gap-space-sm px-space-md py-space-xs bg-surface-container rounded-lg text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">search</span><input class="bg-transparent border-0 outline-none text-body text-on-surface placeholder:text-outline w-44" placeholder="Quick search..." type="text"/><kbd class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-medium">Ctrl+K</kbd></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface text-caption font-label"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Production</span><span class="text-outline font-normal">•</span><span class="text-on-surface-variant">EAT Sync</span></div><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-primary"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden sm:block"><div class="font-subtitle text-body font-bold text-on-surface leading-tight">Grace M.</div><div class="font-caption text-caption text-on-surface-variant">Super Admin</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-lg lg:px-margin-desktop py-space-lg gap-space-xl">
+<!-- System Status Banner -->
+<div class="w-full bg-surface-container-high rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0"></div>
+<span class="font-subtitle text-body text-on-surface truncate">Ugandan Fiscal EFRIS Sync active</span>
+<span class="text-outline text-caption">•</span>
+<span class="font-label text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+        Africa/Kampala 24h • <span class="font-mono font-semibold" id="kampala-clock">14:42:19 EAT</span>
+</span>
+<span class="text-outline text-caption hidden sm:inline">•</span>
+<span class="font-label text-caption text-on-surface-variant hidden sm:inline">0 warnings in compilation</span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-auto">
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-surface text-on-surface-variant">Build 2026.11.30-R4</span>
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">Uganda Tier-1 Node</span>
+</div>
+</div>
+<!-- Executive Header & Action Command Suite -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-label text-caption text-outline uppercase tracking-wider">
+<span>Platform</span>
+<span class="material-symbols-outlined text-[13px]">chevron_right</span>
+<span>Super Admin</span>
+<span class="material-symbols-outlined text-[13px]">chevron_right</span>
+<span class="text-primary font-bold">Process Center &amp; System Health</span>
+</div>
+<div class="flex items-baseline gap-space-md">
+<h1 class="font-display text-display text-on-surface tracking-tight">Process-Centric Operations Hub</h1>
+<span class="font-label text-caption px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">Igongo Sovereign Core</span>
+</div>
+<p class="font-body text-body text-on-surface-variant max-w-2xl">
+        Centralized operational dispatch for Igongo Country Hotel, Eriijukiro Cultural Museum &amp; Humura Wellness Complex. Manage multi-step administrative workflows, dual sign-offs, and critical node health.
+      </p>
+</div>
+<!-- Quick Action Bar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Search Trigger -->
+<button class="flex items-center gap-space-sm px-space-md py-space-xs bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all h-11 shadow-sm" onclick="document.getElementById('quick-search-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span class="font-body text-body">Search Process or Record</span>
+<kbd class="font-caption text-caption px-1.5 py-0.5 rounded bg-surface text-outline shadow-sm font-medium">Ctrl+K</kbd>
+</button>
+<!-- Sandbox Switch -->
+<div class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container rounded-lg h-11 shadow-sm">
+<span class="font-label text-caption uppercase text-on-surface-variant font-bold">Sandbox</span>
+<button class="w-10 h-5 rounded-full bg-surface-variant relative transition-colors duration-200" id="sandbox-toggle" onclick="toggleSandbox()">
+<div class="w-4 h-4 rounded-full bg-surface absolute top-0.5 left-0.5 transition-transform duration-200 shadow-sm" id="sandbox-dot"></div>
+</button>
+</div>
+<!-- Dual Approval Queue Action -->
+<button class="flex items-center gap-space-sm px-space-md py-space-xs bg-primary-fixed text-on-primary-fixed rounded-lg font-subtitle text-body hover:bg-primary-fixed-dim transition-all h-11 shadow-sm" onclick="document.getElementById('approvals-drawer').scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Dual Approvals</span>
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-caption font-bold flex items-center justify-center">3</span>
+</button>
+<!-- Start Process Dropdown -->
+<div class="relative">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs bg-primary-container text-on-primary rounded-lg font-subtitle text-body hover:bg-primary transition-all h-11 shadow-md" id="process-menu-btn" onclick="toggleProcessDropdown()">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Start New Process</span>
+<span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-72 bg-surface rounded-xl shadow-xl p-space-xs z-30 flex flex-col gap-1" id="process-dropdown">
+<div class="px-space-md py-1.5 font-label text-caption text-outline uppercase font-bold">Standard Workflows</div>
+<button class="flex items-center gap-space-sm px-space-md py-space-xs text-left rounded-lg text-on-surface hover:bg-surface-container transition-all" onclick="openProcessDrawer('staff-enrol')">
+<span class="material-symbols-outlined text-primary text-[18px]">person_add</span>
+<div class="flex flex-col">
+<span class="font-subtitle text-body">Staff Enrolment Flow</span>
+<span class="font-caption text-caption text-on-surface-variant">5-step biometric &amp; payroll setup</span>
+</div>
+</button>
+<button class="flex items-center gap-space-sm px-space-md py-space-xs text-left rounded-lg text-on-surface hover:bg-surface-container transition-all" onclick="openProcessDrawer('add-dish')">
+<span class="material-symbols-outlined text-primary text-[18px]">restaurant_menu</span>
+<div class="flex flex-col">
+<span class="font-subtitle text-body">New Menu Item &amp; VAT 18%</span>
+<span class="font-caption text-caption text-on-surface-variant">Recipe, allergens &amp; POS publish</span>
+</div>
+</button>
+<button class="flex items-center gap-space-sm px-space-md py-space-xs text-left rounded-lg text-on-surface hover:bg-surface-container transition-all" onclick="openProcessDrawer('change-set')">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule_send</span>
+<div class="flex flex-col">
+<span class="font-subtitle text-body">Initiate Change Set</span>
+<span class="font-caption text-caption text-on-surface-variant">Staged rollout with dry-run</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Attention Matrix (Operational Priorities) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Module Health -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Module Health</span>
+<span class="material-symbols-outlined text-primary text-[20px]">health_and_safety</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-bold">84</span>
+<span class="font-body text-body text-on-surface-variant">/ 85 Online</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-primary h-full rounded-full" style="width: 98.8%"></div>
+</div>
+</div>
+<div class="p-space-xs bg-surface-container-high rounded-lg flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-error text-[16px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col text-caption">
+<span class="font-subtitle text-caption text-on-surface">Eriijukiro 3D Tour Server</span>
+<span class="text-on-surface-variant font-caption">Re-indexing mesh data (ETA 28m)</span>
+</div>
+</div>
+</div>
+<!-- Dual Approval Queue Status -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Dual Approvals</span>
+<span class="material-symbols-outlined text-primary text-[20px]">security</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-primary font-bold">3</span>
+<span class="font-body text-body text-on-surface-variant">Awaiting 2nd Signoff</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-space-xs leading-snug">
+          High-risk modifications require cryptographic peer verification.
+        </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-caption">
+<span class="text-primary font-subtitle">Tier-1 Escalation</span>
+<span class="font-label text-caption text-on-surface-variant">42m oldest</span>
+</div>
+</div>
+<!-- Change Sets In Flight -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Change Sets</span>
+<span class="material-symbols-outlined text-primary text-[20px]">history_toggle_off</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-subtitle text-title text-on-surface font-bold font-mono">CS-2026-118</span>
+</div>
+<p class="font-body text-body text-on-surface mt-1 line-clamp-1 font-semibold">Festive Season Menu &amp; Rates</p>
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[13px]">alarm</span> 01 Dec 04:00 UTC
+        </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 text-center py-1 rounded bg-surface-container-high text-on-surface hover:bg-surface-variant font-label text-caption transition-all" onclick="previewChangeSet()">Dry-Run</button>
+<button class="flex-1 text-center py-1 rounded bg-primary-container text-on-primary font-label text-caption transition-all" onclick="previewClientDiff()">Diff View</button>
+</div>
+</div>
+<!-- Background Jobs -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Background Jobs</span>
+<span class="material-symbols-outlined text-primary text-[20px]">sync</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-bold">41</span>
+<span class="font-body text-body text-on-surface-variant">Running</span>
+</div>
+<div class="flex items-center gap-space-xs mt-space-xs text-caption">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">0 Failed</span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant">2 Crons Scheduled</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant">
+<span>Nightly EFRIS Reconciliation</span>
+<span class="font-mono text-outline">04:00 UTC</span>
+</div>
+</div>
+<!-- Devices & Hardware -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">NFC &amp; Terminals</span>
+<span class="material-symbols-outlined text-primary text-[20px]">point_of_sale</span>
+</div>
+<div class="my-space-md">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-bold">142</span>
+<span class="font-body text-body text-error font-medium">/ 2 Alerting</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-space-xs">
+          Matooke Terrace Bar POS #2 offline (Network packet drop).
+        </p>
+</div>
+<button class="w-full text-center py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant font-label text-caption transition-all" onclick="pingTerminal('POS-MTB-02')">
+        Ping &amp; Diagnose POS #2
+      </button>
+</div>
+</div>
+<!-- Dual Approvals Priority Banner / Drawer Anchor -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md" id="approvals-drawer">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div>
+<h2 class="font-subtitle text-title text-on-surface">Dual Approval Gate (Second Signature Required)</h2>
+<p class="font-caption text-caption text-on-surface-variant">Changes held in cryptographic quarantine until ratified by a second Level-4 administrator.</p>
+</div>
+</div>
+<span class="font-label text-caption px-space-sm py-1 rounded bg-surface text-primary font-bold">3 Actions Pending Signoff</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Approval 1 -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-caption font-bold">Financial Regulatory</span>
+<span class="font-caption text-caption text-outline">18m ago</span>
+</div>
+<span class="font-subtitle text-body text-on-surface">NSSF Uganda Employer Contribution Rate Update</span>
+<div class="bg-surface-container-low p-space-xs rounded font-mono text-caption text-on-surface-variant">
+            Previous: 10.0% → Proposed: 10.5% (Statutory Statutory Instrument No. 42)
+          </div>
+<span class="font-caption text-caption text-on-surface-variant">Initiated by: Robert K. (Chief Financial Controller)</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 rounded-lg bg-primary text-on-primary font-label text-caption hover:bg-primary-container transition-all" onclick="approveAction(1, this)">Approve &amp; Sign</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label text-caption hover:bg-surface-variant transition-all" onclick="rejectAction(1, this)">Reject</button>
+</div>
+</div>
+<!-- Approval 2 -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label text-caption font-bold">IAM Security</span>
+<span class="font-caption text-caption text-outline">35m ago</span>
+</div>
+<span class="font-subtitle text-body text-on-surface">Deprecate Role: <code class="text-primary font-bold">cashier_trainee</code></span>
+<div class="bg-surface-container-low p-space-xs rounded font-mono text-caption text-on-surface-variant">
+            Impact: 4 active staff will be migrated to <code class="text-on-surface">cashier_standard</code>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Initiated by: Sarah N. (Operations Lead)</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 rounded-lg bg-primary text-on-primary font-label text-caption hover:bg-primary-container transition-all" onclick="approveAction(2, this)">Approve &amp; Sign</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label text-caption hover:bg-surface-variant transition-all" onclick="rejectAction(2, this)">Reject</button>
+</div>
+</div>
+<!-- Approval 3 -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-caption font-bold">EFRIS Gateway</span>
+<span class="font-caption text-caption text-outline">42m ago</span>
+</div>
+<span class="font-subtitle text-body text-on-surface">Rotate Uganda Revenue Authority Secret Token</span>
+<div class="bg-surface-container-low p-space-xs rounded font-mono text-caption text-on-surface-variant">
+            Certificate Serial: #URA-UG-2026-X889 (Production Keyring)
+          </div>
+<span class="font-caption text-caption text-on-surface-variant">Initiated by: Automated Key Rotation Agent</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1.5 rounded-lg bg-primary text-on-primary font-label text-caption hover:bg-primary-container transition-all" onclick="approveAction(3, this)">Approve &amp; Sign</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label text-caption hover:bg-surface-variant transition-all" onclick="rejectAction(3, this)">Reject</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Process Launcher Hub: Guided Multi-Step Workflows -->
+<div class="flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Process Architecture</span>
+<h2 class="font-display text-headline text-on-surface">Operational Workflows &amp; Process Launchers</h2>
+<p class="font-body text-body text-on-surface-variant">Launch multi-step state machines with audit validation, dependency checks, and role guardrails.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-space-xs p-1 bg-surface-container rounded-lg overflow-x-auto">
+<button class="process-tab px-space-md py-1.5 rounded-md bg-surface text-primary font-subtitle text-caption shadow-sm" onclick="filterProcesses('all', this)">All Processes (16)</button>
+<button class="process-tab px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-body text-caption" onclick="filterProcesses('people', this)">People &amp; Payroll</button>
+<button class="process-tab px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-body text-caption" onclick="filterProcesses('fb', this)">Food &amp; Drink</button>
+<button class="process-tab px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-body text-caption" onclick="filterProcesses('lodging', this)">Guests &amp; Lodging</button>
+<button class="process-tab px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-body text-caption" onclick="filterProcesses('platform', this)">Platform &amp; Safety</button>
+</div>
+</div>
+<!-- Featured Flow Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg" id="process-cards-container">
+<!-- Flow 1: Staff Enrolment -->
+<div class="process-card bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden" data-cat="people" onclick="openProcessDrawer('staff-enrol')">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">5 STEPS</span>
+</div>
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-semibold">Human Capital</span>
+<h3 class="font-subtitle text-title text-on-surface group-hover:text-primary transition-colors">Staff Enrolment Flow</h3>
+<p class="font-body text-caption text-on-surface-variant mt-1">
+              End-to-end employee onboarding: biometrics, RFID staff card assignment, payroll tier, and department provisioning.
+            </p>
+</div>
+<!-- Step indicator mini bar -->
+<div class="space-y-1">
+<div class="flex justify-between font-label text-caption text-outline">
+<span>Bio → NFC → HR → IAM → Pay</span>
+</div>
+<div class="grid grid-cols-5 gap-1">
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg text-primary font-subtitle text-caption">
+<span>Launch Wizard</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Flow 2: Add Dish to Menu -->
+<div class="process-card bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden" data-cat="fb" onclick="openProcessDrawer('add-dish')">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">5 STEPS</span>
+</div>
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-semibold">F&amp;B Kitchen Operations</span>
+<h3 class="font-subtitle text-title text-on-surface group-hover:text-primary transition-colors">Add Dish to Menu</h3>
+<p class="font-body text-caption text-on-surface-variant mt-1">
+              Configure recipe details, allergens, UGX net + VAT 18% price calculation, KDS routing, and POS inventory push.
+            </p>
+</div>
+<!-- Step indicator mini bar -->
+<div class="space-y-1">
+<div class="flex justify-between font-label text-caption text-outline">
+<span>Recipe → Allergens → VAT → Outlets → POS</span>
+</div>
+<div class="grid grid-cols-5 gap-1">
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-surface-container-highest"></div>
+<div class="h-1 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg text-primary font-subtitle text-caption">
+<span>Configure Recipe</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Flow 3: Create Change Set Flow -->
+<div class="process-card bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden" data-cat="platform" onclick="openProcessDrawer('change-set')">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">history_edu</span>
+</div>
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">4 STAGES</span>
+</div>
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-semibold">Platform Engineering</span>
+<h3 class="font-subtitle text-title text-on-surface group-hover:text-primary transition-colors">Create Change Set</h3>
+<p class="font-body text-caption text-on-surface-variant mt-1">
+              Draft system adjustments across multiple modules, verify dependencies, schedule release window, and prepare instant rollback.
+            </p>
+</div>
+<!-- Step indicator mini bar -->
+<div class="space-y-1">
+<div class="flex justify-between font-label text-caption text-outline">
+<span>Draft → Dependencies → Schedule → Dual Sign</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-primary"></div>
+<div class="h-1 rounded-full bg-surface-container-highest"></div>
+<div class="h-1 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg text-primary font-subtitle text-caption">
+<span>Stage Release</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Flow 4: Module Maintenance & Scope Switcher -->
+<div class="process-card bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer relative overflow-hidden" data-cat="platform" onclick="openProcessDrawer('scope-switch')">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+</div>
+<span class="font-label text-caption px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">TARGETING</span>
+</div>
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-semibold">Resort Architecture</span>
+<h3 class="font-subtitle text-title text-on-surface group-hover:text-primary transition-colors">Module Scope &amp; Maintenance</h3>
+<p class="font-body text-caption text-on-surface-variant mt-1">
+              Apply scoped maintenance windows hotel-wide, or restrict specifically to Museum, Spa, or Swimming Pool POS.
+            </p>
+</div>
+<!-- Scope selector preview -->
+<div class="bg-surface-container-low p-space-xs rounded flex items-center justify-between text-caption font-label">
+<span class="text-on-surface-variant">Active Target Scope:</span>
+<span class="text-primary font-bold">Entire Property</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-lg text-primary font-subtitle text-caption">
+<span>Manage Scope</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Deep Dive Split: Recent System Audit & One-Click Undo Stream vs Break-Glass Protocol -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Left 2 Cols: Live Audit Log & Instant Rollback Stream -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label text-caption uppercase tracking-wider text-outline font-bold">Traceability &amp; Integrity</span>
+<h3 class="font-subtitle text-title text-on-surface">Recent System Audit &amp; 1-Click Rollback Stream</h3>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label text-caption text-on-surface-variant">Live Audit Bus</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body text-body">
+<thead>
+<tr class="font-label text-caption text-outline uppercase border-b border-surface-container-highest">
+<th class="py-space-xs px-space-sm">Time / Actor</th>
+<th class="py-space-xs px-space-sm">Entity Target</th>
+<th class="py-space-xs px-space-sm">Change Vector</th>
+<th class="py-space-xs px-space-sm text-right">Protection Window</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high" id="audit-table-body">
+<!-- Row 1: Active Undo Window -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface font-semibold">14:38:12 EAT</span>
+<span class="font-caption text-caption text-on-surface-variant">Grace M. (Super Admin)</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-subtitle text-body text-on-surface">Eshabwe Special Tasting</span>
+<span class="font-caption text-caption text-outline">Menus &amp; Dishes / Traditional Kitchen</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-error line-through">UGX 38,000 (Incl. 18% VAT)</span>
+<span class="font-mono text-caption text-primary font-bold">UGX 42,000 (Incl. 18% VAT)</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-md py-1 bg-surface text-primary rounded-lg font-subtitle text-caption hover:bg-primary-fixed transition-all flex items-center gap-1 shadow-sm" id="undo-btn-1" onclick="executeUndo('undo-btn-1', 'UGX 38,000')">
+<span class="material-symbols-outlined text-[14px]">undo</span>
+<span>Undo</span>
+<span class="font-mono text-[11px] font-bold" id="timer-1">(04:12)</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Active Undo Window -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface font-semibold">14:15:02 EAT</span>
+<span class="font-caption text-caption text-on-surface-variant">David B. (Front Desk Mgr)</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-subtitle text-body text-on-surface">Room 104 (Rwizi Executive Suite)</span>
+<span class="font-caption text-caption text-outline">Inventory &amp; Housekeeping State</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface-variant">Status: <span class="text-error">Maintenance (HVAC)</span></span>
+<span class="font-mono text-caption text-primary font-bold">→ Clean &amp; Ready for Check-in</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-md py-1 bg-surface text-primary rounded-lg font-subtitle text-caption hover:bg-primary-fixed transition-all flex items-center gap-1 shadow-sm" id="undo-btn-2" onclick="executeUndo('undo-btn-2', 'Maintenance (HVAC)')">
+<span class="material-symbols-outlined text-[14px]">undo</span>
+<span>Undo</span>
+<span class="font-mono text-[11px] font-bold" id="timer-2">(01:45)</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Committed (Window Expired) -->
+<tr class="hover:bg-surface-container transition-colors opacity-80">
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface font-semibold">13:42:19 EAT</span>
+<span class="font-caption text-caption text-on-surface-variant">System Payroll Worker</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-subtitle text-body text-on-surface">Shift Differential • Museum Docents</span>
+<span class="font-caption text-caption text-outline">Payroll &amp; Overtime Rules</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface-variant">Rate: 1.25x → 1.50x Holiday Base</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right">
+<span class="font-label text-caption text-outline italic">Committed • Window Closed</span>
+</td>
+</tr>
+<!-- Row 4: Committed -->
+<tr class="hover:bg-surface-container transition-colors opacity-80">
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface font-semibold">12:10:55 EAT</span>
+<span class="font-caption text-caption text-on-surface-variant">Grace M. (Super Admin)</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-subtitle text-body text-on-surface">EFRIS Auto-Invoice Trigger</span>
+<span class="font-caption text-caption text-outline">Payments &amp; EFRIS Integration</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col">
+<span class="font-mono text-caption text-on-surface-variant">Batch size threshold: 10 → 25 receipts</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right">
+<span class="font-label text-caption text-outline italic">Committed • Logged to URA Audit</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Col: Break-Glass Emergency Card & Resort Live Pulse -->
+<div class="flex flex-col gap-space-lg">
+<!-- Break-Glass Protocol Status Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-primary font-subtitle">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span class="font-label text-caption uppercase tracking-wider font-bold">Emergency Protocol</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-caption">L5 Clearance</span>
+</div>
+<div>
+<h3 class="font-display text-title text-on-surface">Break-Glass Override Status</h3>
+<p class="font-body text-body text-on-surface-variant mt-1">
+              Provides emergency unconstrained super-admin privileges bypassing dual signoff. All events mirror to board auditors.
+            </p>
+</div>
+<!-- Tamper seal visualization -->
+<div class="bg-surface rounded-xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-subtitle text-body text-on-surface">Vault Tamper Seal: INTACT</span>
+<span class="font-caption text-caption text-on-surface-variant">Last cryptographic verify: 06:00 EAT</span>
+</div>
+</div>
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-label">
+<span>Active Incidents: <strong class="text-on-surface">0</strong></span>
+<span>Historical Overrides: <strong class="text-on-surface">1 (Nov 2025)</strong></span>
+</div>
+</div>
+<button class="w-full mt-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface-variant hover:text-on-surface font-subtitle text-body transition-all flex items-center justify-center gap-space-xs" onclick="requestBreakGlassModal()">
+<span class="material-symbols-outlined text-[16px]">key</span>
+<span>Access Emergency Protocol Vault</span>
+</button>
+</div>
+<!-- Quick Property Visual Anchor -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Stately grounds and red earth architecture of Igongo Cultural Centre in southwestern Uganda, with manicured courtyards and traditional Ankole longhorn cow statue basking in warm golden morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeKKFfbcp6bWi-5gCUVMj8KxXU8oJg3CJXQJJwiQlre7ntksp5WWQQalIyxc4nKamq0vOnLkehYmVIl9RECpXZzJnHQfgQ6ynuTxjtUyOYwSfGGUtJIamt7n3BYNvI5u9MDgctuBcJ9IXkMZGsQAaDegPRUCgVeK9pS_rsamsJRTwkHnxHy9RjuXK5BoLRqEqmKHvmCZl0ou6vLwcdHqlRCMxTo5Zb5y52YxjBoEMy"/>
+</div>
+<div class="flex flex-col justify-center min-w-0">
+<span class="font-label text-caption text-outline uppercase font-semibold">Resort Estate Status</span>
+<span class="font-subtitle text-body text-on-surface truncate">Mbarara-Masaka Highway Km 12</span>
+<p class="font-body text-caption text-on-surface-variant line-clamp-2">
+            94% Hotel Occupancy • 340 Museum Tour guests today • Humura Spa fully booked until 19:30.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- PROCESS LAUNCHER SLIDE-OVER DRAWER (Multi-Step Guided Flow) -->
+<div class="fixed inset-0 bg-on-background/40 backdrop-blur-sm z-50 hidden transition-opacity" id="process-drawer-overlay">
+<div class="fixed top-0 right-0 h-full w-full max-w-2xl bg-surface shadow-2xl z-50 flex flex-col justify-between overflow-y-auto transform translate-x-full transition-transform duration-300" id="process-drawer">
+<!-- Drawer Header -->
+<div class="p-space-lg bg-surface-container flex items-center justify-between sticky top-0 z-10 shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" id="drawer-icon">bolt</span>
+</div>
+<div>
+<h2 class="font-display text-title text-on-surface font-bold" id="drawer-title">Process Title</h2>
+<span class="font-label text-caption text-on-surface-variant" id="drawer-subtitle">Guided Workflow</span>
+</div>
+</div>
+<button class="w-9 h-9 rounded-lg bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeProcessDrawer()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Stepper Indicator -->
+<div class="px-space-lg py-space-md bg-surface-container-low border-b border-surface-container">
+<div class="flex items-center justify-between text-caption font-label text-on-surface mb-2" id="step-legend">
+<!-- Populated by JS -->
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" id="stepper-progress" style="width: 20%;"></div>
+</div>
+</div>
+<!-- Dynamic Step Body Content -->
+<div class="p-space-lg flex-1 flex flex-col gap-space-lg" id="drawer-body">
+<!-- Rendered based on flow -->
+</div>
+<!-- Drawer Footer Controls -->
+<div class="p-space-lg bg-surface-container flex items-center justify-between sticky bottom-0 z-10 shadow-md">
+<button class="px-space-lg py-space-xs rounded-lg bg-surface text-on-surface-variant hover:text-on-surface font-subtitle text-body h-11 transition-all" id="drawer-back-btn" onclick="prevStep()">Back</button>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-lg text-outline font-label text-caption hover:text-on-surface" onclick="closeProcessDrawer()">Cancel Draft</button>
+<button class="px-space-xl py-space-xs rounded-lg bg-primary text-on-primary font-subtitle text-body hover:bg-primary-container h-11 shadow-sm transition-all flex items-center gap-1" id="drawer-next-btn" onclick="nextStep()">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- QUICK SEARCH COMMAND PALETTE MODAL (Ctrl + K) -->
+<div class="fixed inset-0 bg-on-background/50 backdrop-blur-sm z-50 hidden flex items-start justify-center pt-24 px-space-md" id="quick-search-modal">
+<div class="bg-surface rounded-xl shadow-2xl w-full max-w-xl p-space-md flex flex-col gap-space-md" onclick="event.stopPropagation()">
+<div class="flex items-center gap-space-sm bg-surface-container rounded-lg px-space-md py-space-xs">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-0 outline-none font-body text-body text-on-surface placeholder:text-outline" id="cmd-search-input" oninput="filterPalette(this.value)" placeholder="Jump to process, staff record, menu dish, or change set..." type="text"/>
+<kbd class="font-caption text-caption px-1.5 py-0.5 rounded bg-surface text-outline">ESC</kbd>
+</div>
+<div class="flex flex-col gap-space-xs max-h-80 overflow-y-auto" id="cmd-results">
+<span class="font-label text-caption uppercase text-outline font-bold px-space-xs">Suggested Workflows</span>
+<button class="flex items-center justify-between px-space-md py-space-xs rounded-lg hover:bg-surface-container transition-colors text-left" onclick="selectCommand('staff-enrol')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">person_add</span>
+<span class="font-subtitle text-body text-on-surface">Staff Enrolment Flow</span>
+</div>
+<span class="font-caption text-caption text-outline">People Module</span>
+</button>
+<button class="flex items-center justify-between px-space-md py-space-xs rounded-lg hover:bg-surface-container transition-colors text-left" onclick="selectCommand('add-dish')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">restaurant</span>
+<span class="font-subtitle text-body text-on-surface">Add Dish to Menu &amp; EFRIS Pricing</span>
+</div>
+<span class="font-caption text-caption text-outline">F&amp;B POS</span>
+</button>
+<button class="flex items-center justify-between px-space-md py-space-xs rounded-lg hover:bg-surface-container transition-colors text-left" onclick="selectCommand('change-set')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule_send</span>
+<span class="font-subtitle text-body text-on-surface">Festive Change Set CS-2026-118</span>
+</div>
+<span class="font-caption text-caption text-outline">Staged Staging</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-caption text-outline font-label border-t border-surface-container">
+<span>Press <kbd class="px-1 py-0.5 bg-surface-container rounded text-on-surface">Enter</kbd> to execute</span>
+<button class="hover:text-on-surface" onclick="document.getElementById('quick-search-modal').classList.add('hidden')">Close</button>
+</div>
+</div>
+</div>
+<!-- DRY-RUN PREVIEW MODAL -->
+<div class="fixed inset-0 bg-on-background/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-space-md" id="dry-run-modal">
+<div class="bg-surface rounded-xl shadow-2xl w-full max-w-2xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+</div>
+<div>
+<h3 class="font-subtitle text-title text-on-surface">Dry-Run Simulation: CS-2026-118</h3>
+<span class="font-caption text-caption text-on-surface-variant">Scheduled for 01 Dec 04:00 UTC</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('dry-run-modal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-xs font-mono text-caption text-on-surface">
+<div class="text-primary font-bold">&gt; Initializing dry-run validation against shadow database...</div>
+<div>&gt; Checking URA EFRIS fiscal code parity for 14 seasonal cocktails... <span class="text-on-surface font-semibold">[PASS 100%]</span></div>
+<div>&gt; Verifying room rate delta overrides for 52 chalets &amp; suites... <span class="text-on-surface font-semibold">[PASS 100%]</span></div>
+<div>&gt; Scanning lock contention on POS terminals during sync... <span class="text-on-surface font-semibold">[0 deadlocks predicted]</span></div>
+<div>&gt; Automated rollback snapshot created: <span class="underline">SNAP-20261130-0400-PRE</span></div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface-variant font-subtitle text-caption" onclick="document.getElementById('dry-run-modal').classList.add('hidden')">Close</button>
+<button class="px-space-lg py-space-xs rounded-lg bg-primary text-on-primary font-subtitle text-caption" onclick="alert('Simulation ratified with zero warnings. Ready for 01 Dec execution.'); document.getElementById('dry-run-modal').classList.add('hidden');">Ratify Dry-Run</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-Side State & Micro-Interactions Script -->
+<script>
+  // Live Clock
+  function updateKampalaClock() {
+    const clockEl = document.getElementById('kampala-clock');
+    if (clockEl) {
+      const now = new Date();
+      // EAT is UTC+3
+      const options = { timeZone: 'Africa/Kampala', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      clockEl.textContent = new Intl.DateTimeFormat('en-GB', options).format(now) + ' EAT';
+    }
+  }
+  setInterval(updateKampalaClock, 1000);
+  updateKampalaClock();
+
+  // Sandbox Switcher
+  let sandboxActive = false;
+  function toggleSandbox() {
+    sandboxActive = !sandboxActive;
+    const dot = document.getElementById('sandbox-dot');
+    const toggle = document.getElementById('sandbox-toggle');
+    if (sandboxActive) {
+      dot.style.transform = 'translateX(20px)';
+      toggle.classList.remove('bg-surface-variant');
+      toggle.classList.add('bg-primary');
+      alert('Sandbox Mode Activated. All changes will be routed to isolated test tenants.');
+    } else {
+      dot.style.transform = 'translateX(0px)';
+      toggle.classList.add('bg-surface-variant');
+      toggle.classList.remove('bg-primary');
+    }
+  }
+
+  // Quick Process Dropdown
+  function toggleProcessDropdown() {
+    const el = document.getElementById('process-dropdown');
+    el.classList.toggle('hidden');
+  }
+  document.addEventListener('click', function(e) {
+    const btn = document.getElementById('process-menu-btn');
+    const dd = document.getElementById('process-dropdown');
+    if (btn && dd && !btn.contains(e.target) && !dd.contains(e.target)) {
+      dd.classList.add('hidden');
+    }
+  });
+
+  // Filter Process Cards
+  function filterProcesses(category, btn) {
+    document.querySelectorAll('.process-tab').forEach(b => {
+      b.classList.remove('bg-surface', 'text-primary', 'shadow-sm');
+      b.classList.add('text-on-surface-variant');
+    });
+    btn.classList.add('bg-surface', 'text-primary', 'shadow-sm');
+    btn.classList.remove('text-on-surface-variant');
+
+    const cards = document.querySelectorAll('.process-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-cat') === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Dual Approval Interactive Acceptance
+  function approveAction(id, buttonEl) {
+    const card = buttonEl.closest('.bg-surface');
+    card.style.transition = 'all 0.3s ease';
+    card.style.opacity = '0.5';
+    card.style.transform = 'scale(0.98)';
+    buttonEl.textContent = 'Signed & Dispatched';
+    buttonEl.classList.remove('bg-primary');
+    buttonEl.classList.add('bg-secondary');
+    setTimeout(() => {
+      card.innerHTML = `<div class="p-space-lg text-center font-subtitle text-caption text-primary flex items-center justify-center gap-space-xs">
+        <span class="material-symbols-outlined text-[18px]">verified</span>
+        <span>Dual signature registered. Change applied to production cluster.</span>
+      </div>`;
+    }, 400);
+  }
+
+  function rejectAction(id, buttonEl) {
+    if (confirm('Are you sure you want to reject this privileged request? It will be purged from the flight queue.')) {
+      const card = buttonEl.closest('.bg-surface');
+      card.remove();
+    }
+  }
+
+  // One-Click Undo Stream Execution
+  function executeUndo(btnId, prevVal) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[14px] animate-spin">refresh</span> Rolling back...`;
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[14px]">done</span> Reverted to: ${prevVal}`;
+      btn.classList.remove('text-primary');
+      btn.classList.add('text-on-surface-variant', 'bg-surface-container');
+    }, 800);
+  }
+
+  // Keyboard Shortcuts (Ctrl + K)
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const modal = document.getElementById('quick-search-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('cmd-search-input').focus();
+      }
+    }
+    if (e.key === 'Escape') {
+      document.getElementById('quick-search-modal').classList.add('hidden');
+      closeProcessDrawer();
+    }
+  });
+
+  // Guided Process State Machine
+  let currentFlow = null;
+  let currentStep = 1;
+
+  const flowDefinitions = {
+    'staff-enrol': {
+      title: 'Staff Enrolment Flow',
+      subtitle: 'HR & Biometric Onboarding Wizard',
+      icon: 'person_add',
+      totalSteps: 5,
+      stepNames: ['1. Biometrics', '2. NFC Badge', '3. Department', '4. Roles', '5. Payroll'],
+      steps: [
+        {
+          title: 'Step 1: Bio Data & National Identity (NIN)',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="grid grid-cols-2 gap-space-md">
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-caption text-on-surface">First Name *</label>
+                  <input type="text" value="Aine" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-caption text-on-surface">Surname *</label>
+                  <input type="text" value="Mugisha" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Uganda National Identification Number (NIN) *</label>
+                <input type="text" placeholder="CM92038102XXXX" value="CM92038102871A" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Telephone (Mobile Money for disbursements)</label>
+                <input type="text" value="+256 772 491022" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">
+              </div>
+              <div class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between">
+                <div class="flex items-center gap-space-sm">
+                  <span class="material-symbols-outlined text-primary text-[24px]">fingerprint</span>
+                  <div class="flex flex-col">
+                    <span class="font-subtitle text-body text-on-surface">Biometric Thumbprint Sensor</span>
+                    <span class="font-caption text-caption text-on-surface-variant">Igongo Security USB Scanner #01 Connected</span>
+                  </div>
+                </div>
+                <button type="button" class="px-space-md py-1.5 rounded bg-primary text-on-primary font-label text-caption">Capture Print</button>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 2: Assign Mifare RFID / NFC Staff Keycard',
+          content: `
+            <div class="flex flex-col gap-space-md text-center py-space-lg">
+              <div class="w-20 h-20 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary animate-pulse">
+                <span class="material-symbols-outlined text-[40px]">contactless</span>
+              </div>
+              <div>
+                <h4 class="font-subtitle text-title text-on-surface">Tap Staff NFC Badge on Terminal</h4>
+                <p class="font-caption text-caption text-on-surface-variant max-w-sm mx-auto mt-1">Place the physical hotel keycard against the reader to bind employee UUID to physical access points.</p>
+              </div>
+              <div class="bg-surface-container-low p-space-md rounded-xl max-w-sm mx-auto text-left w-full space-y-1">
+                <div class="flex justify-between text-caption"><span class="text-outline">Card Serial:</span> <span class="font-mono font-bold text-on-surface">04:8E:22:9A:F1:60</span></div>
+                <div class="flex justify-between text-caption"><span class="text-outline">Hardware Tech:</span> <span class="text-on-surface">Mifare Classic 1K</span></div>
+                <div class="flex justify-between text-caption"><span class="text-outline">Reader:</span> <span class="text-primary font-bold">Admin Console Desk USB</span></div>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 3: Department & Physical Work Location',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Primary Division</label>
+                <select class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+                  <option selected>Food & Beverage - Traditional Kitchen</option>
+                  <option>Eriijukiro Cultural Museum</option>
+                  <option>Front Office & Concierge</option>
+                  <option>Humura Health Club & Spa</option>
+                  <option>Facilities & Security</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Reporting Manager</label>
+                <select class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+                  <option selected>Chef Gordon B. (Executive Sous Chef)</option>
+                  <option>Grace M. (Super Admin)</option>
+                  <option>Sarah N. (Operations Lead)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Primary Shift Assignment</label>
+                <div class="grid grid-cols-3 gap-space-sm mt-1">
+                  <div class="p-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed text-center font-label text-caption font-bold border border-primary">Morning (06:00 - 14:30)</div>
+                  <div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface text-center font-label text-caption">Mid-day (14:00 - 22:30)</div>
+                  <div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface text-center font-label text-caption">Night Watch (22:00 - 06:30)</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 4: IAM Permission Roles',
+          content: `
+            <div class="flex flex-col gap-space-sm">
+              <span class="font-label text-caption text-outline">Select all software permission profiles needed:</span>
+              <label class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 text-primary rounded">
+                <div class="flex flex-col">
+                  <span class="font-subtitle text-body text-on-surface">Kitchen POS Operator</span>
+                  <span class="font-caption text-caption text-on-surface-variant">Can fire orders to KDS &amp; close guest checks</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4 text-primary rounded">
+                <div class="flex flex-col">
+                  <span class="font-subtitle text-body text-on-surface">Store Requisition Requester</span>
+                  <span class="font-caption text-caption text-on-surface-variant">Create inventory pulls for matooke, ghee &amp; dry pantry</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 text-primary rounded">
+                <div class="flex flex-col">
+                  <span class="font-subtitle text-body text-on-surface">Bill Discount Authorization (Max 5%)</span>
+                  <span class="font-caption text-caption text-on-surface-variant">Requires supervisor pin on terminal</span>
+                </div>
+              </label>
+            </div>
+          `
+        },
+        {
+          title: 'Step 5: Review & Statutory NSSF / PAYE Setup',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="bg-surface-container-low p-space-md rounded-xl space-y-space-sm">
+                <div class="flex justify-between items-center text-body">
+                  <span class="text-on-surface-variant">Base Monthly Wage (UGX):</span>
+                  <span class="font-mono font-bold text-on-surface">UGX 950,000</span>
+                </div>
+                <div class="flex justify-between items-center text-body">
+                  <span class="text-on-surface-variant">Ugandan Employee NSSF (5%):</span>
+                  <span class="font-mono text-on-surface-variant">- UGX 47,500</span>
+                </div>
+                <div class="flex justify-between items-center text-body">
+                  <span class="text-on-surface-variant">Ugandan Employer NSSF (10%):</span>
+                  <span class="font-mono text-primary font-semibold">+ UGX 95,000</span>
+                </div>
+                <div class="flex justify-between items-center text-body border-t border-surface-container pt-space-xs">
+                  <span class="font-bold text-on-surface">Net Monthly Take-Home:</span>
+                  <span class="font-mono font-bold text-primary text-title">UGX 820,400</span>
+                </div>
+              </div>
+              <div class="p-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed text-caption font-label">
+                &bull; Auto-enrollment into December payroll cycle scheduled. Audit logs will capture initiator signoff.
+              </div>
+            </div>
+          `
+        }
+      ]
+    },
+    'add-dish': {
+      title: 'Add Dish to Menu & POS Flow',
+      subtitle: 'Recipe, Pricing with 18% VAT & KDS Route',
+      icon: 'restaurant_menu',
+      totalSteps: 5,
+      stepNames: ['1. Dish Details', '2. Allergens', '3. Pricing & VAT', '4. Outlets', '5. Publish'],
+      steps: [
+        {
+          title: 'Step 1: Dish Metadata & Culinary Heritage',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Dish Display Name (Menu title) *</label>
+                <input type="text" value="Karo Special with Smoked Beef in Ghee Sauce (Eshabwe)" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Runyankore Cultural Description</label>
+                <textarea rows="3" class="p-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface focus:ring-2 focus:ring-primary">Millet bread served with traditional purified cow milk ghee delicacy and tender smoked tenderloin strips.</textarea>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Preparation Course</label>
+                <select class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+                  <option selected>Main Course - Traditional Ankole</option>
+                  <option>Starters &amp; Soups</option>
+                  <option>Desserts &amp; Tropical Pastry</option>
+                </select>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 2: Add-ons, Condiments & Allergen Declaration',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <span class="font-label text-caption text-outline">Mandatory Dietary Indicators (for digital room menus)</span>
+              <div class="grid grid-cols-2 gap-space-sm">
+                <label class="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg">
+                  <input type="checkbox" checked class="w-4 h-4 text-primary">
+                  <span class="text-caption font-subtitle text-on-surface">Contains Dairy (Ghee)</span>
+                </label>
+                <label class="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg">
+                  <input type="checkbox" checked class="w-4 h-4 text-primary">
+                  <span class="text-caption font-subtitle text-on-surface">Gluten-Free (Pure Millet)</span>
+                </label>
+                <label class="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg">
+                  <input type="checkbox" class="w-4 h-4 text-primary">
+                  <span class="text-caption font-subtitle text-on-surface">Vegetarian Alternate Available</span>
+                </label>
+                <label class="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg">
+                  <input type="checkbox" class="w-4 h-4 text-primary">
+                  <span class="text-caption font-subtitle text-on-surface">Nut Allergens</span>
+                </label>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 3: Ugandan Fiscal Pricing (UGX) & 18% VAT EFRIS',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="grid grid-cols-2 gap-space-md">
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-caption text-on-surface">Net Price (Excl. VAT)</label>
+                  <input type="text" value="38,135" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-mono text-body text-on-surface">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="font-label text-caption text-on-surface">URA VAT 18% Rate</label>
+                  <input type="text" value="6,865" readonly class="h-11 px-space-md rounded-md bg-surface-container-highest border-0 outline-none font-mono text-body text-on-surface-variant">
+                </div>
+              </div>
+              <div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between">
+                <div>
+                  <span class="font-label text-caption uppercase text-outline">Customer Display Price</span>
+                  <div class="font-mono text-headline text-primary font-bold">UGX 45,000</div>
+                  <span class="font-caption text-caption text-on-surface-variant">Explicitly includes 18% VAT for statutory fiscal receipt</span>
+                </div>
+                <span class="px-space-sm py-1 rounded bg-surface-container text-primary font-label text-caption font-bold">EFRIS Code: MEAL-0918</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 4: Target Outlets & KDS Kitchen Dispatch',
+          content: `
+            <div class="flex flex-col gap-space-sm">
+              <span class="font-label text-caption text-outline">Route order firing to matching production stations:</span>
+              <label class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low">
+                <span class="font-subtitle text-body text-on-surface">Mayanja Traditional Dining Room</span>
+                <input type="checkbox" checked class="w-4 h-4 text-primary">
+              </label>
+              <label class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low">
+                <span class="font-subtitle text-body text-on-surface">Matooke Terrace Bar &amp; Garden</span>
+                <input type="checkbox" checked class="w-4 h-4 text-primary">
+              </label>
+              <label class="flex items-center justify-between p-space-md rounded-lg bg-surface-container-low">
+                <span class="font-subtitle text-body text-on-surface">In-Room Dining Concierge</span>
+                <input type="checkbox" checked class="w-4 h-4 text-primary">
+              </label>
+            </div>
+          `
+        },
+        {
+          title: 'Step 5: Review & Immediate POS Rollout',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="p-space-md rounded-xl bg-surface-container-low space-y-2">
+                <div class="flex justify-between text-body"><span class="text-on-surface-variant">Dish:</span> <strong class="text-on-surface">Karo Special with Smoked Beef (Eshabwe)</strong></div>
+                <div class="flex justify-between text-body"><span class="text-on-surface-variant">Price:</span> <strong class="font-mono text-primary">UGX 45,000 (Incl. 18% VAT)</strong></div>
+                <div class="flex justify-between text-body"><span class="text-on-surface-variant">Active Outlets:</span> <span class="text-on-surface">3 Dining Stations</span></div>
+              </div>
+              <p class="font-caption text-caption text-on-surface-variant">Upon clicking Publish, dish will sync instantly to all 142 online POS terminals without requiring app restart.</p>
+            </div>
+          `
+        }
+      ]
+    },
+    'change-set': {
+      title: 'Create Change Set Flow',
+      subtitle: 'Atomic Multi-Module Configuration Release',
+      icon: 'schedule_send',
+      totalSteps: 4,
+      stepNames: ['1. Draft Changes', '2. Dependencies', '3. Schedule & Rollback', '4. Dual Sign'],
+      steps: [
+        {
+          title: 'Step 1: Change Set Manifest',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Change Set Title *</label>
+                <input type="text" value="Festive Season 2026/27 Rates &amp; Staff Overtime" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Affected Subsystems</label>
+                <div class="grid grid-cols-2 gap-space-xs text-caption">
+                  <div class="p-2 bg-surface-container rounded">Room Bookings (+15% Holiday Surge)</div>
+                  <div class="p-2 bg-surface-container rounded">Payroll (Public Holiday Multipliers)</div>
+                  <div class="p-2 bg-surface-container rounded">Eriijukiro Museum Special Exhibition</div>
+                  <div class="p-2 bg-surface-container rounded">Humura Spa Festive Packages</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 2: Dependency Verification & Dry-Run',
+          content: `
+            <div class="bg-surface-container-low p-space-md rounded-xl space-y-2 font-mono text-caption">
+              <div class="text-on-surface font-bold">&gt; Checking schema parity across active terminals...</div>
+              <div class="text-on-surface">&gt; 0 breaking database constraints detected.</div>
+              <div class="text-primary font-bold">&gt; Pre-flight dry-run completed successfully.</div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 3: Scheduling & Rollback Trigger Strategy',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Deployment Timestamp (UTC)</label>
+                <input type="text" value="2026-12-01 04:00:00 UTC (07:00 EAT)" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-mono text-body text-on-surface">
+              </div>
+              <div class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between">
+                <span class="font-subtitle text-body text-on-surface">Automatic Rollback on 3+ Sync Failures</span>
+                <input type="checkbox" checked class="w-4 h-4 text-primary">
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Step 4: Cryptographic Dual Signature Stage',
+          content: `
+            <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-sm text-center">
+              <span class="material-symbols-outlined text-[36px] text-primary">verified_user</span>
+              <h4 class="font-subtitle text-title text-on-surface">Submit to Approval Queue</h4>
+              <p class="font-caption text-caption text-on-surface-variant max-w-sm mx-auto">This change set will be placed into the Dual Approval matrix awaiting ratification from another Level-4 administrator.</p>
+            </div>
+          `
+        }
+      ]
+    },
+    'scope-switch': {
+      title: 'Module Scope & Maintenance Switcher',
+      subtitle: 'Target Specific Geographies, Modules or Roles',
+      icon: 'tune',
+      totalSteps: 2,
+      stepNames: ['1. Select Target', '2. Maintenance Window'],
+      steps: [
+        {
+          title: 'Step 1: Choose Operational Target Scope',
+          content: `
+            <div class="flex flex-col gap-space-sm">
+              <label class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between cursor-pointer">
+                <div>
+                  <div class="font-subtitle text-body text-on-surface">Hotel-Wide Scope (All Modules)</div>
+                  <div class="font-caption text-caption text-on-surface-variant">Propagates across all 85 nodes</div>
+                </div>
+                <input type="radio" name="scope" checked class="w-4 h-4 text-primary">
+              </label>
+              <label class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between cursor-pointer">
+                <div>
+                  <div class="font-subtitle text-body text-on-surface">Eriijukiro Museum Only</div>
+                  <div class="font-caption text-caption text-on-surface-variant">Ticketing, Artifact Catalog &amp; Tours</div>
+                </div>
+                <input type="radio" name="scope" class="w-4 h-4 text-primary">
+              </label>
+              <label class="p-space-md rounded-lg bg-surface-container-low flex items-center justify-between cursor-pointer">
+                <div>
+                  <div class="font-subtitle text-body text-on-surface">Humura Spa &amp; Swimming Pool</div>
+                  <div class="font-caption text-caption text-on-surface-variant">Leisure bookings and towel stations</div>
+                </div>
+                <input type="radio" name="scope" class="w-4 h-4 text-primary">
+              </label>
+            </div>
+          `
+        },
+        {
+          title: 'Step 2: Downtime Window & Guest Messaging',
+          content: `
+            <div class="flex flex-col gap-space-md">
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Display Notice to Frontline Staff &amp; Guests</label>
+                <input type="text" value="System undergoing scheduled upgrade. Manual receipt books active." class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-label text-caption text-on-surface">Duration (Minutes)</label>
+                <input type="number" value="30" class="h-11 px-space-md rounded-md bg-surface-container-low border-0 outline-none font-body text-body text-on-surface">
+              </div>
+            </div>
+          `
+        }
+      ]
+    }
+  };
+
+  function openProcessDrawer(flowKey) {
+    const def = flowDefinitions[flowKey];
+    if (!def) return;
+    currentFlow = def;
+    currentStep = 1;
+
+    document.getElementById('drawer-title').textContent = def.title;
+    document.getElementById('drawer-subtitle').textContent = def.subtitle;
+    document.getElementById('drawer-icon').textContent = def.icon;
+
+    renderDrawerStep();
+
+    const overlay = document.getElementById('process-drawer-overlay');
+    const drawer = document.getElementById('process-drawer');
+    overlay.classList.remove('hidden');
+    setTimeout(() => {
+      drawer.classList.remove('translate-x-full');
+    }, 10);
+  }
+
+  function renderDrawerStep() {
+    const stepData = currentFlow.steps[currentStep - 1];
+    const legendEl = document.getElementById('step-legend');
+    legendEl.innerHTML = `
+      <span class="font-bold text-primary">${stepData.title}</span>
+      <span class="text-on-surface-variant font-mono">Step ${currentStep} of ${currentFlow.totalSteps}</span>
+    `;
+
+    const pct = (currentStep / currentFlow.totalSteps) * 100;
+    document.getElementById('stepper-progress').style.width = pct + '%';
+
+    document.getElementById('drawer-body').innerHTML = stepData.content;
+
+    document.getElementById('drawer-back-btn').style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
+    const nextBtn = document.getElementById('drawer-next-btn');
+    if (currentStep === currentFlow.totalSteps) {
+      nextBtn.innerHTML = `<span>Complete &amp; Submit</span><span class="material-symbols-outlined text-[16px]">check</span>`;
+    } else {
+      nextBtn.innerHTML = `<span>Continue</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>`;
+    }
+  }
+
+  function nextStep() {
+    if (currentStep < currentFlow.totalSteps) {
+      currentStep++;
+      renderDrawerStep();
+    } else {
+      alert(`Workflow '${currentFlow.title}' completed successfully. Audit trail updated.`);
+      closeProcessDrawer();
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      renderDrawerStep();
+    }
+  }
+
+  function closeProcessDrawer() {
+    const overlay = document.getElementById('process-drawer-overlay');
+    const drawer = document.getElementById('process-drawer');
+    drawer.classList.add('translate-x-full');
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+    }, 300);
+  }
+
+  function selectCommand(flowKey) {
+    document.getElementById('quick-search-modal').classList.add('hidden');
+    openProcessDrawer(flowKey);
+  }
+
+  function previewChangeSet() {
+    document.getElementById('dry-run-modal').classList.remove('hidden');
+  }
+
+  function previewClientDiff() {
+    alert('Displaying client diff for CS-2026-118: 14 Menu items updated with 18% VAT, 4 chalet tariffs revised for Christmas week.');
+  }
+
+  function pingTerminal(terminalId) {
+    alert(`Sending diagnostic ping to ${terminalId} via Local Igongo Gateway... Status: Packet loss reduced. Handshake re-established.`);
+  }
+
+  function requestBreakGlassModal() {
+    const code = prompt('SECURITY CLEARANCE REQUIRED: Enter Level-5 Super Admin Authorization PIN to break tamper seal:');
+    if (code) {
+      alert('Break-glass verified. Security logs dispatched to Igongo Director of Hospitality & Internal Auditor.');
+    }
+  }
+
+  function filterPalette(val) {
+    val = val.toLowerCase();
+    const rows = document.getElementById('cmd-results').querySelectorAll('button');
+    rows.forEach(r => {
+      if (r.textContent.toLowerCase().includes(val)) {
+        r.style.display = 'flex';
+      } else {
+        r.style.display = 'none';
+      }
+    });
+  }
+</script></main></div></body></html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary":"#892426","on-primary-fixed-variant":"#910518","on-error-container":"#93000a","tertiary-fixed-dim":"#ffb3af","background":"#fef8f3","on-secondary-fixed":"#1b1c1c","on-primary-fixed":"#410005","on-background":"#1d1b19","outline-variant":"#e2bebc","secondary":"#5e5e5e","on-surface":"#1d1b19","outline":"#8e706e","on-primary-container":"#ffd3d0","surface-tint":"#b4262d","secondary-fixed":"#e3e2e2","on-secondary-container":"#646464","primary-container":"#b8292f","surface-container-high":"#ece7e2","surface-container-lowest":"#ffffff","inverse-primary":"#ffb3af","surface-dim":"#ded9d4","inverse-surface":"#32302d","surface":"#fef8f3","surface-container":"#f2ede8","inverse-on-surface":"#f5f0eb","primary-fixed":"#ffdad7","on-primary":"#ffffff","primary":"#950a1a","on-secondary-fixed-variant":"#464747","on-tertiary-fixed":"#410005","primary-fixed-dim":"#ffb3af","error-container":"#ffdad6","tertiary-fixed":"#ffdad7","secondary-fixed-dim":"#c7c6c6","error":"#ba1a1a","secondary-container":"#e3e2e2","tertiary-container":"#a93c3b","on-surface-variant":"#5a403f","surface-variant":"#e6e2dd","on-tertiary-fixed-variant":"#852224","surface-bright":"#fef8f3","surface-container-low":"#f8f3ee","on-error":"#ffffff","surface-container-highest":"#e6e2dd","on-tertiary-container":"#ffd3d0","on-tertiary":"#ffffff","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"0.75rem","space-xl":"1.5rem","gutter-mobile":"1rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1rem","margin-desktop":"2rem","margin":"1rem","space-xs":"0.375rem","margin-tablet":"1.5rem","margin-mobile":"1rem"},fontFamily:{"display":["Domine"],"subtitle":["\"Source Sans 3\""],"caption":["\"Source Sans 3\""],"label":["\"Source Sans 3\""],"headline":["\"Source Sans 3\""],"title":["\"Source Sans 3\""],"body":["\"Source Sans 3\""]},fontSize:{"display":["26px",{lineHeight:"34px",letterSpacing:"0.02em",fontWeight:"700"}],"subtitle":["14px",{lineHeight:"20px",fontWeight:"600"}],"caption":["11px",{lineHeight:"14px",fontWeight:"400"}],"label":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"500"}],"headline":["20px",{lineHeight:"26px",fontWeight:"700"}],"title":["16px",{lineHeight:"22px",fontWeight:"600"}],"body":["13px",{lineHeight:"18px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body text-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary font-display text-title font-bold">I</div><div class="flex flex-col"><span class="font-display text-title leading-tight text-on-surface">Igongo Biharwe</span><span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Cultural Centre &amp; Hotel</span></div></div><div class="px-space-md py-space-sm"><div class="bg-surface-container rounded-lg p-space-sm flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label text-label text-on-surface">Telemetry Stream</span></div><span class="font-caption text-caption text-on-surface-variant uppercase font-semibold">99.8% Sync</span></div></div><div class="px-space-md pt-space-xs"><span class="px-space-sm font-label text-caption uppercase text-on-surface-variant font-semibold tracking-wider">Family Modules</span></div><nav class="flex flex-col gap-space-xs px-space-md mt-space-xs" data-active-classes="bg-primary-container text-on-primary font-subtitle"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-subtitle text-subtitle" data-path="simulator-and-telemetry-console" href="#"><span class="material-symbols-outlined text-[20px]">devices</span><span>Simulator &amp; Console</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-subtitle text-subtitle" data-path="guest-and-client-services" href="#"><span class="material-symbols-outlined text-[20px]">hotel</span><span>Guest &amp; Client Hub</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-subtitle text-subtitle" data-path="corporate-booker-command" href="#"><span class="material-symbols-outlined text-[20px]">corporate_fare</span><span>Corporate Booker</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-subtitle text-subtitle" data-path="event-organiser-operations" href="#"><span class="material-symbols-outlined text-[20px]">celebration</span><span>Event Organiser</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-subtitle text-subtitle" data-path="architectural-specs" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>Architectural Specs</span></a></nav></div><div class="p-space-md flex flex-col gap-space-sm"><div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between"><div class="flex flex-col"><span class="font-label text-label text-on-surface font-semibold">Southwest Sector</span><span class="font-caption text-caption text-on-surface-variant">Mbarara Nodes</span></div><span class="material-symbols-outlined text-outline text-[20px]">hub</span></div><div class="flex items-center justify-between px-space-xs text-on-surface-variant font-caption text-caption"><span>v2.4 Biharwe Portal</span><span>Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded-lg"><span class="material-symbols-outlined text-outline text-[18px]">group</span><label class="sr-only" for="family-selector">Client Family Persona</label><select class="bg-transparent font-label text-label text-on-surface focus:outline-none cursor-pointer" id="family-selector"><option value="guest">Guest / Leisure Client</option><option value="corporate">Corporate Booker</option><option value="event">Event Client / Organiser</option></select></div><div class="hidden lg:flex items-center gap-space-sm px-space-sm py-space-xs bg-surface-container-high rounded-full"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-caption text-caption text-on-surface font-medium">Ankole Cultural Gateway</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-lg"><span class="material-symbols-outlined text-outline text-[18px]">sync_alt</span><span class="font-label text-label text-on-surface font-medium">Operational Sync: 14ms</span></div><button aria-label="Theme Toggle" class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Operational Banner (Asymmetric Bento Bar) -->
+<div class="px-space-lg py-space-md bg-surface-container flex flex-wrap items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[24px]">castle</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-display text-title font-bold text-on-surface">Biharwe Sector Hub</span>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-caption text-caption uppercase tracking-wider font-semibold">Tier-4 Sovereign</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Igongo Country Hotel &amp; Cultural Centre • Mbarara, Uganda (Africa/Kampala GMT+3)</span>
+</div>
+</div>
+<!-- Live Telemetry Capsule & Quick Switchers -->
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-sm bg-surface-container-high px-space-md py-space-xs rounded-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label text-label text-on-surface font-medium">EFRIS v2.8 Live</span>
+<span class="text-outline font-caption text-caption">|</span>
+<span class="font-label text-label text-primary font-bold">18% VAT Compliant</span>
+</div>
+<div class="flex items-center bg-surface-container-highest p-1 rounded-lg">
+<button class="role-btn active px-space-md py-space-xs rounded font-label text-label text-on-primary bg-primary transition-all" id="btn-role-guest" onclick="switchRole('guest')">
+          Guest (12 Tiles)
+        </button>
+<button class="role-btn px-space-md py-space-xs rounded font-label text-label text-on-surface hover:text-primary transition-all" id="btn-role-corp" onclick="switchRole('corporate')">
+          Corporate (5 Tiles)
+        </button>
+<button class="role-btn px-space-md py-space-xs rounded font-label text-label text-on-surface hover:text-primary transition-all" id="btn-role-event" onclick="switchRole('event')">
+          Event Organiser (5 Tiles)
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Multi-Column Console Area -->
+<div class="p-space-lg grid grid-cols-1 xl:grid-cols-12 gap-space-xl">
+<!-- LEFT COLUMN: Physical Mobile Viewport Frame (390x844 Exact Scale) -->
+<div class="xl:col-span-5 flex flex-col items-center">
+<!-- Device Header Tag -->
+<div class="w-[390px] mb-space-sm flex items-center justify-between px-space-xs text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">smartphone</span>
+<span class="font-caption text-caption font-semibold uppercase tracking-wider">Mobile Viewport 390×844</span>
+</div>
+<div class="flex items-center gap-space-xs font-caption text-caption font-mono">
+<span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+<span>Online (Sync: 0.12s)</span>
+</div>
+</div>
+<!-- The Phone Body -->
+<div class="w-[390px] h-[844px] bg-surface rounded-[38px] shadow-2xl relative overflow-hidden flex flex-col select-none border-8 border-surface-container-highest">
+<!-- Status Bar -->
+<div class="h-11 w-full bg-surface-container-low flex items-center justify-between px-6 shrink-0 z-30">
+<span class="font-subtitle text-caption text-on-surface font-semibold tracking-tight">09:41</span>
+<!-- Dynamic Island Notch Mock -->
+<div class="w-24 h-4 bg-on-surface rounded-full flex items-center justify-end px-2">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<!-- Phone Top Identity Ribbon -->
+<div class="px-4 py-2.5 bg-surface-container-low flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display text-[14px] font-bold">
+              I
+            </div>
+<div>
+<p class="font-display text-[13px] leading-tight text-on-surface font-bold">Igongo Biharwe</p>
+<p class="font-caption text-[10px] text-on-surface-variant leading-none">Mbarara, Western Uganda</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-primary-fixed text-on-primary-fixed font-caption text-[10px] rounded-full font-bold uppercase tracking-wider" id="mobile-role-badge">
+              Guest
+            </span>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">notifications</span>
+<span class="absolute top-0 right-0 w-1.5 h-1.5 bg-primary rounded-full"></span>
+</div>
+</div>
+</div>
+<!-- Scrollable Mobile Screen Canvas -->
+<div class="flex-1 overflow-y-auto px-4 pb-20 pt-2 space-y-3.5 bg-surface" id="phone-screen-content">
+<!-- Hero Banner: The Cinzel Display Moment -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-tertiary via-primary-container to-primary text-on-primary p-4 shadow-sm">
+<div class="absolute -right-4 -bottom-6 w-28 h-28 rounded-full bg-surface-container-lowest/10 blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col justify-between h-full">
+<div class="flex justify-between items-start">
+<span class="font-caption text-[10px] tracking-widest uppercase bg-surface-container-lowest/20 px-2 py-0.5 rounded text-white font-semibold">
+                  Eriijukiro Heritage
+                </span>
+<span class="font-caption text-[11px] text-white/80">24°C Biharwe</span>
+</div>
+<div class="my-2">
+<h2 class="font-display text-[22px] leading-tight text-white tracking-wide">
+                  Karibu Igongo
+                </h2>
+<p class="font-body text-[11px] text-white/90 mt-0.5" id="hero-role-caption">
+                  Experience supreme Ankole hospitality, cultural treasures, and serene luxury.
+                </p>
+</div>
+<!-- Micro Quick Stats -->
+<div class="pt-2 flex items-center justify-between text-white/95 text-[11px] font-medium">
+<span class="flex items-center gap-1" id="hero-stat-1">
+<span class="material-symbols-outlined text-[13px]">bed</span> 4 Cottages Available
+                </span>
+<span class="flex items-center gap-1" id="hero-stat-2">
+<span class="material-symbols-outlined text-[13px]">schedule</span> 18:00 Museum Close
+                </span>
+</div>
+</div>
+</div>
+<!-- Section Label -->
+<div class="flex items-center justify-between px-0.5">
+<span class="font-title text-[13px] font-bold text-on-surface tracking-tight" id="tiles-category-label">
+              Curated Services &amp; Hubs
+            </span>
+<span class="font-caption text-[11px] text-primary font-bold" id="tiles-count-label">
+              12 Services Active
+            </span>
+</div>
+<!-- Dynamic Tiles Grid (Rendered by JS based on active role) -->
+<div class="grid grid-cols-2 gap-2.5" id="dynamic-tiles-container">
+<!-- Dynamic Content Injected Here -->
+</div>
+<!-- Cultural Tip Card (Uganda Context) -->
+<div class="p-3 bg-surface-container rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary-fixed flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-title text-[12px] font-bold text-on-surface truncate">Traditional Ankole Evening</p>
+<p class="font-caption text-[10px] text-on-surface-variant truncate">Ekitaguriro Dancers tonight at Matooke Terrace</p>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+</div>
+</div>
+<!-- 5-Tab Fixed Bottom Navigation Bar -->
+<div class="absolute bottom-0 left-0 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-md shadow-lg flex items-center justify-around px-2 z-40 border-t border-surface-container">
+<!-- 1. Home (Active) -->
+<button class="nav-tab active flex flex-col items-center justify-center w-14 py-1 text-primary" onclick="setTab('home')">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span class="font-label text-[10px] font-semibold mt-0.5">Home</span>
+</button>
+<!-- 2. Food -->
+<button class="nav-tab flex flex-col items-center justify-center w-14 py-1 text-on-surface-variant hover:text-on-surface" onclick="setTab('food')">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+<span class="font-label text-[10px] font-semibold mt-0.5">Food</span>
+</button>
+<!-- 3. Bookings -->
+<button class="nav-tab flex flex-col items-center justify-center w-14 py-1 text-on-surface-variant hover:text-on-surface" onclick="setTab('bookings')">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="font-label text-[10px] font-semibold mt-0.5">Bookings</span>
+</button>
+<!-- 4. Notice board (with mandatory notification dot) -->
+<button class="nav-tab relative flex flex-col items-center justify-center w-14 py-1 text-on-surface-variant hover:text-on-surface" onclick="setTab('notices')">
+<div class="relative">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+<span class="absolute -top-0.5 -right-1 w-2 h-2 bg-primary rounded-full ring-2 ring-surface"></span>
+</div>
+<span class="font-label text-[10px] font-semibold mt-0.5">Notices</span>
+</button>
+<!-- 5. Me -->
+<button class="nav-tab flex flex-col items-center justify-center w-14 py-1 text-on-surface-variant hover:text-on-surface" onclick="setTab('me')">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label text-[10px] font-semibold mt-0.5">Me</span>
+</button>
+</div>
+<!-- Android Home Pill Indicator -->
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-on-surface/40 rounded-full z-50 pointer-events-none"></div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Family Operations Dashboard, Data Telemetry & Role Screens -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Operational Family Overview Banner -->
+<div class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">diversity_3</span>
+<h1 class="font-headline text-headline font-bold text-on-surface">Guests &amp; Clients Family Ecosystem</h1>
+</div>
+<p class="font-body text-body text-on-surface-variant mt-1">
+              Synchronized multi-persona telemetry across Leisure Guests, Corporate Key Accounts, and On-Premise Event Hosts.
+            </p>
+</div>
+<!-- Realtime Sync Pill -->
+<div class="bg-surface-container px-space-md py-space-xs rounded-lg flex items-center gap-space-sm">
+<div class="flex flex-col text-right">
+<span class="font-caption text-caption text-on-surface-variant font-medium">Biharwe Gateway API</span>
+<span class="font-subtitle text-caption font-bold text-on-surface">Synced • 18% VAT System</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">cloud_done</span>
+</div>
+</div>
+<!-- Role Tab Trigger Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<!-- Card 1: Guest -->
+<div class="role-selector-card cursor-pointer p-space-md rounded-lg bg-surface hover:bg-surface-container-high transition-all border-l-4 border-primary" onclick="switchRole('guest')">
+<div class="flex justify-between items-center">
+<span class="font-subtitle text-subtitle font-bold text-on-surface">1. Leisure Guest</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary-fixed text-on-primary-fixed">12 Tiles</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Cottages, Matooke delivery, Museum, Humura Spa, Points.</p>
+</div>
+<!-- Card 2: Corporate -->
+<div class="role-selector-card cursor-pointer p-space-md rounded-lg bg-surface hover:bg-surface-container-high transition-all" onclick="switchRole('corporate')">
+<div class="flex justify-between items-center">
+<span class="font-subtitle text-subtitle font-bold text-on-surface">2. Corporate Booker</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-secondary-container text-on-secondary-fixed">5 Tiles</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">MTN Uganda Master billing, EFRIS e-invoices, credit UGX 25M.</p>
+</div>
+<!-- Card 3: Event Organiser -->
+<div class="role-selector-card cursor-pointer p-space-md rounded-lg bg-surface hover:bg-surface-container-high transition-all" onclick="switchRole('event')">
+<div class="flex justify-between items-center">
+<span class="font-subtitle text-subtitle font-bold text-on-surface">3. Event Organiser</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">5 Tiles</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Mugore Wedding run sheet, 120 guests, 38 cues, UGX 8.5M due.</p>
+</div>
+</div>
+</div>
+<!-- Realtime Role-Specific Action Panels -->
+<div class="role-panel flex flex-col gap-space-md" id="role-panel-guest">
+<!-- Guest Hub: Leisure & Tourism Telemetry -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Matooke Terrace & Eriijukiro Restaurant Panel -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">restaurant_menu</span>
+<span class="font-title text-title font-bold text-on-surface">Live Kitchen Telemetry</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption">Active Order</span>
+</div>
+<p class="font-body text-body text-on-surface-variant mt-1">
+                Order #IG-4902 to Villa 108: Steamed Matooke, Smoked Ankole Beef &amp; Eshabwe.
+              </p>
+<div class="mt-space-sm p-space-sm bg-surface rounded-lg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant">Estimated Delivery</span>
+<span class="font-subtitle text-title font-bold text-primary">35–45 mins</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-caption text-caption text-on-surface-variant">Price (Incl. 18% VAT)</span>
+<span class="font-subtitle text-title font-bold text-on-surface font-mono">UGX 94,400</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md flex gap-2">
+<button class="flex-1 py-2 rounded bg-primary text-on-primary font-subtitle text-subtitle font-bold hover:bg-tertiary transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">room_service</span> Track Kitchen
+              </button>
+<button class="px-3 py-2 rounded bg-surface-container-high text-on-surface font-subtitle text-subtitle hover:bg-surface-container transition-colors">
+                Menu
+              </button>
+</div>
+</div>
+<!-- Museum & Cultural Tour Status -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">museum</span>
+<span class="font-title text-title font-bold text-on-surface">Eriijukiro Museum Desk</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-caption text-caption font-bold">Open till 18:00</span>
+</div>
+<p class="font-body text-body text-on-surface-variant mt-1">
+                Guided tour on Biharwe Eclipse Monument &amp; 1520 AD Ankole Solar Heritage.
+              </p>
+<div class="mt-space-sm p-space-sm bg-surface rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">group</span>
+<span class="font-body text-body text-on-surface font-semibold">Next Group Session: 14:00</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">6 of 15 spots booked</span>
+</div>
+</div>
+<div class="mt-space-md flex gap-2">
+<button class="flex-1 py-2 rounded bg-surface-container-highest text-on-surface font-subtitle text-subtitle font-bold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">confirmation_number</span> Reserve Museum Pass
+              </button>
+</div>
+</div>
+</div>
+<!-- Guest Notice Board Feed (Mandatory Ecosystem Screen) -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">feed</span>
+<span class="font-title text-title font-bold text-on-surface">Notice Board &amp; Cultural Gazette</span>
+</div>
+<span class="font-caption text-caption text-primary font-bold">2 Unread Bulletins</span>
+</div>
+<div class="space-y-2">
+<div class="p-space-sm bg-surface rounded-lg flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">celebration</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-subtitle text-subtitle font-bold text-on-surface">Traditional Banyankole Dance Recital</h3>
+<span class="font-caption text-caption text-on-surface-variant">Today 18:30</span>
+</div>
+<p class="font-body text-body text-on-surface-variant mt-0.5">
+                  Complimentary for all in-house guests at Matooke Terrace. Features the famous long-horned cattle praise chants.
+                </p>
+</div>
+</div>
+<div class="p-space-sm bg-surface rounded-lg flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">pool</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-subtitle text-subtitle font-bold text-on-surface">Kids &amp; Main Pool Sunset Session</h3>
+<span class="font-caption text-caption text-on-surface-variant">Active (28 Swimmers)</span>
+</div>
+<p class="font-body text-body text-on-surface-variant mt-0.5">
+                  Fresh towels and poolside mocktails ready. Lifeguard stationed through 19:00.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Corporate Booker View Panel (Hidden initially or switched) -->
+<div class="role-panel hidden flex-col gap-space-md" id="role-panel-corporate">
+<!-- Corporate Financial Ledger & EFRIS Card -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex flex-wrap items-center justify-between pb-space-sm gap-2">
+<div>
+<span class="font-caption text-caption uppercase text-primary font-bold tracking-wider">Key Account Ledger</span>
+<h2 class="font-headline text-headline font-bold text-on-surface">MTN Uganda Ltd — Central Operations</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-space-sm py-1 bg-surface-container-high rounded font-caption text-caption font-bold text-on-surface">
+                EFRIS PIN: 1000294829
+              </span>
+<span class="px-space-sm py-1 bg-primary text-on-primary rounded font-caption text-caption font-bold">
+                18% VAT Verified
+              </span>
+</div>
+</div>
+<!-- Financial Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm my-space-sm">
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Approved Credit Ceiling</p>
+<p class="font-title text-title font-bold text-on-surface font-mono mt-0.5">UGX 25,000,000</p>
+<span class="font-caption text-[10px] text-on-surface-variant">Master Billing Active</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Current Utilized Balance</p>
+<p class="font-title text-title font-bold text-primary font-mono mt-0.5">UGX 6,420,000</p>
+<span class="font-caption text-[10px] text-primary font-medium">Includes 18% VAT</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Available Corporate Credit</p>
+<p class="font-title text-title font-bold text-on-surface font-mono mt-0.5">UGX 18,580,000</p>
+<span class="font-caption text-[10px] text-on-surface-variant">30-day payment cycle</span>
+</div>
+</div>
+<!-- Pending Corporate Bookings Table -->
+<div class="mt-space-sm bg-surface rounded-lg p-space-sm overflow-x-auto">
+<table class="w-full text-left font-body text-body">
+<thead>
+<tr class="text-on-surface-variant font-caption text-caption border-b border-surface-container-high">
+<th class="pb-2">Reservation ID</th>
+<th class="pb-2">Delegation</th>
+<th class="pb-2">Allocation</th>
+<th class="pb-2">Dates</th>
+<th class="pb-2 text-right">Value (UGX)</th>
+<th class="pb-2 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2.5 font-mono text-[12px] font-bold text-primary">CORP-UG-883</td>
+<td class="py-2.5">Network Engineering Offsite</td>
+<td class="py-2.5">14 Deluxe Rooms + Kahondo Hall</td>
+<td class="py-2.5">18 Oct – 21 Oct</td>
+<td class="py-2.5 text-right font-mono font-bold">12,650,000</td>
+<td class="py-2.5 text-right">
+<button class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-caption text-caption hover:bg-primary hover:text-on-primary transition-colors">
+                      EFRIS PDF
+                    </button>
+</td>
+</tr>
+<tr>
+<td class="py-2.5 font-mono text-[12px] font-bold text-primary">CORP-UG-912</td>
+<td class="py-2.5">Regional Leadership Summit</td>
+<td class="py-2.5">Biharwe Executive Boardroom</td>
+<td class="py-2.5">25 Oct (Full Day)</td>
+<td class="py-2.5 text-right font-mono font-bold">2,100,000</td>
+<td class="py-2.5 text-right">
+<button class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-caption text-caption hover:bg-primary hover:text-on-primary transition-colors">
+                      EFRIS PDF
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Event Organiser View Panel (Hidden initially or switched) -->
+<div class="role-panel hidden flex-col gap-space-md" id="role-panel-event">
+<!-- Event Mission Control -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex flex-wrap items-center justify-between pb-space-sm gap-2">
+<div>
+<span class="font-caption text-caption uppercase text-primary font-bold tracking-wider">Active Wedding Masterplan</span>
+<h2 class="font-headline text-headline font-bold text-on-surface">Mugore Wedding Reception (Kanyaryeru Gardens)</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-space-sm py-1 bg-primary text-on-primary rounded font-caption text-caption font-bold">
+                Countdown: 4 Days Left
+              </span>
+</div>
+</div>
+<!-- Milestones & Payment Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-4 gap-space-sm my-space-sm">
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Confirmed RSVPs</p>
+<p class="font-title text-title font-bold text-on-surface mt-0.5">98 / 120</p>
+<span class="font-caption text-[10px] text-primary font-medium">22 Pending Callback</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Protocol Run Sheet</p>
+<p class="font-title text-title font-bold text-on-surface mt-0.5">38 Cues</p>
+<span class="font-caption text-[10px] text-on-surface-variant">Updated 09:15 today</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg">
+<p class="font-caption text-caption text-on-surface-variant">Total Event Cost</p>
+<p class="font-title text-title font-bold text-on-surface font-mono mt-0.5">UGX 22,500,000</p>
+<span class="font-caption text-[10px] text-on-surface-variant">Includes 18% VAT</span>
+</div>
+<div class="p-space-sm bg-surface rounded-lg bg-primary-fixed/20">
+<p class="font-caption text-caption text-primary font-semibold">Remaining Balance Due</p>
+<p class="font-title text-title font-bold text-primary font-mono mt-0.5">UGX 8,500,000</p>
+<span class="font-caption text-[10px] text-primary font-bold">Due in 48h (Airtel/MTN Pay)</span>
+</div>
+</div>
+<!-- Wedding Run Sheet Realtime Timeline -->
+<div class="mt-space-sm p-space-sm bg-surface rounded-lg">
+<h3 class="font-subtitle text-subtitle font-bold text-on-surface mb-2">Live Wedding Day Protocol Cue Preview</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-body">
+<span class="font-mono text-caption text-primary font-bold">14:00</span>
+<span class="font-semibold text-on-surface">Arrival of Guests &amp; Traditional Welcome Milk Gourd (Eyanyanzi)</span>
+<span class="font-caption text-caption text-on-surface-variant">Kanyaryeru Court</span>
+</div>
+<div class="flex items-center justify-between text-body">
+<span class="font-mono text-caption text-primary font-bold">15:30</span>
+<span class="font-semibold text-on-surface">Royal Bride Entourage &amp; Ekitaguriro Cultural Troupe Salutation</span>
+<span class="font-caption text-caption text-on-surface-variant">Grand Pavilion</span>
+</div>
+<div class="flex items-center justify-between text-body">
+<span class="font-mono text-caption text-primary font-bold">17:00</span>
+<span class="font-semibold text-on-surface">Buffet Service: Igongo Eshabwe, Roasted Ankole Goat &amp; Matooke</span>
+<span class="font-caption text-caption text-on-surface-variant">Chef Kigozi Ops</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Master Architecture & Specification Telemetry Table -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+<span class="font-title text-title font-bold text-on-surface">Master Family Telemetry &amp; Navigation Mapping</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant font-mono">3 Roles • Single Mobile Engine</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body text-body">
+<thead>
+<tr class="text-on-surface-variant font-caption text-caption border-b border-surface-container-high">
+<th class="pb-2">Role Key</th>
+<th class="pb-2">Role Name</th>
+<th class="pb-2 text-center">Home Tiles</th>
+<th class="pb-2">Bottom Tabs Enforced</th>
+<th class="pb-2">Primary Telemetry Metric</th>
+<th class="pb-2 text-right">EFRIS / Tax</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2 font-mono text-[11px] font-bold text-primary">guest</td>
+<td class="py-2 font-semibold">Guest / Leisure Client</td>
+<td class="py-2 text-center font-bold">12</td>
+<td class="py-2 text-[12px] text-on-surface-variant">[Home, Food, Bookings, Notice board, Me]</td>
+<td class="py-2 text-on-surface">4 Cottages • 4,850 Cultural Pts</td>
+<td class="py-2 text-right font-caption text-caption">18% VAT Incl.</td>
+</tr>
+<tr>
+<td class="py-2 font-mono text-[11px] font-bold text-primary">corporate_client</td>
+<td class="py-2 font-semibold">Corporate Booker</td>
+<td class="py-2 text-center font-bold">5</td>
+<td class="py-2 text-[12px] text-on-surface-variant">[Home, Food, Bookings, Notice board, Me]</td>
+<td class="py-2 text-on-surface">Credit UGX 25M • MTN Master Bill</td>
+<td class="py-2 text-right font-caption text-caption text-primary font-bold">Synced v2.8</td>
+</tr>
+<tr>
+<td class="py-2 font-mono text-[11px] font-bold text-primary">event_organiser</td>
+<td class="py-2 font-semibold">Event Client / Organiser</td>
+<td class="py-2 text-center font-bold">5</td>
+<td class="py-2 text-[12px] text-on-surface-variant">[Home, Food, Bookings, Notice board, Me]</td>
+<td class="py-2 text-on-surface">Mugore Wedding (38 cues / 120 pax)</td>
+<td class="py-2 text-right font-caption text-caption">UGX 8.5M Bal.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Regulatory & Brand Tokens Proof Card -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center font-bold">
+            ✓
+          </div>
+<div>
+<p class="font-subtitle text-subtitle font-bold text-on-surface">Design Tokens &amp; Cultural Compliance Audit</p>
+<p class="font-caption text-caption text-on-surface-variant">Igongo Red (#B8292F) • Strict Lato &amp; Cinzel Display Token • EFRIS 18% VAT explicit across bookings.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-caption text-caption">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span>Uganda Tourism Board Tier-1 Verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Script to switch roles and tabs cleanly -->
+<script>
+  // 1. DATA DICTIONARIES FOR THE 3 ROLES
+  const ROLE_DATA = {
+    guest: {
+      badge: "Guest",
+      categoryTitle: "Curated Services & Hubs",
+      tileCount: "12 Services Active",
+      heroCaption: "Experience supreme Ankole hospitality, cultural treasures, and serene luxury.",
+      heroStat1: "bed",
+      heroStat1Text: "4 Cottages Available",
+      heroStat2: "schedule",
+      heroStat2Text: "18:00 Museum Close",
+      tiles: [
+        { id: 1, title: "Book a room", desc: "Luxury cottages, deluxe villas", badge: "4 available", icon: "bed", color: "bg-primary-fixed text-primary" },
+        { id: 2, title: "Order food", desc: "Eriijukiro & Matooke Terrace", badge: "35-45m delivery", icon: "restaurant", color: "bg-secondary-container text-on-secondary-fixed" },
+        { id: 3, title: "Book a table", desc: "Dinner buffet tonight", badge: "Reserved 19:30", icon: "table_restaurant", color: "bg-surface-container-high text-on-surface" },
+        { id: 4, title: "Museum and tours", desc: "Eriijukiro Museum", badge: "Open till 18:00", icon: "museum", color: "bg-tertiary-fixed text-tertiary" },
+        { id: 5, title: "Events", desc: "Cultural Gala & Banquets", badge: "2 upcoming", icon: "celebration", color: "bg-surface-container-high text-on-surface" },
+        { id: 6, title: "Pool passes", desc: "Main & Kids Pool", badge: "28 swimmers active", icon: "pool", color: "bg-primary-fixed text-primary" },
+        { id: 7, title: "Spa", desc: "Humura Spa Wellness", badge: "3 slots open", icon: "spa", color: "bg-secondary-container text-on-secondary-fixed" },
+        { id: 8, title: "Shop", desc: "Crafts & Cultural Bookshop", badge: "10% member off", icon: "shopping_bag", color: "bg-surface-container-high text-on-surface" },
+        { id: 9, title: "My bookings & orders", desc: "Villa 108 & Matooke order", badge: "2 active", icon: "receipt_long", color: "bg-primary-fixed text-primary" },
+        { id: 10, title: "Chat with us", desc: "Concierge WhatsApp desk", badge: "Online", icon: "chat", color: "bg-secondary-container text-on-secondary-fixed" },
+        { id: 11, title: "My receipts", desc: "UGX 1,450,000", badge: "3 invoices ready", icon: "attach_money", color: "bg-surface-container-high text-on-surface" },
+        { id: 12, title: "My points", desc: "4,850 Cultural Points", badge: "Silver Tier", icon: "military_tech", color: "bg-tertiary-fixed text-tertiary" }
+      ]
+    },
+    corporate: {
+      badge: "Corporate Booker",
+      categoryTitle: "Corporate Account Command",
+      tileCount: "5 Services Active",
+      heroCaption: "Corporate master billing, delegation suites, and EFRIS synchronized procurement.",
+      heroStat1: "credit_card",
+      heroStat1Text: "UGX 25M Credit Line",
+      heroStat2: "business",
+      heroStat2Text: "MTN Uganda Verified",
+      tiles: [
+        { id: 1, title: "Book for my company", desc: "Master billing enabled", badge: "MTN Uganda Acc", icon: "domain_add", color: "bg-primary-fixed text-primary" },
+        { id: 2, title: "Company bookings", desc: "14 rooms, 2 boardrooms", badge: "3 upcoming", icon: "meeting_room", color: "bg-secondary-container text-on-secondary-fixed" },
+        { id: 3, title: "Event enquiries", desc: "Annual Strategy Retreat", badge: "Quote pending", icon: "query_builder", color: "bg-surface-container-high text-on-surface" },
+        { id: 4, title: "Invoices & statements", desc: "EFRIS VAT 18% Synced", badge: "2 to download", icon: "request_quote", color: "bg-tertiary-fixed text-tertiary" },
+        { id: 5, title: "Company balance", desc: "Credit limit UGX 25M", badge: "UGX 6,420,000 used", icon: "account_balance_wallet", color: "bg-primary-fixed text-primary" }
+      ]
+    },
+    event: {
+      badge: "Event Organiser",
+      categoryTitle: "Event Coordination Center",
+      tileCount: "5 Services Active",
+      heroCaption: "Manage your wedding or gala milestones, attendee rosters, and banquet run sheets.",
+      heroStat1: "schedule",
+      heroStat1Text: "Wedding: 4 Days Left",
+      heroStat2: "groups",
+      heroStat2Text: "98 RSVPs Confirmed",
+      tiles: [
+        { id: 1, title: "My event", desc: "Mugore Wedding Reception", badge: "In 4 days", icon: "event", color: "bg-primary-fixed text-primary" },
+        { id: 2, title: "Run sheet", desc: "38 cues • 120 guests", badge: "Updated 09:15", icon: "checklist", color: "bg-secondary-container text-on-secondary-fixed" },
+        { id: 3, title: "Guest list & invites", desc: "120 invited, 98 confirmed", badge: "22 pending", icon: "how_to_reg", color: "bg-surface-container-high text-on-surface" },
+        { id: 4, title: "Payments due", desc: "UGX 8,500,000 balance", badge: "Due in 48h", icon: "payments", color: "bg-tertiary-fixed text-tertiary" },
+        { id: 5, title: "Chat with events team", desc: "Lead Coordinator: Sarah K", badge: "Online", icon: "support_agent", color: "bg-primary-fixed text-primary" }
+      ]
+    }
+  };
+
+  // Render Mobile Tiles Function
+  function renderTiles(roleKey) {
+    const data = ROLE_DATA[roleKey];
+    if (!data) return;
+
+    // Update Header Badges & Copy
+    document.getElementById('mobile-role-badge').innerText = data.badge;
+    document.getElementById('hero-role-caption').innerText = data.heroCaption;
+    document.getElementById('tiles-category-label').innerText = data.categoryTitle;
+    document.getElementById('tiles-count-label').innerText = data.tileCount;
+
+    // Update Hero Micro Stats
+    document.getElementById('hero-stat-1').innerHTML = `<span class="material-symbols-outlined text-[13px]">${data.heroStat1}</span> ${data.heroStat1Text}`;
+    document.getElementById('hero-stat-2').innerHTML = `<span class="material-symbols-outlined text-[13px]">${data.heroStat2}</span> ${data.heroStat2Text}`;
+
+    // Render Grid
+    const container = document.getElementById('dynamic-tiles-container');
+    container.innerHTML = '';
+
+    data.tiles.forEach(tile => {
+      const tileEl = document.createElement('div');
+      tileEl.className = "p-3 bg-surface-container rounded-lg flex flex-col justify-between hover:bg-surface-container-high transition-all cursor-pointer shadow-sm relative group";
+      tileEl.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="w-8 h-8 rounded ${tile.color} flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">${tile.icon}</span>
+          </div>
+          <span class="font-caption text-[9px] font-bold px-1.5 py-0.5 rounded bg-surface text-on-surface-variant truncate max-w-[90px]">
+            ${tile.badge}
+          </span>
+        </div>
+        <div class="mt-2">
+          <h4 class="font-subtitle text-[12px] font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+            ${tile.title}
+          </h4>
+          <p class="font-caption text-[10px] text-on-surface-variant mt-0.5 leading-snug line-clamp-1">
+            ${tile.desc}
+          </p>
+        </div>
+      `;
+      container.appendChild(tileEl);
+    });
+  }
+
+  // Switch Role Function
+  function switchRole(roleKey) {
+    // 1. Update Button States in Header
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('text-on-surface');
+    });
+
+    if (roleKey === 'guest') {
+      const b = document.getElementById('btn-role-guest');
+      b.classList.add('bg-primary', 'text-on-primary');
+      b.classList.remove('text-on-surface');
+    } else if (roleKey === 'corporate') {
+      const b = document.getElementById('btn-role-corp');
+      b.classList.add('bg-primary', 'text-on-primary');
+      b.classList.remove('text-on-surface');
+    } else if (roleKey === 'event') {
+      const b = document.getElementById('btn-role-event');
+      b.classList.add('bg-primary', 'text-on-primary');
+      b.classList.remove('text-on-surface');
+    }
+
+    // 2. Update Role Selector in Shell Header if present
+    const familySel = document.getElementById('family-selector');
+    if (familySel) {
+      familySel.value = roleKey;
+    }
+
+    // 3. Show / Hide Right Column Panels
+    document.querySelectorAll('.role-panel').forEach(p => p.classList.add('hidden'));
+    const targetPanel = document.getElementById(`role-panel-${roleKey}`);
+    if (targetPanel) {
+      targetPanel.classList.remove('hidden');
+      targetPanel.classList.add('flex');
+    }
+
+    // 4. Re-render Phone Tiles
+    renderTiles(roleKey);
+  }
+
+  // Bottom Tab Navigation Handlers
+  function setTab(tabName) {
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.classList.remove('text-primary');
+      tab.classList.add('text-on-surface-variant');
+    });
+
+    // Find and highlight active tab
+    const tabs = Array.from(document.querySelectorAll('.nav-tab'));
+    const target = tabs.find(t => t.innerText.toLowerCase().includes(tabName.slice(0, 3)));
+    if (target) {
+      target.classList.remove('text-on-surface-variant');
+      target.classList.add('text-primary');
+    }
+  }
+
+  // Listen to shell header dropdown switch
+  document.addEventListener('DOMContentLoaded', () => {
+    const familySel = document.getElementById('family-selector');
+    if (familySel) {
+      familySel.addEventListener('change', (e) => {
+        switchRole(e.target.value);
+      });
+    }
+    // Initialize with Guest role
+    renderTiles('guest');
+  });
+
+  // Fallback direct execution if DOM already loaded
+  renderTiles('guest');
+</script></main></div></body></html>

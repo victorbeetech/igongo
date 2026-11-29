@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Igongo Cultural Centre &amp; Country Resort - Super Admin Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+}
+::-webkit-scrollbar { display: none; }
+.view-section { display: none; animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.view-section.active-view { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#950a1a",
+        "primary-container": "#b8292f",
+        "primary-fixed": "#ffdad7",
+        "on-primary": "#ffffff",
+        "background": "#fef8f3",
+        "surface": "#fef8f3",
+        "surface-container-low": "#f8f3ee",
+        "surface-container": "#f2ede8",
+        "surface-container-high": "#ece7e2",
+        "surface-container-highest": "#e6e2dd",
+        "on-surface": "#1d1b19",
+        "on-surface-variant": "#5a403f",
+        "outline": "#8e706e",
+        "error": "#ba1a1a",
+        "error-container": "#ffdad6"
+      },
+      fontFamily: {
+        "body": ["\"Source Sans 3\"", "sans-serif"],
+        "display": ["Domine", "serif"]
+      }
+    }
+  }
+}
+</script>
+<meta content="web_dashboard" name="shell-type"/></head>
+<body class="bg-background font-body text-body text-on-surface antialiased">
+<!-- Toast Notifications -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
+<!-- SIDEBAR NAVIGATION (Switchable) -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low border-r border-surface-container shadow-sm z-50 flex flex-col justify-between select-none">
+<div class="flex flex-col h-full">
+<!-- Brand / Property Badge -->
+<div class="h-16 px-6 flex items-center gap-3 border-b border-surface-container cursor-pointer" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-white font-display font-bold text-lg shadow-sm">I</div>
+<div class="flex flex-col min-w-0">
+<span class="font-display text-base text-on-surface font-bold tracking-tight truncate leading-tight">Igongo Heritage</span>
+<span class="text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Super Admin Console</span>
+</div>
+</div>
+<!-- Navigation List -->
+<div class="flex-1 overflow-y-auto px-3 py-3 space-y-4" id="sidebar-nav">
+<!-- TODAY -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Today</span>
+<nav class="flex flex-col gap-1">
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all font-semibold text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-crumb="Platform / Operations" data-title="Console Home" data-view="console-home" href="javascript:void(0)" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span>Console Home</span>
+</a>
+<a class="nav-item flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Governance / Peer Approvals" data-title="Dual Approvals Quarantine" data-view="dual-approvals" href="javascript:void(0)" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Dual Approvals</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary text-[11px] font-bold">3</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Platform / Traceability &amp; Risk" data-title="Live Audit Trail" data-view="audit-alerts" href="javascript:void(0)" onclick="switchView('audit-alerts', 'Live Audit Trail', 'Platform / Traceability &amp; Risk')">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Audit Alerts</span>
+</a>
+</nav>
+</div>
+<!-- PEOPLE -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">People</span>
+<nav class="flex flex-col gap-1">
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Human Capital / Biometrics &amp; Cards" data-title="Staff Enrolment Wizard" data-view="staff-enrolment" href="javascript:void(0)" onclick="switchView('staff-enrolment', 'Staff Enrolment Wizard', 'Human Capital / Biometrics &amp; Cards')">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Staff Enrolment</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Human Capital / Employee Registry" data-title="HR Records &amp; Staff Dossiers" data-view="hr-records" href="javascript:void(0)" onclick="switchView('hr-records', 'HR Records &amp; Staff Dossiers', 'Human Capital / Employee Registry')">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>HR Records</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Finance &amp; HR / Remuneration" data-title="Payroll &amp; Uganda NSSF Statutory" data-view="payroll-nssf" href="javascript:void(0)" onclick="switchView('payroll-nssf', 'Payroll &amp; Uganda NSSF Statutory', 'Finance &amp; HR / Remuneration')">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Payroll &amp; NSSF</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Operations / Shift Planning" data-title="Attendance &amp; Shifts" data-view="attendance-shifts" href="javascript:void(0)" onclick="switchView('attendance-shifts', 'Attendance &amp; Shifts', 'Operations / Shift Planning')">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Attendance &amp; Shifts</span>
+</a>
+</nav>
+</div>
+<!-- GUESTS -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Guests</span>
+<nav class="flex flex-col gap-1">
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Lodging / Cottages &amp; Suites" data-title="Room Bookings &amp; PMS" data-view="room-bookings" href="javascript:void(0)" onclick="switchView('room-bookings', 'Room Bookings &amp; PMS', 'Lodging / Cottages &amp; Suites')">
+<span class="material-symbols-outlined text-[18px]">king_bed</span>
+<span>Room Bookings</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Guests / Relationship Management" data-title="Guest Profiles &amp; VIP Preferences" data-view="crm-profiles" href="javascript:void(0)" onclick="switchView('crm-profiles', 'Guest Profiles &amp; VIP Preferences', 'Guests / Relationship Management')">
+<span class="material-symbols-outlined text-[18px]">contact_page</span>
+<span>CRM Profiles</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Guests / Concierge" data-title="Frontline Guest Requests" data-view="guest-requests" href="javascript:void(0)" onclick="switchView('guest-requests', 'Frontline Guest Requests', 'Guests / Concierge')">
+<span class="material-symbols-outlined text-[18px]">room_service</span>
+<span>Guest Requests</span>
+</a>
+<!-- Feedback Item (Explicitly Requested) -->
+<a class="nav-item flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Guests / Experience Quality &amp; NPS" data-title="Guest Feedback &amp; Sentiment Center" data-view="feedback-details" href="javascript:void(0)" onclick="switchView('feedback-details', 'Guest Feedback &amp; Sentiment Center', 'Guests / Experience Quality &amp; NPS')">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]">reviews</span>
+<span>Feedback</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold">94%</span>
+</a>
+</nav>
+</div>
+<!-- FOOD & DRINK -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Food &amp; Drink</span>
+<nav class="flex flex-col gap-1">
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="F&amp;B / Recipes &amp; EFRIS Pricing" data-title="Menus, Dishes &amp; VAT 18%" data-view="menus-dishes" href="javascript:void(0)" onclick="switchView('menus-dishes', 'Menus, Dishes &amp; VAT 18%', 'F&amp;B / Recipes &amp; EFRIS Pricing')">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+<span>Menus &amp; Dishes</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium bg-primary-container text-white shadow-sm font-semibold" data-crumb="F&amp;B / Order Routing &amp; Prep" data-title="Kitchen POS &amp; KDS Outlets" data-view="kitchen-pos" href="javascript:void(0)" onclick="switchView('kitchen-pos', 'Kitchen POS &amp; KDS Outlets', 'F&amp;B / Order Routing &amp; Prep')">
+<span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+<span>Kitchen POS</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="F&amp;B / Kahondo &amp; Terrace" data-title="Tables &amp; Dining Areas" data-view="tables-dining" href="javascript:void(0)" onclick="switchView('tables-dining', 'Tables &amp; Dining Areas', 'F&amp;B / Kahondo &amp; Terrace')">
+<span class="material-symbols-outlined text-[18px]">table_restaurant</span>
+<span>Tables &amp; Dining</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Supply Chain / Pantry &amp; Cellar" data-title="Stock &amp; Central Stores" data-view="stock-inventory" href="javascript:void(0)" onclick="switchView('stock-inventory', 'Stock &amp; Central Stores', 'Supply Chain / Pantry &amp; Cellar')">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Stock &amp; Inventory</span>
+</a>
+</nav>
+</div>
+<!-- EXPERIENCES -->
+<div class="space-y-1">
+<span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Experiences</span>
+<nav class="flex flex-col gap-1">
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium font-semibold text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-crumb="Heritage / Exhibits &amp; Curators" data-title="Eriijukiro Cultural Museum" data-view="museum" href="javascript:void(0)" onclick="switchView('museum', 'Eriijukiro Cultural Museum', 'Heritage / Exhibits &amp; Curators')">
+<span class="material-symbols-outlined text-[18px]">museum</span>
+<span>Eriijukiro Museum</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Conferences / Gardens &amp; Halls" data-title="Events &amp; Banquets" data-view="events" href="javascript:void(0)" onclick="switchView('events', 'Events &amp; Banquets', 'Conferences / Gardens &amp; Halls')">
+<span class="material-symbols-outlined text-[18px]">festival</span>
+<span>Events &amp; Banquets</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium font-semibold text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-crumb="Recreation / Towels &amp; Bar" data-title="Swimming Pool &amp; Sun Deck" data-view="pool" href="javascript:void(0)" onclick="switchView('pool', 'Swimming Pool &amp; Sun Deck', 'Recreation / Towels &amp; Bar')">
+<span class="material-symbols-outlined text-[18px]">pool</span>
+<span>Swimming Pool</span>
+</a>
+<a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-crumb="Wellness / Therapies &amp; Sauna" data-title="Humura Spa &amp; Wellness Club" data-view="spa" href="javascript:void(0)" onclick="switchView('spa', 'Humura Spa &amp; Wellness Club', 'Wellness / Therapies &amp; Sauna')">
+<span class="material-symbols-outlined text-[18px]">spa</span>
+<span>Humura Spa</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="p-3 space-y-1 bg-surface-container-low border-t border-surface-container">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" href="javascript:void(0)" onclick="showToast('Switching to Guest Public Booking Portal...')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Preview Client View</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-primary hover:bg-surface-container-high transition-all text-sm font-semibold" href="javascript:void(0)" onclick="showToast('Grace M. session locked for security')">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT WRAPPER -->
+<div class="pl-72">
+<!-- TOP HEADER -->
+<header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl border-b border-surface-container z-40">
+<div class="h-16 w-full px-8 flex items-center justify-between gap-6">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-outline truncate">
+<span class="hover:text-on-surface transition-colors cursor-pointer" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">Role Home</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="truncate" id="breadcrumb-category">F&amp;B / Order Routing &amp; Prep</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface tracking-normal capitalize text-sm font-bold truncate" id="breadcrumb-title">Kitchen POS &amp; KDS Outlets</span>
+</div>
+<!-- Right Controls -->
+<div class="flex items-center gap-4 flex-shrink-0">
+<!-- Quick Search -->
+<button class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="document.getElementById('quick-search-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span class="text-xs text-outline w-36 text-left">Quick search...</span>
+<kbd class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono">Ctrl+K</kbd>
+</button>
+<!-- Live Node Badge -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface text-xs font-medium">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Production</span>
+<span class="text-outline">•</span>
+<span class="text-on-surface-variant">EAT Sync</span>
+</div>
+<!-- Notification Bell -->
+<button class="relative p-2 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- User Profile Pill -->
+<div class="flex items-center gap-2 pl-2">
+<div class="text-right hidden sm:block">
+<div class="text-xs font-bold text-on-surface leading-tight">Grace M.</div>
+<div class="text-[10px] text-on-surface-variant">Super Admin (L5)</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shadow-sm font-bold text-xs">GM</div>
+</div>
+</div>
+</div>
+</header>
+<!-- BODY CONTENT AREA (SWITCHABLE VIEWS) -->
+<main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Command Ribbon & Station Health Bar -->
+<section class="w-full bg-surface-container-low px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center w-11 h-11 rounded-lg bg-primary text-on-primary shadow-sm font-display text-lg font-bold">
+        IG
+      </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-display text-title font-bold text-on-surface">Ankole Royal Console • Master Enterprise Hub</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-body text-caption font-semibold">85 Live Nodes</span>
+</div>
+<p class="font-body text-label text-on-surface-variant truncate">
+          Mbarara-Masaka Hwy, Biharwe • Dual-Key Authority Active • Kampala Time: <span class="font-body font-semibold text-on-surface" id="kampala-live-clock">14:32:08 EAT</span>
+</p>
+</div>
+</div>
+<!-- Live Telemetry & Switcher Pills -->
+<div class="flex items-center gap-3 overflow-x-auto pb-1 md:pb-0">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-body text-label font-medium text-on-surface">URA EFRIS Node</span>
+<span class="font-body text-caption text-outline">Connected (22ms)</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">lock</span>
+<span class="font-body text-label font-medium text-on-surface">L5 Dual Approval</span>
+<span class="px-1.5 py-0.2 rounded bg-primary-fixed text-primary font-body text-caption font-bold">3 Pending</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-body text-label font-semibold shadow-sm hover:bg-tertiary transition-all" onclick="openWizard('staff')">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+<span>+ Staff Enrolment</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label font-semibold hover:bg-surface-container-highest transition-all shadow-sm" onclick="openWizard('meal')">
+<span class="material-symbols-outlined text-[16px]">restaurant</span>
+<span>+ Meal &amp; Dish (VAT)</span>
+</button>
+</div>
+</section>
+<!-- Master Layout: Filterable 85-Module Navigation Matrix + Active Context Deck -->
+<div class="w-full px-8 py-6 grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- LEFT COLUMN: Module Directory (All 85 modules partitioned into the exact 8 groups) -->
+<div class="xl:col-span-4 flex flex-col gap-4">
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<span class="font-display text-subtitle font-bold text-on-surface">85 Enterprise Modules</span>
+</div>
+<span class="font-body text-caption px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold" id="module-count-badge">85 of 85 Available</span>
+</div>
+<!-- Filter / Quick Search Input -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-outline">search</span>
+<input class="w-full pl-9 pr-8 py-2 rounded-lg bg-surface text-on-surface font-body text-body placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="module-search-input" onkeyup="filterModules()" placeholder="Filter 85 modules (e.g. VAT, NFC, Spa, POS, HR)..." type="text"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[16px] text-outline cursor-pointer" onclick="document.getElementById('module-search-input').value=''; filterModules();">close</span>
+</div>
+<!-- Active View Indicator -->
+<div class="flex items-center justify-between text-caption font-body text-on-surface-variant px-1">
+<span>Active Viewport:</span>
+<span class="font-semibold text-primary" id="active-module-pill">Today • Executive Overview</span>
+</div>
+</div>
+<!-- Scrollable 8 Group Module Accordions -->
+<div class="flex flex-col gap-3 max-h-[calc(100vh-270px)] overflow-y-auto pr-1" id="module-scroll-deck">
+<!-- GROUP 1: TODAY (5 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Today">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">1. Today</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">5 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill active-pill w-full text-left px-3 py-2 rounded-lg text-label font-body font-medium flex items-center justify-between transition-all bg-primary text-on-primary shadow-sm" onclick="loadModuleContext('today-home', 'Console Home &amp; Live Status', 'Today', 'Full-spectrum daily operational summary, shift telemetry, occupancy rate, EFRIS status and instant dual approvals.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">dashboard</span>Console Home</span>
+<span class="text-caption font-semibold">Live</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-2 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('approvals-inbox', 'Dual Approvals Quarantine', 'Today', 'Governance gate for transactions &gt; UGX 500,000, statutory staff changes, and inventory write-offs requiring two L5 keys.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">verified_user</span>Approvals Inbox</span>
+<span class="text-caption px-1.5 py-0.2 rounded-full bg-primary-fixed text-primary font-bold">3 Q</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-2 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('notice-board', 'Executive Notice Board', 'Today', 'Station alerts, resort notices, GM communications, cultural festival advisories, and ministry compliance bulletins.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">campaign</span>Notice Board</span>
+<span class="text-caption text-outline">2 Unread</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-2 rounded-lg text-label font-body font-medium flex items-center justify-between text-error hover:bg-error-container hover:text-on-error-container transition-all" onclick="triggerPanicProtocol()">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">emergency</span>Panic Button</span>
+<span class="text-caption font-bold">Armed</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-2 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="showCustomToast('Initiating preview mode for Guest Reservation portal...')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">preview</span>Switch to Client View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- GROUP 2: PEOPLE (21 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="People">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">2. People</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">21 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('hr-records', 'HR Staff Records', 'People', 'Master identity register, national ID (NIN) credentials, biometric hashes, bank codes, and active employment contracts.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">badge</span>HR Staff Records</span>
+<span class="text-caption text-outline">148 Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('recruitment', 'Recruitment &amp; Job Openings', 'People', 'Applicant tracking, interview scoring, Ankole cultural ambassador tests, and shortlist pipeline.')">
+<span>Recruitment</span><span class="text-caption text-outline">6 Roles</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('onboarding-exit', 'Onboarding &amp; Exit Management', 'People', 'Asset clearance, handover checklists, Uganda labor compliance, and severance records.')">
+<span>Onboarding &amp; Exit</span><span class="text-caption text-outline">3 Pending</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('user-accounts', 'User Accounts &amp; Login Security', 'People', 'Multi-factor authentication, station terminal access, session revocations, and audit seals.')">
+<span>Users Accounts &amp; Login</span><span class="text-caption text-outline">MFA On</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('attendance', 'Attendance &amp; Time Clock', 'People', 'Biometric turnstile clock-ins, gate sensor telemetry, overtime triggers, and daily presence logs.')">
+<span>Attendance</span><span class="text-caption text-outline">98.2%</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('shifts-rosters', 'Shifts &amp; Rosters Planning', 'People', 'Shift rotations across Eriijukiro Museum, Kahondo Terrace, Cottages, and Banqueting suites.')">
+<span>Shifts &amp; Rosters</span><span class="text-caption text-outline">Morning/Eve</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('leave-mgmt', 'Leave &amp; Absence Management', 'People', 'Annual statutory leave, maternity, compass leave, and supervisor approval logs.')">
+<span>Leave</span><span class="text-caption text-outline">5 Off</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('payroll', 'Payroll &amp; Uganda Statutory (PAYE &amp; NSSF)', 'People', 'UGX gross wages, 10% employer + 5% employee NSSF, URA PAYE monthly deduction schedules.')">
+<span>Payroll</span><span class="text-caption font-semibold text-primary">UGX 94.2M</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('payslips', 'Payslips &amp; Lifetime Earnings', 'People', 'Digital payslip delivery via SMS/Email and historic payroll archives.')">
+<span>Payslips &amp; Lifetime Earnings</span><span class="text-caption text-outline">Archived</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('advances-loans', 'Advances &amp; SACCO Loans', 'People', 'Igongo Staff SACCO deductions, salary advance requests, and repayment ledgers.')">
+<span>Advances &amp; Loans</span><span class="text-caption text-outline">Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('bonuses-rewards', 'Bonuses &amp; Cultural Excellence Awards', 'People', 'Monthly hospitality recognition, Ankole heritage presentation prizes, and seasonal bonus pool.')">
+<span>Bonuses &amp; Rewards</span><span class="text-caption text-outline">Q2 Pool</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('performance-appraisals', 'Performance &amp; Appraisals', 'People', 'Quarterly KPI evaluations, guest sentiment attribution, and GM grade sheets.')">
+<span>Performance &amp; Appraisals</span><span class="text-caption text-outline">Cycle 3</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('training-cert', 'Training &amp; Cultural Certificates', 'People', 'Western Uganda heritage curation, food safety standards, and hospitality certification.')">
+<span>Training &amp; Certificates</span><span class="text-caption text-outline">18 Certified</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('discipline-cases', 'Discipline &amp; Conduct Cases', 'People', 'Hearings, incident notices, grievance records, and staff committee logs.')">
+<span>Discipline &amp; Cases</span><span class="text-caption text-outline">0 Open</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('staff-requests', 'Staff Requests &amp; Welfare', 'People', 'Uniform requests, housing assistance at Biharwe quarters, and health insurance subsidies.')">
+<span>Staff Requests &amp; Welfare</span><span class="text-caption text-outline">4 New</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('staff-meals', 'Staff Meals &amp; Kitchen Credits', 'People', 'Shift canteen tokens, daily dietary tracking, and kitchen consumption credits.')">
+<span>Staff Meals</span><span class="text-caption text-outline">Lunch Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('petty-cash', 'Petty Cash &amp; Expense Claims', 'People', 'Vouchers for fresh market runs in Mbarara, vehicle fuel, and immediate staff receipts.')">
+<span>Petty Cash &amp; Expense Claims</span><span class="text-caption text-outline">UGX 1.4M</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('nfc-qr-cards', 'NFC &amp; QR Staff Identification Cards', 'People', 'Card issuance, 13.56MHz chip programming, keycard revocation, and terminal provisioning.')">
+<span>NFC &amp; QR Staff Cards</span><span class="text-caption text-outline">Sync OK</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('event-wristbands', 'Event &amp; Festival Wristbands', 'People', 'RFID festival passes, wedding guest tags, and Ankole symposium credential printing.')">
+<span>Event Wristbands</span><span class="text-caption text-outline">450 Stock</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('daily-reports', 'Daily Shift &amp; Handoff Reports', 'People', 'Supervisor shift logs, incident pass-downs, and night auditor handover notes.')">
+<span>Daily Reports</span><span class="text-caption text-outline">Ready</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('staff-directory', 'Staff Contacts &amp; Emergency Tree', 'People', 'Department telephone tree, doctor on call, and rapid emergency contact roster.')">
+<span>Staff Emergency Tree</span><span class="text-caption text-outline">Updated</span>
+</button>
+</div>
+</div>
+<!-- GROUP 3: GUESTS (13 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Guests">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">3. Guests</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">13 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('crm-profiles', 'CRM Guest &amp; Client Profiles', 'Guests', 'High-net-worth traveler records, Ankole heritage patrons, room choices, and dietary notes.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">person</span>CRM Profiles</span>
+<span class="text-caption text-outline">4,210 Dossiers</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('corp-accounts', 'Corporate &amp; NGO Accounts', 'Guests', 'Consulates, UN agencies, East African Development Bank billing, credit limits, and vouchers.')">
+<span>Corporate Accounts</span><span class="text-caption text-outline">32 Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('room-bookings', 'Room Bookings &amp; Cottages PMS', 'Guests', 'Deluxe Suites, Ankole Executive Cottages, live rack rates, check-in flows, and key cards.')">
+<span>Room Bookings</span><span class="text-caption font-semibold text-primary">87% Booked</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('guest-requests', 'Guest Requests &amp; Concierge Desk', 'Guests', 'Airport transfers from Entebbe, Queen Elizabeth safari links, cultural tour dispatch.')">
+<span>Guest Requests</span><span class="text-caption text-outline">5 Open</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('feedback-reviews', 'Guest Feedback, Complaints &amp; Reviews', 'Guests', 'NPS tracking, Tripadvisor integration, dining sentiment analysis, and GM apology tickets.')">
+<span>Feedback &amp; Reviews</span><span class="text-caption px-1.5 py-0.2 rounded bg-primary-fixed text-primary font-bold">94% NPS</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('loyalty-membership', 'Loyalty &amp; Ankole Club Membership', 'Guests', 'Points accrual on dining and accommodation, tier upgrades, and VIP gift baskets.')">
+<span>Loyalty &amp; Membership</span><span class="text-caption text-outline">Gold/Silver</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('promos-vouchers', 'Promotions, Vouchers &amp; Gift Cards', 'Guests', 'Coupons, Easter weekend promos, honeymoon package codes, and voucher redemption locks.')">
+<span>Promotions &amp; Vouchers</span><span class="text-caption text-outline">4 Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('marketing-campaigns', 'Marketing Campaigns &amp; Newsletters', 'Guests', 'Targeted WhatsApp newsletters, safari partner mailers, and holiday announcements.')">
+<span>Marketing Campaigns</span><span class="text-caption text-outline">Automated</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('whatsapp-concierge', 'WhatsApp Concierge Desk', 'Guests', 'Direct guest messaging bot, room service via WhatsApp, and live reception relay.')">
+<span>WhatsApp Concierge</span><span class="text-caption text-outline">Live +256</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('chat-desk', 'In-App Guest Chat &amp; Intercom', 'Guests', 'In-room tablet chat interface, front-office chat queues, and instant response routing.')">
+<span>Chat &amp; Intercom</span><span class="text-caption text-outline">Fast Sync</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('public-website', 'Public Website &amp; Online Booking Engine', 'Guests', 'Live rates synchronization, channel manager hooks, Stripe &amp; MTN MoMo checkout.')">
+<span>Public Website &amp; Booking</span><span class="text-caption text-outline">99.98% Up</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('seo-presence', 'SEO &amp; Online Presence Engine', 'Guests', 'Google Business listing, OTAs (Booking.com, Expedia), regional tourism schema markup.')">
+<span>SEO &amp; Online Presence</span><span class="text-caption text-outline">Rank #1 Mbarara</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('guest-dossier-archive', 'Guest Dossier &amp; Legal Archive', 'Guests', 'Immigration registry extracts, passport scans, foreign national compliance logs.')">
+<span>Guest Legal Archive</span><span class="text-caption text-outline">Encrypted</span>
+</button>
+</div>
+</div>
+<!-- GROUP 4: FOOD AND DRINK (8 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Food and drink">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">4. Food and Drink</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">8 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('menus-catalogue', 'Menus &amp; Catalogue Management', 'Food and drink', 'A la carte, Eshabwe cultural delicacies, cocktails, wine lists, recipes and 18% VAT.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">menu_book</span>Menus &amp; Catalogue</span>
+<span class="text-caption text-outline">84 Items</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('food-ordering', 'Food Ordering &amp; POS Waiter Terminals', 'Food and drink', 'Handheld terminal sync, course timing, dietary flags, and kitchen order tickets.')">
+<span>Food Ordering POS</span><span class="text-caption text-outline">12 Terminals</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('kitchen-display', 'Kitchen Display &amp; Production (KDS)', 'Food and drink', 'Hot line, cold line, pastry station, prep times, and ticket completion logs.')">
+<span>Kitchen Display (KDS)</span><span class="text-caption text-primary font-semibold">4 Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('tables-dine-in', 'Tables &amp; Dine-In Management', 'Food and drink', 'Kahondo Terrace floor plan, poolside tables, VIP gazebos, table turn times.')">
+<span>Tables &amp; Dine-In</span><span class="text-caption text-outline">38 Tables</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('buffet-service', 'Buffet Service &amp; Group Banquets', 'Food and drink', 'Conference buffet covers, head counts, chafing dish replenishment schedules.')">
+<span>Buffet Service</span><span class="text-caption text-outline">2 Events</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('delivery-riders', 'Delivery &amp; Room Service Riders', 'Food and drink', 'Golf cart cottage deliveries, regional lunch deliveries, and runner GPS tracking.')">
+<span>Delivery &amp; Riders</span><span class="text-caption text-outline">3 On Run</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('stock-inventory', 'Stock &amp; Central Inventory', 'Food and drink', 'Butchery, cold stores, dry pantry, cellar wine counts, and automated reorder points.')">
+<span>Stock &amp; Inventory</span><span class="text-caption text-outline">Real-Time</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('cashup-recon', 'Cash-Up &amp; POS Reconciliation', 'Food and drink', 'End-of-shift drawer reconciliation, card slip counts, MTN/Airtel merchant audits.')">
+<span>Cash-Up &amp; Reconciliation</span><span class="text-caption text-outline">Shift 1 Clsd</span>
+</button>
+</div>
+</div>
+<!-- GROUP 5: EXPERIENCES (7 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Experiences">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">5. Experiences</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">7 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('museum-cultural', 'Eriijukiro Museum &amp; Cultural Visits', 'Experiences', 'Heritage exhibits, curated Ankole longhorn cattle tours, school bookings, and guide assignments.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">museum</span>Eriijukiro Museum</span>
+<span class="text-caption text-outline">140 Visitors</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('events-conferences', 'Events &amp; Conferences Management', 'Experiences', 'Mugabe Hall, garden wedding packages, audio-visual technicians, and catering riders.')">
+<span>Events &amp; Conferences</span><span class="text-caption text-outline">4 This Week</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('swimming-pool', 'Swimming Pool &amp; Sun Deck', 'Experiences', 'Lifeguard roster, towel management, pool chemical balance tests, and day-pass sales.')">
+<span>Swimming Pool</span><span class="text-caption text-outline">Open • 26°C</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('humura-spa', 'Humura Spa &amp; Wellness Club', 'Experiences', 'Traditional massage therapies, eucalyptus steam, sauna sessions, and therapist bookings.')">
+<span>Humura Spa</span><span class="text-caption text-outline">9 Appts</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('venues-equipment', 'Venues &amp; Equipment Hire', 'Experiences', 'PA systems, marquee tents, translation headsets, and generator hire agreements.')">
+<span>Venues &amp; Equipment</span><span class="text-caption text-outline">All Tested</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('crafts-bookshop', 'Crafts &amp; Cultural Bookshop', 'Experiences', 'Local pottery, handwoven baskets, Ankole history texts, and souvenir POS.')">
+<span>Crafts &amp; Bookshop</span><span class="text-caption text-outline">Stock OK</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('booking-calendar', 'Master Booking Calendar', 'Experiences', 'Multi-facility chronological master timeline syncing rooms, venues, museum tours.')">
+<span>Booking Calendar</span><span class="text-caption text-outline">Unified</span>
+</button>
+</div>
+</div>
+<!-- GROUP 6: OPERATIONS (17 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Operations">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">6. Operations</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">17 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('access-control', 'Access Control &amp; Security Zones', 'Operations', 'Biometric turnstiles, perimeter gates, staff back-office electronic doors, and badge logs.')">
+<span>Access Control &amp; Zones</span><span class="text-caption text-outline">18 Gates</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('visitors-contractors', 'Visitors &amp; Contractors Registry', 'Operations', 'Vehicle plate logging at Main Gate, visitor badge issuance, and contractor NDAs.')">
+<span>Visitors &amp; Contractors</span><span class="text-caption text-outline">14 On Site</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('key-control', 'Key Control &amp; Lock Audits', 'Operations', 'RFID key card encoding, physical master keys lockbox, and key return signatures.')">
+<span>Key Control</span><span class="text-caption text-outline">Audited</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('devices-stations', 'Devices &amp; POS Stations Monitor', 'Operations', 'Kitchen printers, thermal receipt stations, barcode scanners, and uptime telemetry.')">
+<span>Devices &amp; Stations</span><span class="text-caption text-outline">28 Online</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('housekeeping', 'Housekeeping &amp; Room Status', 'Operations', 'Clean, inspected, dirty, out-of-order states, minibar checks, and linen counts.')">
+<span>Housekeeping &amp; Rooms</span><span class="text-caption text-outline">32 Cleaned</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('laundry', 'Laundry &amp; Linen Services', 'Operations', 'Commercial washer loads, cottage sheets, guest laundry orders, and chemical replenishment.')">
+<span>Laundry</span><span class="text-caption text-outline">Cycle 4</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('security-patrols', 'Security Patrols &amp; Incident Logs', 'Operations', 'NFC checkpoint patrol rounds, Biharwe hill perimeter checks, and guard shift debriefs.')">
+<span>Security Patrols &amp; Incidents</span><span class="text-caption text-outline">Green</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('lost-found', 'Lost and Found Property Registry', 'Operations', 'Item logging, guest return tracking, secure safe storage, and expiration dispersal.')">
+<span>Lost and Found</span><span class="text-caption text-outline">3 Held</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('faults-maintenance', 'Faults &amp; Preventive Maintenance', 'Operations', 'AC units, water pumps, generator servicing, solar heating maintenance tickets.')">
+<span>Faults &amp; Maintenance</span><span class="text-caption text-outline">2 Open</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('asset-register', 'Fixed Asset Register', 'Operations', 'Furniture, museum display cases, kitchen combi-ovens, depreciation schedules.')">
+<span>Asset Register</span><span class="text-caption text-outline">UGX 1.8B</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('inspections', 'Inspections &amp; Daily Checklists', 'Operations', 'Food hygiene checklists, swimming pool water safety checks, fire extinguisher audits.')">
+<span>Inspections &amp; Checklists</span><span class="text-caption text-outline">Passed 100%</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('fleet-transport', 'Fleet &amp; Transport Vehicles', 'Operations', 'Resort vans, safari 4x4s, fuel consumption logs, service intervals, and driver dispatch.')">
+<span>Fleet &amp; Transport</span><span class="text-caption text-outline">6 Vehicles</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('tasks-management', 'Staff Tasks &amp; Delegations', 'Operations', 'Departmental task queues, priority deadlines, supervisor handoffs, and verification steps.')">
+<span>Tasks</span><span class="text-caption text-outline">18 Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('sops-knowledge', 'SOPs &amp; Knowledge Base', 'Operations', 'Hospitality standards, Ankole cultural storytelling guidebooks, food safety SOPs.')">
+<span>SOPs &amp; Knowledge Base</span><span class="text-caption text-outline">54 Docs</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('meetings-minutes', 'Meetings &amp; Minutes Repository', 'Operations', 'HOD morning briefs, safety committee notes, Board resolutions, and action items.')">
+<span>Meetings &amp; Minutes</span><span class="text-caption text-outline">Synced</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('surveys-polls', 'Staff &amp; Guest Surveys &amp; Polls', 'Operations', 'Staff satisfaction surveys, event attendee polling, and food quality questionnaires.')">
+<span>Surveys &amp; Polls</span><span class="text-caption text-outline">Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('company-calendar', 'Resort Company Calendar', 'Operations', 'Ugandan public holidays, cultural festival dates, maintenance blocks, and VIP arrivals.')">
+<span>Company Calendar</span><span class="text-caption text-outline">Q2 Live</span>
+</button>
+</div>
+</div>
+<!-- GROUP 7: MONEY (5 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Money">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">7. Money</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">5 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('payments', 'Payment Gateways &amp; MoMo Collection', 'Money', 'MTN Mobile Money, Airtel Money, Stanbic merchant cards, Cash registers, and split settlements.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">payments</span>Payments</span>
+<span class="text-caption text-outline">UGX / USD</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('prices-taxes', 'Prices, Taxes &amp; EFRIS VAT 18%', 'Money', 'Uganda Revenue Authority Electronic Fiscal Receipting, 18% standard VAT, hotel tax calculation.')">
+<span>Prices, Taxes &amp; VAT 18%</span><span class="text-caption font-semibold text-primary">URA Sync</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('receipts-invoicing', 'Receipts &amp; Corporate Invoicing', 'Money', 'Tax invoices, pro-forma agreements, credit notes, and official Igongo stamp certificates.')">
+<span>Receipts &amp; Invoicing</span><span class="text-caption text-outline">Automated</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('accounting-export', 'Accounting Export (QuickBooks / SAP)', 'Money', 'Chart of accounts mapping, general ledger CSV batches, and audited reconciliation exports.')">
+<span>Accounting Export</span><span class="text-caption text-outline">GL Ready</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('treasury-vault', 'Treasury &amp; Safe Vault Audits', 'Money', 'Physical safe counts, forex encashment notes, and dual-custody cash bag dispatches.')">
+<span>Treasury &amp; Vault</span><span class="text-caption text-outline">Balanced</span>
+</button>
+</div>
+</div>
+<!-- GROUP 8: PLATFORM (18 MODULES) -->
+<div class="module-group bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col gap-2" data-group="Platform">
+<div class="flex items-center justify-between cursor-pointer py-1" onclick="toggleGroupAccordion(this)">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="font-display text-label font-bold uppercase tracking-wider text-on-surface">8. Platform</span>
+<span class="font-body text-caption px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">18 Modules</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline transition-transform duration-200">expand_less</span>
+</div>
+<div class="group-items flex flex-col gap-1 pl-3">
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('super-admin', 'Super Admin Console &amp; Core Parameters', 'Platform', 'Master system configuration, database connection pools, failover settings, and key rotators.')">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">admin_panel_settings</span>Super Admin Console</span>
+<span class="text-caption text-outline">L5 Root</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('roles-permissions', 'Roles &amp; Granular Permissions', 'Platform', 'Role-based access control, departmental privileges, and dual approval requirements.')">
+<span>Roles &amp; Permissions</span><span class="text-caption text-outline">16 Roles</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('app-layout', 'App Layout &amp; Navigation Builder', 'Platform', 'Sidebar organization, quick-action ribbon mapping, and mobile viewport overrides.')">
+<span>App Layout &amp; Navigation</span><span class="text-caption text-outline">Customized</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('records-archive', 'Records Archive &amp; Deep Search', 'Platform', 'Historical index from 2011 to present, legal searches, and guest ledger queries.')">
+<span>Records Archive &amp; Search</span><span class="text-caption text-outline">Indexed</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('forms-builder', 'Forms &amp; Document Templates Builder', 'Platform', 'Check-in cards, banquet catering riders, inspection forms, and PDF engines.')">
+<span>Forms &amp; Templates Builder</span><span class="text-caption text-outline">Visual</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('workflow-approvals', 'Workflow &amp; Approval Engines', 'Platform', 'Multi-tier escalation rules, finance threshold gates, and auto-approval timeouts.')">
+<span>Workflow &amp; Approvals</span><span class="text-caption text-outline">28 Rules</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('custom-fields', 'Custom Fields &amp; Metadata Schema', 'Platform', 'Extensible schemas for guest cultural interests, staff biometric tags, and dish allergens.')">
+<span>Custom Fields</span><span class="text-caption text-outline">Schema OK</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('notifications-engine', 'Notifications Engine &amp; Gateways', 'Platform', 'SMS gateway (AfricasTalking), push alerts, email relays, and staff bell chimes.')">
+<span>Notifications Engine</span><span class="text-caption text-outline">Active</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('branding-wording', 'Languages, Wording &amp; Heritage Branding', 'Platform', 'Runyankore-Rukiga phrasing, English, Swahili localization, and typography guards.')">
+<span>Languages, Wording &amp; Branding</span><span class="text-caption text-outline">3 Langs</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('integrations-webhooks', 'Integrations Hub &amp; Webhooks', 'Platform', 'URA EFRIS APIs, Stripe, MoMo APIs, lock system webhooks, and channel managers.')">
+<span>Integrations &amp; Webhooks</span><span class="text-caption text-outline">12 Healthy</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('files-media', 'Files &amp; Media Repository', 'Platform', 'Menu dish imagery, high-resolution cultural artifact photographs, and contract PDFs.')">
+<span>Files &amp; Media</span><span class="text-caption text-outline">48 GB</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('data-backup', 'Data Import, Export &amp; Backup Vault', 'Platform', 'Automated midnight encrypted snapshot to cold off-site storage in Kampala node.')">
+<span>Data Import, Export &amp; Backup</span><span class="text-caption text-outline">03:00 Backup</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('locations-depts', 'Locations &amp; Departmental Structure', 'Platform', 'Sub-entities: Eriijukiro Museum, Kahondo Restaurant, Leisure Park, Cottages, Spa.')">
+<span>Locations &amp; Departments</span><span class="text-caption text-outline">7 Depts</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('audit-trail-sec', 'Audit Trail &amp; Immutable Security Logs', 'Platform', 'Cryptographically sealed audit trail capturing every staff action and balance modification.')">
+<span>Audit Trail</span><span class="text-caption font-semibold text-primary">Sealed</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('reports-analytics', 'Reports &amp; Executive Analytics', 'Platform', 'Consolidated RevPAR, food cost margins, museum ticket throughput, and wage ratios.')">
+<span>Reports &amp; Analytics</span><span class="text-caption text-outline">BI Suite</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('apex-integration', 'APEX Enterprise Integration Node', 'Platform', 'Oracle APEX middleware bridge for government tourist board data feed and national heritage registry.')">
+<span>APEX Integration</span><span class="text-caption text-outline">Sync OK</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('sms-gateway', 'SMS Carrier Gateway Monitor', 'Platform', 'Telecom provider delivery rates (MTN / Airtel), SMS token wallet, and broadcast logs.')">
+<span>SMS Carrier Gateway</span><span class="text-caption text-outline">99.4% Del</span>
+</button>
+<button class="module-pill w-full text-left px-3 py-1.5 rounded-lg text-label font-body font-medium flex items-center justify-between text-on-surface-variant hover:bg-surface hover:text-on-surface transition-all" onclick="loadModuleContext('crypto-keyring', 'Cryptographic Keyring &amp; Certificates', 'Platform', 'SSL wildcard certs, EFRIS hardware USB security tokens, and API JWT key rotations.')">
+<span>Cryptographic Keyring</span><span class="text-caption text-outline">Valid 280d</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT / CENTER COLUMN: Dynamic Workspace Area -->
+<div class="xl:col-span-8 flex flex-col gap-6">
+<!-- VIEW A: DEFAULT EXECUTIVE DASHBOARD (TODAY) -->
+<div class="dynamic-screen flex flex-col gap-6" id="view-console-home">
+<!-- Quick Stat Highlights -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-body text-label uppercase tracking-wider font-semibold">Resort Occupancy</span>
+<span class="material-symbols-outlined text-[20px] text-primary">bed</span>
+</div>
+<div class="my-2">
+<div class="font-display text-headline font-bold text-on-surface">87.4%</div>
+<div class="font-body text-caption text-on-surface-variant">38 of 42 Luxury Cottages Occupied</div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 87.4%"></div>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-body text-label uppercase tracking-wider font-semibold">Daily Gross Turnover</span>
+<span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+</div>
+<div class="my-2">
+<div class="font-display text-headline font-bold text-on-surface">UGX 38.45M</div>
+<div class="font-body text-caption text-on-surface-variant">+14.2% vs. Last Sunday</div>
+</div>
+<div class="flex items-center gap-1 text-caption font-body font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>18% VAT compliant (UGX 5.86M)</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-body text-label uppercase tracking-wider font-semibold">Museum &amp; Heritage</span>
+<span class="material-symbols-outlined text-[20px] text-primary">museum</span>
+</div>
+<div class="my-2">
+<div class="font-display text-headline font-bold text-on-surface">148 Visitors</div>
+<div class="font-body text-caption text-on-surface-variant">Eriijukiro Museum &amp; Cultural Village</div>
+</div>
+<div class="flex items-center gap-1 text-caption font-body text-on-surface-variant">
+<span>Guide tours completed:</span>
+<span class="font-semibold text-on-surface">8 slots</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-body text-label uppercase tracking-wider font-semibold">Dual Approvals Gate</span>
+<span class="material-symbols-outlined text-[20px] text-primary">lock_clock</span>
+</div>
+<div class="my-2">
+<div class="font-display text-headline font-bold text-primary">3 Actions Held</div>
+<div class="font-body text-caption text-on-surface-variant">Super Admin Grace M. signature needed</div>
+</div>
+<button class="font-body text-label font-bold text-primary hover:text-tertiary flex items-center gap-1" onclick="loadModuleContext('approvals-inbox', 'Dual Approvals Quarantine', 'Today', 'Pending L5 supervisory dual key approvals for payroll batches and inventory write-offs.')">
+<span>Process Quarantine</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Middle Split: Dual Approval Quarantine Deck + System Health & Visual Chart -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Dual Approval Quarantine Panel (L5 Governance) -->
+<div class="lg:col-span-7 p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">security</span>
+<h3 class="font-display text-title font-bold text-on-surface">Dual-Key Governance Quarantine</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-body text-caption font-bold">2-Signature Enforced</span>
+</div>
+<p class="font-body text-body text-on-surface-variant">
+              The following financial or administrative transactions exceed the single-agent threshold (UGX 500,000) or modify core identity records. Two independent L5 Super Admin keys are required.
+            </p>
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<div class="p-4 rounded-lg bg-surface shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body text-subtitle font-bold text-on-surface">F&amp;B Pantry Write-Off (Aged Wines)</span>
+<span class="font-body text-caption px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">INV-WO-902</span>
+</div>
+<span class="font-body text-body text-on-surface-variant">Initiated by Chef Kigozi (Kitchen HOD) • UGX 1,450,000</span>
+<span class="font-body text-caption text-outline">Reason: Broken crate during delivery from Kampala • Photo Verified</span>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" onclick="approveQuarantine(this, 'INV-WO-902')">
+                    Affix Key (L5)
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label hover:bg-surface-container-highest transition-all" onclick="rejectQuarantine(this, 'INV-WO-902')">
+                    Reject
+                  </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-4 rounded-lg bg-surface shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body text-subtitle font-bold text-on-surface">Emergency Generator Fuel Advance</span>
+<span class="font-body text-caption px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">FIN-ADV-411</span>
+</div>
+<span class="font-body text-body text-on-surface-variant">Initiated by Eng. Tumusiime • Total: UGX 3,200,000 (Total Mbarara)</span>
+<span class="font-body text-caption text-outline">Key 1 signed by Finance Lead M. Kato • Awaiting Grace M.</span>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" onclick="approveQuarantine(this, 'FIN-ADV-411')">
+                    Affix Key (L5)
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label hover:bg-surface-container-highest transition-all" onclick="rejectQuarantine(this, 'FIN-ADV-411')">
+                    Reject
+                  </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-4 rounded-lg bg-surface shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body text-subtitle font-bold text-on-surface">New Staff Security Clearance &amp; Biometric Key</span>
+<span class="font-body text-caption px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">HR-SEC-098</span>
+</div>
+<span class="font-body text-body text-on-surface-variant">Applicant: Juliet Ainembabazi (Museum Senior Curator)</span>
+<span class="font-body text-caption text-outline">NIN: CM91032104KL9A • Passed background check</span>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" onclick="approveQuarantine(this, 'HR-SEC-098')">
+                    Affix Key (L5)
+                  </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label hover:bg-surface-container-highest transition-all" onclick="rejectQuarantine(this, 'HR-SEC-098')">
+                    Reject
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Process Launcher & Live Telemetry -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Quick Workflow Launchers -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-3">
+<span class="font-display text-title font-bold text-on-surface">Primary Enterprise Workflows</span>
+<p class="font-body text-body text-on-surface-variant">Initiate audited multi-step operational flows directly:</p>
+<div class="grid grid-cols-1 gap-2.5 mt-1">
+<button class="p-3 rounded-lg bg-surface hover:bg-surface-container-highest flex items-center justify-between shadow-sm transition-all text-left" onclick="openWizard('staff')">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Add a Staff Member</div>
+<div class="font-body text-caption text-on-surface-variant">NIN, Biometrics, NFC Key, Role &amp; Payroll</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</button>
+<button class="p-3 rounded-lg bg-surface hover:bg-surface-container-highest flex items-center justify-between shadow-sm transition-all text-left" onclick="openWizard('meal')">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+</div>
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Add Meal to Menu &amp; POS</div>
+<div class="font-body text-caption text-on-surface-variant">Recipe, Pricing, 18% VAT, KDS Outlets</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</button>
+<button class="p-3 rounded-lg bg-surface hover:bg-surface-container-highest flex items-center justify-between shadow-sm transition-all text-left" onclick="loadModuleContext('room-bookings', 'Room Bookings &amp; Cottages PMS', 'Guests', 'Manage active cottage stays, reservations, and guest arrivals.')">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">meeting_room</span>
+</div>
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Check-in Cottage Guest</div>
+<div class="font-body text-caption text-on-surface-variant">Fast front-desk keycard encoder flow</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Inline SVG Chart: Hourly Revenue & Turnstile Visits -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-display text-subtitle font-bold text-on-surface">Today's Revenue Pace (Hourly UGX M)</span>
+<span class="font-body text-caption text-outline">Target: UGX 45M</span>
+</div>
+<!-- Clean SVG sparkline & bar chart (under 2KB) -->
+<div class="w-full h-32 flex items-end pt-4">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 120">
+<!-- Grid lines -->
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3,3" x1="0" x2="400" y1="20" y2="20"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3,3" x1="0" x2="400" y1="60" y2="60"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="3,3" x1="0" x2="400" y1="100" y2="100"></line>
+<!-- Bar clusters (08:00 to 20:00) -->
+<rect class="fill-surface-container-highest" height="40" rx="3" width="16" x="20" y="80"></rect>
+<rect class="fill-surface-container-highest" height="55" rx="3" width="16" x="60" y="65"></rect>
+<rect class="fill-surface-container-highest" height="70" rx="3" width="16" x="100" y="50"></rect>
+<rect class="fill-primary-fixed" height="90" rx="3" width="16" x="140" y="30"></rect>
+<rect class="fill-primary" height="105" rx="3" width="16" x="180" y="15"></rect>
+<rect class="fill-primary" height="95" rx="3" width="16" x="220" y="25"></rect>
+<rect class="fill-primary-fixed" height="75" rx="3" width="16" x="260" y="45"></rect>
+<rect class="fill-surface-container-highest" height="50" rx="3" width="16" x="300" y="70"></rect>
+<rect class="fill-surface-container-highest" height="35" rx="3" width="16" x="340" y="85"></rect>
+<!-- Trend Line -->
+<polyline class="text-primary" fill="none" points="28,80 68,65 108,50 148,30 188,15 228,25 268,45 308,70 348,85" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></polyline>
+<!-- Data Points -->
+<circle class="fill-primary" cx="188" cy="15" r="4"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between font-body text-caption text-outline">
+<span>08:00 AM</span>
+<span>12:00 PM (Lunch Spike UGX 14.8M)</span>
+<span>08:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Enterprise Audit Stream Table -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">history_toggle_off</span>
+<h3 class="font-display text-title font-bold text-on-surface">Live Platform Audit Stream (Module Events)</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body text-caption text-outline">Auto-syncing (WebSocket)</span>
+<button class="px-2.5 py-1 rounded bg-surface text-on-surface hover:bg-surface-container-high font-body text-caption font-semibold shadow-sm" onclick="showCustomToast('Refreshing cryptographic audit ledger...')">
+                Refresh
+              </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="font-body text-caption text-outline uppercase tracking-wider">
+<th class="py-2 px-3">Timestamp (EAT)</th>
+<th class="py-2 px-3">Module Node</th>
+<th class="py-2 px-3">Subject / Record</th>
+<th class="py-2 px-3">Actor &amp; Key</th>
+<th class="py-2 px-3">Verification Hash</th>
+<th class="py-2 px-3 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high font-body text-body text-on-surface" id="audit-table-body">
+<tr>
+<td class="py-3 px-3 font-semibold text-caption text-outline">14:31:02</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold text-caption">Menus &amp; Catalogue</span>
+</td>
+<td class="py-3 px-3 font-medium">Added "Karo &amp; Roasted Ankole Beef Stew" (UGX 38,000)</td>
+<td class="py-3 px-3 text-on-surface-variant">Grace M. (L5-ROOT)</td>
+<td class="py-3 px-3 font-mono text-caption text-outline">0x8a91c...b4</td>
+<td class="py-3 px-3 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">URA EFRIS OK</span>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-3 font-semibold text-caption text-outline">14:28:19</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold text-caption">Access Control</span>
+</td>
+<td class="py-3 px-3 font-medium">VIP Gate 2 Barcode Pass Verified (Tour Bus #UAQ-910)</td>
+<td class="py-3 px-3 text-on-surface-variant">Turnstile Terminal B</td>
+<td class="py-3 px-3 font-mono text-caption text-outline">0x33cf1...f9</td>
+<td class="py-3 px-3 text-right">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-bold text-caption">Logged</span>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-3 font-semibold text-caption text-outline">14:22:45</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold text-caption">Dual Approvals</span>
+</td>
+<td class="py-3 px-3 font-medium">Affixed Signature to SACCO Advance Request #SACCO-810</td>
+<td class="py-3 px-3 text-on-surface-variant">Kato M. (L4-FIN)</td>
+<td class="py-3 px-3 font-mono text-caption text-outline">0xfe221...a1</td>
+<td class="py-3 px-3 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Affixed</span>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-3 font-semibold text-caption text-outline">14:15:30</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold text-caption">Room Bookings</span>
+</td>
+<td class="py-3 px-3 font-medium">Checked into Royal Cottage #12 (Mugabe Wing) - Dr. K. Rugunda</td>
+<td class="py-3 px-3 text-on-surface-variant">Ainembabazi P. (Front)</td>
+<td class="py-3 px-3 font-mono text-caption text-outline">0x7d020...ee</td>
+<td class="py-3 px-3 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Occupied</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- VIEW B: DYNAMIC MODULE OVERVIEW SCREEN (4 TABS: PROCESSES, RECORDS, SETTINGS, HEALTH & TELEMETRY) -->
+<div class="dynamic-screen hidden flex flex-col gap-6" id="view-module-overview">
+<!-- Module Header -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-body text-caption uppercase tracking-wider font-bold text-primary" id="detail-module-group">Group Name</span>
+<span class="text-outline">•</span>
+<span class="font-body text-caption text-outline">Subsystem Node</span>
+</div>
+<h2 class="font-display text-display font-bold text-on-surface" id="detail-module-title">Module Title</h2>
+<p class="font-body text-body text-on-surface-variant max-w-2xl" id="detail-module-desc">Module description goes here.</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface font-body text-label font-semibold hover:bg-surface-container-highest transition-all shadow-sm flex items-center gap-1.5" onclick="returnToHome()">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Dashboard</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm flex items-center gap-1.5" id="detail-primary-action" onclick="showCustomToast('Triggered primary module routine...')">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span>Launch Routine</span>
+</button>
+</div>
+</div>
+<!-- 4 Sub-Tabs -->
+<div class="flex border-b border-surface-container-high gap-2 px-1">
+<button class="module-subtab-btn px-4 py-2.5 font-body text-subtitle font-bold text-primary border-b-2 border-primary flex items-center gap-2" id="subtab-btn-processes" onclick="switchModuleSubTab('processes')">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+<span>Processes &amp; Workflows</span>
+</button>
+<button class="module-subtab-btn px-4 py-2.5 font-body text-subtitle font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2" id="subtab-btn-records" onclick="switchModuleSubTab('records')">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+<span>Live Records Ledger</span>
+</button>
+<button class="module-subtab-btn px-4 py-2.5 font-body text-subtitle font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2" id="subtab-btn-settings" onclick="switchModuleSubTab('settings')">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Governance &amp; Settings</span>
+</button>
+<button class="module-subtab-btn px-4 py-2.5 font-body text-subtitle font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-2" id="subtab-btn-telemetry" onclick="switchModuleSubTab('telemetry')">
+<span class="material-symbols-outlined text-[18px]">vital_signs</span>
+<span>Health &amp; Telemetry</span>
+</button>
+</div>
+<!-- SUB-TAB 1: PROCESSES & WORKFLOWS -->
+<div class="subtab-panel flex flex-col gap-4" id="subtab-content-processes">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-body text-caption uppercase tracking-wider font-bold text-primary">Standard Operation</span>
+<h4 class="font-display text-title font-bold text-on-surface">Standard Creation Wizard</h4>
+<p class="font-body text-body text-on-surface-variant">Step-by-step verified data entry with EFRIS fiscal tagging or NIN verification.</p>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm flex items-center justify-center gap-2" onclick="handleModuleWizardAction()">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span id="module-wizard-btn-label">Launch Creation Wizard</span>
+</button>
+</div>
+<div class="p-5 rounded-xl bg-surface-container shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-body text-caption uppercase tracking-wider font-bold text-on-surface-variant">Batch Routine</span>
+<h4 class="font-display text-title font-bold text-on-surface">Bulk Reconciliation &amp; Export</h4>
+<p class="font-body text-body text-on-surface-variant">Reconcile current station ledger against master Kampala node database snapshot.</p>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label font-semibold hover:bg-surface-container-highest transition-all shadow-sm flex items-center justify-center gap-2" onclick="showCustomToast('Triggering batch reconciliation sequence...')">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Initiate Subsystem Sync</span>
+</button>
+</div>
+</div>
+<!-- Process State Cards -->
+<div class="p-5 rounded-xl bg-surface-container shadow-sm flex flex-col gap-3">
+<h4 class="font-display text-subtitle font-bold text-on-surface">Active Process Pipelines in this Node</h4>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="p-3 rounded-lg bg-surface flex flex-col gap-1 shadow-sm">
+<span class="font-body text-caption text-outline">Queue Depth</span>
+<span class="font-display text-title font-bold text-on-surface">0 Lagging</span>
+<span class="font-body text-caption text-primary font-medium">Real-time throughput</span>
+</div>
+<div class="p-3 rounded-lg bg-surface flex flex-col gap-1 shadow-sm">
+<span class="font-body text-caption text-outline">Compliance SLA</span>
+<span class="font-display text-title font-bold text-on-surface">99.8%</span>
+<span class="font-body text-caption text-on-surface-variant">Sub-minute turnarounds</span>
+</div>
+<div class="p-3 rounded-lg bg-surface flex flex-col gap-1 shadow-sm">
+<span class="font-body text-caption text-outline">Assigned Operator</span>
+<span class="font-display text-title font-bold text-on-surface">Grace M.</span>
+<span class="font-body text-caption text-on-surface-variant">Role: Super Admin (L5)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SUB-TAB 2: RECORDS LEDGER -->
+<div class="subtab-panel hidden flex flex-col gap-4" id="subtab-content-records">
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex items-center justify-between gap-4">
+<input class="w-72 px-3 py-1.5 rounded-lg bg-surface text-on-surface font-body text-body placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" placeholder="Filter records in this module..." type="text"/>
+<button class="px-3 py-1.5 rounded-lg bg-surface text-on-surface font-body text-label font-semibold hover:bg-surface-container-high transition-all shadow-sm flex items-center gap-1.5" onclick="showCustomToast('Exporting encrypted CSV ledger...')">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+<div class="p-5 rounded-xl bg-surface-container shadow-sm overflow-x-auto">
+<table class="w-full text-left font-body text-body">
+<thead>
+<tr class="font-body text-caption text-outline uppercase tracking-wider border-b border-surface-container-high">
+<th class="py-2 px-3">Item Ref</th>
+<th class="py-2 px-3">Name / Primary Label</th>
+<th class="py-2 px-3">Classification</th>
+<th class="py-2 px-3">Last Modified</th>
+<th class="py-2 px-3">State</th>
+<th class="py-2 px-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high" id="records-ledger-body">
+<tr>
+<td class="py-3 px-3 font-mono text-caption text-outline">REC-8901</td>
+<td class="py-3 px-3 font-semibold text-on-surface">Standard Node Ledger Item A</td>
+<td class="py-3 px-3 text-on-surface-variant">General Tier</td>
+<td class="py-3 px-3 text-outline">Today 13:40</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Active</span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="text-primary font-semibold text-caption hover:underline" onclick="showCustomToast('Inspecting ledger item REC-8901...')">Inspect</button>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-3 font-mono text-caption text-outline">REC-8902</td>
+<td class="py-3 px-3 font-semibold text-on-surface">Standard Node Ledger Item B</td>
+<td class="py-3 px-3 text-on-surface-variant">Priority Tier</td>
+<td class="py-3 px-3 text-outline">Yesterday 18:22</td>
+<td class="py-3 px-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-bold text-caption">Audited</span>
+</td>
+<td class="py-3 px-3 text-right">
+<button class="text-primary font-semibold text-caption hover:underline" onclick="showCustomToast('Inspecting ledger item REC-8902...')">Inspect</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- SUB-TAB 3: GOVERNANCE & SETTINGS -->
+<div class="subtab-panel hidden flex flex-col gap-4" id="subtab-content-settings">
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-4">
+<h4 class="font-display text-subtitle font-bold text-on-surface">Security &amp; Dual-Key Governance Rules</h4>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Require L5 Co-Sign for Financial Edits</div>
+<div class="font-body text-caption text-on-surface-variant">Any update over UGX 500,000 automatically triggers the Quarantine Queue.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Enforce 18% VAT EFRIS Validation Check</div>
+<div class="font-body text-caption text-on-surface-variant">Transactions will halt if Uganda Revenue Authority handshake fails.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Publish Activity to Master Real-Time Stream</div>
+<div class="font-body text-caption text-on-surface-variant">Broadcast record states to connected POS tablets and supervisor smart watches.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+<div class="flex justify-end pt-2">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" onclick="showCustomToast('Saved module settings to immutable config store.')">
+                Save Governance Settings
+              </button>
+</div>
+</div>
+</div>
+<!-- SUB-TAB 4: HEALTH & TELEMETRY -->
+<div class="subtab-panel hidden flex flex-col gap-4" id="subtab-content-telemetry">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col gap-1">
+<span class="font-body text-caption text-outline">Node Availability</span>
+<span class="font-display text-headline font-bold text-primary">100.0%</span>
+<span class="font-body text-caption text-on-surface-variant">Zero dropped packets</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col gap-1">
+<span class="font-body text-caption text-outline">Average Response</span>
+<span class="font-display text-headline font-bold text-on-surface">18 ms</span>
+<span class="font-body text-caption text-on-surface-variant">Local fiber connection</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col gap-1">
+<span class="font-body text-caption text-outline">Database Read/Write</span>
+<span class="font-display text-headline font-bold text-on-surface">32 ops/sec</span>
+<span class="font-body text-caption text-on-surface-variant">Read replica synchronized</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex flex-col gap-1">
+<span class="font-body text-caption text-outline">Cryptographic Integrity</span>
+<span class="font-display text-headline font-bold text-primary">Verified</span>
+<span class="font-body text-caption text-on-surface-variant">SHA-256 seal unbroken</span>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW C: 5-STEP WIZARD - STAFF ENROLMENT -->
+<div class="dynamic-screen hidden flex flex-col gap-6" id="wizard-staff-container">
+<!-- Wizard Header & Stepper -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">person_add</span>
+<h2 class="font-display text-headline font-bold text-on-surface">Staff Enrolment Wizard</h2>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label hover:bg-surface-container-highest transition-all" onclick="closeWizards()">
+              Cancel &amp; Discard
+            </button>
+</div>
+<!-- 5 Step Indicators -->
+<div class="grid grid-cols-5 gap-2 pt-2">
+<div class="staff-step-pill flex flex-col gap-1 border-t-4 border-primary pt-2">
+<span class="font-body text-caption font-bold text-primary">Step 1</span>
+<span class="font-body text-label font-bold text-on-surface">Bio &amp; NIN</span>
+</div>
+<div class="staff-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 2</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">NFC Card</span>
+</div>
+<div class="staff-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 3</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">HR &amp; Dept</span>
+</div>
+<div class="staff-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 4</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">Role Scope</span>
+</div>
+<div class="staff-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 5</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">Review &amp; Save</span>
+</div>
+</div>
+</div>
+<!-- Wizard Forms Area -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-6">
+<!-- STEP 1: Bio & NIN -->
+<div class="staff-step-content flex flex-col gap-4" id="staff-step-1">
+<h3 class="font-display text-title font-bold text-on-surface">Step 1: Personal Bio &amp; Uganda National ID (NIN)</h3>
+<p class="font-body text-body text-on-surface-variant">Enter verified biographical details required by the Uganda Ministry of Gender, Labour and Social Development.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Full Legal Name *</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-name" type="text" value="Juliet Ainembabazi"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Uganda NIN Number *</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-nin" type="text" value="CM91032104KL9A"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Primary Phone (Mobile Money) *</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-phone" type="text" value="+256 772 409 118"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">District of Origin</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-origin" type="text" value="Mbarara District"/>
+</div>
+</div>
+<!-- Profile Image Placeholder with Required data-alt -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface shadow-sm">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm flex-shrink-0" data-alt="Portrait of an elegant Ugandan professional woman wearing official Igongo Cultural Centre staff attire against a warm earthen textured wall background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMtxYgDEXPz73FfJ9vUed-jspVCvv5T2HypxTuBs-QpQdQ0LOxZXS7kT2GAs0cP4LlmNAm2nmc5pAfPja9k17Q0EKotQkq5kiHtlf7RM3zA32iDcqpj6yCywd2DwmUVVuOCDhxgwKBuQPdMoE7RY1qkiUm4lcPZMcxX1MArQdb8_9qUXEEuRWJX1S_HSOR6qmnv9FPVYOZ3rRcVje474taTyg6QxnEdc9m_8zSdf14"/>
+<div class="flex flex-col">
+<span class="font-body text-subtitle font-bold text-on-surface">Dossier Photo Verified</span>
+<span class="font-body text-caption text-on-surface-variant">Captured at Biharwe HR security terminal. Ready for staff badge printing.</span>
+</div>
+</div>
+</div>
+<!-- STEP 2: NFC Card -->
+<div class="staff-step-content hidden flex flex-col gap-4" id="staff-step-2">
+<h3 class="font-display text-title font-bold text-on-surface">Step 2: NFC Smartcard &amp; Turnstile Provisioning</h3>
+<p class="font-body text-body text-on-surface-variant">Tap an unassigned 13.56 MHz RFID badge against the desk reader to link physical credentials.</p>
+<div class="p-6 rounded-lg bg-surface flex flex-col items-center justify-center text-center gap-3 border-2 border-dashed border-surface-container-high">
+<span class="material-symbols-outlined text-primary text-[48px] animate-pulse">contactless</span>
+<div class="font-display text-subtitle font-bold text-on-surface">Badge Reader Listening...</div>
+<p class="font-body text-caption text-outline max-w-sm">Place blank badge on encoder. Supported formats: Mifare Classic 1K, Desfire EV2.</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-body text-caption font-mono px-3 py-1 rounded bg-surface-container-high text-on-surface">UID Detected: 04:A2:91:FA:83:2B:90</span>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Card Serial No. (Printed)</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-cardno" type="text" value="IG-CARD-2024-889"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Offline Fallback 4-Digit PIN</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-pin" type="password" value="4820"/>
+</div>
+</div>
+</div>
+<!-- STEP 3: HR & Dept -->
+<div class="staff-step-content hidden flex flex-col gap-4" id="staff-step-3">
+<h3 class="font-display text-title font-bold text-on-surface">Step 3: Department, Base Salary &amp; Statutory NSSF</h3>
+<p class="font-body text-body text-on-surface-variant">Assign official duty station, remuneration level, and statutory deductions in Ugandan Shillings (UGX).</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Assigned Department *</label>
+<select class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-dept">
+<option selected="">Eriijukiro Cultural Museum</option>
+<option>Food &amp; Beverage (Kahondo)</option>
+<option>Front Office &amp; Cottages</option>
+<option>Humura Spa &amp; Wellness</option>
+<option>Security &amp; Operations</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Official Job Title</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-title" type="text" value="Senior Museum Curator &amp; Guide"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Gross Monthly Wage (UGX) *</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-wage" type="text" value="1,850,000"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Uganda NSSF Number</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="staff-input-nssf" type="text" value="NS-891029410-K"/>
+</div>
+</div>
+</div>
+<!-- STEP 4: Role Scope -->
+<div class="staff-step-content hidden flex flex-col gap-4" id="staff-step-4">
+<h3 class="font-display text-title font-bold text-on-surface">Step 4: Console Access &amp; Station Permission Scope</h3>
+<p class="font-body text-body text-on-surface-variant">Select terminal capabilities and dual approval authority for this employee.</p>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">POS &amp; Ticket Terminal Login</div>
+<div class="font-body text-caption text-on-surface-variant">Authorize employee to sell museum entrance tickets and register guided tours.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Dual Approval Signatory (L3 Gate)</div>
+<div class="font-body text-caption text-on-surface-variant">Allow co-signing of artifact loan releases and gift shop inventory transfers.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Super Admin Root (L5) Access</div>
+<div class="font-body text-caption text-on-surface-variant">Grants unrestricted configuration control. (Requires Board Approval).</div>
+</div>
+<input class="w-5 h-5 rounded text-outline focus:ring-primary" disabled="" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- STEP 5: Review & Save -->
+<div class="staff-step-content hidden flex flex-col gap-4" id="staff-step-5">
+<h3 class="font-display text-title font-bold text-on-surface">Step 5: Review Summary &amp; Handover to Payroll</h3>
+<p class="font-body text-body text-on-surface-variant">Verify the record below. Upon saving, an automated entry will be dispatched to the HR Dossier and Payroll modules.</p>
+<div class="p-4 rounded-lg bg-surface shadow-sm flex flex-col gap-2">
+<div class="flex justify-between font-body text-body"><span class="text-outline">Staff Name:</span><span class="font-bold text-on-surface" id="rev-staff-name">Juliet Ainembabazi</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">National ID (NIN):</span><span class="font-mono text-on-surface" id="rev-staff-nin">CM91032104KL9A</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">Department:</span><span class="text-on-surface font-semibold" id="rev-staff-dept">Eriijukiro Cultural Museum</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">Gross Wage:</span><span class="text-primary font-bold" id="rev-staff-wage">UGX 1,850,000 / month</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">NFC Keycard UID:</span><span class="font-mono text-on-surface">04:A2:91:FA:83:2B:90</span></div>
+</div>
+<div class="p-3 rounded-lg bg-primary-fixed text-primary font-body text-caption font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>All biometric and statutory fields validated under Uganda Employment Act standards.</span>
+</div>
+</div>
+<!-- Step Navigation Buttons -->
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-high">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-outline font-body text-label font-semibold disabled:opacity-40 transition-all" disabled="" id="staff-btn-prev" onclick="stepStaffWizard(-1)">
+              Previous Step
+            </button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" id="staff-btn-next" onclick="stepStaffWizard(1)">
+              Continue to Step 2
+            </button>
+</div>
+</div>
+</div>
+<!-- VIEW D: 5-STEP WIZARD - ADD MEAL TO MENU (18% VAT COMPLIANT) -->
+<div class="dynamic-screen hidden flex flex-col gap-6" id="wizard-meal-container">
+<!-- Wizard Header & Stepper -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">restaurant_menu</span>
+<h2 class="font-display text-headline font-bold text-on-surface">Add Meal to Menu &amp; POS (EFRIS VAT 18%)</h2>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body text-label hover:bg-surface-container-highest transition-all" onclick="closeWizards()">
+              Cancel &amp; Discard
+            </button>
+</div>
+<!-- 5 Step Indicators -->
+<div class="grid grid-cols-5 gap-2 pt-2">
+<div class="meal-step-pill flex flex-col gap-1 border-t-4 border-primary pt-2">
+<span class="font-body text-caption font-bold text-primary">Step 1</span>
+<span class="font-body text-label font-bold text-on-surface">Dish Title &amp; Photo</span>
+</div>
+<div class="meal-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 2</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">Specs &amp; Allergens</span>
+</div>
+<div class="meal-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 3</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">Pricing &amp; 18% VAT</span>
+</div>
+<div class="meal-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 4</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">KDS Routing</span>
+</div>
+<div class="meal-step-pill flex flex-col gap-1 border-t-4 border-surface-container-high pt-2">
+<span class="font-body text-caption font-bold text-outline">Step 5</span>
+<span class="font-body text-label font-semibold text-on-surface-variant">Review &amp; Publish</span>
+</div>
+</div>
+</div>
+<!-- Wizard Forms Area -->
+<div class="p-6 rounded-xl bg-surface-container shadow-sm flex flex-col gap-6">
+<!-- STEP 1: Dish Title & Photo -->
+<div class="meal-step-content flex flex-col gap-4" id="meal-step-1">
+<h3 class="font-display text-title font-bold text-on-surface">Step 1: Dish Title, Cultural Description &amp; Photography</h3>
+<p class="font-body text-body text-on-surface-variant">Specify the menu display name in English and Runyankore, along with an authentic visual asset.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Dish Title (English) *</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="meal-input-title" type="text" value="Royal Ankole Smoked Beef in Groundnut Sauce"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Runyankore Cultural Name</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="meal-input-runy" type="text" value="Enyama y'Ente n'Ebinyobwa"/>
+</div>
+</div>
+<!-- Authentic Food Image Placeholder with Required data-alt -->
+<div class="flex items-center gap-4 p-4 rounded-lg bg-surface shadow-sm">
+<img class="w-20 h-20 rounded-lg object-cover shadow-sm flex-shrink-0" data-alt="Traditional Ugandan gourmet presentation of smoked tender Ankole beef bathed in rich creamy peanut sauce with fresh cilantro garnish served in an earthenware dish on a handwoven mat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTbiZfGhIZ6tjhaZbKHzle3E7NuzhlRUs7nwpCmCmjAJOMZ4bnPrRWfkSz16tMBcPrPwhBr7IiGUZQwkWxnGEIio_CPXIThwwMHOIfKYQpSDKw8iUNeP_Sp5aTPdricRXUXLewxnpBoqRGU4WhGJGfnPkIdL_37rvEWvcst9OhZZuOGqS8_yGAcs8-M9d_WGiqjlMZ8xxzWdU9kyT6frkfVr099FPHNmi2_gvrge4G"/>
+<div class="flex flex-col">
+<span class="font-body text-subtitle font-bold text-on-surface">Kahondo Kitchen Asset #MK-44</span>
+<span class="font-body text-caption text-on-surface-variant">High-resolution photographic asset ready for digital tablet menus and online dining portal.</span>
+</div>
+</div>
+</div>
+<!-- STEP 2: Specs & Allergens -->
+<div class="meal-step-content hidden flex flex-col gap-4" id="meal-step-2">
+<h3 class="font-display text-title font-bold text-on-surface">Step 2: Culinary Specifications, Side Accompaniments &amp; Allergens</h3>
+<p class="font-body text-body text-on-surface-variant">Set portion sizing, default starch sides (Millet bread Karo, Matooke), and dietary warnings.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Category *</label>
+<select class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="meal-input-cat">
+<option selected="">Ankole Heritage Specialties</option>
+<option>Grills &amp; Roasted Meats</option>
+<option>Continental Entrees</option>
+<option>Kahondo Terrace Desserts</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Default Starch Pairing</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="meal-input-pairing" type="text" value="Steamed Matooke &amp; Organic Karo (Millet Bread)"/>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<span class="font-body text-label font-semibold text-on-surface">Allergen Declarations:</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-body text-caption font-bold">Contains Peanuts (Groundnuts)</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-body text-caption">Dairy Free</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-body text-caption">Gluten Friendly</span>
+</div>
+</div>
+</div>
+<!-- STEP 3: Pricing & 18% VAT (UGX) -->
+<div class="meal-step-content hidden flex flex-col gap-4" id="meal-step-3">
+<h3 class="font-display text-title font-bold text-on-surface">Step 3: Menu Price &amp; Uganda EFRIS 18% VAT Computation</h3>
+<p class="font-body text-body text-on-surface-variant">Calculated automatically in accordance with Uganda Revenue Authority guidelines.</p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Net Base Price (UGX)</label>
+<input class="px-3 py-2 rounded-lg bg-surface text-on-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="meal-input-net" oninput="calculateVAT()" type="number" value="38000"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">18% VAT (UGX)</label>
+<input class="px-3 py-2 rounded-lg bg-surface-container-high text-on-surface-variant font-body text-body shadow-sm" id="meal-input-vat" readonly="" type="text" value="6,840"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-body text-label font-semibold text-on-surface">Guest Menu Total (UGX) *</label>
+<input class="px-3 py-2 rounded-lg bg-primary-fixed text-primary font-bold font-body text-body shadow-sm" id="meal-input-total" readonly="" type="text" value="44,840"/>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">receipt_long</span>
+<span class="font-body text-caption text-on-surface-variant">EFRIS Product Code: <strong>FD-ANKOLE-BEEF-08</strong> • Automatically tagged on receipt printing.</span>
+</div>
+</div>
+<!-- STEP 4: Outlets & KDS Routing -->
+<div class="meal-step-content hidden flex flex-col gap-4" id="meal-step-4">
+<h3 class="font-display text-title font-bold text-on-surface">Step 4: Active Dining Outlets &amp; Kitchen Production Routing</h3>
+<p class="font-body text-body text-on-surface-variant">Select which stations can order this dish and the dedicated KDS printer route.</p>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Kahondo Main Restaurant &amp; Terrace</div>
+<div class="font-body text-caption text-on-surface-variant">Route to Hot Line KDS Display &amp; Station 1 Receipt Printer.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">In-Room Cottage Dining (Room Service)</div>
+<div class="font-body text-caption text-on-surface-variant">Enable golf cart delivery packaging checklist for this order.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface shadow-sm cursor-pointer">
+<div>
+<div class="font-body text-subtitle font-bold text-on-surface">Swimming Pool &amp; Sun Deck Bar</div>
+<div class="font-body text-caption text-on-surface-variant">Available for lunch sun-lounger ordering.</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- STEP 5: Review & Publish -->
+<div class="meal-step-content hidden flex flex-col gap-4" id="meal-step-5">
+<h3 class="font-display text-title font-bold text-on-surface">Step 5: Review Dish Details &amp; Broadcast to POS Fleet</h3>
+<p class="font-body text-body text-on-surface-variant">Confirm specifications. Upon clicking "Publish", all 12 handheld POS waiter terminals and KDS screens will receive instant push updates.</p>
+<div class="p-4 rounded-lg bg-surface shadow-sm flex flex-col gap-2">
+<div class="flex justify-between font-body text-body"><span class="text-outline">Item:</span><span class="font-bold text-on-surface" id="rev-meal-title">Royal Ankole Smoked Beef in Groundnut Sauce</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">Cultural Subtitle:</span><span class="italic text-on-surface-variant">Enyama y'Ente n'Ebinyobwa</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">Category:</span><span class="text-on-surface font-semibold" id="rev-meal-cat">Ankole Heritage Specialties</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">Guest Bill (VAT Inc):</span><span class="text-primary font-bold text-subtitle" id="rev-meal-price">UGX 44,840</span></div>
+<div class="flex justify-between font-body text-body"><span class="text-outline">KDS Station:</span><span class="text-on-surface">Main Hot Kitchen Line</span></div>
+</div>
+</div>
+<!-- Step Navigation Buttons -->
+<div class="flex items-center justify-between pt-4 border-t border-surface-container-high">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-outline font-body text-label font-semibold disabled:opacity-40 transition-all" disabled="" id="meal-btn-prev" onclick="stepMealWizard(-1)">
+              Previous Step
+            </button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-body text-label font-bold hover:bg-tertiary transition-all shadow-sm" id="meal-btn-next" onclick="stepMealWizard(1)">
+              Continue to Step 2
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline JavaScript for Master Console Interactivity -->
+<script>
+  let currentStaffStep = 1;
+  let currentMealStep = 1;
+  let currentActiveModuleKey = 'today-home';
+
+  // Live EAT Clock
+  function updateKampalaClock() {
+    const el = document.getElementById('kampala-live-clock');
+    if (el) {
+      const now = new Date();
+      const options = { timeZone: 'Africa/Kampala', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      el.textContent = new Intl.DateTimeFormat('en-GB', options).format(now) + ' EAT';
+    }
+  }
+  setInterval(updateKampalaClock, 1000);
+
+  // Custom Toast Notification System
+  function showCustomToast(msg) {
+    if (typeof showToast === 'function') {
+      showToast(msg);
+    } else {
+      const container = document.getElementById('toast-container');
+      if (container) {
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-2 rounded-lg bg-on-surface text-surface text-body font-semibold shadow-xl flex items-center gap-2 pointer-events-auto transition-opacity duration-200';
+        toast.innerHTML = '<span class="material-symbols-outlined text-[16px] text-primary-fixed">verified</span><span>' + msg + '</span>';
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 250);
+        }, 2800);
+      }
+    }
+  }
+
+  // Filter 85 Modules Live via Search Bar
+  function filterModules() {
+    const query = document.getElementById('module-search-input').value.toLowerCase();
+    const groups = document.querySelectorAll('.module-group');
+    let matchedCount = 0;
+
+    groups.forEach(group => {
+      let groupHasMatch = false;
+      const pills = group.querySelectorAll('.module-pill');
+      pills.forEach(pill => {
+        const text = pill.textContent.toLowerCase();
+        if (text.includes(query)) {
+          pill.style.display = 'flex';
+          groupHasMatch = true;
+          matchedCount++;
+        } else {
+          pill.style.display = 'none';
+        }
+      });
+      group.style.display = groupHasMatch ? 'flex' : 'none';
+    });
+
+    document.getElementById('module-count-badge').textContent = matchedCount + ' of 85 Available';
+  }
+
+  // Toggle Accordion Collapse
+  function toggleGroupAccordion(headerEl) {
+    const items = headerEl.nextElementSibling;
+    const icon = headerEl.querySelector('.material-symbols-outlined');
+    if (items.style.display === 'none') {
+      items.style.display = 'flex';
+      icon.textContent = 'expand_less';
+    } else {
+      items.style.display = 'none';
+      icon.textContent = 'expand_more';
+    }
+  }
+
+  // Module Pill Selection & Detail View Loading
+  function loadModuleContext(key, title, group, desc) {
+    currentActiveModuleKey = key;
+    document.querySelectorAll('.module-pill').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'active-pill');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    if (event && event.currentTarget) {
+      const target = event.currentTarget;
+      target.classList.remove('text-on-surface-variant');
+      target.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'active-pill');
+    }
+
+    document.getElementById('active-module-pill').textContent = group + ' • ' + title;
+
+    if (key === 'today-home') {
+      showDynamicScreen('view-console-home');
+      showCustomToast('Loaded Today • Executive Overview');
+      return;
+    }
+
+    // Populate Overview
+    document.getElementById('detail-module-group').textContent = group + ' Module Node';
+    document.getElementById('detail-module-title').textContent = title;
+    document.getElementById('detail-module-desc').textContent = desc;
+
+    // Adapt Button labels based on context
+    const wizardBtnLabel = document.getElementById('module-wizard-btn-label');
+    if (key === 'hr-records' || key === 'recruitment') {
+      wizardBtnLabel.textContent = 'Launch Staff Enrolment Wizard';
+    } else if (key === 'menus-catalogue' || key === 'food-ordering') {
+      wizardBtnLabel.textContent = 'Launch Dish & 18% VAT Wizard';
+    } else {
+      wizardBtnLabel.textContent = 'Launch ' + title + ' Wizard';
+    }
+
+    // Switch default subtab to 'processes'
+    switchModuleSubTab('processes');
+
+    // Reveal Overview View
+    showDynamicScreen('view-module-overview');
+    showCustomToast('Loaded context for ' + title);
+  }
+
+  function handleModuleWizardAction() {
+    if (currentActiveModuleKey === 'hr-records' || currentActiveModuleKey === 'recruitment') {
+      openWizard('staff');
+    } else if (currentActiveModuleKey === 'menus-catalogue' || currentActiveModuleKey === 'food-ordering') {
+      openWizard('meal');
+    } else {
+      showCustomToast('Opening standard operational sequence for ' + currentActiveModuleKey);
+    }
+  }
+
+  // Subtab switching in Module View
+  function switchModuleSubTab(tabName) {
+    document.querySelectorAll('.module-subtab-btn').forEach(btn => {
+      btn.classList.remove('text-primary', 'border-b-2', 'border-primary');
+      btn.classList.add('text-on-surface-variant');
+    });
+    document.querySelectorAll('.subtab-panel').forEach(panel => panel.classList.add('hidden'));
+
+    const activeBtn = document.getElementById('subtab-btn-' + tabName);
+    const activePanel = document.getElementById('subtab-content-' + tabName);
+
+    if (activeBtn) {
+      activeBtn.classList.remove('text-on-surface-variant');
+      activeBtn.classList.add('text-primary', 'border-b-2', 'border-primary');
+    }
+    if (activePanel) {
+      activePanel.classList.remove('hidden');
+    }
+  }
+
+  function returnToHome() {
+    showDynamicScreen('view-console-home');
+    document.getElementById('active-module-pill').textContent = 'Today • Executive Overview';
+  }
+
+  function showDynamicScreen(screenId) {
+    document.querySelectorAll('.dynamic-screen').forEach(scr => scr.classList.add('hidden'));
+    const target = document.getElementById(screenId);
+    if (target) {
+      target.classList.remove('hidden');
+    }
+  }
+
+  // Dual Approval Actions
+  function approveQuarantine(btn, id) {
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Signed (L5)';
+    btn.classList.remove('bg-primary');
+    btn.classList.add('bg-surface-container-highest', 'text-on-surface');
+    btn.disabled = true;
+
+    // Append to audit log table
+    const tbody = document.getElementById('audit-table-body');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="py-3 px-3 font-semibold text-caption text-primary">Just Now</td>
+      <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-semibold text-caption">Dual Approvals</span></td>
+      <td class="py-3 px-3 font-medium">Affixed Super Admin L5 Signature to Quarantine Item #${id}</td>
+      <td class="py-3 px-3 text-on-surface-variant">Grace M. (L5-ROOT)</td>
+      <td class="py-3 px-3 font-mono text-caption text-outline">0x6b104...e1</td>
+      <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Approved</span></td>
+    `;
+    tbody.insertBefore(tr, tbody.firstChild);
+
+    showCustomToast(`Affixed Cryptographic L5 Key to Quarantine Item #${id}`);
+  }
+
+  function rejectQuarantine(btn, id) {
+    const card = btn.closest('.flex-col.sm\\:flex-row');
+    if (card) {
+      card.style.opacity = '0.4';
+      card.style.pointerEvents = 'none';
+    }
+    showCustomToast(`Quarantine transaction #${id} rejected and locked.`);
+  }
+
+  // Panic Button Routine
+  function triggerPanicProtocol() {
+    if (confirm("CONFIRM EMERGENCY PANIC TRIGGER: This will lock all exterior gates, notify Mbarara Police and security dispatch, and notify GM Grace M. Continue?")) {
+      showCustomToast("EMERGENCY PANIC ALERT DISPATCHED: Security station activated.");
+    }
+  }
+
+  // Wizard Switchers
+  function openWizard(type) {
+    if (type === 'staff') {
+      currentStaffStep = 1;
+      updateStaffStepView();
+      showDynamicScreen('wizard-staff-container');
+      showCustomToast('Opened Staff Enrolment Wizard (5 Steps)');
+    } else if (type === 'meal') {
+      currentMealStep = 1;
+      updateMealStepView();
+      showDynamicScreen('wizard-meal-container');
+      showCustomToast('Opened Add Meal Wizard (EFRIS VAT 18%)');
+    }
+  }
+
+  function closeWizards() {
+    showDynamicScreen('view-console-home');
+  }
+
+  // STAFF WIZARD STEP ENGINE
+  function stepStaffWizard(delta) {
+    currentStaffStep += delta;
+    if (currentStaffStep > 5) {
+      // Save and finish
+      const name = document.getElementById('staff-input-name').value;
+      const dept = document.getElementById('staff-input-dept').value;
+      showCustomToast(`Staff record for ${name} successfully enrolled in ${dept}!`);
+      
+      // Inject into audit
+      const tbody = document.getElementById('audit-table-body');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-3 px-3 font-semibold text-caption text-primary">Just Now</td>
+        <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-semibold text-caption">HR Records</span></td>
+        <td class="py-3 px-3 font-medium">Completed Enrolment for ${name} (${dept})</td>
+        <td class="py-3 px-3 text-on-surface-variant">Grace M. (L5-ROOT)</td>
+        <td class="py-3 px-3 font-mono text-caption text-outline">0x889df...1a</td>
+        <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Enrolled</span></td>
+      `;
+      tbody.insertBefore(tr, tbody.firstChild);
+
+      closeWizards();
+      return;
+    }
+    updateStaffStepView();
+  }
+
+  function updateStaffStepView() {
+    document.querySelectorAll('.staff-step-content').forEach((el, idx) => {
+      if (idx + 1 === currentStaffStep) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.staff-step-pill').forEach((pill, idx) => {
+      const stepNum = idx + 1;
+      const label = pill.querySelector('span:first-child');
+      if (stepNum <= currentStaffStep) {
+        pill.classList.remove('border-surface-container-high');
+        pill.classList.add('border-primary');
+        label.classList.remove('text-outline');
+        label.classList.add('text-primary');
+      } else {
+        pill.classList.add('border-surface-container-high');
+        pill.classList.remove('border-primary');
+        label.classList.add('text-outline');
+        label.classList.remove('text-primary');
+      }
+    });
+
+    document.getElementById('staff-btn-prev').disabled = (currentStaffStep === 1);
+    const nextBtn = document.getElementById('staff-btn-next');
+    if (currentStaffStep === 5) {
+      nextBtn.textContent = 'Complete Enrolment & Save Record';
+      // Sync review values
+      document.getElementById('rev-staff-name').textContent = document.getElementById('staff-input-name').value;
+      document.getElementById('rev-staff-nin').textContent = document.getElementById('staff-input-nin').value;
+      document.getElementById('rev-staff-dept').textContent = document.getElementById('staff-input-dept').value;
+      document.getElementById('rev-staff-wage').textContent = 'UGX ' + document.getElementById('staff-input-wage').value + ' / month';
+    } else {
+      nextBtn.textContent = `Continue to Step ${currentStaffStep + 1}`;
+    }
+  }
+
+  // MEAL WIZARD STEP ENGINE
+  function calculateVAT() {
+    const net = parseFloat(document.getElementById('meal-input-net').value) || 0;
+    const vat = Math.round(net * 0.18);
+    const total = net + vat;
+    document.getElementById('meal-input-vat').value = vat.toLocaleString();
+    document.getElementById('meal-input-total').value = total.toLocaleString();
+  }
+
+  function stepMealWizard(delta) {
+    currentMealStep += delta;
+    if (currentMealStep > 5) {
+      const title = document.getElementById('meal-input-title').value;
+      const total = document.getElementById('meal-input-total').value;
+      showCustomToast(`Published "${title}" (UGX ${total}) to all POS & KDS stations!`);
+
+      // Inject into audit
+      const tbody = document.getElementById('audit-table-body');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="py-3 px-3 font-semibold text-caption text-primary">Just Now</td>
+        <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-semibold text-caption">Menus &amp; POS</span></td>
+        <td class="py-3 px-3 font-medium">Published Dish "${title}" - 18% VAT Handshake OK</td>
+        <td class="py-3 px-3 text-on-surface-variant">Grace M. (L5-ROOT)</td>
+        <td class="py-3 px-3 font-mono text-caption text-outline">0x550ab...02</td>
+        <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-bold text-caption">Active</span></td>
+      `;
+      tbody.insertBefore(tr, tbody.firstChild);
+
+      closeWizards();
+      return;
+    }
+    updateMealStepView();
+  }
+
+  function updateMealStepView() {
+    document.querySelectorAll('.meal-step-content').forEach((el, idx) => {
+      if (idx + 1 === currentMealStep) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.meal-step-pill').forEach((pill, idx) => {
+      const stepNum = idx + 1;
+      const label = pill.querySelector('span:first-child');
+      if (stepNum <= currentMealStep) {
+        pill.classList.remove('border-surface-container-high');
+        pill.classList.add('border-primary');
+        label.classList.remove('text-outline');
+        label.classList.add('text-primary');
+      } else {
+        pill.classList.add('border-surface-container-high');
+        pill.classList.remove('border-primary');
+        label.classList.add('text-outline');
+        label.classList.remove('text-primary');
+      }
+    });
+
+    document.getElementById('meal-btn-prev').disabled = (currentMealStep === 1);
+    const nextBtn = document.getElementById('meal-btn-next');
+    if (currentMealStep === 5) {
+      nextBtn.textContent = 'Publish Dish to Kitchen & POS Fleet';
+      // Sync review values
+      document.getElementById('rev-meal-title').textContent = document.getElementById('meal-input-title').value;
+      document.getElementById('rev-meal-cat').textContent = document.getElementById('meal-input-cat').value;
+      document.getElementById('rev-meal-price').textContent = 'UGX ' + document.getElementById('meal-input-total').value;
+    } else {
+      nextBtn.textContent = `Continue to Step ${currentMealStep + 1}`;
+    }
+  }
+
+  // Ctrl + K Quick Switcher Interception
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const input = document.getElementById('module-search-input');
+      if (input) {
+        input.focus();
+        input.select();
+        showCustomToast('Module search focused (85 modules ready)');
+      }
+    }
+  });
+</script></main>
+</div>
+<!-- QUICK SEARCH COMMAND PALETTE MODAL (Ctrl + K) -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-start justify-center pt-24 px-4" id="quick-search-modal" onclick="document.getElementById('quick-search-modal').classList.add('hidden')">
+<div class="bg-surface rounded-xl shadow-2xl w-full max-w-xl p-4 flex flex-col gap-3 border border-surface-container" onclick="event.stopPropagation()">
+<div class="flex items-center gap-2 bg-surface-container rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-0 outline-none text-xs text-on-surface placeholder:text-outline" placeholder="Jump to module, feedback, HR records, dish or workflow..." type="text"/>
+<kbd class="text-[10px] px-1.5 py-0.5 rounded bg-surface text-outline font-mono">ESC</kbd>
+</div>
+<div class="flex flex-col gap-1 max-h-80 overflow-y-auto">
+<span class="text-[10px] uppercase text-outline font-bold px-1">Switch Console Screens</span>
+<button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('feedback-details', 'Guest Feedback &amp; Sentiment Center', 'Guests / Experience')">
+<span class="text-xs font-semibold text-on-surface">Feedback &amp; Sentiment Center</span>
+<span class="text-[10px] text-outline">Jump to screen</span>
+</button>
+<button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('hr-records', 'HR Records &amp; Staff Dossiers', 'Human Capital')">
+<span class="text-xs font-semibold text-on-surface">HR Records &amp; Staff Dossiers</span>
+<span class="text-[10px] text-outline">Jump to screen</span>
+</button>
+<button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('room-bookings', 'Room Bookings &amp; PMS', 'Lodging')">
+<span class="text-xs font-semibold text-on-surface">Room Bookings &amp; Cottages PMS</span>
+<span class="text-[10px] text-outline">Jump to screen</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Toast Helper
+  function showToast(message) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'px-4 py-2 rounded-lg bg-on-surface text-surface text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto';
+    toast.innerHTML = `<span class="material-symbols-outlined text-[16px] text-primary-fixed">info</span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => toast.remove(), 250);
+    }, 2800);
+  }
+
+  // Multi-Screen Switching Engine
+  function switchView(viewKey, screenTitle, categoryBreadcrumb) {
+    // 1. Update Sidebar Active Classes
+    document.querySelectorAll('#sidebar-nav .nav-item').forEach(item => {
+      if (item.getAttribute('data-view') === viewKey) {
+        item.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+        item.classList.add('bg-primary-container', 'text-white', 'shadow-sm', 'font-semibold');
+      } else {
+        item.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+        item.classList.remove('bg-primary-container', 'text-white', 'shadow-sm');
+      }
+    });
+
+    // 2. Update Breadcrumbs in Header
+    document.getElementById('breadcrumb-title').textContent = screenTitle;
+    document.getElementById('breadcrumb-category').textContent = categoryBreadcrumb || 'Platform / Operations';
+
+    // 3. Hide all view containers
+    document.querySelectorAll('.view-section').forEach(view => {
+      view.classList.remove('active-view');
+    });
+
+    // 4. Reveal targeted view container
+    const specificViewId = 'view-' + viewKey;
+    const targetEl = document.getElementById(specificViewId);
+
+    if (targetEl) {
+      targetEl.classList.add('active-view');
+    } else {
+      const genView = document.getElementById('view-generic-module');
+      genView.classList.add('active-view');
+      document.getElementById('generic-module-heading').textContent = screenTitle;
+      document.getElementById('generic-module-crumb').textContent = categoryBreadcrumb;
+      document.getElementById('generic-module-card-title').textContent = `${screenTitle} Connected Node`;
+      document.getElementById('generic-module-desc').textContent = `High-availability operational screen for ${screenTitle}. Subsystem operational with zero latency.`;
+      document.getElementById('generic-module-card-body').textContent = `Live terminal telemetry for ${screenTitle} is active. All interactions are audited under Super Admin Grace M.`;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(`Switched view to: ${screenTitle}`);
+  }
+
+  function switchFromCmd(viewKey, screenTitle, categoryBreadcrumb) {
+    document.getElementById('quick-search-modal').classList.add('hidden');
+    switchView(viewKey, screenTitle, categoryBreadcrumb);
+  }
+
+  function selectFeedbackCard(cardEl, id) {
+    document.querySelectorAll('.feedback-item').forEach(c => {
+      c.classList.remove('border-primary/50', 'border-2');
+      c.classList.add('border-surface-container');
+    });
+    cardEl.classList.remove('border-surface-container');
+    cardEl.classList.add('border-primary/50', 'border-2');
+    showToast(`Loaded details for Feedback #${id.toUpperCase()}`);
+  }
+
+  // Live Clock
+  setInterval(() => {
+    const clockEl = document.getElementById('kampala-clock');
+    if (clockEl) {
+      const now = new Date();
+      const options = { timeZone: 'Africa/Kampala', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      clockEl.textContent = new Intl.DateTimeFormat('en-GB', options).format(now) + ' EAT';
+    }
+  }, 1000);
+</script>
+</body></html>

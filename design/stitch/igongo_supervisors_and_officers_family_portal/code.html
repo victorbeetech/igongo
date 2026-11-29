@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&amp;family=Source+Sans+3:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#ffd3d0", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#ffb3af", "on-tertiary-fixed": "#410005", "primary": "#950a1a", "on-primary-fixed": "#410005", "on-surface": "#1d1b19", "outline": "#8e706e", "on-background": "#1d1b19", "surface": "#fef8f3", "surface-tint": "#b4262d", "surface-dim": "#ded9d4", "on-primary-fixed-variant": "#910518", "surface-variant": "#e6e2dd", "primary-fixed-dim": "#ffb3af", "on-secondary": "#ffffff", "primary-fixed": "#ffdad7", "on-secondary-fixed-variant": "#464747", "on-tertiary-fixed-variant": "#852224", "surface-container-low": "#f8f3ee", "secondary-fixed": "#e3e2e2", "on-surface-variant": "#5a403f", "outline-variant": "#e2bebc", "tertiary-fixed": "#ffdad7", "inverse-on-surface": "#f5f0eb", "tertiary": "#892426", "surface-bright": "#fef8f3", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-error": "#ffffff", "on-secondary-container": "#646464", "inverse-primary": "#ffb3af", "on-tertiary-container": "#ffd3d0", "on-primary": "#ffffff", "primary-container": "#b8292f", "inverse-surface": "#32302d", "secondary": "#5e5e5e", "secondary-container": "#e3e2e2", "secondary-fixed-dim": "#c7c6c6", "error": "#ba1a1a", "surface-container": "#f2ede8", "tertiary-container": "#a93c3b", "on-secondary-fixed": "#1b1c1c", "surface-container-highest": "#e6e2dd", "surface-container-high": "#ece7e2", "background": "#fef8f3", "on-error-container": "#93000a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-md": "0.75rem", "space-lg": "1rem", "margin-desktop": "2rem", "space-xs": "0.375rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "margin": "1rem", "margin-tablet": "1.5rem", "gutter-mobile": "1rem", "space-xl": "1.5rem" }, "fontFamily": { "label": [ "\"Source Sans 3\"" ], "subtitle": [ "\"Source Sans 3\"" ], "display": [ "Domine" ], "title": [ "\"Source Sans 3\"" ], "body": [ "\"Source Sans 3\"" ], "caption": [ "\"Source Sans 3\"" ], "headline": [ "\"Source Sans 3\"" ] }, "fontSize": { "label": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "subtitle": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "display": [ "26px", { "lineHeight": "34px", "letterSpacing": "0.02em", "fontWeight": "700" } ], "title": [ "16px", { "lineHeight": "22px", "fontWeight": "600" } ], "body": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "caption": [ "11px", { "lineHeight": "14px", "fontWeight": "400" } ], "headline": [ "20px", { "lineHeight": "26px", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface font-body text-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-space-lg pb-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="px-space-lg mb-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-display text-title font-bold">I</div><div><span class="font-display text-subtitle text-on-surface font-bold block leading-snug">Igongo Portal</span><span class="font-caption text-caption text-on-surface-variant block">Supervisors &amp; Officers (23)</span></div></div></div><div class="px-space-md mb-space-sm"><span class="font-label text-label text-on-surface-variant uppercase tracking-wider px-space-sm">Core Modules</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-subtitle rounded-lg"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-subtitle rounded-lg" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span>Overview</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-subtitle text-subtitle transition-colors" data-path="role-viewer" href="#"><span class="material-symbols-outlined text-[20px]">phone_iphone</span>Live Interactive Viewer</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-subtitle text-subtitle transition-colors" data-path="role-matrix" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span>Role Architecture Matrix</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-subtitle text-subtitle transition-colors" data-path="supervisors-directory" href="#"><span class="material-symbols-outlined text-[20px]">badge</span>23 Officers Directory</a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-subtitle text-subtitle transition-colors" data-path="team" href="#"><span class="material-symbols-outlined text-[20px]">groups</span>Team</a></nav><div class="px-space-md mt-auto pt-space-md bg-surface-container/50 rounded-xl mx-space-md p-space-sm"><div class="flex items-center justify-between"><div class="flex flex-col"><span class="font-label text-label text-on-surface font-semibold">Biharwe Sector</span><span class="font-caption text-caption text-on-surface-variant">Western Uganda</span></div><span class="material-symbols-outlined text-outline text-[18px]">verified</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"><div class="flex items-center gap-space-sm"><span class="font-subtitle text-subtitle text-on-surface-variant font-medium">Ankole Hospitality • Operational Command</span></div><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full pb-16">
+<!-- Top Command Ribbon & Header -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg mb-space-xl pb-space-lg">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary font-label text-caption uppercase tracking-wider font-semibold">
+          Family Architecture 03
+        </span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-caption">
+          Uganda • Africa/Kampala (EAT)
+        </span>
+<span class="flex items-center gap-1 font-caption text-caption text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Live Sync 23 Roles
+        </span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">
+        Supervisors &amp; Officers Family
+      </h1>
+<p class="font-body text-body text-on-surface-variant max-w-2xl mt-1">
+        Operational field command, mid-tier oversight, and administrative dispatch for Igongo Country Hotel &amp; Cultural Centre, Biharwe. 5th navigation tab strictly designated to <strong class="text-on-surface font-semibold">Team</strong>.
+      </p>
+</div>
+<!-- Global Interactive Controls -->
+<div class="flex items-center flex-wrap gap-space-md">
+<div class="flex flex-col">
+<label class="font-label text-caption text-on-surface-variant mb-1 font-semibold" for="role-select">PREVIEW ROLE</label>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest text-on-surface font-subtitle text-subtitle px-space-md py-2.5 pr-10 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer w-64" id="role-select">
+<!-- Populated dynamically via JS -->
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-2.5 text-outline">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-caption text-on-surface-variant mb-1 font-semibold">DISPLAY MODE</span>
+<div class="flex bg-surface-container p-1 rounded-lg">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label text-label shadow-sm transition-all" id="theme-btn-light">
+<span class="material-symbols-outlined text-[16px]">light_mode</span>
+<span>Light</span>
+</button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label transition-all" id="theme-btn-dark">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+<span>Dark</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label text-caption text-on-surface-variant mb-1 font-semibold">QUICK ACTIONS</span>
+<button class="flex items-center gap-2 h-10 px-4 rounded-lg bg-primary text-on-primary hover:bg-tertiary transition-colors font-subtitle text-subtitle shadow-sm" id="random-role-btn">
+<span class="material-symbols-outlined text-[18px]">shuffle</span>
+<span>Cycle Role</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Core Two-Column Bento Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN: Realistic Mobile Canvas (390px x 844px) inside Device Casing -->
+<div class="xl:col-span-5 flex flex-col items-center">
+<div class="w-full flex items-center justify-between mb-3 px-2">
+<div class="flex items-center gap-2">
+<span class="font-subtitle text-subtitle text-on-surface font-bold">Interactive Handheld View</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono" id="canvas-role-code">
+            department_supervisor
+          </span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">screen_rotation</span> 390 × 844 px
+        </span>
+</div>
+<!-- Phone Casing Outer (Mimicking 390x844 with bezel) -->
+<div class="relative w-[390px] h-[844px] bg-[#222323] p-[10px] rounded-[50px] shadow-2xl transition-colors duration-300" id="phone-casing">
+<!-- Physical Volume & Power Buttons Illusion -->
+<div class="absolute -left-[13px] top-[140px] w-[3px] h-[34px] bg-outline rounded-l-sm"></div>
+<div class="absolute -left-[13px] top-[185px] w-[3px] h-[52px] bg-outline rounded-l-sm"></div>
+<div class="absolute -left-[13px] top-[247px] w-[3px] h-[52px] bg-outline rounded-l-sm"></div>
+<div class="absolute -right-[13px] top-[195px] w-[3px] h-[75px] bg-outline rounded-r-sm"></div>
+<!-- Phone Inner Display Screen Container -->
+<div class="w-full h-full bg-[#FFFFFF] text-[#1C1C1C] rounded-[42px] overflow-hidden flex flex-col justify-between relative transition-colors duration-200" id="phone-screen">
+<!-- Top Hardware Dynamic Island Notch -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-[120px] h-[26px] bg-[#141414] rounded-full z-50 flex items-center justify-between px-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1e2022]"></span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-[#256B43]/80"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-[#0a0a0a]"></span>
+</div>
+</div>
+<!-- Status Bar (14:45 EAT) -->
+<div class="pt-3.5 px-6 pb-2 flex items-center justify-between text-caption font-semibold shrink-0 z-40 select-none">
+<span class="tracking-tight text-[12px] font-sans" id="phone-clock">14:45</span>
+<div class="flex items-center gap-1.5 opacity-90 text-[13px]">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[15px]">battery_full</span>
+</div>
+</div>
+<!-- Phone Scrollable Content Body -->
+<div class="flex-1 overflow-y-auto px-4 pt-1 pb-4 flex flex-col gap-3.5 select-none" id="phone-scroll-area">
+<!-- Top App Navigation / Identity Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#B8292F] text-white flex items-center justify-center font-bold text-subtitle">
+                  I
+                </div>
+<div>
+<span class="block text-[10px] tracking-wider font-semibold uppercase text-[#B8292F] font-sans" id="phone-role-badge">
+                    DEPARTMENT SUPERVISOR
+                  </span>
+<span class="block text-[13px] font-bold tracking-tight text-inherit leading-none font-sans">
+                    Igongo Operations
+                  </span>
+</div>
+</div>
+<!-- Top Action Icons -->
+<div class="flex items-center gap-1.5">
+<button aria-label="Notifications" class="relative w-8 h-8 rounded-full flex items-center justify-center text-inherit hover:bg-black/5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#B8292F]"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-[11px] font-bold">
+                  SK
+                </div>
+</div>
+</div>
+<!-- Operations Pulse Hero (Display 26 Domine/Cinzel style moment) -->
+<div class="p-3.5 rounded-xl bg-[#F7E1DF] text-[#1C1C1C] flex flex-col gap-2 transition-colors duration-200" id="phone-hero-card">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-widest text-[#B8292F]">OPERATIONS PULSE</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#256B43]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#256B43] animate-ping"></span>
+                  Active Shift
+                </span>
+</div>
+<div class="flex items-baseline justify-between">
+<div>
+<h2 class="font-display text-[22px] font-bold text-[#8F292A] leading-tight" id="phone-pulse-title">
+                    Biharwe Operational Desk
+                  </h2>
+<p class="text-[11px] opacity-80 mt-0.5 font-sans" id="phone-pulse-subtitle">
+                    All hospitality, culinary &amp; cultural units reporting.
+                  </p>
+</div>
+<div class="text-right">
+<span class="font-display text-[20px] font-bold text-[#8F292A] block leading-none" id="phone-team-stat">14</span>
+<span class="text-[9px] uppercase tracking-wider opacity-75 font-sans">On Duty</span>
+</div>
+</div>
+</div>
+<!-- Urgent Banner / Fiscal Tracker Note -->
+<div class="px-3 py-2 rounded-lg bg-surface-container-high flex items-center justify-between text-caption" id="phone-fiscal-banner">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-primary text-[16px]">receipt_long</span>
+<span class="truncate">Shift settlement: <strong class="text-on-surface">UGX 4,820,000</strong></span>
+</div>
+<span class="text-[10px] text-on-surface-variant shrink-0 font-medium ml-1">Incl. VAT 18%</span>
+</div>
+<!-- Dynamic Interactive 2-Column Grid of Tiles -->
+<div class="flex items-center justify-between mt-1">
+<span class="font-label text-caption uppercase tracking-wider font-bold text-on-surface-variant">
+                Assigned Operational Tiles
+              </span>
+<span class="font-label text-caption text-primary font-bold" id="tile-count-indicator">
+                5 Tiles Active
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-2.5" id="phone-tiles-grid">
+<!-- Rendered dynamically by updateActiveRole() -->
+</div>
+<!-- Shift Log Snapshot Widget -->
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1.5" id="phone-subcard">
+<div class="flex items-center justify-between text-caption">
+<span class="font-semibold text-on-surface">Shift Attendance Log</span>
+<span class="text-primary font-bold">96.4% Compliance</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 96.4%;"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant">
+<span>Morning roster checked</span>
+<span>Next roll call: 16:30</span>
+</div>
+</div>
+</div>
+<!-- Phone Bottom Navigation Bar (5 tabs contract: 5th strictly Team) -->
+<div class="bg-surface-container-lowest border-t-0 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-3 pt-2 pb-5 flex items-center justify-between z-40 shrink-0" id="phone-bottom-nav">
+<!-- Tab 1: Home -->
+<button class="flex flex-col items-center justify-center min-w-[50px] min-h-[44px] text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold font-sans mt-0.5">Home</span>
+</button>
+<!-- Tab 2: Tasks -->
+<button class="relative flex flex-col items-center justify-center min-w-[50px] min-h-[44px] text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span class="text-[10px] font-medium font-sans mt-0.5">Tasks</span>
+<span class="absolute top-1 right-2.5 px-1 py-0.2 rounded-full bg-primary text-white text-[9px] font-bold leading-tight">3</span>
+</button>
+<!-- Tab 3: Notice -->
+<button class="relative flex flex-col items-center justify-center min-w-[50px] min-h-[44px] text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+<span class="text-[10px] font-medium font-sans mt-0.5">Notice</span>
+<span class="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<!-- Tab 4: Me -->
+<button class="flex flex-col items-center justify-center min-w-[50px] min-h-[44px] text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="text-[10px] font-medium font-sans mt-0.5">Me</span>
+</button>
+<!-- Tab 5 (Supervisors Exclusive Contract): TEAM -->
+<button class="relative flex flex-col items-center justify-center min-w-[50px] min-h-[44px] text-on-surface-variant hover:text-primary" id="phone-team-tab-btn">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="text-[10px] font-semibold font-sans mt-0.5">Team</span>
+<span class="absolute top-1 right-1.5 px-1 rounded-full bg-secondary text-white text-[9px] font-bold leading-tight" id="nav-team-count-badge">14</span>
+</button>
+</div>
+<!-- Virtual Home Indicator Bar -->
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-on-surface/40 rounded-full pointer-events-none z-50"></div>
+</div>
+</div>
+<!-- Quick Phone Status Pill -->
+<div class="mt-4 flex items-center gap-3 text-caption text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">touch_app</span> 44px min tap targets
+        </span>
+        •
+        <span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span> Uganda VAT 18% compliant
+        </span>
+</div>
+</div>
+<!-- RIGHT COLUMN: Supervisory Family Matrix & Role Engine -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Summary Card & Family Architecture Contract -->
+<div class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-sm">
+<div>
+<span class="font-label text-caption text-primary uppercase font-bold tracking-wider">Mid-Tier Supervision Standard</span>
+<h2 class="font-headline text-headline text-on-surface font-bold">Supervisors Family Navigation Contract</h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary font-subtitle text-caption font-bold">
+              23 Active Roles Defined
+            </span>
+</div>
+</div>
+<!-- 3 Architecture Pillars in Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]">tab</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold">5th Tab Contract</h3>
+<p class="font-body text-body text-on-surface-variant mt-1">
+              Exclusively dedicated to <strong class="text-on-surface font-semibold">Team</strong> with live count badge (e.g. 14 on shift).
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold">2 to 7 Adaptive Grid</h3>
+<p class="font-body text-body text-on-surface-variant mt-1">
+              Tiles render dynamically in a 2-column balanced layout with single-line titles and real-time caption telemetry.
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-[20px]">currency_exchange</span>
+</div>
+<h3 class="font-title text-title text-on-surface font-semibold">Uganda Fiscal Rules</h3>
+<p class="font-body text-body text-on-surface-variant mt-1">
+              Standardized on <span class="font-semibold text-on-surface">UGX</span> comma separation and compulsory 18% VAT attribution.
+            </p>
+</div>
+</div>
+</div>
+<!-- Active Role Telemetry & Detail Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-space-xs">
+<div>
+<span class="font-label text-caption uppercase text-on-surface-variant font-bold">CURRENTLY INSPECTING IN SIMULATOR</span>
+<div class="flex items-center gap-space-sm mt-0.5">
+<h3 class="font-headline text-headline text-primary font-bold" id="panel-role-name">
+                Department Supervisor
+              </h3>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-bold" id="panel-tile-count">
+                5 Tiles
+              </span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-caption text-caption text-on-surface-variant">5th Tab Roster:</span>
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary font-subtitle text-subtitle font-bold" id="panel-team-pill">
+              Team (14)
+            </span>
+</div>
+</div>
+<!-- Role Description & Scope -->
+<p class="font-body text-body text-on-surface-variant" id="panel-role-desc">
+          General duty management, shift handover coordination, absence resolution, and daily incident report approvals across Biharwe hospitality grounds.
+        </p>
+<!-- Current Role Tiles Specification Breakdown -->
+<div>
+<span class="font-label text-caption font-bold uppercase tracking-wider text-on-surface-variant block mb-2">
+            Active Tile Architecture
+          </span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="panel-tiles-list">
+<!-- Injected dynamically -->
+</div>
+</div>
+</div>
+<!-- Comprehensive Directory Table of All 23 Roles in Family -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-lg pb-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<h3 class="font-title text-title text-on-surface font-bold">Supervisors &amp; Officers Master Directory</h3>
+<span class="font-caption text-caption text-on-surface-variant">All 23 positions registered with distinct operational tiles and shift headcount</span>
+</div>
+<div class="relative w-full sm:w-64">
+<input class="w-full bg-surface-container text-on-surface placeholder:text-outline font-body text-body px-space-md py-2 pl-9 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="role-search-input" placeholder="Filter 23 roles..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[18px] text-outline">search</span>
+</div>
+</div>
+<div class="overflow-x-auto max-h-[380px] overflow-y-auto">
+<table class="w-full text-left font-body text-body">
+<thead class="sticky top-0 bg-surface-container-low text-on-surface-variant font-label text-caption uppercase tracking-wider shadow-sm">
+<tr>
+<th class="py-2.5 px-space-md">#</th>
+<th class="py-2.5 px-space-md">Role Identifier</th>
+<th class="py-2.5 px-space-md">Tile Count</th>
+<th class="py-2.5 px-space-md">Configured Tiles</th>
+<th class="py-2.5 px-space-md">5th Tab</th>
+<th class="py-2.5 px-space-md text-right">Preview</th>
+</tr>
+</thead>
+<tbody class="text-on-surface" id="master-roles-table-body">
+<!-- Rendered via JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+<!-- Standards Verification & Design Tokens Card -->
+<div class="bg-surface-container-high p-space-lg rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title text-title font-bold text-on-surface">Design Tokens &amp; Technical Compliance</span>
+<span class="font-caption text-caption px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-mono">WCAG 2.1 AA Passed</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm mt-1">
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-caption text-caption text-on-surface-variant block">Primary Red</span>
+<span class="font-mono text-label font-bold text-[#B8292F]">#B8292F</span>
+</div>
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-caption text-caption text-on-surface-variant block">Deep Red</span>
+<span class="font-mono text-label font-bold text-[#8F292A]">#8F292A</span>
+</div>
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-caption text-caption text-on-surface-variant block">Light Canvas</span>
+<span class="font-mono text-label font-bold text-on-surface">#F6F1EC</span>
+</div>
+<div class="p-2 rounded bg-surface-container-lowest">
+<span class="font-caption text-caption text-on-surface-variant block">Dark Canvas</span>
+<span class="font-mono text-label font-bold text-on-surface">#1A1210</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-1">
+          Hero headline strictly reserves <strong class="text-on-surface">Domine/Cinzel</strong> styling for the "OPERATIONS PULSE" banner. Subtitle, body, labels, and table content employ <strong class="text-on-surface">Lato</strong> tokens exclusively. Currency tokens enforce UGX with 18% VAT.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Dynamic Role Matrix Data & Reactive Logic -->
+<script>
+  (function() {
+    const rolesData = [
+      {
+        id: "department_supervisor",
+        name: "Department Supervisor",
+        badge: "DEPARTMENT SUPERVISOR",
+        desc: "Supervises general roster scheduling, overtime sign-offs, absence handling, and unit operations.",
+        teamCount: 14,
+        pulseTitle: "Biharwe Operational Desk",
+        pulseSubtitle: "Frontline shift oversight across Igongo resort wings",
+        fiscal: "Shift settlement: UGX 4,820,000",
+        tiles: [
+          { icon: "badge", title: "My team on duty", status: "14 on duty", badge: "Normal", color: "text-[#256B43]" },
+          { icon: "schedule", title: "Late & absent today", status: "2 late, 0 absent", badge: "Action", color: "text-[#B3261E]" },
+          { icon: "fact_check", title: "Daily reports to sign", status: "4 awaiting review", badge: "Urgent", color: "text-[#B3261E]" },
+          { icon: "warning", title: "Tasks overdue", status: "1 task overdue", badge: "1 Late", color: "text-[#855600]" },
+          { icon: "swap_horiz", title: "Shift swaps to approve", status: "3 pending approval", badge: "Pending", color: "text-primary" }
+        ]
+      },
+      {
+        id: "sous_chef",
+        name: "Sous Chef",
+        badge: "CULINARY &bull; SOUS CHEF",
+        desc: "Oversees hot line, cold prep, mise-en-place, expeditor timing, kitchen waste and safety compliance.",
+        teamCount: 8,
+        pulseTitle: "Central Kitchen Galley",
+        pulseSubtitle: "Kahondo buffet & fine-dining line pacing",
+        fiscal: "Food cost today: UGX 1,940,000",
+        tiles: [
+          { icon: "skillet", title: "Kitchen tickets now", status: "7 active tickets", badge: "Hot", color: "text-primary" },
+          { icon: "alarm", title: "Pre-orders due", status: "3 banquets due", badge: "12:30", color: "text-[#855600]" },
+          { icon: "remove_shopping_cart", title: "Items out today", status: "2 86'd items", badge: "Alert", color: "text-[#B3261E]" },
+          { icon: "soup_kitchen", title: "Kitchen staff on shift", status: "8 cooks present", badge: "Full", color: "text-[#256B43]" },
+          { icon: "delete_outline", title: "Waste today", status: "UGX 42,000 recorded", badge: "Logged", color: "text-on-surface-variant" }
+        ]
+      },
+      {
+        id: "restaurant_supervisor",
+        name: "Restaurant Supervisor",
+        badge: "F&B &bull; SUPERVISOR",
+        desc: "Table assignments, floor turns, POS bill settlement checks, and waiter section monitoring.",
+        teamCount: 12,
+        pulseTitle: "Kahondo Restaurant Floor",
+        pulseSubtitle: "Main dining hall & terrace lounge tables",
+        fiscal: "Restaurant revenue: UGX 3,450,000",
+        tiles: [
+          { icon: "table_restaurant", title: "Table map", status: "19 / 24 occupied", badge: "82%", color: "text-primary" },
+          { icon: "hourglass_top", title: "Orders waiting", status: "4 orders > 15m", badge: "Pacing", color: "text-[#B3261E]" },
+          { icon: "receipt", title: "Bills asked", status: "3 guests asking", badge: "Fast", color: "text-[#855600]" },
+          { icon: "person_pin", title: "Waiters on shift", status: "12 on floor", badge: "Full", color: "text-[#256B43]" },
+          { icon: "event_seat", title: "Reservations (2 hrs)", status: "6 parties (28 pax)", badge: "VIP", color: "text-primary" }
+        ]
+      },
+      {
+        id: "housekeeping_supervisor",
+        name: "Housekeeping Supervisor",
+        badge: "ROOMS &bull; SUPERVISOR",
+        desc: "Inspection release of guest cottages, VIP room turn-down, attendant replenishment cycles.",
+        teamCount: 10,
+        pulseTitle: "Rooms & Cottages Wing",
+        pulseSubtitle: "Accommodation turnover & sanitation release",
+        fiscal: "Linen cost: UGX 680,000",
+        tiles: [
+          { icon: "bed", title: "Rooms to inspect", status: "8 ready for release", badge: "8 Ready", color: "text-primary" },
+          { icon: "cleaning_services", title: "Attendant progress", status: "18 cleaned, 6 in prog", badge: "75%", color: "text-[#256B43]" },
+          { icon: "room_service", title: "Guest requests (HK)", status: "3 pending deliver", badge: "1 Urgent", color: "text-[#B3261E]" },
+          { icon: "build", title: "Out of order rooms", status: "2 offline (Plumbing)", badge: "Maintenance", color: "text-[#855600]" }
+        ]
+      },
+      {
+        id: "security_supervisor",
+        name: "Security Supervisor",
+        badge: "SECURITY & ASSETS",
+        desc: "Perimeter gates, tourist bus parking checks, cultural museum perimeter and nighttime patrol tags.",
+        teamCount: 16,
+        pulseTitle: "Perimeter & Asset Command",
+        pulseSubtitle: "Main Mbarara-Masaka highway gate & grounds",
+        fiscal: "Guard equipment ledger verified",
+        tiles: [
+          { icon: "shield", title: "Guards on shift", status: "16 posted active", badge: "100%", color: "text-[#256B43]" },
+          { icon: "route", title: "Patrol progress", status: "Sector 4 tag active", badge: "On Time", color: "text-[#256B43]" },
+          { icon: "sensor_occupied", title: "Visitors inside", status: "142 registered", badge: "Peak", color: "text-primary" },
+          { icon: "emergency", title: "Incidents today", status: "0 high, 1 minor logged", badge: "Logged", color: "text-[#855600]" },
+          { icon: "block", title: "Refused entries", status: "2 unauthorized at Gate A", badge: "Check", color: "text-[#B3261E]" }
+        ]
+      },
+      {
+        id: "events_coordinator",
+        name: "Events Coordinator",
+        badge: "BANQUETS & EVENTS",
+        desc: "Wedding lawns, corporate conference halls, AV technician setups and wristband reconciliation.",
+        teamCount: 6,
+        pulseTitle: "Ekyoto & Grounds Arena",
+        pulseSubtitle: "Corporate retreats & cultural wedding banquets",
+        fiscal: "Event revenue: UGX 18,200,000",
+        tiles: [
+          { icon: "celebration", title: "My events", status: "2 functions today", badge: "Active", color: "text-primary" },
+          { icon: "format_list_numbered", title: "Run sheet today", status: "14:30 Buffet opens", badge: "Next", color: "text-[#855600]" },
+          { icon: "how_to_reg", title: "Guest list check-in", status: "184 / 220 arrived", badge: "84%", color: "text-[#256B43]" },
+          { icon: "qr_code_scanner", title: "Wristband scans", status: "184 verified", badge: "Synced", color: "text-[#256B43]" },
+          { icon: "checklist", title: "Event tasks", status: "2 pending audio check", badge: "Pending", color: "text-[#B3261E]" }
+        ]
+      },
+      {
+        id: "hr_officer",
+        name: "HR Officer",
+        badge: "HUMAN RESOURCES",
+        desc: "Staff biometric sync, statutory labor compliance, leave balances, contracts, and new badges.",
+        teamCount: 4,
+        pulseTitle: "Talent & Records Desk",
+        pulseSubtitle: "Staff wellbeing, onboarding & biometric records",
+        fiscal: "Statutory PAYE/NSSF current",
+        tiles: [
+          { icon: "person_add", title: "New staff to enrol", status: "2 waiters starting Mon", badge: "2 New", color: "text-primary" },
+          { icon: "pending_actions", title: "Documents expiring", status: "4 health cards 14d", badge: "Alert", color: "text-[#B3261E]" },
+          { icon: "event_busy", title: "Leave requests", status: "5 awaiting decision", badge: "Review", color: "text-[#855600]" },
+          { icon: "more_time", title: "Attendance corrections", status: "3 punch misses", badge: "3 Missed", color: "text-primary" },
+          { icon: "badge", title: "Card requests", status: "1 reprint queued", badge: "Queued", color: "text-on-surface-variant" }
+        ]
+      },
+      {
+        id: "payroll_officer",
+        name: "Payroll Officer",
+        badge: "FINANCE & PAYROLL",
+        desc: "Overtime calculation, wage advance claims, statutory deductions, bank transfer exports.",
+        teamCount: 3,
+        pulseTitle: "Compensation Center",
+        pulseSubtitle: "Monthly wage run validation & salary advances",
+        fiscal: "Pay run: UGX 44,200,000 (Incl. VAT)",
+        tiles: [
+          { icon: "payments", title: "Pay run status", status: "Drafting Oct Batch B", badge: "Phase 2", color: "text-primary" },
+          { icon: "timer", title: "Approved hours to import", status: "188 / 194 staff synced", badge: "97%", color: "text-[#256B43]" },
+          { icon: "price_check", title: "Advances to pay", status: "4 claims approved", badge: "Pending", color: "text-[#855600]" },
+          { icon: "receipt_long", title: "Statement requests", status: "2 staff pay slips", badge: "Ready", color: "text-on-surface-variant" }
+        ]
+      },
+      {
+        id: "accountant",
+        name: "Accountant",
+        badge: "ACCOUNTS & AUDIT",
+        desc: "Supplier invoice validation, till reconciliation, daily banking, and tax authority filing.",
+        teamCount: 5,
+        pulseTitle: "Fiscal Ledger Office",
+        pulseSubtitle: "Central revenue control & banking deposits",
+        fiscal: "Day banking: UGX 12,640,000",
+        tiles: [
+          { icon: "description", title: "Invoices due", status: "6 supplier bills due", badge: "UGX 8.2M", color: "text-[#B3261E]" },
+          { icon: "point_of_sale", title: "Cash-ups to check", status: "4 tills waiting check", badge: "Action", color: "text-[#855600]" },
+          { icon: "savings", title: "Petty cash claims", status: "3 vouchers pending", badge: "Review", color: "text-primary" },
+          { icon: "analytics", title: "Settlement reports", status: "Stanbic & MTN momo", badge: "Verified", color: "text-[#256B43]" },
+          { icon: "file_upload", title: "Exports", status: "QuickBooks XML ready", badge: "Ready", color: "text-on-surface-variant" }
+        ]
+      },
+      {
+        id: "reservations_officer",
+        name: "Reservations Officer",
+        badge: "FRONT OFFICE &bull; BOOKINGS",
+        desc: "Cottage bookings, APEX PMS channel manager updates, safari package deposits, and inquiries.",
+        teamCount: 4,
+        pulseTitle: "Central Reservations Desk",
+        pulseSubtitle: "OTA channels, direct WhatsApp & APEX PMS sync",
+        fiscal: "Deposits today: UGX 5,100,000",
+        tiles: [
+          { icon: "book_online", title: "New bookings", status: "9 direct today", badge: "High", color: "text-primary" },
+          { icon: "sync_problem", title: "Bookings waiting APEX", status: "2 pending sync", badge: "Action", color: "text-[#B3261E]" },
+          { icon: "account_balance_wallet", title: "Deposits due", status: "3 pending 50% down", badge: "Urgent", color: "text-[#855600]" },
+          { icon: "contact_support", title: "Enquiries", status: "14 unread emails", badge: "New", color: "text-primary" },
+          { icon: "chat", title: "WhatsApp chats", status: "5 live client threads", badge: "Active", color: "text-[#256B43]" }
+        ]
+      },
+      {
+        id: "guest_relations_officer",
+        name: "Guest Relations Officer",
+        badge: "VIP & CONCIERGE",
+        desc: "VIP welcome, cultural center tours, guest feedback ratings, birthday recognitions.",
+        teamCount: 3,
+        pulseTitle: "Concierge & VIP Lounge",
+        pulseSubtitle: "Guest satisfaction, loyalty & cultural immersion",
+        fiscal: "VIP Amenity budget: UGX 350,000",
+        tiles: [
+          { icon: "star", title: "VIPs in house", status: "3 suites (Gov Delegation)", badge: "High VIP", color: "text-primary" },
+          { icon: "report_problem", title: "Complaints open", status: "1 AC noise complaint", badge: "Escalated", color: "text-[#B3261E]" },
+          { icon: "sentiment_dissatisfied", title: "Low ratings today", status: "0 below 4 stars", badge: "Clear", color: "text-[#256B43]" },
+          { icon: "cake", title: "Birthdays this week", status: "2 staying guests", badge: "Cake Prep", color: "text-[#855600]" },
+          { icon: "loyalty", title: "Loyalty sign-ups", status: "7 new members today", badge: "+7", color: "text-primary" }
+        ]
+      },
+      {
+        id: "it_support",
+        name: "IT Support Officer",
+        badge: "IT & INFRASTRUCTURE",
+        desc: "POS terminals, guest Wi-Fi access points, keycard encoders, thermal kitchen printers.",
+        teamCount: 2,
+        pulseTitle: "Network Operations Room",
+        pulseSubtitle: "Fiber link, POS stability & access control",
+        fiscal: "Asset tracking: 84 devices live",
+        tiles: [
+          { icon: "wifi_off", title: "Devices offline", status: "1 AP (Terrace Garden)", badge: "Offline", color: "text-[#B3261E]" },
+          { icon: "credit_card", title: "Card print queue", status: "3 staff cards waiting", badge: "Ready", color: "text-on-surface-variant" },
+          { icon: "computer", title: "IT faults", status: "2 open tickets", badge: "1 High", color: "text-[#855600]" },
+          { icon: "print", title: "Printer status", status: "All kitchen printers online", badge: "Online", color: "text-[#256B43]" }
+        ]
+      },
+      {
+        id: "dispatcher",
+        name: "Dispatcher",
+        badge: "LOGISTICS & DISPATCH",
+        desc: "Food delivery couriers, shuttle vans to Mbarara town, courier pickups, and tour van tracking.",
+        teamCount: 7,
+        pulseTitle: "Fleet & Delivery Hub",
+        pulseSubtitle: "Guest town shuttles & takeaway motor courier fleet",
+        fiscal: "Dispatched orders: UGX 1,420,000",
+        tiles: [
+          { icon: "takeout_dining", title: "Orders ready for pickup", status: "3 orders boxed", badge: "Ready", color: "text-primary" },
+          { icon: "two_wheeler", title: "Live rider map", status: "4 riders on road", badge: "Transit", color: "text-[#256B43]" },
+          { icon: "fmd_bad", title: "Late deliveries", status: "0 late deliveries", badge: "Optimal", color: "text-[#256B43]" },
+          { icon: "moped", title: "Riders online", status: "7 on duty", badge: "Active", color: "text-primary" }
+        ]
+      },
+      {
+        id: "sales_executive",
+        name: "Sales Executive",
+        badge: "COMMERCIAL SALES",
+        desc: "Corporate retreats, NGO conferences, wedding bookings, tour operator contracts.",
+        teamCount: 2,
+        pulseTitle: "Corporate Sales Suite",
+        pulseSubtitle: "Conference packages, retreat quotes & B2B pipeline",
+        fiscal: "Pipeline: UGX 86,000,000",
+        tiles: [
+          { icon: "group_add", title: "My leads", status: "11 active proposals", badge: "Pipeline", color: "text-primary" },
+          { icon: "domain", title: "My corporate accounts", status: "24 signed retainers", badge: "Corporate", color: "text-[#256B43]" },
+          { icon: "request_quote", title: "Quotes waiting", status: "3 pending client sign", badge: "Review", color: "text-[#855600]" },
+          { icon: "handshake", title: "Events I sold", status: "4 events scheduled Nov", badge: "Booked", color: "text-primary" }
+        ]
+      },
+      {
+        id: "museum_curator",
+        name: "Museum Curator",
+        badge: "ERIJUUKIRO &bull; CULTURAL",
+        desc: "Erijuukiro Museum of Southwestern Uganda, historical artifacts, traditional Ankole cattle exhibits.",
+        teamCount: 4,
+        pulseTitle: "Erijuukiro Cultural Museum",
+        pulseSubtitle: "Preserving royal Nkore history, artifacts & tours",
+        fiscal: "Museum ticket sales: UGX 920,000",
+        tiles: [
+          { icon: "museum", title: "Exhibit content", status: "12 galleries inspected", badge: "Intact", color: "text-[#256B43]" },
+          { icon: "find_in_page", title: "Inspections due", status: "Enyange showcase audit", badge: "Audit", color: "text-[#855600]" },
+          { icon: "build_circle", title: "Report a fault", status: "1 spotlight dimmer faulty", badge: "Ticket", color: "text-[#B3261E]" }
+        ]
+      },
+      {
+        id: "night_auditor",
+        name: "Night Auditor",
+        badge: "FINANCE & NIGHT AUDIT",
+        desc: "Midnight room roll, balancing restaurant receipts against APEX PMS, credit card batch closures.",
+        teamCount: 3,
+        pulseTitle: "Midnight Audit Station",
+        pulseSubtitle: "End-of-day balance roll & room charges closure",
+        fiscal: "Daily gross: UGX 19,450,000",
+        tiles: [
+          { icon: "point_of_sale", title: "Cash-ups to check", status: "6 POS batches closed", badge: "Balanced", color: "text-[#256B43]" },
+          { icon: "payments", title: "Takings by method", status: "Cash 35% / Card 65%", badge: "Audited", color: "text-primary" },
+          { icon: "remove_circle_outline", title: "Voids & refunds week", status: "2 voids (UGX 84k)", badge: "Review", color: "text-[#855600]" },
+          { icon: "cloud_sync", title: "App bookings for APEX", status: "3 queued for room post", badge: "Action", color: "text-primary" }
+        ]
+      },
+      {
+        id: "health_safety_officer",
+        name: "Health & Safety Officer",
+        badge: "OSH & SAFETY",
+        desc: "Food hygiene, swimming pool chlorination, kitchen extraction ducts, fire extinguisher checks.",
+        teamCount: 2,
+        pulseTitle: "Safety & Compliance Unit",
+        pulseSubtitle: "Sanitation protocols, hazard reports & fire systems",
+        fiscal: "OSH compliance index: 99.2%",
+        tiles: [
+          { icon: "health_and_safety", title: "Inspections due", status: "Pool & Kitchen audit", badge: "Today", color: "text-primary" },
+          { icon: "notification_important", title: "Incidents open", status: "0 high-priority cases", badge: "Safe", color: "text-[#256B43]" },
+          { icon: "report", title: "Open faults by urgency", status: "1 grease trap cleaning", badge: "Medium", color: "text-[#855600]" }
+        ]
+      },
+      {
+        id: "procurement_officer",
+        name: "Procurement Officer",
+        badge: "SUPPLY CHAIN",
+        desc: "Farm-to-table vegetable deliveries, butchery quality check, dry goods inventory reorders.",
+        teamCount: 3,
+        pulseTitle: "Receiving Bay & Stores",
+        pulseSubtitle: "Local Ankole farm purchases & hotel dry goods",
+        fiscal: "Orders PO total: UGX 7,800,000",
+        tiles: [
+          { icon: "inventory", title: "Low stock", status: "4 items below min level", badge: "Reorder", color: "text-[#B3261E]" },
+          { icon: "local_shipping", title: "Deliveries expected", status: "3 trucks (Dairy/Produce)", badge: "15:00", color: "text-primary" },
+          { icon: "request_quote", title: "Quotes waiting", status: "2 supplier bid sheets", badge: "Evaluate", color: "text-[#855600]" }
+        ]
+      },
+      {
+        id: "credit_controller",
+        name: "Credit Controller",
+        badge: "FINANCE & CREDIT",
+        desc: "Government parastatal billing, wedding payment milestones, corporate 30-day debtors ledger.",
+        teamCount: 2,
+        pulseTitle: "Accounts Receivable",
+        pulseSubtitle: "Corporate debtor aging & deposit milestone tracking",
+        fiscal: "Receivables: UGX 32,400,000",
+        tiles: [
+          { icon: "pending", title: "Overdue invoices", status: "3 corporate accounts > 30d", badge: "Action", color: "text-[#B3261E]" },
+          { icon: "business", title: "Corporate accounts", status: "18 active credit clients", badge: "Current", color: "text-[#256B43]" },
+          { icon: "hourglass_bottom", title: "Deposits due", status: "2 wedding balances pending", badge: "UGX 6.5M", color: "text-[#855600]" }
+        ]
+      },
+      {
+        id: "social_media_officer",
+        name: "Social Media Officer",
+        badge: "MARKETING & DIGITAL",
+        desc: "Instagram cultural features, TripAdvisor responses, weekend buffet promotions, TikTok reach.",
+        teamCount: 2,
+        pulseTitle: "Digital Engagement Desk",
+        pulseSubtitle: "Cultural storytelling, guest UGC & live promos",
+        fiscal: "Ad spend: UGX 450,000 (Incl. VAT)",
+        tiles: [
+          { icon: "trending_up", title: "Campaign results", status: "+24% Reach this week", badge: "Viral", color: "text-[#256B43]" },
+          { icon: "reviews", title: "Review scores", status: "4.8 / 5.0 (TripAdvisor)", badge: "Top 5%", color: "text-primary" },
+          { icon: "campaign", title: "Active promotions", status: "Sunday Family Roast promo", badge: "Live", color: "text-primary" }
+        ]
+      },
+      {
+        id: "personal_assistant",
+        name: "Personal Assistant",
+        badge: "EXECUTIVE SUITE",
+        desc: "Executive calendar, MD correspondence, Board of Directors travel logistics, official protocol.",
+        teamCount: 1,
+        pulseTitle: "Managing Director Suite",
+        pulseSubtitle: "Executive itinerary, board resolutions & signatures",
+        fiscal: "Executive budget logged",
+        tiles: [
+          { icon: "folder_shared", title: "Board meeting papers", status: "Q4 Packet compiled", badge: "Ready", color: "text-[#256B43]" },
+          { icon: "draw", title: "Approvals waiting", status: "3 contracts for signoff", badge: "Urgent", color: "text-[#B3261E]" },
+          { icon: "task_alt", title: "Tasks", status: "5 VIP arrangements", badge: "Pending", color: "text-primary" }
+        ]
+      },
+      {
+        id: "company_secretary",
+        name: "Company Secretary",
+        badge: "GOVERNANCE & LEGAL",
+        desc: "Statutory filing with URSB, board resolutions, shareholder minutes, license renewals.",
+        teamCount: 1,
+        pulseTitle: "Legal & Corporate Secretariat",
+        pulseSubtitle: "URSB statutory returns, compliance & director records",
+        fiscal: "Statutory annual returns filed",
+        tiles: [
+          { icon: "gavel", title: "Board meeting papers", status: "AGM bundle finalized", badge: "Legal", color: "text-primary" },
+          { icon: "how_to_vote", title: "Decisions for board", status: "2 circular resolutions", badge: "Voting", color: "text-[#855600]" }
+        ]
+      },
+      {
+        id: "tour_coordinator",
+        name: "Tour Coordinator",
+        badge: "EXPERIENCES & TOURS",
+        desc: "Biharwe Eclipse monument hikes, Ankole cow milking experiences, school heritage excursions.",
+        teamCount: 5,
+        pulseTitle: "Heritage Expeditions",
+        pulseSubtitle: "1520 AD Eclipse Hill tours & pastoral traditions",
+        fiscal: "Tour receipts: UGX 1,750,000",
+        tiles: [
+          { icon: "tour", title: "Tours booked", status: "5 groups scheduled today", badge: "Booked", color: "text-primary" },
+          { icon: "school", title: "Group & school bookings", status: "1 school (80 pupils) 11am", badge: "Confirmed", color: "text-[#256B43]" },
+          { icon: "hail", title: "Guides on duty", status: "5 cultural guides active", badge: "5 Ready", color: "text-primary" }
+        ]
+      }
+    ];
+
+    let currentRoleId = "department_supervisor";
+    let isDarkMode = false;
+
+    // DOM Elements
+    const roleSelect = document.getElementById("role-select");
+    const roleSearchInput = document.getElementById("role-search-input");
+    const masterTableBody = document.getElementById("master-roles-table-body");
+    const randomRoleBtn = document.getElementById("random-role-btn");
+    const themeBtnLight = document.getElementById("theme-btn-light");
+    const themeBtnDark = document.getElementById("theme-btn-dark");
+
+    // Phone Elements
+    const phoneScreen = document.getElementById("phone-screen");
+    const phoneHeroCard = document.getElementById("phone-hero-card");
+    const phoneBottomNav = document.getElementById("phone-bottom-nav");
+    const phoneRoleBadge = document.getElementById("phone-role-badge");
+    const phonePulseTitle = document.getElementById("phone-pulse-title");
+    const phonePulseSubtitle = document.getElementById("phone-pulse-subtitle");
+    const phoneTeamStat = document.getElementById("phone-team-stat");
+    const phoneTilesGrid = document.getElementById("phone-tiles-grid");
+    const navTeamCountBadge = document.getElementById("nav-team-count-badge");
+    const canvasRoleCode = document.getElementById("canvas-role-code");
+    const tileCountIndicator = document.getElementById("tile-count-indicator");
+    const phoneFiscalBanner = document.getElementById("phone-fiscal-banner");
+    const phoneSubcard = document.getElementById("phone-subcard");
+
+    // Panel Elements
+    const panelRoleName = document.getElementById("panel-role-name");
+    const panelRoleDesc = document.getElementById("panel-role-desc");
+    const panelTileCount = document.getElementById("panel-tile-count");
+    const panelTeamPill = document.getElementById("panel-team-pill");
+    const panelTilesList = document.getElementById("panel-tiles-list");
+
+    // Populate Selector Dropdown
+    function initDropdown() {
+      roleSelect.innerHTML = rolesData.map((r, index) => {
+        return `<option value="${r.id}">${index + 1}. ${r.name} (${r.tiles.length} tiles)</option>`;
+      }).join("");
+
+      roleSelect.addEventListener("change", (e) => {
+        switchRole(e.target.value);
+      });
+    }
+
+    // Populate Master Table
+    function renderTable(filterText = "") {
+      const q = filterText.toLowerCase().trim();
+      const filtered = rolesData.filter(r => 
+        r.name.toLowerCase().includes(q) || 
+        r.id.toLowerCase().includes(q) ||
+        r.badge.toLowerCase().includes(q) ||
+        r.tiles.some(t => t.title.toLowerCase().includes(q))
+      );
+
+      if (filtered.length === 0) {
+        masterTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-on-surface-variant font-caption">
+              No matching supervisor roles found.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      masterTableBody.innerHTML = filtered.map((r, idx) => {
+        const isCurrent = r.id === currentRoleId;
+        const rowBg = isCurrent ? "bg-primary-container/10" : "hover:bg-surface-container/60";
+        const tilesSummary = r.tiles.map(t => t.title).join(", ");
+
+        return `
+          <tr class="${rowBg} transition-colors border-b-0 cursor-pointer" onclick="window.igongoSwitchRole('${r.id}')">
+            <td class="py-3 px-space-md font-mono text-caption text-on-surface-variant">${idx + 1}</td>
+            <td class="py-3 px-space-md">
+              <span class="font-subtitle text-subtitle text-on-surface font-semibold block leading-tight">${r.name}</span>
+              <span class="font-caption text-caption text-on-surface-variant font-mono">${r.id}</span>
+            </td>
+            <td class="py-3 px-space-md">
+              <span class="px-2 py-0.5 rounded text-caption font-bold ${r.tiles.length >= 5 ? 'bg-primary/10 text-primary' : 'bg-surface-container-high text-on-surface-variant'}">
+                ${r.tiles.length} Tiles
+              </span>
+            </td>
+            <td class="py-3 px-space-md max-w-[280px]">
+              <span class="font-caption text-caption text-on-surface-variant truncate block" title="${tilesSummary}">
+                ${tilesSummary}
+              </span>
+            </td>
+            <td class="py-3 px-space-md">
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label text-caption font-bold">
+                Team (${r.teamCount})
+              </span>
+            </td>
+            <td class="py-3 px-space-md text-right">
+              <button class="px-2.5 py-1 rounded text-caption font-semibold ${isCurrent ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface hover:bg-primary-container hover:text-on-primary'} transition-all">
+                ${isCurrent ? 'Active' : 'Preview'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Role Switch Engine
+    function switchRole(roleId) {
+      currentRoleId = roleId;
+      roleSelect.value = roleId;
+
+      const role = rolesData.find(r => r.id === roleId);
+      if (!role) return;
+
+      // Update Top Tags
+      canvasRoleCode.textContent = role.id;
+      phoneRoleBadge.textContent = role.badge;
+      phonePulseTitle.textContent = role.pulseTitle;
+      phonePulseSubtitle.textContent = role.pulseSubtitle;
+      phoneTeamStat.textContent = role.teamCount;
+      navTeamCountBadge.textContent = role.teamCount;
+      tileCountIndicator.textContent = `${role.tiles.length} Tiles Active`;
+
+      // Update Fiscal banner
+      phoneFiscalBanner.innerHTML = `
+        <div class="flex items-center gap-1.5 truncate">
+          <span class="material-symbols-outlined text-primary text-[16px]">receipt_long</span>
+          <span class="truncate">${role.fiscal}</span>
+        </div>
+        <span class="text-[10px] text-on-surface-variant shrink-0 font-medium ml-1">Incl. VAT 18%</span>
+      `;
+
+      // Render Phone Tiles (2-column layout)
+      const tileCards = role.tiles.map(tile => {
+        const tileBg = isDarkMode ? "bg-[#241A17] text-[#F6F1EC]" : "bg-[#FFFFFF] text-[#1C1C1C]";
+        const badgeBg = isDarkMode ? "bg-[#3D302B] text-[#B3A69F]" : "bg-[#F2EDE8] text-[#5A403F]";
+
+        return `
+          <div class="p-3 rounded-xl ${tileBg} shadow-sm flex flex-col justify-between min-h-[96px] border-0 transition-transform active:scale-[0.98] cursor-pointer">
+            <div class="flex items-start justify-between">
+              <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">${tile.icon}</span>
+              </div>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${badgeBg} uppercase tracking-wider">
+                ${tile.badge}
+              </span>
+            </div>
+            <div class="mt-2">
+              <span class="block text-[12px] font-bold leading-tight truncate font-sans">
+                ${tile.title}
+              </span>
+              <span class="block text-[10px] mt-0.5 text-inherit opacity-75 font-medium truncate font-sans">
+                ${tile.status}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      phoneTilesGrid.innerHTML = tileCards;
+
+      // Update Right Inspector Panel
+      panelRoleName.textContent = role.name;
+      panelRoleDesc.textContent = role.desc;
+      panelTileCount.textContent = `${role.tiles.length} Operational Tiles`;
+      panelTeamPill.textContent = `Team (${role.teamCount})`;
+
+      panelTilesList.innerHTML = role.tiles.map(t => {
+        return `
+          <div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary">${t.icon}</span>
+              <span class="font-subtitle text-subtitle text-on-surface font-semibold">${t.title}</span>
+            </div>
+            <span class="font-caption text-caption text-on-surface-variant font-medium">${t.status}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Re-render table active row highlight
+      renderTable(roleSearchInput.value);
+    }
+
+    // Theme Switch Engine (Simulating Light / Dark on Phone and Matrix)
+    function applyTheme(darkMode) {
+      isDarkMode = darkMode;
+      if (darkMode) {
+        // Dark Mode specs from prompt:
+        // Background: #1A1210, Card/Phone surface: #241A17, Text: #F6F1EC, Muted text: #B3A69F
+        phoneScreen.classList.remove("bg-[#FFFFFF]", "text-[#1C1C1C]");
+        phoneScreen.classList.add("bg-[#1A1210]", "text-[#F6F1EC]");
+
+        phoneHeroCard.classList.remove("bg-[#F7E1DF]", "text-[#1C1C1C]");
+        phoneHeroCard.classList.add("bg-[#5A1616]", "text-[#F6F1EC]");
+
+        phoneBottomNav.classList.remove("bg-surface-container-lowest");
+        phoneBottomNav.classList.add("bg-[#241A17]");
+
+        phoneFiscalBanner.classList.remove("bg-surface-container-high");
+        phoneFiscalBanner.classList.add("bg-[#241A17]");
+
+        phoneSubcard.classList.remove("bg-surface-container");
+        phoneSubcard.classList.add("bg-[#241A17]");
+
+        themeBtnDark.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        themeBtnDark.classList.remove("text-on-surface-variant");
+        themeBtnLight.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        themeBtnLight.classList.add("text-on-surface-variant");
+      } else {
+        // Light Mode specs:
+        // Background: #F6F1EC, Card/Phone surface: #FFFFFF, Text: #1C1C1C, Muted text: #665C56
+        phoneScreen.classList.remove("bg-[#1A1210]", "text-[#F6F1EC]");
+        phoneScreen.classList.add("bg-[#FFFFFF]", "text-[#1C1C1C]");
+
+        phoneHeroCard.classList.remove("bg-[#5A1616]", "text-[#F6F1EC]");
+        phoneHeroCard.classList.add("bg-[#F7E1DF]", "text-[#1C1C1C]");
+
+        phoneBottomNav.classList.add("bg-surface-container-lowest");
+        phoneBottomNav.classList.remove("bg-[#241A17]");
+
+        phoneFiscalBanner.classList.add("bg-surface-container-high");
+        phoneFiscalBanner.classList.remove("bg-[#241A17]");
+
+        phoneSubcard.classList.add("bg-surface-container");
+        phoneSubcard.classList.remove("bg-[#241A17]");
+
+        themeBtnLight.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        themeBtnLight.classList.remove("text-on-surface-variant");
+        themeBtnDark.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        themeBtnDark.classList.add("text-on-surface-variant");
+      }
+
+      switchRole(currentRoleId);
+    }
+
+    // Attach Global Switch Helper for Table row clicks
+    window.igongoSwitchRole = function(id) {
+      switchRole(id);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    };
+
+    // Events Setup
+    roleSearchInput.addEventListener("input", (e) => {
+      renderTable(e.target.value);
+    });
+
+    randomRoleBtn.addEventListener("click", () => {
+      const currentIndex = rolesData.findIndex(r => r.id === currentRoleId);
+      const nextIndex = (currentIndex + 1) % rolesData.length;
+      switchRole(rolesData[nextIndex].id);
+    });
+
+    themeBtnLight.addEventListener("click", () => applyTheme(false));
+    themeBtnDark.addEventListener("click", () => applyTheme(true));
+
+    // Realtime Clock Simulation in 24-hr Africa/Kampala time
+    function updateClock() {
+      const now = new Date();
+      // Africa/Kampala is UTC+3
+      const hours = String((now.getUTCHours() + 3) % 24).padStart(2, '0');
+      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById("phone-clock");
+      if (clockEl) clockEl.textContent = `${hours}:${minutes}`;
+    }
+    setInterval(updateClock, 30000);
+    updateClock();
+
+    // Initial load
+    initDropdown();
+    renderTable();
+    switchRole("department_supervisor");
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igongo Leadership Portal - Phone App</title>
+  <!-- Google Fonts: Lato and Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            igongo: {
+              red: '#B8292F',
+              deep: '#8F292A',
+              container: {
+                light: '#F7E1DF',
+                dark: '#5A1616',
+              }
+            },
+            charcoal: {
+              light: '#222323',
+              dark: '#F6F1EC'
+            },
+            bg: {
+              light: '#F6F1EC',
+              dark: '#1A1210'
+            },
+            surface: {
+              light: '#FFFFFF',
+              dark: '#241A17'
+            },
+            txt: {
+              DEFAULT: '#1C1C1C',
+              dark: '#F6F1EC',
+              muted: '#665C56',
+              mutedDark: '#B3A69F'
+            },
+            border: {
+              light: '#E2D9D1',
+              dark: '#3D302B'
+            },
+            outlineColor: {
+              light: '#857A73',
+              dark: '#857670'
+            },
+            status: {
+              success: '#256B43',
+              successDark: '#6CC08F',
+              warning: '#855600',
+              warningDark: '#E0B25A',
+              error: '#B3261E',
+              errorDark: '#FF8A80',
+              info: '#2F6690',
+              infoDark: '#8DB9DE'
+            }
+          },
+          fontFamily: {
+            sans: ['Lato', 'sans-serif'],
+            display: ['Cinzel', 'serif']
+          },
+          borderRadius: {
+            sm: '6px',
+            md: '10px',
+            lg: '16px'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Tabular figures for money, counts, times */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Mobile frame container lock */
+    .phone-viewport {
+      width: 390px;
+      height: 844px;
+      max-width: 390px;
+      max-height: 844px;
+    }
+    /* Hide scrollbar while allowing vertical scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#e5ded6] text-[#1C1C1C] font-sans antialiased min-h-screen py-8 px-4 flex flex-col items-center justify-center">
+
+  <!-- Interactive Control Bar for Evaluator / Stakeholder -->
+  <header class="w-full max-w-5xl mb-6 bg-white/90 backdrop-blur rounded-lg p-4 shadow-sm border border-[#E2D9D1] flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <!-- Igongo Spiral Brand Mark (SVG) -->
+        <svg class="w-6 h-6 text-[#B8292F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12a7 7 0 0 1 7-7c3.866 0 7 3.134 7 7a4 4 0 0 1-4 4 2 2 0 0 1-2-2 1 1 0 0 1 1-1"></path>
+        </svg>
+        <span class="font-display font-bold text-lg tracking-wide text-[#222323]">IGONGO BIHARWE</span>
+        <span class="text-xs bg-[#F7E1DF] text-[#B8292F] font-bold px-2 py-0.5 rounded-sm">LEADERSHIP FAMILY PORTAL</span>
+      </div>
+      <p class="text-xs text-[#665C56] mt-0.5">390 x 844 Mobile Spec · Lat/Cinzel Typography · WCAG AA Strict Tokens</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Mode Toggle -->
+      <div class="flex items-center bg-[#F6F1EC] p-1 rounded-md border border-[#E2D9D1]">
+        <button id="btnLight" onclick="setMode('light')" class="px-3 py-1.5 rounded-sm text-xs font-bold transition-colors bg-[#B8292F] text-white">Light Mode</button>
+        <button id="btnDark" onclick="setMode('dark')" class="px-3 py-1.5 rounded-sm text-xs font-bold transition-colors text-[#665C56] hover:text-[#1C1C1C]">Dark Mode</button>
+      </div>
+
+      <!-- Role Selector -->
+      <select id="roleSelector" onchange="switchRole(this.value)" class="text-xs font-bold bg-[#F6F1EC] border border-[#857A73] rounded-md px-3 py-2 text-[#222323] outline-none">
+        <option value="general_manager">General Manager (GM) — 8 Tiles</option>
+        <option value="ceo">Chief Executive Officer (CEO) — 6 Tiles</option>
+        <option value="board_of_directors">Board of Directors — 5 Tiles</option>
+        <option value="senior_manager">Senior Manager — 5 Tiles</option>
+        <option value="assistant_gm">Assistant General Manager — 6 Tiles</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Side-by-Side or Centered Mobile Viewport -->
+  <main class="w-full flex flex-wrap justify-center items-start gap-8">
+    
+    <!-- Phone Screen Container (390 x 844 px) -->
+    <div id="phoneDevice" class="phone-viewport relative bg-[#F6F1EC] border-[8px] border-[#222323] rounded-[44px] shadow-2xl overflow-hidden flex flex-col transition-colors duration-200">
+      
+      <!-- Hardware Notch & Status Bar (Africa/Kampala 24-hr Time) -->
+      <div class="w-full pt-3 px-6 flex justify-between items-center text-[11px] font-bold tracking-tight select-none z-30" id="statusBar">
+        <span class="tabular-nums" id="statusClock">14:45</span>
+        <!-- Speaker / Camera Pill Notch -->
+        <div class="w-24 h-4 bg-[#222323] rounded-full mx-auto"></div>
+        <div class="flex items-center gap-1.5">
+          <!-- Signal Icon -->
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 18.25A10.938 10.938 0 0 1 1 12C1 5.92 5.92 1 12 1s11 4.92 11 11c0 2.27-.69 4.38-1.87 6.13l-.62-.62C21.36 15.93 22 14.04 22 12c0-4.97-4.03-9-9-9z"/><path d="M12 7c-2.76 0-5 2.24-5 5 0 1.28.48 2.45 1.28 3.34L7.56 16.06C6.59 14.93 6 13.53 6 12c0-3.31 2.69-6 6-6s6 2.69 6 6c0 1.53-.59 2.93-1.56 4.06l-.72-.72C16.52 14.45 17 13.28 17 12c0-2.76-2.24-5-5-5z"/><circle cx="12" cy="12" r="2"/></svg>
+          <!-- Battery Icon -->
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16 4h-1V2h-6v2H8c-.55 0-1 .45-1 1v16c0 .55.45 1 1 1h8c.55 0 1-.45 1-1V5c0-.55-.45-1-1-1zm-1 10h-2v4h-2v-4H9l3-6v4h2l-3 6z"/></svg>
+        </div>
+      </div>
+
+      <!-- Offline Sync Banner (Shared Component - when active) -->
+      <div id="offlineBanner" class="hidden bg-[#855600] text-white px-4 py-1 text-[11px] font-medium flex items-center justify-between border-b border-[#E0B25A]/30 z-20">
+        <div class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22m-5.3-5.3A9.9 9.9 0 0 0 22 12a10 10 0 0 0-16.3-7.7"/></svg>
+          <span>Offline mode · Last synced 14:10</span>
+        </div>
+        <span class="text-[10px] bg-black/20 px-1.5 py-0.5 rounded">Saved, will sync</span>
+      </div>
+
+      <!-- TOP BAR (Shared Shell Component) -->
+      <div id="topBar" class="h-14 px-4 flex items-center justify-between border-b transition-colors z-20">
+        <div class="flex items-center gap-2">
+          <!-- Back arrow (only visible when navigated inside tab) -->
+          <button id="backBtn" class="hidden p-2 -ml-2 rounded-md hover:bg-black/5 active:scale-95" aria-label="Go back">
+            <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M19 12H5m7 7l-7-7 7-7"/></svg>
+          </button>
+          <h1 id="screenTitle" class="text-[20px] font-bold leading-tight tracking-tight">Igongo Biharwe</h1>
+        </div>
+        <!-- Right Action: Notifications Bell with unread dot -->
+        <button class="relative w-11 h-11 flex items-center justify-center rounded-md hover:bg-black/5" aria-label="Notice & Alerts">
+          <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-[#B8292F] rounded-full ring-2 ring-white"></span>
+        </button>
+      </div>
+
+      <!-- SCROLLABLE INNER BODY CANVAS (16px gutters, no horizontal overflow) -->
+      <div id="screenScrollable" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24">
+        
+        <!-- Welcome Section with Single Allowed Cinzel Moment -->
+        <div class="mb-3">
+          <div class="flex items-center justify-between">
+            <span id="roleLabelChip" class="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-sm bg-[#F7E1DF] text-[#B8292F]">GENERAL MANAGER</span>
+            <span class="text-[11px] text-[#665C56]" id="locationBadge">Biharwe, Mbarara</span>
+          </div>
+          <!-- Single Cinzel Display Moment -->
+          <h2 id="heroDisplay" class="font-display text-[26px] font-bold tracking-wide mt-1 leading-snug">Operations Pulse</h2>
+        </div>
+
+        <!-- Quick Summary Bar (Leadership Family Shared Component) -->
+        <div id="leadershipSummaryCard" class="mb-4 p-3 rounded-md border flex items-center justify-between transition-colors">
+          <div>
+            <div class="text-[11px] font-semibold text-[#665C56]" id="summarySubtext">Today's Total Revenue</div>
+            <div class="text-[18px] font-bold tabular-nums text-[#B8292F]" id="summaryMainVal">UGX 14,850,000</div>
+            <div class="text-[11px] text-[#665C56]">Includes VAT (18%)</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-semibold text-[#665C56]">Staff On Duty</div>
+            <div class="text-[16px] font-bold tabular-nums text-[#256B43]">48 <span class="text-[12px] font-normal text-[#665C56]">/ 52</span></div>
+            <div class="inline-flex items-center gap-1 text-[11px] font-medium text-[#855600]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#855600]"></span>
+              <span>4 Late today</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Title -->
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[16px] font-bold tracking-tight">Role Workspace</h3>
+          <span class="text-[11px] text-[#665C56]" id="tilesCountBadge">8 Tiles Live</span>
+        </div>
+
+        <!-- HOME TILES GRID (Two per row, equal height & width, min 44x44 tap target) -->
+        <div id="tileGrid" class="grid grid-cols-2 gap-3">
+          <!-- Dynamic Tiles Injected Here via JavaScript based on role -->
+        </div>
+
+        <!-- Urgent Leadership Approvals Preview (Shared Family Section) -->
+        <div class="mt-5 mb-2 flex items-center justify-between">
+          <h3 class="text-[16px] font-bold tracking-tight">Pending Approvals</h3>
+          <a href="#" class="text-[12px] font-bold text-[#B8292F] hover:underline">View All (5)</a>
+        </div>
+
+        <!-- Approval Item Row 1 -->
+        <div class="p-3 mb-2 rounded-md border flex flex-col gap-1.5 transition-colors" id="sampleApprovalRow">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] font-semibold text-[#855600] bg-[#855600]/10 px-1.5 py-0.5 rounded-sm">High Urgency</span>
+              <h4 class="text-[14px] font-semibold mt-1">Cultural Centre Kitchen Provisions</h4>
+              <p class="text-[11px] text-[#665C56]">Req: Chef Kigozi · Ref: #PR-8921</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[14px] font-bold tabular-nums">UGX 840,000</span>
+              <p class="text-[11px] text-[#665C56]">Includes VAT (18%)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-black/5">
+            <button class="flex-1 h-11 bg-[#B8292F] text-white text-[12px] font-bold rounded-md active:scale-[0.98] transition-transform">Approve Request</button>
+            <button class="px-3 h-11 border border-[#857A73] text-[12px] font-bold rounded-md hover:bg-black/5 active:scale-[0.98]">Decline</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM NAVIGATION BAR (Shared Shell - 5 Tabs for Leadership Family) -->
+      <nav id="bottomBar" class="absolute bottom-0 left-0 right-0 h-16 border-t px-2 flex items-center justify-around z-30 transition-colors">
+        <!-- Tab 1: Home (Active) -->
+        <button onclick="setActiveTab('home')" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 text-[#B8292F]" id="tabHome">
+          <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span class="text-[12px] font-bold mt-0.5">Home</span>
+        </button>
+
+        <!-- Tab 2: Tasks -->
+        <button onclick="setActiveTab('tasks')" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 text-[#665C56]" id="tabTasks">
+          <div class="relative">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span class="absolute -top-1 -right-1 text-[10px] font-bold bg-[#B8292F] text-white w-4 h-4 rounded-full flex items-center justify-center tabular-nums">3</span>
+          </div>
+          <span class="text-[12px] font-medium mt-0.5">Tasks</span>
+        </button>
+
+        <!-- Tab 3: Notice Board -->
+        <button onclick="setActiveTab('notice')" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 text-[#665C56]" id="tabNotice">
+          <div class="relative">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-[#B8292F] rounded-full"></span>
+          </div>
+          <span class="text-[12px] font-medium mt-0.5">Notice</span>
+        </button>
+
+        <!-- Tab 4: Me -->
+        <button onclick="setActiveTab('me')" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 text-[#665C56]" id="tabMe">
+          <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="text-[12px] font-medium mt-0.5">Me</span>
+        </button>
+
+        <!-- Tab 5: Fifth Role/Family Tab (Approvals with count badge) -->
+        <button onclick="setActiveTab('approvals')" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 text-[#665C56]" id="tabFifth">
+          <div class="relative">
+            <svg class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 14 14"></polyline>
+            </svg>
+            <span class="absolute -top-1 -right-1 text-[10px] font-bold bg-[#B8292F] text-white px-1 h-4 min-w-[16px] rounded-full flex items-center justify-center tabular-nums">5</span>
+          </div>
+          <span class="text-[12px] font-medium mt-0.5" id="fifthTabLabel">Approvals</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Home Indicator Bar (iOS phone standard) -->
+      <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-[#222323]/40 rounded-full z-40 pointer-events-none"></div>
+
+    </div>
+
+    <!-- Right Side: Architecture & Design System Tokens Documentation -->
+    <div class="w-full max-w-xl flex flex-col gap-4">
+      
+      <!-- Leadership Role Matrix Table -->
+      <div class="bg-white rounded-lg p-5 border border-[#E2D9D1] shadow-sm">
+        <h3 class="font-display font-bold text-lg text-[#222323] mb-1">Leadership Family Architecture</h3>
+        <p class="text-xs text-[#665C56] mb-3">One app for all 5 roles. Built strictly from live API tile streams, with UGX and VAT specifications.</p>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[#E2D9D1] text-[#665C56]">
+                <th class="py-2 font-bold">Role Key</th>
+                <th class="py-2 font-bold">Tiles</th>
+                <th class="py-2 font-bold">5th Tab</th>
+                <th class="py-2 font-bold">Primary Live Telemetry</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2D9D1] text-[12px]">
+              <tr class="hover:bg-[#F6F1EC]/50">
+                <td class="py-2 font-mono font-bold text-[#B8292F]">general_manager</td>
+                <td class="py-2 font-bold tabular-nums">8 tiles</td>
+                <td class="py-2">Approvals (5)</td>
+                <td class="py-2 text-[#665C56]">Sales, Staff on duty, Faults, Complaints</td>
+              </tr>
+              <tr class="hover:bg-[#F6F1EC]/50">
+                <td class="py-2 font-mono font-bold text-[#B8292F]">ceo</td>
+                <td class="py-2 font-bold tabular-nums">6 tiles</td>
+                <td class="py-2">Approvals (2)</td>
+                <td class="py-2 text-[#665C56]">Cash position, Daily digest, Guest CSAT</td>
+              </tr>
+              <tr class="hover:bg-[#F6F1EC]/50">
+                <td class="py-2 font-mono font-bold text-[#B8292F]">board_of_directors</td>
+                <td class="py-2 font-bold tabular-nums">5 tiles</td>
+                <td class="py-2">Decisions (4)</td>
+                <td class="py-2 text-[#665C56]">Rev/Occupancy, Meeting papers, CEO digest</td>
+              </tr>
+              <tr class="hover:bg-[#F6F1EC]/50">
+                <td class="py-2 font-mono font-bold text-[#B8292F]">senior_manager</td>
+                <td class="py-2 font-bold tabular-nums">5 tiles</td>
+                <td class="py-2">Approvals (7)</td>
+                <td class="py-2 text-[#665C56]">Dept pulse, Sign reports, Faults</td>
+              </tr>
+              <tr class="hover:bg-[#F6F1EC]/50">
+                <td class="py-2 font-mono font-bold text-[#B8292F]">assistant_gm</td>
+                <td class="py-2 font-bold tabular-nums">6 tiles</td>
+                <td class="py-2">Approvals (3)</td>
+                <td class="py-2 text-[#665C56]">Events/Pre-orders, Staff, Operations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Token Compliance Checklist -->
+      <div class="bg-white rounded-lg p-5 border border-[#E2D9D1] shadow-sm">
+        <h4 class="font-bold text-sm text-[#222323] mb-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#256B43]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Strict Token & UX Contract Verification
+        </h4>
+        <ul class="text-xs text-[#665C56] space-y-1.5">
+          <li><strong>Primary Palette:</strong> #B8292F (Igongo Red), #8F292A (Deep), #F7E1DF / #5A1616 (Containers).</li>
+          <li><strong>Text & Surface:</strong> Light (#F6F1EC bg, #FFFFFF surface, #1C1C1C text) · Dark (#1A1210 bg, #241A17 surface, #F6F1EC text).</li>
+          <li><strong>Status Colors:</strong> Success #256B43, Warning #855600, Error #B3261E, Info #2F6690.</li>
+          <li><strong>Typography Hierarchy:</strong> Cinzel (only 1 display moment), Lato Bold (Headline 20), Semibold (Title 16, Subtitle 14), Regular (Body 13), Medium (Label 12), Caption 11.</li>
+          <li><strong>Fiscal Rule:</strong> UGX formatted with commas, explicit "Includes VAT (18%)" notation.</li>
+          <li><strong>Accessibility:</strong> Min 44x44 tap targets, high contrast in direct sunlight, no text truncation mid-word.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    // State Store
+    let currentMode = 'light';
+    let currentRole = 'general_manager';
+
+    // Role Definitions & Tile Maps according to the specification
+    const rolesData = {
+      general_manager: {
+        title: "General Manager",
+        chip: "General Manager",
+        fifthTab: "Approvals",
+        fifthCount: 5,
+        summarySub: "Today's Total Revenue",
+        summaryVal: "UGX 14,850,000",
+        tiles: [
+          { icon: "dashboard", title: "GM Daily Dashboard", status: "Live: 87% Occ.", action: "View dashboard" },
+          { icon: "approvals", title: "Approvals Waiting", status: "5 pending", action: "Open queue" },
+          { icon: "staff", title: "Staff On Duty & Late", status: "48 present · 4 late", action: "View roster" },
+          { icon: "sales", title: "Today's Sales Outlet", status: "UGX 9.2M bar & rest.", action: "View breakdown" },
+          { icon: "events", title: "Arrivals & Pre-orders", status: "14 arrivals · 2 banquets", action: "View itinerary" },
+          { icon: "complaints", title: "Open Complaints", status: "1 pending review", action: "Open tickets" },
+          { icon: "faults", title: "Open Faults", status: "3 maintenance req.", action: "View faults" },
+          { icon: "reports", title: "Department Reports", status: "4 ready to sign", action: "Sign reports" }
+        ]
+      },
+      ceo: {
+        title: "Chief Executive",
+        chip: "Chief Executive Officer",
+        fifthTab: "Approvals",
+        fifthCount: 2,
+        summarySub: "Consolidated Cash Position",
+        summaryVal: "UGX 182,400,000",
+        tiles: [
+          { icon: "dashboard", title: "Business Dashboard", status: "Q2 Rev: +14% YoY", action: "Open dashboard" },
+          { icon: "approvals", title: "Approvals Waiting", status: "2 awaiting CEO", action: "Review requisitions" },
+          { icon: "reports", title: "Dept Daily Digest", status: "6 depts submitted", action: "Read summaries" },
+          { icon: "satisfaction", title: "Guest Satisfaction", status: "4.8 / 5.0 (31 rev.)", action: "Guest feedback" },
+          { icon: "cash", title: "Cash Position", status: "Stable · UGX 182M", action: "Cash accounts" },
+          { icon: "notice", title: "Notice Board", status: "1 unread circular", action: "Read notices" }
+        ]
+      },
+      board_of_directors: {
+        title: "Board Portal",
+        chip: "Board of Directors",
+        fifthTab: "Decisions",
+        fifthCount: 4,
+        summarySub: "YTD Performance vs Budget",
+        summaryVal: "UGX 1.42B (+8%)",
+        tiles: [
+          { icon: "dashboard", title: "Board Dashboard", status: "Rev, Occ 82%, 114 staff", action: "Open KPI deck" },
+          { icon: "papers", title: "Meeting Papers", status: "Q3 Pack available", action: "View board docs" },
+          { icon: "decisions", title: "Decisions Awaiting", status: "4 resolutions open", action: "Cast vote" },
+          { icon: "ceo_report", title: "Monthly CEO Report", status: "June signed copy", action: "Read report" },
+          { icon: "notice", title: "Notice Board", status: "None today", action: "Open notices" }
+        ]
+      },
+      senior_manager: {
+        title: "Senior Manager",
+        chip: "Senior Management",
+        fifthTab: "Approvals",
+        fifthCount: 7,
+        summarySub: "Division Budget Consumed",
+        summaryVal: "68% of Monthly Cap",
+        tiles: [
+          { icon: "dashboard", title: "My Depts Dashboard", status: "F&B, Rooms, Tours", action: "View performance" },
+          { icon: "approvals", title: "Approvals Waiting", status: "7 requisitions", action: "Approve items" },
+          { icon: "reports", title: "Daily Reports to Sign", status: "2 pending signature", action: "Review & sign" },
+          { icon: "faults", title: "Open Faults", status: "3 logged in F&B", action: "Assign staff" },
+          { icon: "staff", title: "Staff On Duty Now", status: "29 of 31 checked in", action: "Duty roster" }
+        ]
+      },
+      assistant_gm: {
+        title: "Assistant GM",
+        chip: "Assistant General Manager",
+        fifthTab: "Approvals",
+        fifthCount: 3,
+        summarySub: "Operations Shift Pace",
+        summaryVal: "Shift A Active",
+        tiles: [
+          { icon: "dashboard", title: "Operations Dashboard", status: "Smooth flow", action: "Operations view" },
+          { icon: "approvals", title: "Approvals Waiting", status: "3 requisitions", action: "Approve items" },
+          { icon: "staff", title: "Staff On Duty", status: "48 checked in", action: "Duty roster" },
+          { icon: "events", title: "Events & Pre-orders", status: "Wedding reception 16h", action: "Banquet spec" },
+          { icon: "faults", title: "Open Faults", status: "2 pending parts", action: "View tickets" },
+          { icon: "complaints", title: "Complaints", status: "None today", action: "Log inquiry" }
+        ]
+      }
+    };
+
+    // Vector Icon Renderer Map
+    function getTileIcon(type) {
+      switch(type) {
+        case 'dashboard':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>`;
+        case 'approvals':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        case 'staff':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`;
+        case 'sales':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 100 4h4a2 2 0 110 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>`;
+        case 'events':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+        case 'complaints':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+        case 'faults':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
+        case 'reports':
+        case 'papers':
+        case 'ceo_report':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+        case 'decisions':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+        case 'cash':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`;
+        case 'satisfaction':
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+        default:
+          return `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`;
+      }
+    }
+
+    // Render Tiles into Grid
+    function renderTiles(roleKey) {
+      const data = rolesData[roleKey];
+      const grid = document.getElementById('tileGrid');
+      grid.innerHTML = '';
+
+      document.getElementById('roleLabelChip').innerText = data.chip;
+      document.getElementById('screenTitle').innerText = data.title;
+      document.getElementById('summarySubtext').innerText = data.summarySub;
+      document.getElementById('summaryMainVal').innerText = data.summaryVal;
+      document.getElementById('tilesCountBadge').innerText = `${data.tiles.length} Tiles Live`;
+      document.getElementById('fifthTabLabel').innerText = data.fifthTab;
+
+      data.tiles.forEach(tile => {
+        const tileCard = document.createElement('div');
+        tileCard.className = `tile-card p-3 rounded-md border flex flex-col justify-between h-28 cursor-pointer select-none active:scale-[0.98] transition-all`;
+        
+        // Dynamic colors based on mode
+        const isDark = currentMode === 'dark';
+        const cardBg = isDark ? 'bg-[#241A17]' : 'bg-[#FFFFFF]';
+        const borderCol = isDark ? 'border-[#3D302B]' : 'border-[#E2D9D1]';
+        const textCol = isDark ? 'text-[#F6F1EC]' : 'text-[#1C1C1C]';
+        const iconCol = '#B8292F'; // Always Igongo Red
+        const mutedCol = isDark ? 'text-[#B3A69F]' : 'text-[#665C56]';
+
+        tileCard.className += ` ${cardBg} ${borderCol}`;
+
+        tileCard.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div style="color: ${iconCol}">
+              ${getTileIcon(tile.icon)}
+            </div>
+            <span class="text-[10px] uppercase font-bold tracking-wider ${mutedCol}">Live API</span>
+          </div>
+          <div>
+            <h4 class="text-[14px] font-bold leading-tight ${textCol} line-clamp-1">${tile.title}</h4>
+            <p class="text-[11px] font-medium ${mutedCol} mt-0.5 tabular-nums">${tile.status}</p>
+          </div>
+        `;
+        
+        tileCard.onclick = () => {
+          showActionToast(`Opened: ${tile.title}`);
+        };
+
+        grid.appendChild(tileCard);
+      });
+    }
+
+    // Toast feedback function
+    function showActionToast(msg) {
+      const existing = document.getElementById('appToast');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.id = 'appToast';
+      toast.className = 'absolute top-16 left-4 right-4 bg-[#222323] text-white text-[12px] font-medium px-4 py-2.5 rounded-md shadow-lg flex items-center justify-between z-50 animate-bounce';
+      toast.innerHTML = `
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#256B43]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>${msg}</span>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-xs text-[#E2D9D1]">Close</button>
+      `;
+      document.getElementById('phoneDevice').appendChild(toast);
+      setTimeout(() => { if (toast) toast.remove(); }, 2500);
+    }
+
+    // Tab Activation Handlers
+    function setActiveTab(tabId) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('text-[#B8292F]');
+        btn.classList.add(currentMode === 'dark' ? 'text-[#B3A69F]' : 'text-[#665C56]');
+        const label = btn.querySelector('span');
+        if (label) label.classList.remove('font-bold');
+      });
+
+      let activeBtn;
+      if (tabId === 'home') activeBtn = document.getElementById('tabHome');
+      else if (tabId === 'tasks') activeBtn = document.getElementById('tabTasks');
+      else if (tabId === 'notice') activeBtn = document.getElementById('tabNotice');
+      else if (tabId === 'me') activeBtn = document.getElementById('tabMe');
+      else if (tabId === 'approvals') activeBtn = document.getElementById('tabFifth');
+
+      if (activeBtn) {
+        activeBtn.classList.remove('text-[#665C56]', 'text-[#B3A69F]');
+        activeBtn.classList.add('text-[#B8292F]');
+        const label = activeBtn.querySelector('span');
+        if (label) label.classList.add('font-bold');
+      }
+
+      showActionToast(`Switched to tab: ${tabId.toUpperCase()}`);
+    }
+
+    // Role Switcher
+    function switchRole(roleKey) {
+      currentRole = roleKey;
+      renderTiles(roleKey);
+    }
+
+    // Theme Mode Toggle (Strict Tokens)
+    function setMode(mode) {
+      currentMode = mode;
+      const phone = document.getElementById('phoneDevice');
+      const topBar = document.getElementById('topBar');
+      const bottomBar = document.getElementById('bottomBar');
+      const summaryCard = document.getElementById('leadershipSummaryCard');
+      const approvalRow = document.getElementById('sampleApprovalRow');
+      const statusBar = document.getElementById('statusBar');
+
+      const btnLight = document.getElementById('btnLight');
+      const btnDark = document.getElementById('btnDark');
+
+      if (mode === 'dark') {
+        // Dark mode exact tokens
+        phone.style.backgroundColor = '#1A1210';
+        phone.style.color = '#F6F1EC';
+        topBar.style.backgroundColor = '#1A1210';
+        topBar.style.borderColor = '#3D302B';
+        bottomBar.style.backgroundColor = '#241A17';
+        bottomBar.style.borderColor = '#3D302B';
+        summaryCard.style.backgroundColor = '#241A17';
+        summaryCard.style.borderColor = '#3D302B';
+        if (approvalRow) {
+          approvalRow.style.backgroundColor = '#241A17';
+          approvalRow.style.borderColor = '#3D302B';
+        }
+        statusBar.style.color = '#F6F1EC';
+
+        btnDark.className = "px-3 py-1.5 rounded-sm text-xs font-bold transition-colors bg-[#B8292F] text-white";
+        btnLight.className = "px-3 py-1.5 rounded-sm text-xs font-bold transition-colors text-[#665C56] hover:text-[#1C1C1C]";
+      } else {
+        // Light mode exact tokens
+        phone.style.backgroundColor = '#F6F1EC';
+        phone.style.color = '#1C1C1C';
+        topBar.style.backgroundColor = '#F6F1EC';
+        topBar.style.borderColor = '#E2D9D1';
+        bottomBar.style.backgroundColor = '#FFFFFF';
+        bottomBar.style.borderColor = '#E2D9D1';
+        summaryCard.style.backgroundColor = '#FFFFFF';
+        summaryCard.style.borderColor = '#E2D9D1';
+        if (approvalRow) {
+          approvalRow.style.backgroundColor = '#FFFFFF';
+          approvalRow.style.borderColor = '#E2D9D1';
+        }
+        statusBar.style.color = '#1C1C1C';
+
+        btnLight.className = "px-3 py-1.5 rounded-sm text-xs font-bold transition-colors bg-[#B8292F] text-white";
+        btnDark.className = "px-3 py-1.5 rounded-sm text-xs font-bold transition-colors text-[#665C56] hover:text-[#1C1C1C]";
+      }
+
+      renderTiles(currentRole);
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      setMode('light');
+      renderTiles('general_manager');
+    });
+  </script>
+</body>
+</html>

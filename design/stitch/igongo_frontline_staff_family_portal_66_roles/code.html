@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&amp;family=Source+Sans+3:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#5e5e5e", "on-tertiary-container": "#ffd3d0", "surface-tint": "#b4262d", "surface-container-low": "#f8f3ee", "on-secondary-fixed": "#1b1c1c", "surface-container-highest": "#e6e2dd", "surface-container-high": "#ece7e2", "outline": "#8e706e", "primary": "#950a1a", "secondary-fixed": "#e3e2e2", "primary-fixed-dim": "#ffb3af", "tertiary-container": "#a93c3b", "surface-variant": "#e6e2dd", "on-tertiary-fixed": "#410005", "background": "#fef8f3", "on-primary-container": "#ffd3d0", "on-tertiary-fixed-variant": "#852224", "tertiary": "#892426", "on-primary-fixed": "#410005", "surface-container": "#f2ede8", "on-tertiary": "#ffffff", "surface-bright": "#fef8f3", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#ffb3af", "inverse-surface": "#32302d", "surface-dim": "#ded9d4", "on-error": "#ffffff", "secondary-fixed-dim": "#c7c6c6", "error-container": "#ffdad6", "primary-container": "#b8292f", "outline-variant": "#e2bebc", "on-surface-variant": "#5a403f", "on-primary": "#ffffff", "on-secondary": "#ffffff", "on-surface": "#1d1b19", "secondary-container": "#e3e2e2", "on-secondary-container": "#646464", "inverse-on-surface": "#f5f0eb", "inverse-primary": "#ffb3af", "surface": "#fef8f3", "on-background": "#1d1b19", "tertiary-fixed": "#ffdad7", "error": "#ba1a1a", "on-primary-fixed-variant": "#910518", "primary-fixed": "#ffdad7", "on-error-container": "#93000a", "on-secondary-fixed-variant": "#464747" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "margin-desktop": "2rem", "margin-tablet": "1.5rem", "gutter-mobile": "1rem", "space-xl": "1.5rem", "margin-mobile": "1rem", "space-xs": "0.375rem", "space-sm": "0.5rem", "gutter": "1rem", "space-md": "0.75rem", "margin": "1rem" }, "fontFamily": { "headline": [ "\"Source Sans 3\"" ], "subtitle": [ "\"Source Sans 3\"" ], "title": [ "\"Source Sans 3\"" ], "label": [ "\"Source Sans 3\"" ], "caption": [ "\"Source Sans 3\"" ], "display": [ "Domine" ], "body": [ "\"Source Sans 3\"" ] }, "fontSize": { "headline": [ "20px", { "lineHeight": "26px", "fontWeight": "700" } ], "subtitle": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "title": [ "16px", { "lineHeight": "22px", "fontWeight": "600" } ], "label": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "caption": [ "11px", { "lineHeight": "14px", "fontWeight": "400" } ], "display": [ "26px", { "lineHeight": "34px", "letterSpacing": "0.02em", "fontWeight": "700" } ], "body": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-background font-body text-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-20 px-space-xl flex items-center gap-space-md"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[22px]">villa</span></div><div class="flex flex-col min-w-0"><span class="font-display text-subtitle text-primary leading-tight truncate">Igongo Country Hotel</span><span class="font-caption text-caption text-on-surface-variant truncate">Biharwe, Mbarara • Frontline</span></div></div><div class="px-space-lg py-space-sm"><div class="px-space-md py-space-xs rounded bg-surface-container flex items-center justify-between text-on-surface-variant"><span class="font-label text-label flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary"></span> Ankole Wing Desk</span><span class="font-caption text-caption bg-surface-container-high px-space-xs py-0.5 rounded text-on-surface">Staff v2.4</span></div></div><nav class="flex flex-col gap-space-xs px-space-lg mt-space-sm" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg shadow-sm"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors min-h-[44px]" data-path="front-desk-console" href="#"><span class="material-symbols-outlined text-[20px]">room_service</span><span class="font-title text-subtitle">Front Desk Console</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-colors min-h-[44px] bg-primary-container text-on-primary font-semibold rounded-lg shadow-sm" data-path="phone-simulator" href="#"><span class="material-symbols-outlined text-[20px]">stay_current_portrait</span><span class="font-title text-subtitle">Staff Phone Simulator</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors min-h-[44px]" data-path="role-permission-matrix" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-title text-subtitle">Role Matrix</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors min-h-[44px]" data-path="guest-roster-directory" href="#"><span class="material-symbols-outlined text-[20px]">hotel</span><span class="font-title text-subtitle">Guest Directory</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors min-h-[44px]" data-path="cultural-center-activities" href="#"><span class="material-symbols-outlined text-[20px]">museum</span><span class="font-title text-subtitle">Cultural Tours &amp; Events</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors min-h-[44px]" data-path="housekeeping-ops" href="#"><span class="material-symbols-outlined text-[20px]">cleaning_services</span><span class="font-title text-subtitle">Housekeeping Status</span></a></nav></div><div class="p-space-lg flex flex-col gap-space-sm bg-surface-container-low"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-on-surface-variant text-[18px]">dark_mode</span><span class="font-label text-label text-on-surface">Dark Theme</span></div><button aria-label="Toggle theme" class="w-11 h-6 rounded-full bg-secondary-container p-0.5 flex items-center transition-colors" onclick="document.documentElement.classList.toggle('dark')" type="button"><span class="w-5 h-5 rounded-full bg-surface shadow-sm transform transition-transform duration-200"></span></button></div><div class="flex items-center gap-space-sm pt-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0 flex-1"><span class="font-label text-label text-on-surface font-semibold truncate">Kiconco Judith</span><span class="font-caption text-caption text-on-surface-variant truncate">Lead Receptionist</span></div><a class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-72 min-h-screen flex flex-col"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">pin_drop</span><span class="font-caption text-caption uppercase tracking-wider font-semibold">Eryeeta / Mbarara Highway</span></div><span class="text-outline-variant">•</span><span class="font-caption text-caption bg-surface-container px-space-sm py-1 rounded text-on-surface">Shift A • On Duty</span></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs bg-surface-container px-space-md py-space-xs rounded-lg"><span class="material-symbols-outlined text-on-surface-variant text-[18px]">call</span><span class="font-label text-label text-on-surface font-semibold">Ext: 104</span></div><div class="flex items-center gap-space-sm"><button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 px-space-xl pb-space-xl flex-1 bg-background"><div class="flex flex-col w-full">
+<!-- Top Command & Role Switcher Header -->
+<section class="bg-surface-container-low rounded-xl p-space-lg mb-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded bg-primary-container text-on-primary font-label text-label">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest animate-pulse"></span>
+            Frontline OS v3.2 • 66 Roles
+          </span>
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Africa/Kampala 14:48:22
+          </span>
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface">
+            VAT 18% Compliant
+          </span>
+</div>
+<h1 class="font-display text-display text-primary tracking-wide">
+          Frontline Staff Family Portal
+        </h1>
+<p class="font-body text-body text-on-surface-variant max-w-2xl">
+          Unified operations matrix and dynamic mobile simulator for Igongo Country Hotel &amp; Cultural Centre across Hospitality, F&amp;B, Cultural Tourism, Maintenance, and Security divisions.
+        </p>
+</div>
+<!-- Quick Role Selection Selector & Simulator Controls -->
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="flex flex-col gap-1 min-w-[240px]">
+<label class="font-label text-label text-on-surface-variant font-semibold" for="role-select">Active Operational Role</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-title text-subtitle shadow-sm appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary" id="role-select" onchange="switchRole(this.value)">
+<optgroup label="Hospitality &amp; Front Office">
+<option selected="" value="receptionist">Receptionist • Frontline Front Desk</option>
+<option value="concierge">Concierge Agent • Guest Experience</option>
+<option value="porter">Luggage Porter • Bell Desk</option>
+<option value="cashier">Frontline Cashier • Central Desk</option>
+</optgroup>
+<optgroup label="Food &amp; Beverage Operations">
+<option value="waiter">Floor Waiter • Matooke Terrace</option>
+<option value="chef_partie">Chef de Partie • Hot Line</option>
+<option value="bartender">Mixologist / Bartender • Eriijukiro Bar</option>
+<option value="food_runner">Express Food Runner • Kitchen Expeditor</option>
+</optgroup>
+<optgroup label="Housekeeping &amp; Facilities">
+<option value="room_attendant">Room Attendant • Mugore Royal Wing</option>
+<option value="laundry">Laundry Specialist • Linen Care</option>
+<option value="linen_keeper">Linen Keeper • Central Store</option>
+</optgroup>
+<optgroup label="Engineering &amp; Technical">
+<option value="electrician">Senior Electrician • Power Distribution</option>
+<option value="plumber">Water Systems Tech • Borehole &amp; Supply</option>
+<option value="generator_op">Generator Specialist • Primary Backup</option>
+</optgroup>
+<optgroup label="Security &amp; Safety">
+<option value="security_guard">Security Officer • Main Highway Gate</option>
+<option value="lifeguard">Head Lifeguard • Pool &amp; Leisure Deck</option>
+<option value="cctv_operator">Surveillance Specialist • Dispatch HQ</option>
+</optgroup>
+<optgroup label="Cultural Centre &amp; Tours">
+<option value="museum_guide">Cultural Curator &amp; Museum Guide • Eriijukiro</option>
+<option value="craftsperson">Traditional Potter &amp; Artisan • Village</option>
+</optgroup>
+<optgroup label="Logistics &amp; Fulfillment">
+<option value="store_keeper">Master Storekeeper • Central Warehouse</option>
+<option value="delivery_rider">Express Dispatch Rider • Biharwe Route</option>
+</optgroup>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end">
+<button class="h-11 px-space-md rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-title text-subtitle flex items-center gap-space-xs shadow-sm transition-colors" onclick="triggerAlertModal('test_sync')" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">sync</span>
+            Force Telemetry Sync
+          </button>
+<button class="h-11 px-space-md rounded-lg bg-primary hover:bg-tertiary text-on-primary font-title text-subtitle flex items-center gap-space-xs shadow-sm transition-colors" onclick="toggleSimulatorInspect()" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+            Scan Badge / NFC
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Dual Workspace: Left Master Simulator Canvas | Right Operational Subsystems & Family Controls -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT COLUMN: Mobile Phone Simulator (Strict 390x844 Shell Representation) -->
+<div class="xl:col-span-5 flex flex-col items-center">
+<div class="w-full flex items-center justify-between px-space-sm mb-space-sm">
+<span class="font-label text-label uppercase tracking-widest text-on-surface-variant font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">smartphone</span>
+          Uganda Staff Hardware Canvas • 390 × 844
+        </span>
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+<span class="font-caption text-caption text-on-surface font-medium">Cellular / VPN Locked</span>
+</div>
+</div>
+<!-- Physical Phone Frame Container -->
+<div class="w-[390px] h-[844px] bg-surface rounded-[40px] shadow-2xl relative overflow-hidden flex flex-col select-none ring-8 ring-inverse-surface/10">
+<!-- Hardware Speaker Notch & Status Bar -->
+<div class="h-11 w-full bg-surface-container-low px-6 flex items-center justify-between shrink-0 pt-2 z-30">
+<span class="font-title text-[13px] font-bold text-on-surface tracking-tighter" id="sim-clock">14:48</span>
+<!-- Dynamic Island / Speaker Pill -->
+<div class="w-24 h-4 bg-inverse-surface rounded-full flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-inverse-surface/80"></div>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[15px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[15px]">wifi</span>
+<span class="material-symbols-outlined text-[17px]">battery_5_bar</span>
+</div>
+</div>
+<!-- Mobile Header Bar: Role Identification & Pulse -->
+<header class="px-space-md py-space-sm bg-surface-container-lowest flex items-center justify-between shrink-0 shadow-sm z-20">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-display text-subtitle shrink-0" id="sim-role-avatar">
+              R
+            </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline text-[15px] leading-tight text-on-surface font-bold truncate" id="sim-role-name">Judith Kiconco</span>
+<span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant truncate" id="sim-role-subtitle">Lead Receptionist • Ankole Desk</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="relative w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container" onclick="triggerAlertModal('notifs')" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container" onclick="triggerAlertModal('help')" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Mobile Body Content (Exact Phone Viewport) -->
+<div class="flex-1 overflow-y-auto px-space-md py-space-md flex flex-col gap-space-md bg-background">
+<!-- Operations Pulse Banner (Display 26 Cinzel display moment) -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-tertiary text-on-primary p-space-md shadow-md">
+<div class="flex items-start justify-between relative z-10">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-ping"></span>
+<span class="font-label text-caption uppercase tracking-wider text-on-tertiary-container font-semibold">Live Operations Pulse</span>
+</div>
+<h2 class="font-display text-[22px] leading-tight text-on-primary font-bold">
+                  Eriijukiro Hall
+                </h2>
+<p class="font-caption text-caption text-on-primary-container mt-0.5" id="sim-pulse-summary">
+                  Occupancy 88% • VIP Arrival: Hon. Minister Baryomunsi • Matooke Banquet Ready
+                </p>
+</div>
+<div class="px-space-xs py-0.5 rounded bg-surface-container-lowest/20 backdrop-blur-sm text-on-primary font-caption text-[10px] tracking-wide shrink-0">
+                Shift A • 06:00-15:00
+              </div>
+</div>
+<div class="mt-space-md grid grid-cols-3 gap-space-xs pt-space-xs border-t border-on-primary/10">
+<div class="flex flex-col">
+<span class="font-caption text-[10px] text-on-tertiary-container uppercase">Duty Roster</span>
+<span class="font-title text-subtitle font-bold text-on-primary" id="sim-pulse-metric1">18 Present</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-[10px] text-on-tertiary-container uppercase">Pending SLA</span>
+<span class="font-title text-subtitle font-bold text-on-tertiary-container" id="sim-pulse-metric2">3 Overdue</span>
+</div>
+<div class="flex flex-col">
+<span class="font-caption text-[10px] text-on-tertiary-container uppercase">UGX Today</span>
+<span class="font-title text-subtitle font-bold text-on-primary" id="sim-pulse-metric3">4.2M</span>
+</div>
+</div>
+</div>
+<!-- Quick Interactive Operational Alert Banner -->
+<div class="rounded-lg p-space-sm bg-emerald-50 text-emerald-950 flex items-center justify-between shadow-sm" id="sim-scan-banner">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-[12px] font-bold text-emerald-900 leading-tight">Mugore Royal Pass Verified</span>
+<span class="font-caption text-[10px] text-emerald-800">Room 108 • VIP Heritage Tour Included</span>
+</div>
+</div>
+<button class="text-emerald-700 hover:text-emerald-900 font-label text-caption font-bold px-1" onclick="acknowledgeBanner()" type="button">
+              DISMISS
+            </button>
+</div>
+<!-- Scalable Role Action Tile Grid (Up to 8 high-impact 2-column actions) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label text-label uppercase text-on-surface-variant font-bold">Assigned Action Nodes</span>
+<span class="font-caption text-caption text-on-surface-variant" id="sim-tile-counter">6 nodes operational</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm" id="sim-tiles-grid">
+<!-- Dynamically populated via JS switchRole() function -->
+</div>
+</div>
+<!-- Active Priority Task Micro-Card -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label text-label font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]">priority_high</span>
+                Critical Path Item
+              </span>
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-primary-container text-on-primary font-semibold">T-12m</span>
+</div>
+<p class="font-body text-body text-on-surface font-semibold" id="sim-priority-task">
+              Verify Ankole Longhorn dairy butter supply for presidential breakfast service at Igongo Cultural Museum pavilion.
+            </p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-caption text-caption text-on-surface-variant">Assignee: Head Chef Apollo</span>
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="triggerAlertModal('action_complete')" type="button">Mark Completed →</button>
+</div>
+</div>
+<!-- Bottom Emergency Panic Button Trigger -->
+<div class="rounded-xl bg-surface-container-highest p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error text-[20px]">emergency_home</span>
+<div class="flex flex-col">
+<span class="font-label text-label font-bold text-on-surface">Emergency Response • Code Red</span>
+<span class="font-caption text-[10px] text-on-surface-variant">Silent Security &amp; Medical Dispatch</span>
+</div>
+</div>
+<button class="h-9 px-space-md rounded-lg bg-error hover:bg-on-error-container text-on-error font-label text-label font-bold tracking-wider transition-colors shadow-sm" onclick="triggerEmergencyAlert()" type="button">
+              PANIC
+            </button>
+</div>
+</div>
+<!-- 5-Tab Fixed Frontline Bottom Navigation Bar (Mandatory Architecture) -->
+<nav class="h-16 w-full bg-surface-container-lowest shrink-0 shadow-lg px-2 flex items-center justify-around z-30">
+<!-- Tab 1: Home -->
+<button class="flex flex-col items-center justify-center w-16 h-12 text-primary font-semibold" id="nav-btn-home" onclick="setSimNav('home')" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption text-[11px] leading-tight mt-0.5">Home</span>
+</button>
+<!-- Tab 2: Tasks -->
+<button class="relative flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface" id="nav-btn-tasks" onclick="setSimNav('tasks')" type="button">
+<span class="material-symbols-outlined text-[22px]">checklist</span>
+<span class="absolute top-1 right-3.5 bg-primary text-on-primary font-caption text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">4</span>
+<span class="font-caption text-[11px] leading-tight mt-0.5">Tasks</span>
+</button>
+<!-- Tab 3: Notice Board -->
+<button class="relative flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface" id="nav-btn-notice" onclick="setSimNav('notice')" type="button">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+<span class="absolute top-1.5 right-4 w-2 h-2 bg-primary rounded-full"></span>
+<span class="font-caption text-[11px] leading-tight mt-0.5">Notice</span>
+</button>
+<!-- Tab 4: Me -->
+<button class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface" id="nav-btn-me" onclick="setSimNav('me')" type="button">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-caption text-[11px] leading-tight mt-0.5">Me</span>
+</button>
+<!-- Tab 5: Dynamic 5th Role Work Queue (< 12 Chars) -->
+<button class="relative flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface" id="nav-btn-workqueue" onclick="setSimNav('work_queue')" type="button">
+<span class="material-symbols-outlined text-[22px]" id="nav-workqueue-icon">luggage</span>
+<span class="absolute top-1 right-3.5 bg-primary text-on-primary font-caption text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold" id="nav-workqueue-badge">7</span>
+<span class="font-caption text-[11px] leading-tight mt-0.5 truncate max-w-[58px]" id="nav-workqueue-label">Arrivals</span>
+</button>
+</nav>
+<!-- Home Bar Indicator -->
+<div class="h-4 w-full bg-surface-container-lowest flex items-center justify-center pb-1">
+<div class="w-32 h-1 bg-inverse-surface/30 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Family Operations Dashboard, Live Subsystems & Telemetry -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Subsystem 1: Live Fiscal POS & Kitchen Ticket Preview Component -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline text-headline text-on-surface">Live POS Ticket • Matooke Terrace #04</span>
+<span class="font-caption text-caption text-on-surface-variant">Server: Tumusiime Brian • Order #IG-2024-8841</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label text-label px-space-sm py-1 rounded bg-emerald-100 text-emerald-800 font-bold">KDS Status: Firing</span>
+<span class="font-label text-label px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-semibold">Table 14</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Ticket Item Details -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label text-label font-bold text-on-surface">Course 1: Heritage Grill</span>
+<span class="font-caption text-caption text-on-surface-variant">Station: Charcoal Pit</span>
+</div>
+<div class="space-y-1.5 font-body text-body">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">1 × Ankole Beef Steak (Medium Rare)</span>
+<span class="font-mono text-on-surface font-semibold">UGX 54,000</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>• Side: Steamed Eshabwe Dip</span>
+<span class="font-mono">UGX 12,000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-semibold text-on-surface">2 × Igongo Fresh Passion Blend</span>
+<span class="font-mono text-on-surface font-semibold">UGX 18,000</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-highest/60 -mx-space-md -mb-space-md p-space-md rounded-b-lg">
+<div class="flex justify-between text-caption font-caption text-on-surface-variant">
+<span>Net Total Before Taxes</span>
+<span class="font-mono">UGX 71,186</span>
+</div>
+<div class="flex justify-between text-caption font-caption text-on-surface-variant">
+<span>Value Added Tax (18% Statutory)</span>
+<span class="font-mono">UGX 12,814</span>
+</div>
+<div class="flex justify-between font-title text-title text-primary font-bold mt-1">
+<span>Gross Payable Total</span>
+<span class="font-mono">UGX 84,000</span>
+</div>
+<span class="font-caption text-[10px] text-on-surface-variant block mt-0.5">Includes VAT (18%) • Africa/Kampala EFRIS Synced</span>
+</div>
+</div>
+<!-- Live Room & Scan Status Showcase Card -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label text-label font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-emerald-700">bedroom_parent</span>
+                  Mugore Villa 204 • Inspection
+                </span>
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-emerald-700 text-on-primary font-bold">READY</span>
+</div>
+<div class="space-y-2 mt-space-xs">
+<div class="flex items-center justify-between p-space-xs bg-surface-container-lowest rounded">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Linen sanitized &amp; folded (Ankole Crest)</span>
+</div>
+<span class="font-caption text-[10px] text-on-surface-variant">13:20</span>
+</div>
+<div class="flex items-center justify-between p-space-xs bg-surface-container-lowest rounded">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Solar water heater tested • 44°C</span>
+</div>
+<span class="font-caption text-[10px] text-on-surface-variant">13:45</span>
+</div>
+<div class="flex items-center justify-between p-space-xs bg-surface-container-lowest rounded">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+<span class="font-caption text-caption text-on-surface">Cultural VIP fruit basket placed</span>
+</div>
+<span class="font-caption text-[10px] text-on-surface-variant">14:10</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mt-space-md">
+<button class="flex-1 h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-title text-subtitle transition-colors" onclick="triggerAlertModal('audit_room')" type="button">
+                Audit Checklist
+              </button>
+<button class="flex-1 h-10 rounded-lg bg-primary hover:bg-tertiary text-on-primary font-title text-subtitle transition-colors" onclick="triggerAlertModal('release_key')" type="button">
+                Release RFID Key
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Subsystem 2: Scan Result Banner & NFC Simulator Matrix -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">contactless</span>
+</div>
+<div>
+<span class="font-headline text-headline text-on-surface">Wristband &amp; Gate Access Matrix</span>
+<p class="font-caption text-caption text-on-surface-variant">Live verification engine for Cultural Museum, Pool deck, and Royal Wings.</p>
+</div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container-high px-space-sm py-1 rounded">
+            NFC Reader: Online (900MHz)
+          </span>
+</div>
+<!-- Three Status State Banners (Green Welcome / Amber Check / Red Refused) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Green State -->
+<div class="p-space-md rounded-lg bg-emerald-50 text-emerald-900 flex flex-col justify-between shadow-sm cursor-pointer hover:bg-emerald-100 transition-colors" onclick="testBannerState('green')">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-emerald-700 text-[20px]">check_circle</span>
+<span class="font-label text-label font-bold text-emerald-800 uppercase">ACCESS GRANTED</span>
+</div>
+<p class="font-caption text-caption text-emerald-950 font-medium">
+              Wristband #UG-9041 verified. Full Museum &amp; Eclipse Monument access granted.
+            </p>
+<span class="font-caption text-[10px] text-emerald-700 mt-space-sm font-mono">CODE: 200_VALIDATED</span>
+</div>
+<!-- Amber State -->
+<div class="p-space-md rounded-lg bg-amber-50 text-amber-950 flex flex-col justify-between shadow-sm cursor-pointer hover:bg-amber-100 transition-colors" onclick="testBannerState('amber')">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-amber-700 text-[20px]">warning</span>
+<span class="font-label text-label font-bold text-amber-900 uppercase">INSPECTION DUE</span>
+</div>
+<p class="font-caption text-caption text-amber-950 font-medium">
+              Day pass expires in 14 min. Matooke buffet voucher unredeemed.
+            </p>
+<span class="font-caption text-[10px] text-amber-800 mt-space-sm font-mono">CODE: 301_EXPIRING</span>
+</div>
+<!-- Red State -->
+<div class="p-space-md rounded-lg bg-rose-50 text-rose-950 flex flex-col justify-between shadow-sm cursor-pointer hover:bg-rose-100 transition-colors" onclick="testBannerState('red')">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-rose-700 text-[20px]">block</span>
+<span class="font-label text-label font-bold text-rose-900 uppercase">GATE REFUSED</span>
+</div>
+<p class="font-caption text-caption text-rose-950 font-medium">
+              Blacklisted badge tag. Attempted entrance to Kitchen Cold Storage.
+            </p>
+<span class="font-caption text-[10px] text-rose-700 mt-space-sm font-mono">CODE: 403_RESTRICTED</span>
+</div>
+</div>
+</div>
+<!-- Subsystem 3: Comprehensive Master Specification Roster (66 Roles Master Registry Sample) -->
+<div class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<div>
+<span class="font-headline text-headline text-on-surface">Role Matrix • Igongo 66 Cross-Functional Roster</span>
+<p class="font-caption text-caption text-on-surface-variant">Frontline assignments, tile distribution, dynamic 5th work tabs, and telemetry endpoints.</p>
+</div>
+</div>
+<span class="font-caption text-caption px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-mono">
+            SYNC_INTERVAL: 15s
+          </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label text-label">
+<th class="py-2.5 px-space-md rounded-l">Role Identifier</th>
+<th class="py-2.5 px-space-md">Sector Domain</th>
+<th class="py-2.5 px-space-md">Tile Archetype (1-8)</th>
+<th class="py-2.5 px-space-md">5th Work Tab</th>
+<th class="py-2.5 px-space-md">Telemetry Stream</th>
+<th class="py-2.5 px-space-md text-right rounded-r">Action</th>
+</tr>
+</thead>
+<tbody class="font-body text-body divide-y divide-surface-container-high">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">desk</span>
+                    Receptionist
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Front Office</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">Arrivals • Requests • Folio • Pay</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Arrivals (7)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/pms/checkin</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('receptionist')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">table_bar</span>
+                    Floor Waiter
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">F&amp;B Service</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">My Tables • New Order • Ready • Cash-up</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Tables (4)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/pos/orders</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('waiter')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">skillet</span>
+                    Chef de Partie
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Kitchen Ops</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">Station • Pre-orders • 86 Item • Waste</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Tickets (9)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/kds/tickets</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('chef_partie')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">bed</span>
+                    Room Attendant
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Housekeeping</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">My Rooms • Requests • Fault • Found</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Rooms (12)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/hsk/rooms</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('room_attendant')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+                    Senior Electrician
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Engineering</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">My Jobs • High Voltage • Planned • Asset</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Jobs (3)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/maint/workorder</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('electrician')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">shield</span>
+                    Security Guard
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Safety &amp; Asset</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">Patrol • Checkpoint • Scan Tag • Incident</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Patrol (1)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/sec/patrols</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('security_guard')" type="button">Simulate</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-semibold text-on-surface">
+<span class="material-symbols-outlined text-primary text-[18px]">museum</span>
+                    Museum Tour Guide
+                  </div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant">Cultural Heritage</td>
+<td class="py-3 px-space-md">
+<span class="font-caption text-caption px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface">Tours • Scan Pass • Groups • Exhibits</span>
+</td>
+<td class="py-3 px-space-md font-semibold text-primary">Tours (2)</td>
+<td class="py-3 px-space-md font-mono text-[11px] text-on-surface-variant">/api/v1/tours/groups</td>
+<td class="py-3 px-space-md text-right">
+<button class="font-label text-label text-primary font-bold hover:underline" onclick="switchRole('museum_guide')" type="button">Simulate</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry & Micro-Interaction Overlay Dialog (Hidden by Default) -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-space-md" id="telemetry-modal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-space-lg shadow-2xl flex flex-col gap-space-md border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+<span class="font-headline text-headline text-on-surface" id="modal-title">Action Acknowledged</span>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body text-body text-on-surface-variant" id="modal-desc">
+        The hardware transmission packet has been recorded on the regional Igongo mesh node at Biharwe.
+      </p>
+<div class="p-space-sm rounded bg-surface-container-low font-mono text-[11px] text-on-surface">
+        Payload: <code>STATUS_ACK_200 • EFRIS_OK • AF_KAMPALA_TZ</code>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary hover:bg-tertiary text-on-primary font-title text-subtitle transition-colors" onclick="closeModal()" type="button">
+        Confirm &amp; Resume Duty
+      </button>
+</div>
+</div>
+<!-- Client-side Interactive Logic for Role Switching, Simulator Updates, and Telemetry -->
+<script>
+    const roleDefinitions = {
+      receptionist: {
+        name: "Judith Kiconco",
+        avatar: "JK",
+        title: "Lead Receptionist &bull; Ankole Desk",
+        pulse: "Occupancy 88% &bull; VIP Arrival: Hon. Minister Baryomunsi &bull; Matooke Banquet Ready",
+        metrics: ["18 Present", "3 Overdue", "4.2M"],
+        task: "Verify Ankole Longhorn dairy butter supply for presidential breakfast service at Igongo pavilion.",
+        workTab: "Arrivals",
+        workCount: "7",
+        workIcon: "luggage",
+        tiles: [
+          { icon: "sensor_door", title: "Arrivals", status: "7 due today", action: "arrivals" },
+          { icon: "chat", title: "Guest Requests", status: "3 pending", action: "requests" },
+          { icon: "perm_phone_msg", title: "WhatsApp Concierge", status: "2 unread", action: "whatsapp" },
+          { icon: "account_balance_wallet", title: "Client Folio", status: "Active billing", action: "folio" },
+          { icon: "payments", title: "Take Payment", status: "UGX 4.2M", action: "payment" },
+          { icon: "travel_explore", title: "Lost & Found", status: "1 logged", action: "lostfound" }
+        ]
+      },
+      waiter: {
+        name: "Brian Tumusiime",
+        avatar: "BT",
+        title: "Senior Floor Waiter &bull; Matooke Terrace",
+        pulse: "Matooke Terrace 92% Seated &bull; Charcoal Station Avg Prep: 14 mins",
+        metrics: ["6 Tables", "1 Expedite", "1.8M"],
+        task: "Deliver fresh Eshabwe condiments and roasted goat ribs to Pavilion Table 14.",
+        workTab: "Tables",
+        workCount: "4",
+        workIcon: "table_bar",
+        tiles: [
+          { icon: "table_restaurant", title: "My Tables", status: "4 occupied", action: "tables" },
+          { icon: "post_add", title: "New Order", status: "POS Ready", action: "neworder" },
+          { icon: "skillet", title: "Ready to Serve", status: "2 plates hot", action: "ready" },
+          { icon: "notifications_active", title: "Call Waiter", status: "Table 6 pinged", action: "call" },
+          { icon: "point_of_sale", title: "Take Payment", status: "UGX 64,000", action: "payment" },
+          { icon: "receipt_long", title: "Shift Cash-up", status: "Balanced", action: "cashup" }
+        ]
+      },
+      chef_partie: {
+        name: "Apollo Mugisha",
+        avatar: "AM",
+        title: "Chef de Partie &bull; Hot Line",
+        pulse: "Dinner Rush Commencing &bull; 24kg Ankole Beef Marinating &bull; Fire Pit 220&deg;C",
+        metrics: ["14 Tickets", "0 Missing", "34 Orders"],
+        task: "Verify slow-braised matooke clay pot simmering temperature before VIP banquet seating.",
+        workTab: "Tickets",
+        workCount: "9",
+        workIcon: "skillet",
+        tiles: [
+          { icon: "receipt", title: "Station Tickets", status: "9 active KDS", action: "tickets" },
+          { icon: "timer", title: "Pre-orders", status: "3 for 19:30", action: "preorders" },
+          { icon: "do_not_disturb_on", title: "Mark 86 / Out", status: "2 items off", action: "markout" },
+          { icon: "delete_sweep", title: "Waste Log", status: "0.8kg recorded", action: "waste" }
+        ]
+      },
+      room_attendant: {
+        name: "Allen Ainembabazi",
+        avatar: "AA",
+        title: "Room Attendant &bull; Mugore Royal Wing",
+        pulse: "Turn-down Service: 14/22 Suites Completed &bull; Laundry Cart Restocked",
+        metrics: ["8 Remaining", "1 Linen Run", "4 Inspections"],
+        task: "Deliver organic herbal eucalyptus toiletries to Presidential Villa 102.",
+        workTab: "Rooms",
+        workCount: "12",
+        workIcon: "bedroom_parent",
+        tiles: [
+          { icon: "bed", title: "My Rooms", status: "8 to clean", action: "rooms" },
+          { icon: "room_service", title: "Guest Requests", status: "Extra pillows (104)", action: "requests" },
+          { icon: "build", title: "Report Fault", status: "AC leak reported", action: "fault" },
+          { icon: "inventory_2", title: "Found Item", status: "Watch logged", action: "found" }
+        ]
+      },
+      electrician: {
+        name: "Emmanuel Ssebo",
+        avatar: "ES",
+        title: "Senior Electrician &bull; Facility Engineering",
+        pulse: "Solar Grid 98.4% Efficiency &bull; 150kVA Perkins Standby Live",
+        metrics: ["2 High Priority", "3 Planned", "240V Stable"],
+        task: "Inspect transformer phase line near Eriijukiro Museum lightning arrester.",
+        workTab: "Jobs",
+        workCount: "3",
+        workIcon: "bolt",
+        tiles: [
+          { icon: "engineering", title: "My Assigned Jobs", status: "3 active", action: "jobs" },
+          { icon: "electrical_services", title: "Power Faults", status: "1 kitchen tripping", action: "faults" },
+          { icon: "event_upcoming", title: "Preventive Tasks", status: "Borehole pump #2", action: "planned" },
+          { icon: "barcode_scanner", title: "Scan Asset QR", status: "Ready to scan", action: "scan" }
+        ]
+      },
+      security_guard: {
+        name: "Patrick Okello",
+        avatar: "PO",
+        title: "Security Officer &bull; Main Highway Gate",
+        pulse: "Perimeter Secure &bull; Biharwe Highway Traffic Moderate &bull; Barrier In-Service",
+        metrics: ["42 Vehicles In", "3 Guard Tour", "0 Incidents"],
+        task: "Conduct 15:00 scheduled perimeter checkpoint scan along Ankole Cultural boundary wall.",
+        workTab: "Patrol",
+        workCount: "1",
+        workIcon: "shield",
+        tiles: [
+          { icon: "route", title: "Patrol Route", status: "Zone 3 Next", action: "patrol" },
+          { icon: "qr_code_2", title: "Scan Checkpoint", status: "Tag 08 waiting", action: "checkpoint" },
+          { icon: "badge", title: "Verify Pass", status: "NFC Active", action: "verify" },
+          { icon: "report", title: "Report Incident", status: "None logged", action: "incident" },
+          { icon: "emergency", title: "Code Red Panic", status: "Standby", action: "panic" }
+        ]
+      },
+      museum_guide: {
+        name: "Grace Atuhaire",
+        avatar: "GA",
+        title: "Cultural Curator &bull; Eriijukiro Museum",
+        pulse: "32 International Tour Delegates En Route from Lake Mburo Safari",
+        metrics: ["2 Active Tours", "48 Tickets", "3 Exhibits"],
+        task: "Prepare the 1520 AD Biharwe Eclipse Monument audio presentation for Makerere University delegation.",
+        workTab: "Tours",
+        workCount: "2",
+        workIcon: "museum",
+        tiles: [
+          { icon: "tour", title: "My Tours", status: "2 booked today", action: "tours" },
+          { icon: "confirmation_number", title: "Scan Ticket", status: "48 validated", action: "tickets" },
+          { icon: "groups", title: "Group Rosters", status: "Lake Mburo Group", action: "groups" },
+          { icon: "history_edu", title: "Exhibit Curations", status: "Ankole Drums", action: "exhibits" }
+        ]
+      },
+      store_keeper: {
+        name: "Nicholas Mwesigwa",
+        avatar: "NM",
+        title: "Master Storekeeper &bull; Central Depot",
+        pulse: "Fresh Vegetable Delivery Unloaded from Bushenyi &bull; Cold Room: 2.4&deg;C",
+        metrics: ["18 Requisitions", "2 Low Stock", "14 Vendors"],
+        task: "Verify 500 liters of pasteurized Ankole milk delivery from local Biharwe cooperative.",
+        workTab: "Store",
+        workCount: "8",
+        workIcon: "warehouse",
+        tiles: [
+          { icon: "inventory", title: "Stock Ledger", status: "Synced with SAP", action: "stock" },
+          { icon: "local_shipping", title: "Goods Receiving", status: "3 trucks at gate", action: "receiving" },
+          { icon: "assignment_returned", title: "Internal Issue", status: "Kitchen req #402", action: "issue" },
+          { icon: "warning_amber", title: "Low Stock Alert", status: "Cooking gas (3)", action: "lowstock" },
+          { icon: "qr_code_scanner", title: "Scan Barcode", status: "Ready", action: "scan" },
+          { icon: "fact_check", title: "Cycle Count", status: "Beverages (Zone A)", action: "audit" },
+          { icon: "scale", title: "Meat Weigh-in", status: "Beef 120kg", action: "weigh" },
+          { icon: "local_shipping", title: "Dispatches", status: "4 pending", action: "dispatch" }
+        ]
+      },
+      delivery_rider: {
+        name: "Moses Byamukama",
+        avatar: "MB",
+        title: "Express Dispatch Rider &bull; Biharwe Route",
+        pulse: "Delivery Bike #4 Fuel 85% &bull; Weather: Clear Skies &bull; Mbarara Run Active",
+        metrics: ["5 Drops", "UGX 140k Cash", "12 min avg"],
+        task: "Deliver cultural gift hampers and fresh Igongo bakery loaves to Mbarara City Council.",
+        workTab: "Deliveries",
+        workCount: "5",
+        workIcon: "two_wheeler",
+        tiles: [
+          { icon: "toggle_on", title: "Go Online", status: "Active Dispatch", action: "online" },
+          { icon: "moped", title: "Deliveries", status: "3 en route", action: "deliveries" },
+          { icon: "navigation", title: "Navigate GPS", status: "Biharwe Highway", action: "nav" },
+          { icon: "signature", title: "Proof of Delivery", status: "Signature / Photo", action: "pod" },
+          { icon: "attach_money", title: "Cash Collected", status: "UGX 140,000", action: "cash" },
+          { icon: "analytics", title: "My Earnings", status: "UGX 42,000 today", action: "earnings" }
+        ]
+      },
+      lifeguard: {
+        name: "Joshua Kato",
+        avatar: "JK",
+        title: "Head Lifeguard &bull; Leisure Deck",
+        pulse: "Pool Temp 26&deg;C &bull; Chlorine 1.8ppm &bull; 14 Swimmers on Deck",
+        metrics: ["14 In Pool", "Safe", "pH 7.4"],
+        task: "Execute hourly water chemistry test for deep pool and kids plunge zone.",
+        workTab: "Pool",
+        workCount: "1",
+        workIcon: "pool",
+        tiles: [
+          { icon: "pool", title: "Swimmers Now", status: "14 logged", action: "swimmers" },
+          { icon: "pin", title: "Scan Deck Pass", status: "Pass active", action: "pass" },
+          { icon: "science", title: "Water Chemistry", status: "pH 7.4, Cl 1.8", action: "water" },
+          { icon: "medical_services", title: "First Aid Kit", status: "Inspected 08:00", action: "firstaid" },
+          { icon: "crisis_alert", title: "Pool Alarm", status: "Standby", action: "panic" }
+        ]
+      }
+    };
+
+    function switchRole(roleKey) {
+      const role = roleDefinitions[roleKey] || roleDefinitions['receptionist'];
+      
+      // Update Simulator Top Profile
+      document.getElementById('sim-role-name').innerText = role.name;
+      document.getElementById('sim-role-subtitle').innerHTML = role.title;
+      document.getElementById('sim-role-avatar').innerText = role.avatar;
+
+      // Update Operations Pulse Banner
+      document.getElementById('sim-pulse-summary').innerText = role.pulse;
+      document.getElementById('sim-pulse-metric1').innerText = role.metrics[0];
+      document.getElementById('sim-pulse-metric2').innerText = role.metrics[1];
+      document.getElementById('sim-pulse-metric3').innerText = role.metrics[2];
+
+      // Update Task
+      document.getElementById('sim-priority-task').innerText = role.task;
+
+      // Update 5th Tab
+      document.getElementById('nav-workqueue-label').innerText = role.workTab;
+      document.getElementById('nav-workqueue-badge').innerText = role.workCount;
+      document.getElementById('nav-workqueue-icon').innerText = role.workIcon;
+
+      // Update Tile Grid
+      const tilesContainer = document.getElementById('sim-tiles-grid');
+      tilesContainer.innerHTML = '';
+      
+      document.getElementById('sim-tile-counter').innerText = `${role.tiles.length} nodes operational`;
+
+      role.tiles.forEach(tile => {
+        const tileEl = document.createElement('div');
+        tileEl.className = "flex flex-col justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-colors shadow-sm cursor-pointer min-h-[96px]";
+        tileEl.onclick = () => triggerAlertModal(tile.title);
+        tileEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-primary text-[24px]">${tile.icon}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary/60"></span>
+          </div>
+          <div class="flex flex-col mt-space-xs">
+            <span class="font-title text-[13px] font-bold text-on-surface leading-snug truncate">${tile.title}</span>
+            <span class="font-caption text-[11px] text-on-surface-variant leading-tight truncate">${tile.status}</span>
+          </div>
+        `;
+        tilesContainer.appendChild(tileEl);
+      });
+    }
+
+    function setSimNav(activeTab) {
+      const tabs = ['home', 'tasks', 'notice', 'me', 'workqueue'];
+      tabs.forEach(tab => {
+        const btn = document.getElementById(`nav-btn-${tab}`);
+        if (tab === activeTab || (activeTab === 'work_queue' && tab === 'workqueue')) {
+          btn.className = "flex flex-col items-center justify-center w-16 h-12 text-primary font-bold";
+        } else {
+          btn.className = "relative flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface";
+        }
+      });
+      triggerAlertModal(`Switched to ${activeTab.toUpperCase()} View`);
+    }
+
+    function testBannerState(state) {
+      const banner = document.getElementById('sim-scan-banner');
+      if (state === 'green') {
+        banner.className = "rounded-lg p-space-sm bg-emerald-50 text-emerald-950 flex items-center justify-between shadow-sm";
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-[12px] font-bold text-emerald-900 leading-tight">Access Granted &bull; Museum &amp; Pool</span>
+              <span class="font-caption text-[10px] text-emerald-800">Delegate: Amb. Katungye &bull; VIP All-Access</span>
+            </div>
+          </div>
+          <button type="button" onclick="acknowledgeBanner()" class="text-emerald-700 hover:text-emerald-900 font-label text-caption font-bold px-1">DISMISS</button>
+        `;
+      } else if (state === 'amber') {
+        banner.className = "rounded-lg p-space-sm bg-amber-50 text-amber-950 flex items-center justify-between shadow-sm";
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">warning</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-[12px] font-bold text-amber-900 leading-tight">Attention: Buffet Pass Expiring</span>
+              <span class="font-caption text-[10px] text-amber-800">Valid until 15:15 &bull; Check with Hostess</span>
+            </div>
+          </div>
+          <button type="button" onclick="acknowledgeBanner()" class="text-amber-800 hover:text-amber-950 font-label text-caption font-bold px-1">DISMISS</button>
+        `;
+      } else {
+        banner.className = "rounded-lg p-space-sm bg-rose-50 text-rose-950 flex items-center justify-between shadow-sm";
+        banner.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">block</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-[12px] font-bold text-rose-900 leading-tight">Refused: Unauthorized Entry</span>
+              <span class="font-caption text-[10px] text-rose-800">Zone Restricted: Main Power Room &bull; Dispatch alerted</span>
+            </div>
+          </div>
+          <button type="button" onclick="acknowledgeBanner()" class="text-rose-800 hover:text-rose-950 font-label text-caption font-bold px-1">DISMISS</button>
+        `;
+      }
+    }
+
+    function acknowledgeBanner() {
+      const banner = document.getElementById('sim-scan-banner');
+      banner.className = "rounded-lg p-space-sm bg-surface-container-high text-on-surface-variant flex items-center justify-between";
+      banner.innerHTML = `
+        <div class="flex items-center gap-space-sm">
+          <span class="material-symbols-outlined text-[18px]">sensors</span>
+          <span class="font-caption text-[11px] text-on-surface">NFC Scanner ready for next wristband...</span>
+        </div>
+        <button type="button" onclick="testBannerState('green')" class="font-label text-caption text-primary font-bold">Simulate Scan</button>
+      `;
+    }
+
+    function triggerAlertModal(actionName) {
+      const modal = document.getElementById('telemetry-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      
+      title.innerText = `Action: ${actionName}`;
+      desc.innerText = `Hardware instruction dispatched via Biharwe Local Mesh. Real-time telemetry confirmed by central supervisor console.`;
+      modal.classList.remove('hidden');
+    }
+
+    function triggerEmergencyAlert() {
+      const modal = document.getElementById('telemetry-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      
+      title.innerText = "CODE RED: PANIC DISPATCHED";
+      desc.innerText = "Silent alarm initiated. Security Team Alpha, General Manager, and Biharwe Police Unit notified with live GPS coordinates.";
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('telemetry-modal').classList.add('hidden');
+    }
+
+    function toggleSimulatorInspect() {
+      testBannerState('green');
+      triggerAlertModal("NFC Tag Scanned");
+    }
+
+    // Initialize Default Role on Load
+    switchRole('receptionist');
+  </script>
+</div></main></div></body></html>

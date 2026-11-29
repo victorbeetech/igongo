@@ -1,0 +1,1886 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Igongo Cultural Centre &amp; Country Resort - Super Admin Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@500;600;700&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+}
+::-webkit-scrollbar { display: none; }
+.view-section { display: none; animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.view-section.active-view { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#950a1a",
+        "primary-container": "#b8292f",
+        "primary-fixed": "#ffdad7",
+        "on-primary": "#ffffff",
+        "background": "#fef8f3",
+        "surface": "#fef8f3",
+        "surface-container-low": "#f8f3ee",
+        "surface-container": "#f2ede8",
+        "surface-container-high": "#ece7e2",
+        "surface-container-highest": "#e6e2dd",
+        "on-surface": "#1d1b19",
+        "on-surface-variant": "#5a403f",
+        "outline": "#8e706e",
+        "error": "#ba1a1a",
+        "error-container": "#ffdad6"
+      },
+      fontFamily: {
+        "body": ["\"Source Sans 3\"", "sans-serif"],
+        "display": ["Domine", "serif"]
+      }
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-background font-body text-body text-on-surface antialiased">
+
+<!-- Toast Notifications -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- SIDEBAR NAVIGATION (Switchable) -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low border-r border-surface-container shadow-sm z-50 flex flex-col justify-between select-none">
+  <div class="flex flex-col h-full">
+    <!-- Brand / Property Badge -->
+    <div class="h-16 px-6 flex items-center gap-3 border-b border-surface-container cursor-pointer" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">
+      <div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-white font-display font-bold text-lg shadow-sm">I</div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-display text-base text-on-surface font-bold tracking-tight truncate leading-tight">Igongo Heritage</span>
+        <span class="text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Super Admin Console</span>
+      </div>
+    </div>
+
+    <!-- Navigation List -->
+    <div class="flex-1 overflow-y-auto px-3 py-3 space-y-4" id="sidebar-nav">
+      <!-- TODAY -->
+      <div class="space-y-1">
+        <span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Today</span>
+        <nav class="flex flex-col gap-1">
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all font-semibold text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-view="console-home" data-title="Console Home" data-crumb="Platform / Operations" href="javascript:void(0)" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">
+            <span class="material-symbols-outlined text-[18px]">dashboard</span>
+            <span>Console Home</span>
+          </a>
+          <a class="nav-item flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="dual-approvals" data-title="Dual Approvals Quarantine" data-crumb="Governance / Peer Approvals" href="javascript:void(0)" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]">verified_user</span>
+              <span>Dual Approvals</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary text-[11px] font-bold">3</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="audit-alerts" data-title="Live Audit Trail" data-crumb="Platform / Traceability &amp; Risk" href="javascript:void(0)" onclick="switchView('audit-alerts', 'Live Audit Trail', 'Platform / Traceability &amp; Risk')">
+            <span class="material-symbols-outlined text-[18px]">notifications_active</span>
+            <span>Audit Alerts</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="space-y-1">
+        <span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">People</span>
+        <nav class="flex flex-col gap-1">
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="staff-enrolment" data-title="Staff Enrolment Wizard" data-crumb="Human Capital / Biometrics &amp; Cards" href="javascript:void(0)" onclick="switchView('staff-enrolment', 'Staff Enrolment Wizard', 'Human Capital / Biometrics &amp; Cards')">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>Staff Enrolment</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="hr-records" data-title="HR Records &amp; Staff Dossiers" data-crumb="Human Capital / Employee Registry" href="javascript:void(0)" onclick="switchView('hr-records', 'HR Records &amp; Staff Dossiers', 'Human Capital / Employee Registry')">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>HR Records</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="payroll-nssf" data-title="Payroll &amp; Uganda NSSF Statutory" data-crumb="Finance &amp; HR / Remuneration" href="javascript:void(0)" onclick="switchView('payroll-nssf', 'Payroll &amp; Uganda NSSF Statutory', 'Finance &amp; HR / Remuneration')">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>Payroll &amp; NSSF</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="attendance-shifts" data-title="Attendance &amp; Shifts" data-crumb="Operations / Shift Planning" href="javascript:void(0)" onclick="switchView('attendance-shifts', 'Attendance &amp; Shifts', 'Operations / Shift Planning')">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>Attendance &amp; Shifts</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- GUESTS -->
+      <div class="space-y-1">
+        <span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Guests</span>
+        <nav class="flex flex-col gap-1">
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="room-bookings" data-title="Room Bookings &amp; PMS" data-crumb="Lodging / Cottages &amp; Suites" href="javascript:void(0)" onclick="switchView('room-bookings', 'Room Bookings &amp; PMS', 'Lodging / Cottages &amp; Suites')">
+            <span class="material-symbols-outlined text-[18px]">king_bed</span>
+            <span>Room Bookings</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="crm-profiles" data-title="Guest Profiles &amp; VIP Preferences" data-crumb="Guests / Relationship Management" href="javascript:void(0)" onclick="switchView('crm-profiles', 'Guest Profiles &amp; VIP Preferences', 'Guests / Relationship Management')">
+            <span class="material-symbols-outlined text-[18px]">contact_page</span>
+            <span>CRM Profiles</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="guest-requests" data-title="Frontline Guest Requests" data-crumb="Guests / Concierge" href="javascript:void(0)" onclick="switchView('guest-requests', 'Frontline Guest Requests', 'Guests / Concierge')">
+            <span class="material-symbols-outlined text-[18px]">room_service</span>
+            <span>Guest Requests</span>
+          </a>
+          <!-- Feedback Item (Explicitly Requested) -->
+          <a class="nav-item flex items-center justify-between px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="feedback-details" data-title="Guest Feedback &amp; Sentiment Center" data-crumb="Guests / Experience Quality &amp; NPS" href="javascript:void(0)" onclick="switchView('feedback-details', 'Guest Feedback &amp; Sentiment Center', 'Guests / Experience Quality &amp; NPS')">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]">reviews</span>
+              <span>Feedback</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold">94%</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- FOOD & DRINK -->
+      <div class="space-y-1">
+        <span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Food &amp; Drink</span>
+        <nav class="flex flex-col gap-1">
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="menus-dishes" data-title="Menus, Dishes &amp; VAT 18%" data-crumb="F&amp;B / Recipes &amp; EFRIS Pricing" href="javascript:void(0)" onclick="switchView('menus-dishes', 'Menus, Dishes &amp; VAT 18%', 'F&amp;B / Recipes &amp; EFRIS Pricing')">
+            <span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+            <span>Menus &amp; Dishes</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium bg-primary-container text-white shadow-sm font-semibold" data-view="kitchen-pos" data-title="Kitchen POS &amp; KDS Outlets" data-crumb="F&amp;B / Order Routing &amp; Prep" href="javascript:void(0)" onclick="switchView('kitchen-pos', 'Kitchen POS &amp; KDS Outlets', 'F&amp;B / Order Routing &amp; Prep')">
+            <span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+            <span>Kitchen POS</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="tables-dining" data-title="Tables &amp; Dining Areas" data-crumb="F&amp;B / Kahondo &amp; Terrace" href="javascript:void(0)" onclick="switchView('tables-dining', 'Tables &amp; Dining Areas', 'F&amp;B / Kahondo &amp; Terrace')">
+            <span class="material-symbols-outlined text-[18px]">table_restaurant</span>
+            <span>Tables &amp; Dining</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="stock-inventory" data-title="Stock &amp; Central Stores" data-crumb="Supply Chain / Pantry &amp; Cellar" href="javascript:void(0)" onclick="switchView('stock-inventory', 'Stock &amp; Central Stores', 'Supply Chain / Pantry &amp; Cellar')">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>Stock &amp; Inventory</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- EXPERIENCES -->
+      <div class="space-y-1">
+        <span class="px-3 text-[11px] font-bold tracking-wider text-outline uppercase">Experiences</span>
+        <nav class="flex flex-col gap-1">
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium font-semibold text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-view="museum" data-title="Eriijukiro Cultural Museum" data-crumb="Heritage / Exhibits &amp; Curators" href="javascript:void(0)" onclick="switchView('museum', 'Eriijukiro Cultural Museum', 'Heritage / Exhibits &amp; Curators')">
+            <span class="material-symbols-outlined text-[18px]">museum</span>
+            <span>Eriijukiro Museum</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="events" data-title="Events &amp; Banquets" data-crumb="Conferences / Gardens &amp; Halls" href="javascript:void(0)" onclick="switchView('events', 'Events &amp; Banquets', 'Conferences / Gardens &amp; Halls')">
+            <span class="material-symbols-outlined text-[18px]">festival</span>
+            <span>Events &amp; Banquets</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-sm font-medium font-semibold text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-view="pool" data-title="Swimming Pool &amp; Sun Deck" data-crumb="Recreation / Towels &amp; Bar" href="javascript:void(0)" onclick="switchView('pool', 'Swimming Pool &amp; Sun Deck', 'Recreation / Towels &amp; Bar')">
+            <span class="material-symbols-outlined text-[18px]">pool</span>
+            <span>Swimming Pool</span>
+          </a>
+          <a class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-view="spa" data-title="Humura Spa &amp; Wellness Club" data-crumb="Wellness / Therapies &amp; Sauna" href="javascript:void(0)" onclick="switchView('spa', 'Humura Spa &amp; Wellness Club', 'Wellness / Therapies &amp; Sauna')">
+            <span class="material-symbols-outlined text-[18px]">spa</span>
+            <span>Humura Spa</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="p-3 space-y-1 bg-surface-container-low border-t border-surface-container">
+      <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" href="javascript:void(0)" onclick="showToast('Switching to Guest Public Booking Portal...')">
+        <span class="material-symbols-outlined text-[18px]">visibility</span>
+        <span>Preview Client View</span>
+      </a>
+      <a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-primary hover:bg-surface-container-high transition-all text-sm font-semibold" href="javascript:void(0)" onclick="showToast('Grace M. session locked for security')">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div class="pl-72">
+  <!-- TOP HEADER -->
+  <header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl border-b border-surface-container z-40">
+    <div class="h-16 w-full px-8 flex items-center justify-between gap-6">
+      <!-- Breadcrumb -->
+      <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-outline truncate">
+        <span class="hover:text-on-surface transition-colors cursor-pointer" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">Role Home</span>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span id="breadcrumb-category" class="truncate">F&amp;B / Order Routing &amp; Prep</span>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span id="breadcrumb-title" class="text-on-surface tracking-normal capitalize text-sm font-bold truncate">Kitchen POS &amp; KDS Outlets</span>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-4 flex-shrink-0">
+        <!-- Quick Search -->
+        <button class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="document.getElementById('quick-search-modal').classList.remove('hidden')">
+          <span class="material-symbols-outlined text-[18px]">search</span>
+          <span class="text-xs text-outline w-36 text-left">Quick search...</span>
+          <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono">Ctrl+K</kbd>
+        </button>
+
+        <!-- Live Node Badge -->
+        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span>Production</span>
+          <span class="text-outline">•</span>
+          <span class="text-on-surface-variant">EAT Sync</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <button class="relative p-2 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div class="flex items-center gap-2 pl-2">
+          <div class="text-right hidden sm:block">
+            <div class="text-xs font-bold text-on-surface leading-tight">Grace M.</div>
+            <div class="text-[10px] text-on-surface-variant">Super Admin (L5)</div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white shadow-sm font-bold text-xs">GM</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY CONTENT AREA (SWITCHABLE VIEWS) -->
+  <main class="relative pt-16 bg-surface min-h-screen">
+    <div class="flex flex-col w-full px-8 py-6 gap-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: CONSOLE HOME (Operations Hub)                                -->
+      <!-- =================================================================== -->
+      <section id="view-console-home" class="view-section flex flex-col gap-6">
+        <!-- Status Banner -->
+        <div class="w-full bg-surface-container-high rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0 text-xs">
+            <div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0"></div>
+            <span class="font-bold text-on-surface">Ugandan Fiscal EFRIS Sync active</span>
+            <span class="text-outline">•</span>
+            <span class="text-on-surface-variant flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              Africa/Kampala 24h • <span class="font-mono font-semibold" id="kampala-clock">02:37:30 EAT</span>
+            </span>
+            <span class="text-outline hidden sm:inline">•</span>
+            <span class="text-on-surface-variant hidden sm:inline">0 warnings in compilation</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-surface text-on-surface-variant font-mono">Build 2026.11.30-R4</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-primary font-bold">Uganda Tier-1 Node</span>
+          </div>
+        </div>
+
+        <!-- Executive Header & Action Command Suite -->
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-1.5 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Platform</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span>Super Admin</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Process Center</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Process-Centric Operations Hub</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Centralized operational dispatch for Igongo Country Hotel, Eriijukiro Cultural Museum &amp; Humura Wellness Complex. Manage multi-step administrative workflows, dual sign-offs, and critical node health.
+            </p>
+          </div>
+          <!-- Quick Action Bar -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="flex items-center gap-2 px-3.5 py-2 bg-surface-container rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-xs font-semibold shadow-sm" onclick="document.getElementById('quick-search-modal').classList.remove('hidden')">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+              <span>Search Process or Record</span>
+              <kbd class="text-[10px] px-1 py-0.5 rounded bg-surface text-outline font-mono">Ctrl+K</kbd>
+            </button>
+            <button class="flex items-center gap-2 px-3.5 py-2 bg-primary-fixed text-primary rounded-lg font-bold text-xs hover:bg-primary-fixed/80 transition-all shadow-sm" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+              <span class="material-symbols-outlined text-[18px]">verified_user</span>
+              <span>Dual Approvals</span>
+              <span class="w-4 h-4 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">3</span>
+            </button>
+            <button class="flex items-center gap-1.5 px-4 py-2 bg-primary-container text-white rounded-lg font-bold text-xs hover:bg-primary transition-all shadow-md" onclick="switchView('staff-enrolment', 'Staff Enrolment Wizard', 'Human Capital')">
+              <span class="material-symbols-outlined text-[18px]">add_circle</span>
+              <span>Start New Process</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Attention Matrix -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm border border-surface-container">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-outline font-bold">Module Health</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">health_and_safety</span>
+            </div>
+            <div class="my-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-2xl text-on-surface font-bold">84</span>
+                <span class="text-xs text-on-surface-variant">/ 85 Online</span>
+              </div>
+              <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-2">
+                <div class="bg-primary h-full rounded-full" style="width: 98.8%"></div>
+              </div>
+            </div>
+            <div class="p-2 bg-surface-container-high rounded-lg flex items-start gap-1.5">
+              <span class="material-symbols-outlined text-error text-[15px] shrink-0 mt-0.5">warning</span>
+              <div class="flex flex-col text-[11px]">
+                <span class="font-bold text-on-surface">Eriijukiro 3D Tour Server</span>
+                <span class="text-on-surface-variant">Re-indexing mesh (ETA 28m)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm border border-surface-container cursor-pointer hover:shadow-md transition-shadow" onclick="switchView('dual-approvals', 'Dual Approvals Quarantine', 'Governance / Peer Approvals')">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-outline font-bold">Dual Approvals</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">security</span>
+            </div>
+            <div class="my-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-2xl text-primary font-bold">3</span>
+                <span class="text-xs text-on-surface-variant">Awaiting 2nd Signoff</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant mt-1 leading-snug">
+                High-risk modifications held in quarantine.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-primary font-bold">Tier-1 Escalation</span>
+              <span class="text-on-surface-variant">42m oldest</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm border border-surface-container">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-outline font-bold">Change Sets</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">history_toggle_off</span>
+            </div>
+            <div class="my-3">
+              <span class="text-sm font-bold font-mono text-on-surface">CS-2026-118</span>
+              <p class="text-xs text-on-surface font-semibold mt-0.5 line-clamp-1">Festive Season Menu &amp; Rates</p>
+              <span class="text-[11px] text-on-surface-variant flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-[13px]">alarm</span> 01 Dec 04:00 UTC
+              </span>
+            </div>
+            <button class="w-full text-center py-1 rounded bg-primary-container text-white text-xs font-bold transition-all hover:bg-primary" onclick="showToast('Dry-run simulation complete: 0 conflicts detected')">Dry-Run Simulation</button>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm border border-surface-container">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-outline font-bold">Background Jobs</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">sync</span>
+            </div>
+            <div class="my-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-2xl text-on-surface font-bold">41</span>
+                <span class="text-xs text-on-surface-variant">Running</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1 text-[11px]">
+                <span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">0 Failed</span>
+                <span class="text-outline">•</span>
+                <span class="text-on-surface-variant">2 Crons Scheduled</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-on-surface-variant flex justify-between">
+              <span>EFRIS Nightly Reconcile</span>
+              <span class="font-mono text-outline">04:00 UTC</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 flex flex-col justify-between shadow-sm border border-surface-container">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider text-outline font-bold">NFC &amp; Terminals</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">point_of_sale</span>
+            </div>
+            <div class="my-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-2xl text-on-surface font-bold">142</span>
+                <span class="text-xs text-error font-bold">/ 2 Alerting</span>
+              </div>
+              <p class="text-[11px] text-on-surface-variant mt-1">
+                Matooke Terrace Bar POS #2 packet drop.
+              </p>
+            </div>
+            <button class="w-full text-center py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface text-xs font-semibold" onclick="showToast('Diagnostic ping sent to POS-MTB-02: Roundtrip 48ms')">Ping &amp; Diagnose POS</button>
+          </div>
+        </div>
+
+        <!-- Process Launchers -->
+        <div class="flex flex-col gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-outline font-bold">Process Architecture</span>
+            <h2 class="font-display text-xl text-on-surface font-bold">Operational Workflows &amp; Process Launchers</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Process 1 -->
+            <div class="bg-surface rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-surface-container cursor-pointer group" onclick="switchView('staff-enrolment', 'Staff Enrolment Wizard', 'Human Capital')">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">person_add</span>
+                  </div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">5 STEPS</span>
+                </div>
+                <h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors">Staff Enrolment Flow</h3>
+                <p class="text-xs text-on-surface-variant line-clamp-2">Biometrics, RFID card write, HR details, role matrix assignment &amp; payroll setup.</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 text-primary font-bold text-xs">
+                <span>Launch Wizard</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+
+            <!-- Process 2 -->
+            <div class="bg-surface rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-surface-container cursor-pointer group" onclick="switchView('menus-dishes', 'Menus &amp; Dishes (18% VAT)', 'Food &amp; Drink')">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                  </div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">5 STEPS</span>
+                </div>
+                <h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors">Add Dish to Menu</h3>
+                <p class="text-xs text-on-surface-variant line-clamp-2">Recipe specifications, allergens, UGX 18% VAT pricing &amp; KDS routing.</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 text-primary font-bold text-xs">
+                <span>Configure Recipe</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+
+            <!-- Process 3 -->
+            <div class="bg-surface rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-surface-container cursor-pointer group" onclick="switchView('room-bookings', 'Room Bookings &amp; PMS', 'Lodging')">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">king_bed</span>
+                  </div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">PMS GRID</span>
+                </div>
+                <h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors">Cottage &amp; Room Booking</h3>
+                <p class="text-xs text-on-surface-variant line-clamp-2">Live chalet inventory, Rwizi executive suites, check-in folios &amp; keycard sync.</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 text-primary font-bold text-xs">
+                <span>Open Room Grid</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+
+            <!-- Process 4 -->
+            <div class="bg-surface rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between border border-surface-container cursor-pointer group" onclick="switchView('feedback-details', 'Guest Feedback &amp; Sentiment', 'Guests')">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">reviews</span>
+                  </div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold">SENTIMENT</span>
+                </div>
+                <h3 class="font-bold text-sm text-on-surface group-hover:text-primary transition-colors">Guest Feedback Resolution</h3>
+                <p class="text-xs text-on-surface-variant line-clamp-2">NPS reviews, EFRIS folio mapping, WhatsApp concierge dispatch &amp; loyalty points.</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 text-primary font-bold text-xs">
+                <span>Inspect Feedback</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: FEEDBACK & SENTIMENT CENTER (Explicitly Requested Screen)   -->
+      <!-- =================================================================== -->
+      <section id="view-feedback-details" class="view-section flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Guests &amp; Experiences</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Feedback Details &amp; Sentiment Analysis</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Guest Feedback &amp; Sentiment Center</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Omnichannel reviews from Cottages, Kahondo Dining Room, Eriijukiro Museum tours and Humura Spa. Real-time NPS, EFRIS folio mapping, and rapid frontline resolution.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="px-3.5 py-2 bg-surface-container rounded-lg text-on-surface font-bold text-xs flex items-center gap-1.5 shadow-sm hover:bg-surface-container-high transition-colors" onclick="showToast('Exporting Sentiment PDF Dossier for Board of Directors...')">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Export Audit Dossier</span>
+            </button>
+            <button class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary transition-colors" onclick="showToast('Syncing Google Reviews &amp; TripAdvisor API...')">
+              <span class="material-symbols-outlined text-[16px]">sync</span>
+              <span>Sync Channels</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric KPI Strips -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-container-low rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <span class="text-[11px] text-outline uppercase font-bold">Net Promoter Score (NPS)</span>
+            <div class="flex items-baseline gap-1 my-1">
+              <span class="font-display text-2xl text-primary font-bold">+78</span>
+              <span class="text-xs text-primary font-bold">World Class Tier</span>
+            </div>
+            <span class="text-xs text-on-surface-variant">88% Promoters • 3% Detractors</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <span class="text-[11px] text-outline uppercase font-bold">Overall Guest Sentiment</span>
+            <div class="flex items-baseline gap-1 my-1">
+              <span class="font-display text-2xl text-on-surface font-bold">94.2%</span>
+              <span class="text-xs text-emerald-700 font-bold font-mono">▲ 2.1% MoM</span>
+            </div>
+            <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+              <div class="bg-primary h-full rounded-full" style="width: 94.2%"></div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <span class="text-[11px] text-outline uppercase font-bold">Active Resolution Queue</span>
+            <div class="flex items-baseline gap-1 my-1">
+              <span class="font-display text-2xl text-on-surface font-bold">2</span>
+              <span class="text-xs text-on-surface-variant">Tickets Pending</span>
+            </div>
+            <span class="text-xs text-on-surface-variant">Avg Resolution: 22 mins</span>
+          </div>
+
+          <div class="bg-surface-container-low rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <span class="text-[11px] text-outline uppercase font-bold">EFRIS Mapped Folios</span>
+            <div class="flex items-baseline gap-1 my-1">
+              <span class="font-display text-2xl text-on-surface font-bold font-mono">1,402</span>
+              <span class="text-xs text-on-surface-variant font-mono">/ Nov 2026</span>
+            </div>
+            <span class="text-xs text-on-surface-variant">100% statutory URA tax receipts</span>
+          </div>
+        </div>
+
+        <!-- Master-Detail Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Feed List (7 Cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <!-- Review 1 (Selected) -->
+            <div class="feedback-item bg-surface rounded-xl p-4 shadow-sm border-2 border-primary/50 flex flex-col gap-2 cursor-pointer transition-all" onclick="selectFeedbackCard(this, 'fb-1')">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-display font-bold text-primary">EN</div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-sm font-bold text-on-surface">Eng. Emmanuel Nshemereirwe</span>
+                      <span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-[10px] font-bold text-primary">VIP Gold</span>
+                    </div>
+                    <span class="text-xs text-on-surface-variant">Stayed: Villa 104 (Rwizi Suite) • Check-out 30 Nov</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end">
+                  <div class="flex items-center text-amber-500 text-xs">
+                    <span class="material-symbols-outlined text-[16px] fill-current">star</span>
+                    <span class="material-symbols-outlined text-[16px] fill-current">star</span>
+                    <span class="material-symbols-outlined text-[16px] fill-current">star</span>
+                    <span class="material-symbols-outlined text-[16px] fill-current">star</span>
+                    <span class="material-symbols-outlined text-[16px] fill-current">star_half</span>
+                  </div>
+                  <span class="text-[11px] text-outline">Today, 11:20 EAT</span>
+                </div>
+              </div>
+              <p class="text-xs text-on-surface leading-relaxed">
+                "The Ankole cultural ambiance is truly sublime. The eshabwe and millet bread at dinner was exceptional. Small delay with solar hot water in Villa 104 at 07:00, but technician Kigozi fixed it under 15 minutes with complete courtesy."
+              </p>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container text-xs">
+                <span class="text-emerald-700 font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px]">check_circle</span> Resolved by Duty Manager
+                </span>
+                <span class="font-mono text-outline">Folio #EFRIS-774921</span>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="feedback-item bg-surface rounded-xl p-4 shadow-sm border border-surface-container flex flex-col gap-2 cursor-pointer transition-all hover:border-outline" onclick="selectFeedbackCard(this, 'fb-2')">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-display font-bold text-on-surface">CB</div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-sm font-bold text-on-surface">Claire Baguma</span>
+                      <span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">Museum Guest</span>
+                    </div>
+                    <span class="text-xs text-on-surface-variant">Eriijukiro Museum Guided Tour #204</span>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end">
+                  <div class="flex items-center text-amber-500 text-xs">
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                  </div>
+                  <span class="text-[11px] text-outline">Yesterday, 16:45 EAT</span>
+                </div>
+              </div>
+              <p class="text-xs text-on-surface leading-relaxed">
+                "Docent Judith Akello’s explanation of the 1520 Biharwe Solar Eclipse monument was mesmerizing. Our international visitors from Kenya were thoroughly impressed by the preservation of southwestern cultural heritage."
+              </p>
+              <div class="flex items-center justify-between pt-2 border-t border-surface-container text-xs">
+                <span class="text-primary font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[15px]">thumb_up</span> Commended Docent Judith
+                </span>
+                <span class="font-mono text-outline">Ticket #MUS-99214</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail Panel (5 Cols) -->
+          <div class="lg:col-span-5 bg-surface-container-low rounded-xl p-5 shadow-sm border border-surface-container flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-surface-container pb-2">
+                <span class="text-xs font-bold text-on-surface uppercase tracking-wider">Feedback Dossier #FB-7749</span>
+                <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary text-[10px] font-bold">Verified Folio</span>
+              </div>
+
+              <!-- Profile Details -->
+              <div class="bg-surface rounded-xl p-3 shadow-sm flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center font-display text-base font-bold">EN</div>
+                  <div>
+                    <h3 class="text-sm font-bold text-on-surface">Eng. Emmanuel Nshemereirwe</h3>
+                    <div class="text-xs text-on-surface-variant">Frequent Business Traveler • <span class="text-primary font-bold">9 Stays</span></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs font-mono bg-surface-container-low p-2 rounded">
+                  <div><span class="text-outline">Room:</span> Villa 104</div>
+                  <div><span class="text-outline">Folio:</span> UGX 1,480,000</div>
+                </div>
+              </div>
+
+              <!-- Verbatim -->
+              <div class="p-3 bg-surface rounded-lg text-xs text-on-surface border-l-4 border-primary italic leading-relaxed">
+                "The Ankole cultural ambiance is truly sublime. The eshabwe and millet bread at dinner was exceptional. Small delay with solar hot water in Villa 104 at 07:00, but technician Kigozi fixed it under 15 minutes."
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-2 pt-2 border-t border-surface-container">
+              <button class="w-full py-2 rounded-lg bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-primary-container shadow-sm" onclick="showToast('Opening WhatsApp Concierge dialog...')">
+                <span class="material-symbols-outlined text-[16px]">chat</span>
+                <span>Reply via WhatsApp Concierge</span>
+              </button>
+              <div class="flex items-center gap-2">
+                <button class="flex-1 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container" onclick="showToast('500 Cultural Loyalty Points credited!')">Award 500 Pts</button>
+                <button class="flex-1 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold hover:bg-surface-container" onclick="showToast('Ticket escalated to GM inbox')">Escalate to GM</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: HR RECORDS & STAFF DOSSIERS (Explicitly Requested Screen)   -->
+      <!-- =================================================================== -->
+      <section id="view-hr-records" class="view-section flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Human Capital</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Employee Registry &amp; Compliance</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">HR Records &amp; Staff Dossiers</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Centralized staff roster across Hospitality, Eriijukiro Cultural Museum, Kitchens &amp; Facilities. NIRA national ID verification, Mifare RFID card bindings, and Uganda NSSF payroll compliance.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="px-3.5 py-2 bg-surface-container rounded-lg text-on-surface font-bold text-xs flex items-center gap-1.5 shadow-sm hover:bg-surface-container-high transition-colors" onclick="showToast('Exporting Uganda NSSF statutory compliance sheet...')">
+              <span class="material-symbols-outlined text-[16px]">table_view</span>
+              <span>Export NSSF Sheet</span>
+            </button>
+            <button class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary transition-colors" onclick="switchView('staff-enrolment', 'Staff Enrolment Wizard', 'Human Capital')">
+              <span class="material-symbols-outlined text-[16px]">person_add</span>
+              <span>Enrol New Staff</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Master-Detail HR Table & Dossier -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-8 bg-surface rounded-xl shadow-sm border border-surface-container overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surface-container-low text-outline uppercase font-bold border-b border-surface-container">
+                <tr>
+                  <th class="py-3 px-4">Employee</th>
+                  <th class="py-3 px-3">NIN &amp; NFC UID</th>
+                  <th class="py-3 px-3">Role &amp; Division</th>
+                  <th class="py-3 px-3">Monthly Wage</th>
+                  <th class="py-3 px-3">Compliance</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-surface-container">
+                <tr class="hover:bg-surface-container/60 cursor-pointer bg-primary-fixed/20" onclick="showToast('Inspecting Judith Akello dossier...')">
+                  <td class="py-3 px-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary-container text-white font-bold flex items-center justify-center">JA</div>
+                    <div>
+                      <div class="font-bold text-on-surface">Judith Akello</div>
+                      <div class="text-[10px] text-on-surface-variant font-mono">#IGH-2024-044</div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-mono">
+                    <div class="font-semibold text-on-surface">CF94021849182A</div>
+                    <div class="text-primary font-bold">04:A2:89:FE:31</div>
+                  </td>
+                  <td class="py-3 px-3">
+                    <div class="font-bold text-on-surface">Senior Cultural Docent</div>
+                    <div class="text-[10px] text-outline">Eriijukiro Museum</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono font-bold text-on-surface">UGX 1,250,000</td>
+                  <td class="py-3 px-3">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">NIRA OK</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container/60 cursor-pointer" onclick="showToast('Inspecting Gordon Bwambale dossier...')">
+                  <td class="py-3 px-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface font-bold flex items-center justify-center">GB</div>
+                    <div>
+                      <div class="font-bold text-on-surface">Gordon Bwambale</div>
+                      <div class="text-[10px] text-on-surface-variant font-mono">#IGH-2022-019</div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-mono">
+                    <div class="font-semibold text-on-surface">CM88019284102B</div>
+                    <div class="text-outline">04:3C:44:91:88</div>
+                  </td>
+                  <td class="py-3 px-3">
+                    <div class="font-bold text-on-surface">Executive Sous Chef</div>
+                    <div class="text-[10px] text-outline">Traditional Kitchen</div>
+                  </td>
+                  <td class="py-3 px-3 font-mono font-bold text-on-surface">UGX 2,100,000</td>
+                  <td class="py-3 px-3">
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">NIRA OK</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Dossier Sidebar (4 Cols) -->
+          <div class="xl:col-span-4 bg-surface-container-low rounded-xl p-5 shadow-sm border border-surface-container flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-surface-container pb-2">
+                <span class="text-xs font-bold text-outline uppercase">Employee Full Dossier</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Active Full-Time</span>
+              </div>
+              <div class="flex items-center gap-3 bg-surface p-3 rounded-xl shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-primary-container text-white font-display text-lg font-bold flex items-center justify-center">JA</div>
+                <div>
+                  <h3 class="text-sm font-bold text-on-surface">Judith Akello</h3>
+                  <div class="text-xs text-primary font-bold">Senior Cultural Docent</div>
+                  <div class="text-[10px] text-on-surface-variant font-mono">CM94021849182A</div>
+                </div>
+              </div>
+              <div class="bg-surface rounded-xl p-3 shadow-sm space-y-1.5 text-xs">
+                <div class="flex justify-between"><span class="text-on-surface-variant">RFID UID:</span> <span class="font-mono font-bold">04:A2:89:FE:31</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">NSSF Number:</span> <span class="font-mono">NSSF-UG-8839021</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Gross Remuneration:</span> <span class="font-mono font-bold text-primary">UGX 1,250,000</span></div>
+              </div>
+            </div>
+            <button class="w-full py-2 rounded-lg bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary-container" onclick="showToast('Re-Keying RFID session for Judith Akello...')">Re-Key RFID Access Card</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: ROOM BOOKINGS & PMS                                         -->
+      <!-- =================================================================== -->
+      <section id="view-room-bookings" class="view-section flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Lodging &amp; Reservations</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Property Management System</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Room Bookings &amp; Cottage Grid</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Live room state for 52 luxury chalets, Rwizi executive suites, and traditional cultural cottages.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">94% Current Occupancy</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div class="bg-surface rounded-xl p-3 border-2 border-emerald-600 shadow-sm flex flex-col justify-between h-24">
+            <div class="flex justify-between items-start font-bold text-sm">Villa 101 <span class="w-2 h-2 rounded-full bg-emerald-600"></span></div>
+            <div class="text-[10px] text-emerald-800 font-bold font-mono">OCCUPIED (K. Mukasa)</div>
+          </div>
+          <div class="bg-surface rounded-xl p-3 border-2 border-emerald-600 shadow-sm flex flex-col justify-between h-24">
+            <div class="flex justify-between items-start font-bold text-sm">Villa 102 <span class="w-2 h-2 rounded-full bg-emerald-600"></span></div>
+            <div class="text-[10px] text-emerald-800 font-bold font-mono">OCCUPIED (UN Mission)</div>
+          </div>
+          <div class="bg-surface rounded-xl p-3 border-2 border-primary shadow-sm flex flex-col justify-between h-24 bg-primary-fixed/20">
+            <div class="flex justify-between items-start font-bold text-sm text-primary">Villa 104 <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span></div>
+            <div class="text-[10px] text-primary font-bold font-mono">CLEAN &amp; READY</div>
+          </div>
+          <div class="bg-surface rounded-xl p-3 border border-surface-container-highest shadow-sm flex flex-col justify-between h-24">
+            <div class="flex justify-between items-start font-bold text-sm">Cottage 201 <span class="w-2 h-2 rounded-full bg-amber-500"></span></div>
+            <div class="text-[10px] text-amber-700 font-bold font-mono">HOUSEKEEPING (45m)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 5: MENUS, DISHES & 18% VAT                                     -->
+      <!-- =================================================================== -->
+      <section id="view-menus-dishes" class="view-section flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Food &amp; Beverage</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Culinary Heritage &amp; Statutory Pricing</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Menus, Dishes &amp; Ugandan VAT 18%</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Authentic western Ugandan traditional cuisine catalog, recipe engineering, allergen tracking, and automatic Uganda Revenue Authority EFRIS fiscal sync.
+            </p>
+          </div>
+          <button class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary transition-colors" onclick="showToast('Opening Add Dish Wizard...')">
+            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+            <span>Add New Dish &amp; VAT</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <div class="space-y-1">
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-primary font-bold">TRADITIONAL SPECIAL</span>
+              <h3 class="font-bold text-sm text-on-surface">Karo Special with Smoked Beef (Eshabwe)</h3>
+              <p class="text-xs text-on-surface-variant">Pure millet bread accompanied by traditional purified butter ghee sauce and smoked tenderloin.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-surface-container flex items-baseline justify-between">
+              <div>
+                <span class="font-mono text-base text-primary font-bold">UGX 45,000</span>
+                <div class="text-[10px] text-outline">Includes 18% VAT (UGX 6,865)</div>
+              </div>
+              <button class="px-2 py-1 rounded bg-surface-container text-on-surface text-xs font-semibold" onclick="showToast('Editing recipe #MEAL-091')">Edit</button>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between">
+            <div class="space-y-1">
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-bold">MAIN COURSE</span>
+              <h3 class="font-bold text-sm text-on-surface">Matooke Steamed in Banana Leaves</h3>
+              <p class="text-xs text-on-surface-variant">Slow-steamed local plantain served with crushed groundnut paste or fresh tilapia stew.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-surface-container flex items-baseline justify-between">
+              <div>
+                <span class="font-mono text-base text-on-surface font-bold">UGX 38,000</span>
+                <div class="text-[10px] text-outline">Includes 18% VAT (UGX 5,796)</div>
+              </div>
+              <button class="px-2 py-1 rounded bg-surface-container text-on-surface text-xs font-semibold" onclick="showToast('Editing recipe #MEAL-104')">Edit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 6: DUAL APPROVALS QUARANTINE                                   -->
+      <!-- =================================================================== -->
+      <section id="view-dual-approvals" class="view-section flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span>Governance &amp; IAM</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Dual Signature Quarantine</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Privileged Dual Approvals Gate</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+              Strict four-eyes governance. High-risk actions cannot execute without an independent Level-4 ratifier.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary text-xs font-bold">3 Pending Signoff</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-error-container text-error font-bold">Financial Regulatory</span>
+              <h3 class="font-bold text-sm text-on-surface">Uganda NSSF Rate 10.0% → 10.5%</h3>
+              <p class="text-xs text-on-surface-variant">Statutory mandate adjustment initiated by CFC Robert K.</p>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-surface-container">
+              <button class="flex-1 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-container" onclick="showToast('NSSF Rate update signed and ratified')">Approve</button>
+              <button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold" onclick="showToast('Change rejected')">Reject</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 7: GENERIC RICH PLACEHOLDER (For Other Sidebar Modules)        -->
+      <!-- =================================================================== -->
+      <!-- VIEW: STAFF ENROLMENT WIZARD (Interactive 5 Steps) -->
+<section id="view-staff-enrolment" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Human Capital</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Staff Enrolment Wizard</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Employee Enrolment &amp; Credentialing</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Complete 5-step operational workflow for NIRA ID verification, contactless Mifare RFID badge encoding, role access assignment, and statutory NSSF compliance.
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" class="px-3.5 py-2 bg-surface-container rounded-lg text-on-surface font-bold text-xs flex items-center gap-1.5 shadow-sm hover:bg-surface-container-high transition-colors" onclick="showToast('Draft saved to local secure cache')">
+        <span class="material-symbols-outlined text-[16px]">save</span>
+        <span>Save Progress</span>
+      </button>
+      <button type="button" class="px-3.5 py-2 bg-surface-container-high text-outline rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-sm hover:text-on-surface transition-colors" onclick="resetWizard()">
+        <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+        <span>Reset Form</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Step Progress Indicator -->
+  <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container">
+    <div class="grid grid-cols-5 gap-2 text-center text-xs font-semibold select-none">
+      <div id="wizard-step-ind-1" class="flex flex-col items-center gap-1 p-2 rounded-lg bg-primary-fixed/20 text-primary border border-primary/40 cursor-pointer" onclick="goToWizardStep(1)">
+        <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-bold">1</div>
+        <span class="text-[11px] font-bold">Bio &amp; NIN</span>
+      </div>
+      <div id="wizard-step-ind-2" class="flex flex-col items-center gap-1 p-2 rounded-lg text-outline cursor-pointer hover:bg-surface-container-low" onclick="goToWizardStep(2)">
+        <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center text-[11px] font-bold">2</div>
+        <span class="text-[11px]">RFID &amp; NFC</span>
+      </div>
+      <div id="wizard-step-ind-3" class="flex flex-col items-center gap-1 p-2 rounded-lg text-outline cursor-pointer hover:bg-surface-container-low" onclick="goToWizardStep(3)">
+        <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center text-[11px] font-bold">3</div>
+        <span class="text-[11px]">HR &amp; Dept</span>
+      </div>
+      <div id="wizard-step-ind-4" class="flex flex-col items-center gap-1 p-2 rounded-lg text-outline cursor-pointer hover:bg-surface-container-low" onclick="goToWizardStep(4)">
+        <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center text-[11px] font-bold">4</div>
+        <span class="text-[11px]">Role Matrix</span>
+      </div>
+      <div id="wizard-step-ind-5" class="flex flex-col items-center gap-1 p-2 rounded-lg text-outline cursor-pointer hover:bg-surface-container-low" onclick="goToWizardStep(5)">
+        <div class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center text-[11px] font-bold">5</div>
+        <span class="text-[11px]">Review &amp; Enrol</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step Forms Container -->
+  <div class="bg-surface rounded-xl p-6 shadow-sm border border-surface-container">
+    <!-- STEP 1: Bio & NIN -->
+    <div id="wizard-step-content-1" class="wizard-step-pane flex flex-col gap-4">
+      <div class="border-b border-surface-container pb-2">
+        <h3 class="font-display text-lg text-on-surface font-bold">Step 1: Personal &amp; Uganda NIRA Identity</h3>
+        <p class="text-xs text-on-surface-variant">Enter candidate biometric details and Uganda National Identification Number (NIN).</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Full Legal Name</label>
+          <input id="wiz-fullname" type="text" value="Kwezi Allan Tumwine" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-semibold focus:outline-none focus:border-primary" placeholder="e.g. Mugisha Ronald">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Uganda NIN Number (14 Characters)</label>
+          <input id="wiz-nin" type="text" value="CM96023849182C" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-mono font-bold uppercase focus:outline-none focus:border-primary" placeholder="CM000000000000">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Date of Birth &amp; Gender</label>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="wiz-dob" type="text" value="1996-04-18" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface focus:outline-none focus:border-primary">
+            <select id="wiz-gender" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface focus:outline-none focus:border-primary">
+              <option selected="">Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Phone (Mobile Money Verified)</label>
+          <input id="wiz-phone" type="text" value="+256 772 384 192" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-mono focus:outline-none focus:border-primary" placeholder="+256 ...">
+        </div>
+      </div>
+      <div class="p-3 bg-surface-container-low rounded-lg border border-surface-container flex items-center justify-between text-xs">
+        <span class="text-on-surface font-medium flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-emerald-700 text-[18px]">verified</span>
+          NIRA Uganda Identity API verification passed (Citizen status verified)
+        </span>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">VERIFIED</span>
+      </div>
+    </div>
+
+    <!-- STEP 2: RFID & NFC -->
+    <div id="wizard-step-content-2" class="wizard-step-pane hidden flex-col gap-4">
+      <div class="border-b border-surface-container pb-2">
+        <h3 class="font-display text-lg text-on-surface font-bold">Step 2: Mifare Classic 1K RFID Card Assignment</h3>
+        <p class="text-xs text-on-surface-variant">Tap the staff physical badge onto the USB desktop scanner or enter the card UID manually.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 bg-surface-container-low rounded-xl border border-surface-container flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">contactless</span>
+            </div>
+            <div>
+              <div class="font-bold text-xs text-on-surface">Desktop Reader #USB-01</div>
+              <div class="text-[11px] text-emerald-700 font-semibold">Listening for NFC contactless badge...</div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-on-surface mb-1">Mifare 13.56 MHz UID</label>
+            <input id="wiz-rfid" type="text" value="04:B8:31:8A:2C" class="w-full px-3 py-2 rounded-lg bg-surface border border-surface-container text-xs font-mono font-bold text-primary focus:outline-none focus:border-primary">
+          </div>
+          <button type="button" class="w-full py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-xs font-bold text-on-surface transition-colors" onclick="document.getElementById('wiz-rfid').value='04:'+Math.floor(Math.random()*89+10)+':'+Math.floor(Math.random()*89+10)+':'+Math.floor(Math.random()*89+10)+':FE'; showToast('New RFID Card UID scanned successfully!')">
+            Simulate NFC Card Tap
+          </button>
+        </div>
+        <div class="p-4 bg-surface-container-low rounded-xl border border-surface-container flex flex-col justify-between gap-3">
+          <div class="text-xs font-bold text-on-surface">Perimeter Access Zones for this Card:</div>
+          <div class="space-y-2 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked="" class="rounded text-primary focus:ring-0">
+              <span>Main Entrance Turnstiles &amp; Timeclock</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked="" class="rounded text-primary focus:ring-0">
+              <span>Staff Canteen &amp; Locker Facilities</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded text-primary focus:ring-0">
+              <span>Restricted Eriijukiro Archive Vault (Requires L4)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded text-primary focus:ring-0">
+              <span>Country Resort Master Key Override</span>
+            </label>
+          </div>
+          <div class="text-[11px] text-outline">Hardware cryptographic key AES-128 write enabled.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: HR & Dept -->
+    <div id="wizard-step-content-3" class="wizard-step-pane hidden flex-col gap-4">
+      <div class="border-b border-surface-container pb-2">
+        <h3 class="font-display text-lg text-on-surface font-bold">Step 3: Department, Remuneration &amp; Uganda NSSF</h3>
+        <p class="text-xs text-on-surface-variant">Configure payroll contract parameters, division, monthly base wage, and statutory deductions.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Operational Division</label>
+          <select id="wiz-division" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-semibold focus:outline-none focus:border-primary">
+            <option>Eriijukiro Cultural Museum</option>
+            <option selected="">Country Hotel &amp; Lodging</option>
+            <option>Kahondo Dining &amp; Kitchens</option>
+            <option>Humura Spa &amp; Wellness</option>
+            <option>Executive Administration &amp; Finance</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Designated Job Title</label>
+          <input id="wiz-title" type="text" value="Front Office Concierge Specialist" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-semibold focus:outline-none focus:border-primary">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Gross Monthly Salary (UGX)</label>
+          <input id="wiz-salary" type="text" value="1,650,000" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-mono font-bold focus:outline-none focus:border-primary">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface mb-1">Uganda NSSF Number</label>
+          <input id="wiz-nssf" type="text" value="NSSF-UG-9104822" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-surface-container text-xs text-on-surface font-mono focus:outline-none focus:border-primary">
+        </div>
+      </div>
+      <div class="p-3 bg-surface-container-low rounded-lg border border-surface-container grid grid-cols-3 gap-2 text-xs text-center">
+        <div><span class="text-outline">Employee NSSF (5%):</span> <div class="font-mono font-bold text-on-surface">UGX 82,500</div></div>
+        <div><span class="text-outline">Employer NSSF (10%):</span> <div class="font-mono font-bold text-on-surface">UGX 165,000</div></div>
+        <div><span class="text-outline">Estimated Net Payout:</span> <div class="font-mono font-bold text-primary">UGX 1,567,500</div></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Role Matrix -->
+    <div id="wizard-step-content-4" class="wizard-step-pane hidden flex-col gap-4">
+      <div class="border-b border-surface-container pb-2">
+        <h3 class="font-display text-lg text-on-surface font-bold">Step 4: System Permissions &amp; Security Roles</h3>
+        <p class="text-xs text-on-surface-variant">Assign console privileges according to the principle of least privilege.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-3 rounded-xl border-2 border-primary bg-primary-fixed/20 flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-xs text-primary">Level 2: Frontline Operations</div>
+            <p class="text-[11px] text-on-surface-variant mt-1">Standard check-in/out, PMS cottage reservation view, guest feedback triage.</p>
+          </div>
+          <span class="mt-3 text-[10px] font-bold uppercase text-primary">Selected Role</span>
+        </div>
+        <div class="p-3 rounded-xl border border-surface-container bg-surface-container-low flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-xs text-on-surface">Level 3: Department Supervisor</div>
+            <p class="text-[11px] text-on-surface-variant mt-1">Discount overrides, kitchen batch approvals, attendance correction.</p>
+          </div>
+          <button type="button" class="mt-3 py-1 rounded bg-surface-container-high text-xs font-semibold text-on-surface hover:bg-surface-container" onclick="showToast('Selected Level 3 Supervisor Role')">Choose</button>
+        </div>
+        <div class="p-3 rounded-xl border border-surface-container bg-surface-container-low flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-xs text-on-surface">Level 4: Financial Controller</div>
+            <p class="text-[11px] text-on-surface-variant mt-1">Dual approval sign-off, statutory EFRIS ledger overrides, salary audit.</p>
+          </div>
+          <button type="button" class="mt-3 py-1 rounded bg-surface-container-high text-xs font-semibold text-on-surface hover:bg-surface-container" onclick="showToast('Dual approval ratifier required for Level 4')">Choose</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Review & Enrol -->
+    <div id="wizard-step-content-5" class="wizard-step-pane hidden flex-col gap-4">
+      <div class="border-b border-surface-container pb-2">
+        <h3 class="font-display text-lg text-on-surface font-bold">Step 5: Enrolment Summary &amp; Final Authorization</h3>
+        <p class="text-xs text-on-surface-variant">Confirm all parameters before binding the RFID chip and registering the new employee.</p>
+      </div>
+      <div class="bg-surface-container-low rounded-xl p-4 border border-surface-container flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-primary text-white font-display text-lg font-bold flex items-center justify-center" id="wiz-rev-avatar">KT</div>
+          <div>
+            <div class="font-bold text-sm text-on-surface" id="wiz-rev-name">Kwezi Allan Tumwine</div>
+            <div class="text-xs text-primary font-bold" id="wiz-rev-title">Front Office Concierge Specialist</div>
+            <div class="text-[10px] text-outline font-mono" id="wiz-rev-nin">NIN: CM96023849182C</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-surface-container text-xs">
+          <div><span class="text-outline">Mifare Card:</span> <div class="font-mono font-bold text-on-surface" id="wiz-rev-rfid">04:B8:31:8A:2C</div></div>
+          <div><span class="text-outline">Division:</span> <div class="font-semibold text-on-surface" id="wiz-rev-dept">Country Hotel &amp; Lodging</div></div>
+          <div><span class="text-outline">Remuneration:</span> <div class="font-mono font-bold text-primary" id="wiz-rev-salary">UGX 1,650,000</div></div>
+          <div><span class="text-outline">NSSF ID:</span> <div class="font-mono text-on-surface" id="wiz-rev-nssf">NSSF-UG-9104822</div></div>
+        </div>
+      </div>
+      <div class="p-3 bg-emerald-100 text-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+        <span>Ready for instant cryptographic card write and HR record provisioning.</span>
+      </div>
+    </div>
+
+    <!-- Wizard Footer Navigation Buttons -->
+    <div class="flex items-center justify-between pt-4 mt-2 border-t border-surface-container">
+      <button type="button" id="wiz-prev-btn" class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface text-xs font-bold hover:bg-surface-container transition-colors disabled:opacity-50" onclick="navWizard(-1)" disabled="">
+        Previous Step
+      </button>
+      <div class="text-xs text-outline font-medium">
+        Step <span id="wiz-current-label">1</span> of 5
+      </div>
+      <button type="button" id="wiz-next-btn" class="px-5 py-2 rounded-lg bg-primary-container text-white text-xs font-bold hover:bg-primary shadow-sm transition-colors" onclick="navWizard(1)">
+        Next Step
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: AUDIT ALERTS & TRACEABILITY -->
+<section id="view-audit-alerts" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Platform &amp; Governance</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Live Audit Alerts</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Live Security Audit &amp; Traceability Trail</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Continuous zero-trust audit ledger. Records all administrative actions, contactless keycard overrides, and fiscal EFRIS receipts across the resort.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Security audit log exported as signed CSV')">
+      <span class="material-symbols-outlined text-[16px]">download</span>
+      <span>Export Audit Log</span>
+    </button>
+  </div>
+  <div class="bg-surface rounded-xl shadow-sm border border-surface-container overflow-hidden">
+    <table class="w-full text-left text-xs">
+      <thead class="bg-surface-container-low text-outline uppercase font-bold border-b border-surface-container">
+        <tr>
+          <th class="py-3 px-4">Timestamp</th>
+          <th class="py-3 px-3">Operator</th>
+          <th class="py-3 px-3">Event &amp; Scope</th>
+          <th class="py-3 px-3">Node / IP</th>
+          <th class="py-3 px-3">Severity</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-container">
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-mono text-outline">14:38:12 EAT</td>
+          <td class="py-3 px-3 font-semibold text-on-surface">Grace M. (L5)</td>
+          <td class="py-3 px-3">Approved VAT exemption rate for diplomatic mission #DIP-102</td>
+          <td class="py-3 px-3 font-mono text-outline">POS-LOBBY-01</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 font-bold text-[10px]">ATTENTION</span></td>
+        </tr>
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-mono text-outline">14:15:00 EAT</td>
+          <td class="py-3 px-3 font-semibold text-on-surface">System Cron</td>
+          <td class="py-3 px-3">Uganda EFRIS B2B tax synchronization batch executed</td>
+          <td class="py-3 px-3 font-mono text-outline">CORE-EFRIS-01</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">INFO</span></td>
+        </tr>
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-mono text-outline">13:52:44 EAT</td>
+          <td class="py-3 px-3 font-semibold text-on-surface">Mugisha R. (L2)</td>
+          <td class="py-3 px-3">Mifare Card write retry for Villa 104 keycard lock</td>
+          <td class="py-3 px-3 font-mono text-outline">RWIZI-NFC-04</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">INFO</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- VIEW: PAYROLL & NSSF -->
+<section id="view-payroll-nssf" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Finance &amp; Remuneration</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Payroll &amp; Uganda NSSF Statutory</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Payroll Run &amp; Statutory Remittance</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Uganda Revenue Authority PAYE tax withholding, National Social Security Fund (10% + 5%), and automated bank disbursement.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Initiating Stanbic Bank Uganda batch payout...')">
+      <span class="material-symbols-outlined text-[16px]">send_money</span>
+      <span>Disburse Payroll Run</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container">
+      <span class="text-[11px] text-outline uppercase font-bold">Total Disbursable Wage</span>
+      <div class="font-display text-2xl text-on-surface font-bold my-1">UGX 84,250,000</div>
+      <span class="text-xs text-on-surface-variant">84 active resort staff on roster</span>
+    </div>
+    <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container">
+      <span class="text-[11px] text-outline uppercase font-bold">Statutory NSSF (15%)</span>
+      <div class="font-display text-2xl text-primary font-bold my-1">UGX 12,637,500</div>
+      <span class="text-xs text-on-surface-variant">Ready for electronic Uganda NSSF portal file</span>
+    </div>
+    <div class="bg-surface rounded-xl p-4 shadow-sm border border-surface-container">
+      <span class="text-[11px] text-outline uppercase font-bold">PAYE Tax Remittance</span>
+      <div class="font-display text-2xl text-on-surface font-bold my-1">UGX 18,420,000</div>
+      <span class="text-xs text-emerald-700 font-bold">URA Tax Clearance Verified</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: ATTENDANCE & SHIFTS -->
+<section id="view-attendance-shifts" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Operations &amp; Manpower</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Attendance &amp; Shifts</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Live Turnstile Attendance &amp; Shift Planner</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Real-time RFID clock-in punches from staff gates, shift rosters for kitchen and tour docents.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-surface-container rounded-lg text-on-surface font-bold text-xs flex items-center gap-1.5 shadow-sm hover:bg-surface-container-high" onclick="showToast('Shift roster synced across all department tablets')">
+      <span class="material-symbols-outlined text-[16px]">schedule</span>
+      <span>Publish Shift Schedule</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Morning Shift Present</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">68 / 72</div>
+      <div class="text-xs text-emerald-700 font-semibold mt-1">94.4% On Time</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Evening Shift Scheduled</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">24 Staff</div>
+      <div class="text-xs text-on-surface-variant mt-1">Starts 16:00 EAT</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Museum Docents on Duty</div>
+      <div class="font-display text-2xl text-primary font-bold mt-1">6 Docents</div>
+      <div class="text-xs text-on-surface-variant mt-1">Covering Biharwe &amp; Exhibits</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Kitchen &amp; Banquets</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">14 Chefs</div>
+      <div class="text-xs text-on-surface-variant mt-1">Prep for 180 dinner guests</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: CRM PROFILES -->
+<section id="view-crm-profiles" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Guests &amp; VIPs</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Guest Profiles &amp; VIP Preferences</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Resort CRM &amp; Guest Profiles</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        VIP dietary preferences, historical stays, cultural itinerary notes, and WhatsApp concierge threads.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Creating new VIP profile card...')">
+      <span class="material-symbols-outlined text-[16px]">person_add</span>
+      <span>New Guest Profile</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-on-surface">Dr. Arthur Mwesigye</span>
+          <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary text-[10px] font-bold">VIP PLATINUM</span>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-1">Makerere University Cultural Fellow • 14 Stays</p>
+        <div class="mt-3 text-xs bg-surface-container-low p-2 rounded text-on-surface">
+          <strong>Preferences:</strong> Enjoys quiet Chalet 204, strictly organic local dishes (Karo, Eshabwe), requires early morning birdwatching briefing.
+        </div>
+      </div>
+      <button type="button" class="mt-3 w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-xs font-semibold text-on-surface" onclick="showToast('Opening Dr. Arthur CRM dossier')">View Guest Profile</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-on-surface">Ambassador Helen Lindqvist</span>
+          <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary text-[10px] font-bold">DIPLOMAT</span>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-1">Nordic Mission to Uganda • 4 Stays</p>
+        <div class="mt-3 text-xs bg-surface-container-low p-2 rounded text-on-surface">
+          <strong>Preferences:</strong> Rwizi Executive Suite, private Eriijukiro museum tour curator needed, gluten-free traditional preparations.
+        </div>
+      </div>
+      <button type="button" class="mt-3 w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-xs font-semibold text-on-surface" onclick="showToast('Opening Ambassador Lindqvist dossier')">View Guest Profile</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-on-surface">Capt. Brian Tumwebaze</span>
+          <span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-bold text-[10px]">FREQUENT</span>
+        </div>
+        <p class="text-xs text-on-surface-variant mt-1">Aviation Captain • 8 Stays</p>
+        <div class="mt-3 text-xs bg-surface-container-low p-2 rounded text-on-surface">
+          <strong>Preferences:</strong> Late checkout requested (15:00 EAT), Humura Spa herbal massage booking upon arrival.
+        </div>
+      </div>
+      <button type="button" class="mt-3 w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-xs font-semibold text-on-surface" onclick="showToast('Opening Capt. Brian dossier')">View Guest Profile</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: GUEST REQUESTS -->
+<section id="view-guest-requests" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Frontline Concierge</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Guest Requests Queue</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Live Frontline Guest Requests</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        In-room service tickets, extra cultural amenities, golf cart transfers, and housekeeping dispatches.
+      </p>
+    </div>
+    <span class="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary text-xs font-bold">3 Active Requests</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-primary font-mono">Villa 104 • Rwizi</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 font-bold">DISPATCHED</span>
+        </div>
+        <h3 class="text-sm font-bold text-on-surface mt-2">Solar Hot Water Check</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Technician Kigozi assigned. Arrived at cottage, completing thermostat check.</p>
+      </div>
+      <button type="button" class="mt-3 py-1.5 rounded bg-primary text-white text-xs font-bold hover:bg-primary-container" onclick="showToast('Request marked as resolved')">Mark Resolved</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-on-surface font-mono">Cottage 202</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-bold">PENDING</span>
+        </div>
+        <h3 class="text-sm font-bold text-on-surface mt-2">Extra Ankole Handwoven Blankets</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Housekeeping team dispatched with 2 premium wool blankets.</p>
+      </div>
+      <button type="button" class="mt-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-xs font-bold text-on-surface" onclick="showToast('Housekeeper notified via pager')">Acknowledge</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-on-surface font-mono">Villa 108</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">RESOLVED</span>
+        </div>
+        <h3 class="text-sm font-bold text-on-surface mt-2">Museum VIP Buggy Transfer</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Guest escorted to Eriijukiro Cultural Museum monument arch.</p>
+      </div>
+      <button type="button" class="mt-3 py-1.5 rounded bg-surface-container-high text-xs font-medium text-outline" disabled="">Closed (13:40 EAT)</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: KITCHEN POS -->
+<section id="view-kitchen-pos" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Food &amp; Beverage</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Kitchen POS &amp; KDS Outlets</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Kitchen Display System (KDS) &amp; Outlets</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Order routing between Kahondo Dining, Matooke Terrace Bar, Poolside Lounge, and Traditional Hearth.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Simulating test order push to traditional kitchen KDS...')">
+      <span class="material-symbols-outlined text-[16px]">receipt_long</span>
+      <span>Push Test KDS Order</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="flex justify-between items-center text-xs border-b border-surface-container pb-2">
+        <span class="font-bold text-on-surface">Ticket #KDS-401 • Table 8</span>
+        <span class="text-primary font-bold font-mono">14m ago</span>
+      </div>
+      <div class="py-3 text-xs space-y-1">
+        <div class="flex justify-between font-semibold"><span>1x Karo with Smoked Beef (Eshabwe)</span> <span>Done</span></div>
+        <div class="flex justify-between font-semibold text-primary"><span>1x Matooke in Banana Leaves</span> <span>Cooking</span></div>
+      </div>
+      <button type="button" class="w-full py-1.5 rounded bg-primary text-white text-xs font-bold hover:bg-primary-container" onclick="showToast('Ticket #KDS-401 bumped to serving')">Bump Order</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="flex justify-between items-center text-xs border-b border-surface-container pb-2">
+        <span class="font-bold text-on-surface">Ticket #KDS-402 • Villa 101</span>
+        <span class="text-outline font-bold font-mono">4m ago</span>
+      </div>
+      <div class="py-3 text-xs space-y-1">
+        <div class="flex justify-between font-semibold text-primary"><span>2x Igongo Herbal Honey Tea</span> <span>Brewing</span></div>
+        <div class="flex justify-between font-semibold text-primary"><span>1x Roasted Plantain &amp; Groundnuts</span> <span>Roasting</span></div>
+      </div>
+      <button type="button" class="w-full py-1.5 rounded bg-primary text-white text-xs font-bold hover:bg-primary-container" onclick="showToast('Ticket #KDS-402 bumped to serving')">Bump Order</button>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="flex justify-between items-center text-xs border-b border-surface-container pb-2">
+        <span class="font-bold text-on-surface">Ticket #KDS-403 • Terrace Bar</span>
+        <span class="text-outline font-bold font-mono">Just now</span>
+      </div>
+      <div class="py-3 text-xs space-y-1">
+        <div class="flex justify-between font-semibold text-primary"><span>2x Nile Special Lager (Chilled)</span> <span>Queued</span></div>
+        <div class="flex justify-between font-semibold text-primary"><span>1x Fresh Passion Fruit Mocktail</span> <span>Queued</span></div>
+      </div>
+      <button type="button" class="w-full py-1.5 rounded bg-primary text-white text-xs font-bold hover:bg-primary-container" onclick="showToast('Ticket #KDS-403 bumped to serving')">Bump Order</button>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: TABLES & DINING -->
+<section id="view-tables-dining" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Food &amp; Beverage</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Tables &amp; Dining Areas</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Dining Hall &amp; Terrace Table Map</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Kahondo Dining Room, Sunset Terrace, and Garden Pavilions live table availability and seated guest covers.
+      </p>
+    </div>
+    <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">18 / 32 Tables Seated</span>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="p-4 rounded-xl border-2 border-emerald-600 bg-surface shadow-sm">
+      <div class="flex justify-between items-center font-bold text-sm text-on-surface">Table 01 • 4 Pax <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span></div>
+      <div class="text-xs text-emerald-700 font-bold mt-2">SEATED (Main Course)</div>
+      <div class="text-[11px] text-outline font-mono mt-1">Waiter: Denis K.</div>
+    </div>
+    <div class="p-4 rounded-xl border-2 border-primary bg-primary-fixed/20 shadow-sm">
+      <div class="flex justify-between items-center font-bold text-sm text-primary">Table 02 • 6 Pax <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span></div>
+      <div class="text-xs text-primary font-bold mt-2">RESERVED (19:30 VIP)</div>
+      <div class="text-[11px] text-outline font-mono mt-1">Guest: Amb. Lindqvist</div>
+    </div>
+    <div class="p-4 rounded-xl border border-surface-container bg-surface shadow-sm">
+      <div class="flex justify-between items-center font-bold text-sm text-on-surface">Table 03 • 2 Pax <span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span></div>
+      <div class="text-xs text-outline font-semibold mt-2">VACANT &amp; SET</div>
+      <div class="text-[11px] text-outline font-mono mt-1">Ready for walk-in</div>
+    </div>
+    <div class="p-4 rounded-xl border-2 border-emerald-600 bg-surface shadow-sm">
+      <div class="flex justify-between items-center font-bold text-sm text-on-surface">Table 04 • 8 Pax <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span></div>
+      <div class="text-xs text-emerald-700 font-bold mt-2">SEATED (Tour Group)</div>
+      <div class="text-[11px] text-outline font-mono mt-1">Waiter: Sarah A.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: STOCK & INVENTORY -->
+<section id="view-stock-inventory" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Supply Chain</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Stock &amp; Central Stores</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Central Pantry &amp; Stores Inventory</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Traditional ghee (Eshabwe batch batches), millet flour, cold chain meats, and beverage par levels.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Initiating emergency re-order PO for local suppliers...')">
+      <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+      <span>Generate Purchase Order</span>
+    </button>
+  </div>
+  <div class="bg-surface rounded-xl shadow-sm border border-surface-container overflow-hidden">
+    <table class="w-full text-left text-xs">
+      <thead class="bg-surface-container-low text-outline uppercase font-bold border-b border-surface-container">
+        <tr>
+          <th class="py-3 px-4">Commodity / Item</th>
+          <th class="py-3 px-3">Category</th>
+          <th class="py-3 px-3">Current Stock</th>
+          <th class="py-3 px-3">Par Level</th>
+          <th class="py-3 px-3">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-surface-container">
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-bold text-on-surface">Pure Ankole Cultured Butter Ghee</td>
+          <td class="py-3 px-3">Dairy / Eshabwe Base</td>
+          <td class="py-3 px-3 font-mono font-bold">48 kg</td>
+          <td class="py-3 px-3 font-mono text-outline">30 kg</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">OPTIMAL</span></td>
+        </tr>
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-bold text-on-surface">Fine Mbarara Finger Millet Flour</td>
+          <td class="py-3 px-3">Grains &amp; Baking</td>
+          <td class="py-3 px-3 font-mono font-bold">120 kg</td>
+          <td class="py-3 px-3 font-mono text-outline">100 kg</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">OPTIMAL</span></td>
+        </tr>
+        <tr class="hover:bg-surface-container/60">
+          <td class="py-3 px-4 font-bold text-on-surface">Smoked Prime Beef Tenderloin</td>
+          <td class="py-3 px-3">Cold Storage Meats</td>
+          <td class="py-3 px-3 font-mono font-bold text-primary">8.5 kg</td>
+          <td class="py-3 px-3 font-mono text-outline">25 kg</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-primary-fixed text-primary text-[10px] font-bold">REORDER NEEDED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- VIEW: ERIIJUKIRO MUSEUM -->
+<section id="view-museum" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Heritage &amp; Culture</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Eriijukiro Cultural Museum</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Eriijukiro Museum Curatorial Hub</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Preserving over 1,200 southwestern Ugandan ethnographic artifacts, Mayanja royal drums, and Biharwe eclipse tours.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Opening museum ticket POS...')">
+      <span class="material-symbols-outlined text-[16px]">confirmation_number</span>
+      <span>Issue Museum Ticket</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-bold">FEATURED EXHIBIT</span>
+        <h3 class="font-bold text-sm text-on-surface mt-2">1520 Biharwe Solar Eclipse Monument</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Commemorating the astronomical event during King Olimi I of Bunyoro's raid on Nkore.</p>
+      </div>
+      <div class="text-xs text-emerald-700 font-bold mt-3">Guided tours depart hourly on the half hour.</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-bold">ROYAL REGALIA</span>
+        <h3 class="font-bold text-sm text-on-surface mt-2">Ankole Longhorn Sacred Cattle Exhibit</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Heritage milk jugs (Ebyanzi), churns, and historical breeding lineage documentation.</p>
+      </div>
+      <div class="text-xs text-on-surface-variant mt-3">Docent: Senior Docent Judith Akello.</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-bold">DIGITAL ARCHIVE</span>
+        <h3 class="font-bold text-sm text-on-surface mt-2">Virtual 3D Interactive Mesh Tour</h3>
+        <p class="text-xs text-on-surface-variant mt-1">Photogrammetry scans of royal drums and archaeological pottery artifacts.</p>
+      </div>
+      <div class="text-xs text-primary font-bold mt-3">Mesh server 98% re-indexed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: EVENTS & BANQUETS -->
+<section id="view-events" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Conferences &amp; Banquets</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Events Management</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Conference Halls &amp; Garden Banquets</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Rwizi Ballroom, Biharwe Amphitheatre, and Country Resort Gardens reservations.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Event booking wizard launched')">
+      <span class="material-symbols-outlined text-[16px]">add</span>
+      <span>Book Event Space</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sm text-on-surface">Rwizi Grand Hall (400 Pax)</h3> <span class="text-xs font-bold text-emerald-700">CONFIRMED</span></div>
+      <p class="text-xs text-on-surface-variant mt-1">Western Regional Medical Summit • 02-04 Dec 2026</p>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-sm text-on-surface">Igongo Cultural Amphitheatre</h3> <span class="text-xs font-bold text-primary">TENTATIVE</span></div>
+      <p class="text-xs text-on-surface-variant mt-1">East African Heritage Gala • 10 Dec 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: SWIMMING POOL -->
+<section id="view-pool" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Recreation</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Swimming Pool &amp; Deck</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Resort Pool &amp; Sun Deck Operations</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Water chemical balance, towel inventory, poolside snack orders, and lifeguard rotation.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-surface-container rounded-lg text-on-surface font-bold text-xs hover:bg-surface-container-high" onclick="showToast('Water chemistry test logged: pH 7.4, Chlorine 2.1ppm')">Log Water Quality Test</button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Water Temp &amp; pH</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">26.4°C • pH 7.4</div>
+      <div class="text-xs text-emerald-700 font-semibold mt-1">Optimal parameters</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Clean Towels Stock</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">142 Towels</div>
+      <div class="text-xs text-on-surface-variant mt-1">Restocked 30m ago</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Active Swimmers</div>
+      <div class="font-display text-2xl text-primary font-bold mt-1">12 Guests</div>
+      <div class="text-xs text-on-surface-variant mt-1">Lifeguard on duty: Ronald T.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW: HUMURA SPA -->
+<section id="view-spa" class="view-section flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+        <span>Wellness &amp; Health</span>
+        <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+        <span class="text-primary font-bold">Humura Spa &amp; Wellness Club</span>
+      </div>
+      <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight">Humura Wellness &amp; Holistic Spa</h1>
+      <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl">
+        Traditional Ugandan botanical oil therapies, cedar wood sauna, steam rooms, and herbal therapies.
+      </p>
+    </div>
+    <button type="button" class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Opening Spa appointment schedule...')">
+      <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+      <span>Book Treatment</span>
+    </button>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Sauna &amp; Steam Temp</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">82°C / 46°C</div>
+      <div class="text-xs text-emerald-700 font-semibold mt-1">Operational &amp; Heated</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Today's Appointments</div>
+      <div class="font-display text-2xl text-on-surface font-bold mt-1">16 Bookings</div>
+      <div class="text-xs text-on-surface-variant mt-1">4 Therapists on duty</div>
+    </div>
+    <div class="bg-surface rounded-xl p-4 border border-surface-container shadow-sm">
+      <div class="text-xs text-outline font-bold uppercase">Top Herbal Treatment</div>
+      <div class="font-display text-lg text-primary font-bold mt-1">Ankole Botanical Oil Massage</div>
+      <div class="text-xs text-on-surface-variant mt-1">Using cold-pressed indigenous botanicals</div>
+    </div>
+  </div>
+</section><section id="view-generic-module" class="view-section flex flex-col gap-6 active-view">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-1 text-xs text-outline uppercase tracking-wider font-semibold">
+              <span id="generic-module-crumb">F&amp;B / Order Routing &amp; Prep</span>
+              <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+              <span class="text-primary font-bold">Node Operations</span>
+            </div>
+            <h1 class="font-display text-2xl md:text-3xl text-on-surface font-bold tracking-tight" id="generic-module-heading">Kitchen POS &amp; KDS Outlets</h1>
+            <p class="text-xs md:text-sm text-on-surface-variant max-w-2xl" id="generic-module-desc">High-availability operational screen for Kitchen POS &amp; KDS Outlets. Subsystem operational with zero latency.</p>
+          </div>
+          <button class="px-3.5 py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center gap-1.5 shadow-md hover:bg-primary" onclick="showToast('Executing primary node command...')">
+            <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+            <span>Execute Action</span>
+          </button>
+        </div>
+
+        <div class="bg-surface rounded-xl p-8 shadow-sm border border-surface-container flex flex-col items-center justify-center text-center py-16 gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[32px]">layers</span>
+          </div>
+          <div class="max-w-md">
+            <h3 class="font-display text-lg text-on-surface font-bold" id="generic-module-card-title">Kitchen POS &amp; KDS Outlets Connected Node</h3>
+            <p class="text-xs text-on-surface-variant mt-1" id="generic-module-card-body">Live terminal telemetry for Kitchen POS &amp; KDS Outlets is active. All interactions are audited under Super Admin Grace M.</p>
+          </div>
+          <div class="flex items-center gap-2 mt-2">
+            <button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-xs font-semibold" onclick="switchView('console-home', 'Console Home', 'Platform / Operations')">Back to Operations Hub</button>
+            <button class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold" onclick="showToast('Running diagnostic probe...')">Run Diagnostics</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- QUICK SEARCH COMMAND PALETTE MODAL (Ctrl + K) -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-start justify-center pt-24 px-4" id="quick-search-modal" onclick="document.getElementById('quick-search-modal').classList.add('hidden')">
+  <div class="bg-surface rounded-xl shadow-2xl w-full max-w-xl p-4 flex flex-col gap-3 border border-surface-container" onclick="event.stopPropagation()">
+    <div class="flex items-center gap-2 bg-surface-container rounded-lg px-3 py-2">
+      <span class="material-symbols-outlined text-outline">search</span>
+      <input class="w-full bg-transparent border-0 outline-none text-xs text-on-surface placeholder:text-outline" placeholder="Jump to module, feedback, HR records, dish or workflow..." type="text">
+      <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-surface text-outline font-mono">ESC</kbd>
+    </div>
+    <div class="flex flex-col gap-1 max-h-80 overflow-y-auto">
+      <span class="text-[10px] uppercase text-outline font-bold px-1">Switch Console Screens</span>
+      <button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('feedback-details', 'Guest Feedback &amp; Sentiment Center', 'Guests / Experience')">
+        <span class="text-xs font-semibold text-on-surface">Feedback &amp; Sentiment Center</span>
+        <span class="text-[10px] text-outline">Jump to screen</span>
+      </button>
+      <button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('hr-records', 'HR Records &amp; Staff Dossiers', 'Human Capital')">
+        <span class="text-xs font-semibold text-on-surface">HR Records &amp; Staff Dossiers</span>
+        <span class="text-[10px] text-outline">Jump to screen</span>
+      </button>
+      <button class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-container text-left" onclick="switchFromCmd('room-bookings', 'Room Bookings &amp; PMS', 'Lodging')">
+        <span class="text-xs font-semibold text-on-surface">Room Bookings &amp; Cottages PMS</span>
+        <span class="text-[10px] text-outline">Jump to screen</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Toast Helper
+  function showToast(message) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'px-4 py-2 rounded-lg bg-on-surface text-surface text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto';
+    toast.innerHTML = `<span class="material-symbols-outlined text-[16px] text-primary-fixed">info</span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => toast.remove(), 250);
+    }, 2800);
+  }
+
+  // Multi-Screen Switching Engine
+  function switchView(viewKey, screenTitle, categoryBreadcrumb) {
+    // 1. Update Sidebar Active Classes
+    document.querySelectorAll('#sidebar-nav .nav-item').forEach(item => {
+      if (item.getAttribute('data-view') === viewKey) {
+        item.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+        item.classList.add('bg-primary-container', 'text-white', 'shadow-sm', 'font-semibold');
+      } else {
+        item.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+        item.classList.remove('bg-primary-container', 'text-white', 'shadow-sm');
+      }
+    });
+
+    // 2. Update Breadcrumbs in Header
+    document.getElementById('breadcrumb-title').textContent = screenTitle;
+    document.getElementById('breadcrumb-category').textContent = categoryBreadcrumb || 'Platform / Operations';
+
+    // 3. Hide all view containers
+    document.querySelectorAll('.view-section').forEach(view => {
+      view.classList.remove('active-view');
+    });
+
+    // 4. Reveal targeted view container
+    const specificViewId = 'view-' + viewKey;
+    const targetEl = document.getElementById(specificViewId);
+
+    if (targetEl) {
+      targetEl.classList.add('active-view');
+    } else {
+      const genView = document.getElementById('view-generic-module');
+      genView.classList.add('active-view');
+      document.getElementById('generic-module-heading').textContent = screenTitle;
+      document.getElementById('generic-module-crumb').textContent = categoryBreadcrumb;
+      document.getElementById('generic-module-card-title').textContent = `${screenTitle} Connected Node`;
+      document.getElementById('generic-module-desc').textContent = `High-availability operational screen for ${screenTitle}. Subsystem operational with zero latency.`;
+      document.getElementById('generic-module-card-body').textContent = `Live terminal telemetry for ${screenTitle} is active. All interactions are audited under Super Admin Grace M.`;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(`Switched view to: ${screenTitle}`);
+  }
+
+  function switchFromCmd(viewKey, screenTitle, categoryBreadcrumb) {
+    document.getElementById('quick-search-modal').classList.add('hidden');
+    switchView(viewKey, screenTitle, categoryBreadcrumb);
+  }
+
+  function selectFeedbackCard(cardEl, id) {
+    document.querySelectorAll('.feedback-item').forEach(c => {
+      c.classList.remove('border-primary/50', 'border-2');
+      c.classList.add('border-surface-container');
+    });
+    cardEl.classList.remove('border-surface-container');
+    cardEl.classList.add('border-primary/50', 'border-2');
+    showToast(`Loaded details for Feedback #${id.toUpperCase()}`);
+  }
+
+  // Live Clock
+  setInterval(() => {
+    const clockEl = document.getElementById('kampala-clock');
+    if (clockEl) {
+      const now = new Date();
+      const options = { timeZone: 'Africa/Kampala', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      clockEl.textContent = new Intl.DateTimeFormat('en-GB', options).format(now) + ' EAT';
+    }
+  }, 1000);
+</script>
+
+
+
+</body></html>
