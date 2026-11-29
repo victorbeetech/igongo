@@ -38,20 +38,26 @@ import '../domain/delivery_pin.dart';
 import '../domain/dish_line.dart';
 import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
+import 'checkout_flow/checkout_app_bar.dart';
 import 'checkout_flow/delivery_location/delivery_location_screen.dart';
 import 'map/delivery_pin_map.dart';
 
-/// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
+/// Opens the checkout for [lines] at [outlet] as a full page with the design's header.
+/// Resolves to true when the order was placed.
 Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) {
   // Step 1: store the order as the shared checkout draft, so the checkout screens read the same live order.
   ProviderScope.containerOf(context)
       .read(checkoutDraftProvider.notifier)
       .set(CheckoutDraft(outlet: outlet, lines: lines));
-  // Step 2: open the sheet as before, with the same outlet and lines.
-  return showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+  // Step 2: open the order as a full page (not a bottom sheet), so it uses the same header as the design steps.
+  return Navigator.of(context).push<bool>(
+    MaterialPageRoute<bool>(
+      builder: (_) => Scaffold(
+        backgroundColor: context.palette.background,
+        appBar: const CheckoutAppBar(title: 'Order Details'),
+        body: SafeArea(child: CheckoutSheet(outlet: outlet, lines: lines)),
+      ),
+    ),
   );
 }
 
