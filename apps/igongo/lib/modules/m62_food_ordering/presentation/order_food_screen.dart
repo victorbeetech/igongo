@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/catalog/catalog.dart';
 import '../../../shared/format/ugx.dart';
+import '../../../shared/screens/home/tile_grid.dart';
 import '../../../shared/live/live_view.dart';
 import '../../../shared/screens/parts/screen_list_view.dart';
 import '../../../shared/screens/screen_layout.dart';
@@ -32,12 +33,12 @@ import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
 import 'dish/dish_gallery.dart';
+import 'food_home/dish_card.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/empty/food_empty_view.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
 import 'food_home/food_top_bar.dart';
-import 'food_home/meal_card.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
 import 'food_home/venue_switch_sheet.dart';
@@ -261,24 +262,21 @@ class OrderFoodScreen extends ConsumerWidget {
     ];
     if (onToday.isEmpty) return const [];
     final n = onToday.length;
+    // Step 2: the section's title, then its dishes as a two-column grid of dish cards (design).
     return [
       FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'item' : 'items'}'),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-        child: Column(
+        child: TileGrid(
           children: [
-            // Step 2: one meal card per dish; View dish opens the dish's info page for this venue.
             for (final i in onToday)
-              Padding(
-                padding: const EdgeInsets.only(bottom: IgongoSpace.sm),
-                child: MealCard(
-                  name: i.name,
-                  price: ugx(i.price),
-                  description: i.description ?? stars[i.id]?.words,
-                  photo: i.photoUrl,
-                  prepMinutes: i.prepMinutes,
-                  onView: () => openItemPage(context, i, outletKey),
-                ),
+              DishCard(
+                name: i.name,
+                amount: ugxAmount(i.price),
+                prepLabel: i.prepMinutes > 0 ? '${i.prepMinutes}m' : null,
+                tag: i.tags.isEmpty ? null : i.tags.first,
+                photo: i.photoUrl,
+                onOpen: () => openItemPage(context, i, outletKey),
               ),
           ],
         ),

@@ -152,6 +152,15 @@ class _OneVenueApi extends OrdersApi {
   Future<List<DeliveryZone>> zones() async => _zones;
 }
 
+/// Taps a dish card by its name. The menu is a long list, so the card can sit below the
+/// phone screen's fold: scroll it into view first, then tap it.
+Future<void> _tapDish(WidgetTester tester, String name) async {
+  await tester.ensureVisible(find.text(name));
+  // The scroll takes effect on the next frame, so draw one before the tap reads the card's position.
+  await tester.pump();
+  await tester.tap(find.text(name));
+}
+
 /// Lets screens, sheets and toasts finish moving (the app has looping
 /// animations, so pumpAndSettle would never return).
 Future<void> _settle(WidgetTester tester, {int seconds = 1}) async {
@@ -170,7 +179,7 @@ Future<void> _openCheckout(WidgetTester tester) async {
     overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_OneVenueApi())],
   );
   await _settle(tester);
-  await tester.tap(find.text('Test snack'));
+  await _tapDish(tester, 'Test snack');
   await _settle(tester);
   // The dish's info page: Order now opens checkout for this dish.
   await tester.tap(find.textContaining('Order now'));
@@ -205,7 +214,7 @@ void main() {
     }
     expect(find.text('Cart'), findsNothing);
     // Step 2: tapping the card opens the dish's info page; Order now opens checkout for it.
-    await tester.tap(find.text('Test snack'));
+    await _tapDish(tester, 'Test snack');
     await _settle(tester);
     await tester.tap(find.textContaining('Order now'));
     await _settle(tester);
@@ -285,7 +294,7 @@ void main() {
     expect(find.text('Grilled tilapia'), findsOneWidget);
     expect(find.text('Test snack'), findsOneWidget);
     // The item page has a Back arrow, optional add-ons and an optional note. Tapping the card opens its info page.
-    await tester.tap(find.text('Grilled tilapia'));
+    await _tapDish(tester, 'Grilled tilapia');
     await _settle(tester);
     expect(find.byType(BackButton), findsOneWidget);
     expect(find.text('Add a drink'), findsOneWidget);
