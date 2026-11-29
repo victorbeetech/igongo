@@ -142,7 +142,7 @@ describe("the food side", () => {
     expect(((await grace.call("GET", `/api/delivery/track/job/${foodJob}`)).body as { rider: unknown }).rider).toBeNull();
     await rider.call("POST", `/api/delivery/jobs/${foodJob}/pickup`);
     await rider.call("POST", "/api/delivery/rider/location", { lat: -0.6072, lng: 30.6545 });
-    const track = (await grace.call("GET", `/api/delivery/track/${order.id}`)).body as { code: string; rider: { lat: number }; eta: string; steps: { step: string; done: boolean }[]; order: { total: number; paid: number; paidBy: string | null; room: string | null; notes: string | null; lines: { name: string; quantity: number; lineTotal: number; options: string[] }[] } | null };
+    const track = (await grace.call("GET", `/api/delivery/track/${order.id}`)).body as { code: string; rider: { lat: number }; eta: string; steps: { step: string; done: boolean }[]; riderPhone: string | null; destination: { lat: number; lng: number } | null; order: { total: number; paid: number; paidBy: string | null; room: string | null; notes: string | null; receiptId: string | null; lines: { name: string; quantity: number; lineTotal: number; options: string[] }[] } | null };
     expect(track.rider.lat).toBeCloseTo(-0.6072);
     expect(track.eta).toBeTruthy();
     expect(track.steps.map((s) => s.done)).toEqual([true, true, true, false]);
@@ -154,8 +154,8 @@ describe("the food side", () => {
     expect(order.total).toBeGreaterThan(38000);
     // The receipt is the cash payment's id; the rider's staff profile has no phone here, and Kakoba has no map point.
     expect(track.order?.receiptId).toBeTruthy();
-    expect((track as { riderPhone: unknown }).riderPhone).toBeNull();
-    expect((track as { destination: unknown }).destination).toBeNull();
+    expect(track.riderPhone).toBeNull();
+    expect(track.destination).toBeNull();
     // A parcel has no food order behind it.
     expect(((await grace.call("GET", `/api/delivery/track/job/${parcel.id}`)).body as { order: unknown }).order).toBeNull();
     expect((await grace.call("GET", `/api/orders/${order.id}`)).body).toMatchObject({ status: "on_the_way" });
