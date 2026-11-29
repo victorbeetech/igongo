@@ -13,6 +13,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/catalog/catalog.dart';
+import '../../../app/navigation/open_target.dart';
 import '../../../shared/format/ugx.dart';
 import '../../../shared/screens/home/tile_grid.dart';
 import '../../../shared/live/live_view.dart';
@@ -41,7 +42,6 @@ import 'food_home/food_section_title.dart';
 import 'food_home/food_top_bar.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
-import 'food_home/venue_switch_sheet.dart';
 import 'item_page.dart';
 
 /// The guest's food ordering screen.
@@ -51,10 +51,6 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// The screen's context.
   final ScreenContext screen;
-
-  /// Opens [sheet] from the bottom.
-  static Future<void> _open(BuildContext context, Widget sheet) =>
-      showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
   /// A venue's photo: the thumbnail the restaurant set in Menus first. Until a
   /// restaurant has one, Kaahwa Kanuzire shows its built-in photo, and any other venue shows the placeholder.
@@ -92,21 +88,8 @@ class OrderFoodScreen extends ConsumerWidget {
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 4: the top bar; Switch opens the venue list and the chosen venue shows its menu.
-          FoodTopBar(
-            venue: venue.name,
-            onSwitch: () => _open(
-              context,
-              VenueSwitchSheet(
-                venues: outlets,
-                selected: outletKey,
-                onPick: (key) {
-                  ref.read(menuCategoryProvider.notifier).set(null);
-                  ref.read(selectedOutletProvider.notifier).choose(key);
-                },
-              ),
-            ),
-          ),
+          // Step 4: the top bar: the venue on screen, and the round button that opens past orders.
+          FoodTopBar(venue: venue.name, onHistory: () => openTarget(context, 'S62-09')),
           Expanded(
             child: ScreenListView(
               children: [
@@ -128,7 +111,8 @@ class OrderFoodScreen extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
                     child: Text(
-                      venue.closedNote ?? '${venue.name} is closed right now. You can schedule an order for when it opens.',
+                      venue.closedNote ??
+                          '${venue.name} is closed right now. You can schedule an order for when it opens.',
                       style: context.text.bodyMedium,
                     ),
                   ),
