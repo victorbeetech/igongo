@@ -24,7 +24,9 @@ class ReviewOrderScreen extends StatelessWidget {
     required this.draft,
     required this.delivery,
     required this.payment,
+    required this.paymentLabel,
     required this.onPlace,
+    this.payLater = false,
     this.busy = false,
   });
 
@@ -37,18 +39,24 @@ class ReviewOrderScreen extends StatelessWidget {
   /// The payment choice from step 2, or null when none is chosen yet.
   final PaymentChoice? payment;
 
+  /// The name of the chosen payment method, such as "MTN MoMo", for the review.
+  final String? paymentLabel;
+
   /// Called when the guest taps the button.
   final VoidCallback onPlace;
 
   /// True while the order is being sent, so the button shows it is working.
   final bool busy;
 
+  /// True when the guest pays on delivery, so no payment choice is needed here.
+  final bool payLater;
+
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final lines = draft?.lines ?? const [];
     // Step 1: the button works only when there is a basket and a payment choice.
-    final canPlace = lines.isNotEmpty && payment != null && !busy;
+    final canPlace = lines.isNotEmpty && (payLater || payment != null) && !busy;
     return Scaffold(
       backgroundColor: palette.background,
       appBar: const CheckoutAppBar(title: 'Review your order'),
@@ -82,7 +90,12 @@ class ReviewOrderScreen extends StatelessWidget {
           // Step 4: where it goes, when the order is for delivery.
           if (delivery != null) _Row(label: 'Deliver to', value: delivery!.place),
           // Step 5: how it is paid.
-          _Row(label: 'Payment', value: payment == null ? 'Not chosen yet' : payment!.method),
+          _Row(
+            label: 'Payment',
+            value: payLater
+                ? 'Pay on delivery'
+                : (payment == null ? 'Not chosen yet' : (paymentLabel ?? payment!.method)),
+          ),
           const SizedBox(height: IgongoSpace.md),
           // Step 6: the total the guest pays now.
           _Row(label: 'Total', value: ugx(draft?.subtotal ?? 0), strong: true),
