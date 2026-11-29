@@ -23,6 +23,9 @@ class GuestContactFooter extends ConsumerWidget {
     final address = hotel?.address.trim() ?? '';
     final phone = hotel?.phone.trim() ?? '';
     final hours = hotel?.hours.trim() ?? '';
+    // Step 0b: the guest Wi-Fi line shows only when the super admin has set a network.
+    final wifiNetwork = hotel?.wifiNetwork.trim() ?? '';
+    final wifiPassword = hotel?.wifiPassword ?? '';
     // Step 1: a soft card with the address and the hours, centred as the design shows.
     return Container(
       width: double.infinity,
@@ -52,8 +55,41 @@ class GuestContactFooter extends ConsumerWidget {
                 style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
               ),
             ),
+          // Step 3: the guest Wi-Fi line, only when a network is set; it opens the network and password.
+          if (wifiNetwork.isNotEmpty)
+            TextButton.icon(
+              onPressed: () => _showWifi(context, wifiNetwork, wifiPassword),
+              icon: Icon(Icons.wifi, size: IgongoSpace.md, color: p.primary),
+              label: Text(
+                'Guest High-Speed Wi-Fi',
+                style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+              ),
+            ),
         ],
       ),
     );
   }
+}
+
+/// Shows the Wi-Fi network name and password in a dialog. An empty password means an open network.
+Future<void> _showWifi(BuildContext context, String network, String password) {
+  // Step 1: a dialog with the network and, when there is one, the password.
+  return showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Guest High-Speed Wi-Fi'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Network: $network'),
+          const SizedBox(height: IgongoSpace.xs),
+          Text(password.isEmpty ? 'No password needed.' : 'Password: $password'),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: const Text('Close')),
+      ],
+    ),
+  );
 }

@@ -112,3 +112,18 @@ describe("home content section", () => {
     expect(PUBLIC_SECTIONS).toContain("home");
   });
 });
+
+describe("guest Wi-Fi", () => {
+  it("saves the guest Wi-Fi network and password in the hotel profile, and refuses a password over 63 characters", async () => {
+    const { store, ctx } = await setup();
+    // Step 1: nothing is set by default, so the app hides the Wi-Fi line.
+    expect(await readSection(store, "hotel")).toMatchObject({ wifiNetwork: "", wifiPassword: "" });
+    // Step 2: the super admin saves a network and password, and they read back.
+    await updateSection(store, ctx, "hotel", { wifiNetwork: "Igongo-Guest", wifiPassword: "welcome2026" });
+    expect(await readSection(store, "hotel")).toMatchObject({ wifiNetwork: "Igongo-Guest", wifiPassword: "welcome2026" });
+    // Step 3: a password longer than the WPA limit is refused.
+    await expect(updateSection(store, ctx, "hotel", { wifiPassword: "x".repeat(64) })).rejects.toThrow(/wifiPassword/);
+    // Step 4: the hotel section is public, so every guest's app reads the saved Wi-Fi from /public/settings.
+    expect(PUBLIC_SECTIONS).toContain("hotel");
+  });
+});

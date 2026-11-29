@@ -12,6 +12,8 @@ class HotelProfile {
     required this.email,
     this.hours = '',
     this.contactUsOn = true,
+    this.wifiNetwork = '',
+    this.wifiPassword = '',
   });
 
   /// Reads the `hotel` block of `/api/public/settings`. Missing keys become empty text.
@@ -24,6 +26,8 @@ class HotelProfile {
     hours: '${json['hours'] ?? ''}',
     // The Contact Us switch: on unless the super admin turned it off.
     contactUsOn: json['contactUsOn'] as bool? ?? true,
+    wifiNetwork: '${json['wifiNetwork'] ?? ''}',
+    wifiPassword: '${json['wifiPassword'] ?? ''}',
   );
 
   /// The hotel's name, shown above the screen title.
@@ -46,4 +50,13 @@ class HotelProfile {
 
   /// False when the super admin has switched the Contact Us details off.
   final bool contactUsOn;
+
+  /// The guest Wi-Fi network name ("" hides the Wi-Fi line in the guest footer).
+  final String wifiNetwork;
+
+  /// The guest Wi-Fi password ("" for an open network).
+  final String wifiPassword;
+
+  /// True when the super admin has set a Wi-Fi network, so the footer shows the line.
+  bool get hasWifi => wifiNetwork.trim().isNotEmpty;
 }

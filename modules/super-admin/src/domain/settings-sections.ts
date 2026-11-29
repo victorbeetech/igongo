@@ -22,6 +22,10 @@ const hotel = z.object({
   contactUsOn: z.boolean(),
   tin: z.string().max(40),
   registration: z.string().max(80),
+  /** The guest Wi-Fi network name ("" hides the Wi-Fi line in the app's guest footer). */
+  wifiNetwork: z.string().max(60),
+  /** The guest Wi-Fi password ("" for an open network). WPA passwords are at most 63 characters. */
+  wifiPassword: z.string().max(63),
 });
 
 /**
@@ -105,7 +109,7 @@ export const SECTION_NAMES = Object.keys(SETTINGS_SECTIONS) as SettingsSection[]
 /** Starting values, used until the super admin saves a section. */
 export const SETTINGS_DEFAULTS: { [K in SettingsSection]: z.infer<(typeof SETTINGS_SECTIONS)[K]> } = {
   // Contact details start empty: nothing is shown to guests until the super admin sets them.
-  hotel: { name: "Igongo Country Hotel & Cultural Centre", shortName: "Igongo", address: "Mbarara, Uganda", phone: "", whatsapp: "", email: "", hours: "", contactUsOn: true, tin: "", registration: "" },
+  hotel: { name: "Igongo Country Hotel & Cultural Centre", shortName: "Igongo", address: "Mbarara, Uganda", phone: "", whatsapp: "", email: "", hours: "", contactUsOn: true, tin: "", registration: "", wifiNetwork: "", wifiPassword: "" },
   branding: { bannerTitle: "", bannerSubtitle: "", bannerTag: "", resortExperiences: [], logo: "stacked", announcement: "", loginWelcome: "Welcome to Igongo", minimumAppVersion: "0.0.0" },
   content: { banners: [], findings: [], trending: [] },
   regional: { timeZone: "Africa/Kampala", currency: "UGX", dateFormat: "DD/MM/YYYY", businessDayCutoff: "04:00", financialYearStartMonth: 7 },
