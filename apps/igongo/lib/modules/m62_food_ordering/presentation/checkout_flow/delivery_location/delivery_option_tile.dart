@@ -6,6 +6,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/theme/theme.dart';
+import '../../../../../shared/ui/text/limited_text.dart';
 
 /// A selectable delivery place card.
 class DeliveryOptionTile extends StatelessWidget {
@@ -75,13 +76,16 @@ class DeliveryOptionTile extends StatelessWidget {
                         runSpacing: IgongoSpace.xs,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(title, style: context.text.titleSmall),
+                          // Step 3a: the name is at most two lines, with "more" when it is longer.
+                          LimitedText(title, maxLines: 2, style: context.text.titleSmall),
                           if (badge != null) _Badge(text: badge!, isPrice: badgeIsPrice),
                         ],
                       ),
                       const SizedBox(height: IgongoSpace.xs),
-                      Text(
+                      // Step 4: the detail is at most three lines, with "more" when it is longer.
+                      LimitedText(
                         detail,
+                        maxLines: 3,
                         style: context.text.bodySmall?.copyWith(color: palette.textMuted),
                       ),
                     ],
