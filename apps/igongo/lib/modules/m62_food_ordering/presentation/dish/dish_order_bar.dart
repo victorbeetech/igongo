@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../shared/format/ugx.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
-import '../cart/quantity_stepper.dart';
+import 'quantity_stepper.dart';
 
 /// The stepper and the Order now button, with the total.
 class DishOrderBar extends StatelessWidget {
@@ -19,7 +19,7 @@ class DishOrderBar extends StatelessWidget {
     required this.total,
     required this.canAdd,
     required this.onQuantity,
-    required this.onAdd,
+    required this.onOrder,
   });
 
   /// How many dishes are chosen.
@@ -34,8 +34,8 @@ class DishOrderBar extends StatelessWidget {
   /// Called with the new count from the stepper.
   final ValueChanged<int> onQuantity;
 
-  /// Orders the dish now: adds it to the cart and opens the checkout steps.
-  final VoidCallback onAdd;
+  /// Opens checkout for this dish.
+  final VoidCallback onOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +55,9 @@ class DishOrderBar extends StatelessWidget {
               // Step 2: Order now, with the live total; disabled when the dish is out today.
               Expanded(
                 child: IgongoButton(
-                  label: canAdd ? 'Order now  •  ${ugx(total)}' : 'Not available today',
+                  label: canAdd ? 'Order Now  •  ${ugx(total)}' : 'Not available today',
                   expand: true,
-                  onPressed: canAdd ? onAdd : null,
+                  onPressed: canAdd ? onOrder : null,
                 ),
               ),
             ],
