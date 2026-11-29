@@ -83,7 +83,7 @@ export const m64TablesDinein: ModuleSpec = {
         "public"
       ],
       "opens": [
-        "S62-04"
+        "S62-01"
       ],
       "dialogs": [
         "D64-02"

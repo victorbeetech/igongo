@@ -6,17 +6,17 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
-import '../../../../shared/ui/photo/photo_slot.dart';
 import 'dish_badge.dart';
+import 'dish_gallery.dart';
 import 'dish_placeholder.dart';
 
 /// The photo at the top of the dish page.
 class DishHero extends StatelessWidget {
-  /// Creates the hero for a dish with [photoUrl] (null shows the placeholder) and [prepMinutes] (0 hides the prep badge).
-  const DishHero({super.key, required this.photoUrl, required this.prepMinutes, required this.height});
+  /// Creates the hero for a dish with [photoUrls] (empty shows the placeholder) and [prepMinutes] (0 hides the prep badge).
+  const DishHero({super.key, required this.photoUrls, required this.prepMinutes, required this.height});
 
-  /// The dish photo's address, or null for the placeholder.
-  final String? photoUrl;
+  /// The dish's photos' addresses, in gallery order; empty shows the placeholder.
+  final List<String> photoUrls;
 
   /// Minutes to prepare; the badge is hidden when zero.
   final int prepMinutes;
@@ -32,8 +32,8 @@ class DishHero extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Step 1: the photo (or the placeholder box).
-          PhotoSlot(width: double.infinity, height: height, asset: photoUrl, icon: Icons.restaurant_outlined),
+          // Step 1: the photos (swipeable when there are several), or the placeholder box.
+          DishGallery(photoUrls: photoUrls, height: height),
           // Step 2: a soft fade from the photo into the page colour.
           Positioned(
             left: 0,

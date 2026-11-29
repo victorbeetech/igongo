@@ -7,7 +7,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/theme/theme.dart';
-import '../../../../m62_food_ordering/application/cart_controller.dart';
+import '../../../../m62_food_ordering/application/selected_outlet_provider.dart';
 import '../../../../m62_food_ordering/application/orders_providers.dart';
 import '../../../../m62_food_ordering/domain/menu_item.dart';
 import '../../../../m62_food_ordering/presentation/item_page.dart';
@@ -92,9 +92,9 @@ class GuestDishSection extends ConsumerWidget {
       body = items.isEmpty
           ? const _Message(text: 'No dishes on the menu today.')
           : _DishPair(items: items, onOpen: (item) {
-              // Opening a dish sets its outlet as the cart's, then opens the dish page.
-              ref.read(cartProvider.notifier).useOutlet(outlet!.key);
-              openItemPage(context, item);
+              // Opening a dish chooses its outlet, then opens the dish page.
+              ref.read(selectedOutletProvider.notifier).choose(outlet!.key);
+              openItemPage(context, item, outlet.key);
             });
     }
 

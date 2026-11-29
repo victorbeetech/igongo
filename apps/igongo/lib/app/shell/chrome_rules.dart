@@ -12,8 +12,8 @@ abstract final class ChromeRules {
   static bool fullScreen(ScreenSpec spec) => _fullScreen.contains(spec.id);
 
   // Screens that draw their own top bar or photo, so the red app bar is hidden:
-  // the Cart's banner (S62-04) and Edit Profile (S54-05 to S54-07).
-  static const _ownTop = {'S62-04', 'S54-05', 'S54-06', 'S54-07'};
+  // Edit Profile (S54-05 to S54-07).
+  static const _ownTop = {'S54-05', 'S54-06', 'S54-07'};
 
   /// Whether [spec] hides the red app bar because it draws its own top section.
   static bool drawsOwnTop(ScreenSpec spec) => _ownTop.contains(spec.id);

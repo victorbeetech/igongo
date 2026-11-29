@@ -38,7 +38,7 @@ class GuestDishTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Step 2: the photo on top; the prep time badge is drawn on it by the shared widget.
-          DishHero(photoUrl: item.photoUrl, prepMinutes: item.prepMinutes, height: _photoHeight),
+          DishHero(photoUrls: item.galleryUrls, prepMinutes: item.prepMinutes, height: _photoHeight),
           Padding(
             padding: const EdgeInsets.all(IgongoSpace.sm),
             child: Column(

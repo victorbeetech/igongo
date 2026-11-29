@@ -32,18 +32,21 @@ class FoodSearchBar extends StatelessWidget {
               prefixIcon: const Icon(Icons.search),
               filled: true,
               fillColor: p.surfaceAlt,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(IgongoRadius.pill), borderSide: BorderSide.none),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(IgongoRadius.pill),
+                borderSide: BorderSide.none,
+              ),
             ),
           ),
         ),
         const SizedBox(width: IgongoSpace.sm),
-        // Step 2: the filter button (filters are not built yet; it shows a notice).
+        // Step 2: the filter button in Igongo red (filters are not built yet; it shows a notice).
         IconButton(
           tooltip: 'Filter menu',
           onPressed: onFilter,
           style: IconButton.styleFrom(
-            backgroundColor: p.surfaceAlt,
-            foregroundColor: p.text,
+            backgroundColor: p.primary,
+            foregroundColor: p.onPrimary,
             minimumSize: const Size.square(IgongoTouch.minimum),
           ),
           icon: const Icon(Icons.tune),

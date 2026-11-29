@@ -14,6 +14,7 @@ import { actorOf, AppError, can, fromBase64, recordChange, requirePermission, re
 import { Hono, type Context } from "hono";
 import type { FilesDeps } from "../application/files-deps";
 import { uploadFile } from "../application/use-cases/upload-file";
+import { isPublicPicture } from "../domain/public-picture";
 import type { StoredFile } from "../domain/stored-file";
 import { FILE_PERMISSIONS as P, purposePermission } from "./permissions";
 import { rulesBody, uploadBody } from "./request-schemas";
@@ -22,8 +23,12 @@ export function filesRouter(deps: (c: Context<ActorEnv>) => FilesDeps) {
   /** The file in the address, if the caller may see it. @throws AppError `not_found` */
   async function visible(c: Context<ActorEnv>): Promise<StoredFile> {
     const file = await deps(c).files.get(c.req.param("id") as string);
-    const actor = actorOf(c);
-    const allowed = file && (file.uploadedBy === actor.userId || can(actor, P.view) || can(actor, purposePermission(file.purpose, "view")));
+    // Step 1: a public picture (a home banner or the logo) is for anyone, signed in or not. The app and
+    // the web load these pictures as plain images, which send no sign-in, so they must not need one.
+    if (file && !file.removedAt && isPublicPicture(file)) return file;
+    // Step 2: anything else needs a signed-in caller who is the owner, or may see every file, or that module's files.
+    const actor = c.get("actor");
+    const allowed = file && actor && (file.uploadedBy === actor.userId || can(actor, P.view) || can(actor, purposePermission(file.purpose, "view")));
     if (!file || file.removedAt || !allowed) throw new AppError("not_found", "File not found.");
     return file;
   }
