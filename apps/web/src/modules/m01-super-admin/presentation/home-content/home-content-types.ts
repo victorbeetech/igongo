@@ -54,19 +54,3 @@ export const HOME_LIMITS = { stories: 12, quickActions: 6 } as const;
 export const NEW_STORY: HomeStory = { enabled: true, title: "", subtitle: "", icon: "star", imageUrl: "" };
 export const NEW_ACTION: HomeQuickAction = { enabled: true, title: "", subtitle: "", icon: "star", screenId: "" };
 
-/** One home banner, as the content section stores it (the hero carousel's slide). */
-export type ContentBanner = {
-  id: string;
-  title: string;
-  subtitle: string;
-  imageFileId: string;
-  screen: string;
-  active: boolean;
-};
-
-/** The content section: banners (the hero), and the search screen's findings and trending lists (kept as they are). */
-export type ContentSettings = {
-  banners: ContentBanner[];
-  findings: ContentBanner[];
-  trending: ContentBanner[];
-};
