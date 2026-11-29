@@ -172,6 +172,10 @@ To finish, either:
 
 Take a snapshot in Neon before the API deploy, because the new migrations run on the first scheduled tick.
 
+## Services migrations: remove the temporary one-minute cron (29 Nov 2026)
+
+The API now has a temporary every-minute cron in `apps/api/wrangler.jsonc` so the services tables apply tonight, before the demo. Once the migrations have run (check that `public.igongo_migrations` lists the `services-catalog` rows), a PR removes the `"* * * * *"` entry and the owner redeploys with `pnpm --filter @igongo/api run deploy`. Until then Neon compute stays awake every minute, which costs compute time.
+
 ## Cart and checkout: ready to check (27 Nov 2026)
 
 **Status:** the guest cart is wired end to end. Add, change quantity, remove, the day of each item, the totals and Place order all go through the server, which prices every cart and checks the order. Payment is the one step left, because it needs the hotel's payment keys (see "Payments, food delivery and bookings" above). Until the keys are in, the pay sheet says the method is not set up yet; the order is still placed and shows in My orders.

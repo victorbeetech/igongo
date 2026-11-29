@@ -11,6 +11,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../catalog/catalog.dart';
 import '../../format/day_key.dart';
 import '../../public_settings/application/public_settings_provider.dart';
+import '../../services/services_experiences.dart';
+import '../../services/services_navigation.dart';
+import '../../services/services_place.dart';
 import '../../theme/theme.dart';
 import '../application/bookings_providers.dart';
 import '../domain/booking.dart';
@@ -59,6 +62,8 @@ class BookingsHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Step 1: read the live data. Each one may still be loading or failed; the screen shows that per part.
     final settings = ref.watch(publicSettingsProvider);
+    // The services catalogue: the cards on this tab come from the same list as Home.
+    final services = ref.watch(offeringsProvider(servicesPlace));
     final all = ref.watch(myBookingsProvider(rooms)).valueOrNull ?? const <Booking>[];
     final s = settings.valueOrNull;
     final stay = nextStay(all, DateTime.now());
@@ -101,10 +106,13 @@ class BookingsHomeScreen extends ConsumerWidget {
                           onVenue: () => screen.open(_myBookingsId),
                         ),
                 ),
-                // Step 5: the Resort Experiences cards from the settings.
+                // Step 5: the Resort Experiences cards: one per service in the services catalogue. Each opens the services list.
                 Padding(
                   padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
-                  child: ResortExperiencesGrid(experiences: settings.whenData((v) => v.experiences)),
+                  child: ResortExperiencesGrid(
+                    experiences: services.whenData(experiencesOf),
+                    onOpen: () => openServiceList(context, screen),
+                  ),
                 ),
               ],
             ),

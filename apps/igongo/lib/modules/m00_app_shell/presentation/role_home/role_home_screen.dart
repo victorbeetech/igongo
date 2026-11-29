@@ -7,7 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../shared/bookings/application/bookings_providers.dart';
+import '../../../../shared/bookings/domain/offering.dart';
+import '../../../../shared/bookings/presentation/home/experience_style.dart';
 import '../../../../shared/catalog/catalog.dart';
+import '../../../../shared/services/services_experiences.dart';
+import '../../../../shared/services/services_navigation.dart';
+import '../../../../shared/services/services_place.dart';
 import '../../../../shared/home_content/application/home_content_provider.dart';
 import '../../../../shared/home_content/domain/home_content.dart';
 import '../../../../shared/session/session_controller.dart';
@@ -29,7 +35,6 @@ import 'guest/guest_services_sheet.dart';
 import 'guest/guest_whatsapp_strip.dart';
 import 'guest/guest_status_strip.dart';
 import 'guest/guest_top_bar.dart';
-import 'guest_home_tiles.dart';
 import 'role_header.dart';
 import 'role_shortcuts.dart';
 
@@ -48,7 +53,8 @@ class RoleHomeScreen extends ConsumerWidget {
     final name = session?.name;
     // Step 0: the guest home's content from the super admin's settings; nothing from the section until it loads.
     final home = ref.watch(homeContentProvider).valueOrNull ?? HomeContent.empty;
-    // Step 0b: the grid's tiles: the super admin's quick actions when on, else the guest role's tiles.
+    // Step 0b: the grid's tiles: the super admin's quick actions when on, else the services catalogue (one card per service).
+    final services = ref.watch(offeringsProvider(servicesPlace)).valueOrNull ?? const <Offering>[];
     final experiences = role.isClient
         ? (home.showQuickActions
               ? [
@@ -62,14 +68,14 @@ class RoleHomeScreen extends ConsumerWidget {
                     ),
                 ]
               : [
-                  for (final tile in role.tiles)
-                    if (!hiddenGuestTileIds.contains(tile.screenId))
-                      GuestExperience(
-                        label: shortTileLabel(tile.label),
-                        subtitle: guestTileSubtitles[tile.screenId] ?? guestTileSubtitleFallback,
-                        icon: ModuleIcons.of(tile.screenId.substring(1, 3)),
-                        screenId: tile.screenId,
-                      ),
+                  for (final o in services)
+                    GuestExperience(
+                      label: o.name,
+                      subtitle: (o.description ?? '').isEmpty ? servicesKindLabel(o) : o.description!,
+                      icon: experienceIcon(servicesIconKey(o)),
+                      screenId: servicesEntryId,
+                      imageUrl: '',
+                    ),
                 ])
         : const <GuestExperience>[];
     return ScreenListView(
@@ -117,11 +123,11 @@ class RoleHomeScreen extends ConsumerWidget {
           GuestSectionTitle(
             'Resort Experiences',
             action: 'See more services',
-            onAction: () => showGuestServicesSheet(context, items: experiences, onOpen: (id) => screen.open(id)),
+            onAction: () => showGuestServicesSheet(context, items: experiences, onOpen: (id) => _open(context, id)),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-            child: GuestExperienceGrid(items: experiences, onOpen: (id) => screen.open(id)),
+            child: GuestExperienceGrid(items: experiences, onOpen: (id) => _open(context, id)),
           ),
           // Step 4: the dishes from the API in a two-column grid, with the link to the full menu.
           if (home.restaurantOn)
@@ -163,5 +169,14 @@ class RoleHomeScreen extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  /// Opens what a Home card points to: the services list for a service card, else the screen by its number.
+  void _open(BuildContext context, String id) {
+    if (id == servicesEntryId) {
+      openServiceList(context, screen);
+    } else {
+      screen.open(id);
+    }
   }
 }
