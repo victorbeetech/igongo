@@ -53,6 +53,44 @@ void main() {
     });
   }
 
+  testWidgets('dine-in: the time picker sets the time, and the table is needed to continue', (tester) async {
+    final placed = <Map<String, dynamic>>[];
+    final api = CheckoutFakeApi(payment: 'later', placed: placed, paid: []).client;
+    await pumpCheckout(tester, api);
+    await _tap(tester, find.text('Dine-in'));
+    // Step 1: the time is asked for; the picker opens and OK keeps the suggested time.
+    await _tap(tester, find.text('What time are you coming?'));
+    await _tap(tester, find.text('OK'));
+    expect(find.text('What time are you coming?'), findsNothing);
+    // Step 2: without a table, Continue says what is missing.
+    await _tap(tester, find.text('Continue'));
+    expect(find.text('Type your table.'), findsOneWidget);
+    // Step 3: with the table typed, the review opens and the placed order carries the table and time.
+    await tester.enterText(find.widgetWithText(TextField, 'Table'), '7');
+    await settleCheckout(tester);
+    await _tap(tester, find.text('Continue'));
+    await _tap(tester, find.textContaining('Place your order'));
+    expect(placed.single['type'], 'dine_in');
+    expect(placed.single['table'], '7');
+    expect(placed.single['arriveAt'], isNotNull);
+    await _leave(tester);
+  });
+
+  testWidgets('pre-order: the time picker sets the arrival time, then the review opens', (tester) async {
+    final placed = <Map<String, dynamic>>[];
+    final api = CheckoutFakeApi(payment: 'later', placed: placed, paid: []).client;
+    await pumpCheckout(tester, api);
+    await _tap(tester, find.text('Pre-order (I\'m coming)'));
+    await _tap(tester, find.text('What time are you coming?'));
+    await _tap(tester, find.text('OK'));
+    await _tap(tester, find.text('Continue'));
+    expect(find.text('Review & place order'.toUpperCase()), findsOneWidget);
+    await _tap(tester, find.textContaining('Place your order'));
+    expect(placed.single['type'], 'pre_order');
+    expect(placed.single['arriveAt'], isNotNull);
+    await _leave(tester);
+  });
+
   testWidgets('a pre-order without a time cannot continue; it says what is missing', (tester) async {
     final api = CheckoutFakeApi(payment: 'later', placed: [], paid: []).client;
     await pumpCheckout(tester, api);
