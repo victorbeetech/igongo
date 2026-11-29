@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../modules/m62_food_ordering/application/cart_controller.dart';
 import '../../shared/layout/application/layout_providers.dart';
+import '../../shared/session/guest_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/ui/bar/wavy_top_clipper.dart';
 import '../../shared/ui/icons/module_icons.dart';
@@ -41,7 +43,7 @@ class BottomBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).valueOrNull;
-    final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+    final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
     final tabs = isGuest ? _guestTabs : _staffTabs(ref);
     // The cart's badge: how many dishes are in it.
     final cartCount = ref.watch(cartProvider).lines.fold(0, (n, l) => n + l.quantity);
@@ -115,7 +117,7 @@ class BottomBar extends ConsumerWidget {
 /// never shows a Back arrow; only pushed pages do.
 List<String> bottomBarTabIds(WidgetRef ref) {
   final session = ref.watch(sessionProvider).valueOrNull;
-  final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+  final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
   final tabs = isGuest ? BottomBar._guestTabs : BottomBar._staffTabs(ref);
   return [for (final t in tabs) t.$1 == 'home' ? 'S00-21' : t.$1];
 }

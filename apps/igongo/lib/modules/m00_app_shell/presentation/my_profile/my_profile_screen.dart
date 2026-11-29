@@ -15,7 +15,9 @@ import '../../../../shared/dialogs/delete_account/delete_account_dialog.dart';
 import '../../../../shared/dialogs/sign_out/sign_out_dialog.dart';
 import '../../../../shared/preferences/preferences.dart';
 import '../../../../shared/screens/parts/screen_list_view.dart';
+import '../../../../shared/session/guest_view.dart';
 import '../../../../shared/session/session_controller.dart';
+import '../../../../shared/session/staff_view.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../m54_crm_guests/presentation/past_visits_screen.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
@@ -77,7 +79,9 @@ class MyProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).valueOrNull;
     final prefs = PreferencesScope.of(context);
-    final guest = session != null && !session.isStaff;
+    final staffView = ref.watch(staffViewProvider);
+    // Staff see the guest app here until they switch to the staff app with the tile below.
+    final guest = showsGuestApp(session, staffView: staffView);
     // Step 1: the banner height includes the status bar, so the card overlaps the same spot as the design.
     final bannerHeight = MediaQuery.paddingOf(context).top + _bannerBodyHeight;
     final list = ScreenListView(
@@ -109,6 +113,7 @@ class MyProfileScreen extends ConsumerWidget {
                         ProfileCard(
                           name: session.name,
                           email: session.email,
+                          displayId: session.displayId,
                           isStaff: session.isStaff,
                           onEdit: () => screen.open('S54-05'),
                         ),
@@ -161,6 +166,19 @@ class MyProfileScreen extends ConsumerWidget {
           const ProfileSectionTitle('Account & Security'),
           ProfileActionGroup(
             children: [
+              // Step 3a: staff with a staff role switch between the guest app and the staff app here.
+              if (session.isStaff)
+                ProfileActionRow(
+                  title: staffView ? 'Switch to Guest App' : 'Switch to Staff App',
+                  subtitle: staffView ? 'See the app as a guest' : 'Open your staff screens',
+                  icon: Icons.swap_horiz,
+                  tone: ProfileRowTone.solid,
+                  onTap: () {
+                    // Step 3b: flip the view, then open the home of the app now shown.
+                    ref.read(staffViewProvider.notifier).state = !staffView;
+                    screen.open('S00-21');
+                  },
+                ),
               // PLACEHOLDER: the device list is not read yet; a dash shows for now.
               ProfileActionRow(
                 title: 'Signed-in Devices',

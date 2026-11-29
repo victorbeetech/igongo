@@ -7,6 +7,7 @@
  *   POST   /me/sessions/sign-out-others  sign out all my other devices
  *   GET    /                          search accounts (admin)
  *   POST   /                          create a staff account (admin)
+ *   GET    /by-number/:displayId      the account with this ID, 6 to 10 digits (admin)
  *   GET    /:id                       one account (admin)
  *   PATCH  /:id/status                approve, lock, unlock or suspend (admin)
  *   GET    /:id/sessions              their devices (admin)
@@ -19,6 +20,7 @@ import { zValidator } from "@hono/zod-validator";
 import { Hono, type Context } from "hono";
 import { actorOf, AppError, requirePermission, type ActorEnv } from "@igongo/core";
 import { createStaffAccount } from "../application/use-cases/create-staff-account";
+import { findAccountByDisplayNumber } from "../application/use-cases/find-by-display-number";
 import { revokeAllSessions, revokeSession, setAccountStatus, signOutEveryone } from "../application/use-cases/manage-accounts";
 import { USER_PERMISSIONS as P } from "./permissions";
 import { createAccountBody, searchQuery, statusBody } from "./request-schemas";
@@ -62,6 +64,8 @@ export function usersRouter(deps: (c: Context<ActorEnv>) => UsersDeps) {
         const writer = (await (await d.auth()).$context).internalAdapter;
         return c.json(await createStaffAccount(writer, d.change, c.req.valid("json")), 201);
       })
+      // The ID lookup the super admin uses (typed in, or read from a staff card). Returns the same summary as `/:id`.
+      .get("/by-number/:displayId", requirePermission(P.viewAccounts), async (c) => c.json(await findAccountByDisplayNumber(deps(c).accounts, c.req.param("displayId"))))
       .get("/:id", requirePermission(P.viewAccounts), async (c) => c.json(await accountOr404(c, c.req.param("id"))))
       .patch("/:id/status", requirePermission(P.editAccounts), zValidator("json", statusBody), async (c) => {
         await setAccountStatus(deps(c).accounts, deps(c).change, c.req.param("id"), c.req.valid("json").status);
