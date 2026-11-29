@@ -258,7 +258,7 @@ class OrderFoodScreen extends ConsumerWidget {
     final n = onToday.length;
     // Step 2: the section's title, then its dishes as a two-column grid of dish cards (design).
     return [
-      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'item' : 'items'}'),
+      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'dish' : 'dishes'} available'),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
         child: TileGrid(
