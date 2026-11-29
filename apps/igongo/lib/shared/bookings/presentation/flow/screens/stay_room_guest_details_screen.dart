@@ -21,7 +21,7 @@ import 'package:igongo/shared/bookings/presentation/flow/common/flow_hero.dart';
 import 'package:igongo/shared/bookings/presentation/flow/common/flow_offerings_scope.dart';
 import 'package:igongo/shared/bookings/presentation/flow/common/flow_price_row.dart';
 import 'package:igongo/shared/bookings/presentation/flow/common/flow_section_heading.dart';
-import 'package:igongo/shared/bookings/presentation/flow/common/flow_submit.dart';
+import 'package:igongo/shared/bookings/presentation/flow/screens/cottage_guest_details_screen.dart';
 import 'package:igongo/shared/bookings/presentation/flow/common/flow_tag.dart';
 import 'package:igongo/shared/format/day_label.dart';
 import 'package:igongo/shared/format/ugx.dart';
@@ -56,9 +56,6 @@ class _StayRoomGuestDetailsScreenState extends ConsumerState<StayRoomGuestDetail
   /// The check-in and check-out days, or null until the guest picks them.
   BookingSelection? _dates;
 
-  /// True while the booking is being made.
-  bool _busy = false;
-
   /// Opens the shared date picker (check-in and check-out) and keeps the days picked.
   Future<void> _pickDates() async {
     final picked = await Navigator.of(context).push<BookingSelection>(
@@ -67,18 +64,13 @@ class _StayRoomGuestDetailsScreenState extends ConsumerState<StayRoomGuestDetail
     if (picked != null && mounted) setState(() => _dates = picked);
   }
 
-  /// Books the room type on the days picked, then moves on (pay now, pay on arrival or the receipt).
-  Future<void> _reserve(Offering room, BookingSelection dates) async {
-    setState(() => _busy = true);
-    await submitFlowBooking(
-      context,
-      ref,
-      widget.place,
-      lines: [(offering: room, units: _units)],
-      date: dates.fromKey,
-      endDate: dates.toKey,
+  /// Opens the guest details step for the room and days picked; the booking is made there.
+  void _reserve(Offering room, BookingSelection dates) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => CottageGuestDetailsScreen(place: widget.place, room: room, units: _units, dates: dates),
+      ),
     );
-    if (mounted) setState(() => _busy = false);
   }
 
   @override
@@ -94,7 +86,7 @@ class _StayRoomGuestDetailsScreenState extends ConsumerState<StayRoomGuestDetail
     // Step 2: the price is the room's nightly price times the rooms and nights; the API prices the booking.
     final total = room == null || nights < 1 ? 0 : room.price * _units * nights;
     final deposit = rules?.depositOn(total) ?? 0;
-    final canReserve = room != null && nights >= 1 && !_busy;
+    final canReserve = room != null && nights >= 1;
     return Scaffold(
       backgroundColor: palette.background,
       appBar: const CheckoutAppBar(title: 'Guest Details'),
@@ -103,7 +95,7 @@ class _StayRoomGuestDetailsScreenState extends ConsumerState<StayRoomGuestDetail
           : FlowBottomBar(
               caption: deposit > 0 ? 'Deposit due today' : 'Total stay value',
               amount: ugx(deposit > 0 ? deposit : total),
-              buttonLabel: 'Reserve Room',
+              buttonLabel: 'Continue',
               icon: Icons.hotel_outlined,
               onPressed: canReserve && dates != null ? () => _reserve(room, dates) : null,
             ),
