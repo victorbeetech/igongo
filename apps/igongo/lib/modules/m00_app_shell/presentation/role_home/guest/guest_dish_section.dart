@@ -1,5 +1,5 @@
-// "From Our Hearth": the first two dishes of the first outlet's menu from the API, with a
-// link to the full menu. It shows a spinner while loading, a retry line on error, and a
+// "From Our Hearth": the first four dishes of the first outlet's menu from the API, in a
+// grid of two dishes per row and two rows, with a link to the full menu. It shows a spinner while loading, a retry line on error, and a
 // short line when the menu has no dishes today. Containers and unavailable items are left out.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,8 +21,8 @@ class GuestDishSection extends ConsumerWidget {
   /// Called when the "Full menu" link is tapped.
   final VoidCallback onFullMenu;
 
-  /// How many dishes the home shows.
-  static const int _shown = 2;
+  /// How many dishes the home shows: a grid of two rows of two. More are reached with "Full menu".
+  static const int _shown = 4;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,7 +59,10 @@ class GuestDishSection extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Full menu', style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700)),
+              Text(
+                'Full menu',
+                style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+              ),
               Icon(Icons.chevron_right, size: IgongoSpace.md, color: p.primary),
             ],
           ),
@@ -91,44 +94,73 @@ class GuestDishSection extends ConsumerWidget {
       ].take(_shown).toList();
       body = items.isEmpty
           ? const _Message(text: 'No dishes on the menu today.')
-          : _DishPair(items: items, onOpen: (item) {
-              // Opening a dish chooses its outlet, then opens the dish page.
-              ref.read(selectedOutletProvider.notifier).choose(outlet!.key);
-              openItemPage(context, item, outlet.key);
-            });
+          : _DishGrid(
+              items: items,
+              onOpen: (item) {
+                // Opening a dish chooses its outlet, then opens the dish page.
+                ref.read(selectedOutletProvider.notifier).choose(outlet!.key);
+                openItemPage(context, item, outlet.key);
+              },
+            );
     }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [header, const SizedBox(height: IgongoSpace.sm), body],
+        children: [
+          header,
+          const SizedBox(height: IgongoSpace.sm),
+          body,
+        ],
       ),
     );
   }
 }
 
-/// The two dish cards side by side, with an even gap between them.
-class _DishPair extends StatelessWidget {
-  /// Creates the pair for [items]; [onOpen] receives the tapped dish.
-  const _DishPair({required this.items, required this.onOpen});
+/// The dish cards in a grid of two per row, with an even gap between the cards and the rows.
+/// The cards in a row are top-aligned, each as tall as its own content.
+class _DishGrid extends StatelessWidget {
+  /// Creates the grid for [items]; [onOpen] receives the tapped dish.
+  const _DishGrid({required this.items, required this.onOpen});
 
-  /// The dishes to show, at most two.
+  /// The dishes to show, at most four.
   final List<MenuItem> items;
 
   /// Called with the dish whose View or Order button was tapped.
   final ValueChanged<MenuItem> onOpen;
 
+  /// How many cards sit in one row.
+  static const int _perRow = 2;
+
   @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      for (var i = 0; i < items.length; i++) ...[
-        if (i > 0) const SizedBox(width: IgongoSpace.sm),
-        Expanded(child: GuestDishTile(item: items[i], onOpen: () => onOpen(items[i]))),
-      ],
-    ],
-  );
+  Widget build(BuildContext context) {
+    // Step 1: split the dishes into rows of two; each row is one stretched pair of cards.
+    final rows = <Widget>[];
+    for (var start = 0; start < items.length; start += _perRow) {
+      final rowItems = items.skip(start).take(_perRow).toList();
+      // Step 1a: a gap above every row but the first.
+      if (rows.isNotEmpty) rows.add(const SizedBox(height: IgongoSpace.sm));
+      // Step 1b: each card takes half the row's width; a lone last card leaves the right half empty.
+      rows.add(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < _perRow; i++) ...[
+              if (i > 0) const SizedBox(width: IgongoSpace.sm),
+              Expanded(
+                child: i < rowItems.length
+                    ? GuestDishTile(item: rowItems[i], onOpen: () => onOpen(rowItems[i]))
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+    // Step 2: the rows, stacked from the top.
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
+  }
 }
 
 /// A one-line message for the empty and error states, with an optional retry button.
@@ -153,7 +185,10 @@ class _Message extends StatelessWidget {
         children: [
           Text(text, style: context.text.bodyMedium?.copyWith(color: p.textMuted)),
           if (onRetry != null)
-            TextButton(onPressed: onRetry, child: Text('Try again', style: context.text.labelLarge?.copyWith(color: p.primary))),
+            TextButton(
+              onPressed: onRetry,
+              child: Text('Try again', style: context.text.labelLarge?.copyWith(color: p.primary)),
+            ),
         ],
       ),
     );
