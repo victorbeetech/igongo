@@ -12,6 +12,7 @@ import '../social_sign_in/social_id_token.dart';
 import 'session.dart';
 import 'first_run_store.dart';
 import 'session_store.dart';
+import 'staff_view.dart';
 
 /// Where the token is kept. Tests override it with a [MemorySessionStore].
 final sessionStoreProvider = Provider<SessionStore>((ref) => SecureSessionStore());
@@ -78,6 +79,8 @@ class SessionController extends AsyncNotifier<Session?> {
     if (token.isEmpty) throw const ApiException(500, 'no_token', 'Sign-in worked but no session came back. Try again.');
     final session = await _load(token);
     await ref.read(sessionStoreProvider).write(token);
+    // Step: every sign-in starts in the guest app (staff switch from the Me screen).
+    ref.read(staffViewProvider.notifier).state = false;
     state = AsyncData(session);
   }
 
@@ -105,6 +108,7 @@ class SessionController extends AsyncNotifier<Session?> {
     await ref.read(apiClientProvider).post('/api/auth/delete-user', const <String, dynamic>{});
     // Step 3: forget the token on this phone.
     await ref.read(sessionStoreProvider).clear();
+    ref.read(staffViewProvider.notifier).state = false;
     state = const AsyncData(null);
   }
 
@@ -121,6 +125,8 @@ class SessionController extends AsyncNotifier<Session?> {
     }
     // Step 3: forget the token on this phone and clear the session.
     await ref.read(sessionStoreProvider).clear();
+    // Step: the next sign-in starts in the guest app, whatever app was open.
+    ref.read(staffViewProvider.notifier).state = false;
     state = const AsyncData(null);
   }
 
