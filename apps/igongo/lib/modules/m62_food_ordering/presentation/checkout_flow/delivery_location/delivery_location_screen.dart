@@ -13,6 +13,7 @@ import '../../../../../shared/ui/button/igongo_button.dart';
 import '../../../application/checkout_draft_provider.dart';
 import '../../../application/orders_providers.dart';
 import '../../../application/saved_pin_providers.dart';
+import '../../../domain/delivery_choice.dart';
 import '../../../domain/delivery_pin.dart';
 import '../../../domain/delivery_zone.dart';
 import '../checkout_app_bar.dart';
@@ -30,8 +31,8 @@ class DeliveryLocationScreen extends ConsumerStatefulWidget {
   /// Creates the screen.
   const DeliveryLocationScreen({super.key, required this.onDeliver});
 
-  /// Called with the chosen option key when the guest continues.
-  final ValueChanged<String> onDeliver;
+  /// Called with the guest's choice when they continue.
+  final ValueChanged<DeliveryChoice> onDeliver;
 
   @override
   ConsumerState<DeliveryLocationScreen> createState() => _DeliveryLocationScreenState();
@@ -94,7 +95,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
             itemsTotalLabel: ugx(draft?.subtotal ?? 0),
             deliveryLabel: zone == null || zone.fee == 0 ? 'Free delivery' : 'Delivery ${ugx(zone.fee)}',
             canContinue: canGo,
-            onContinue: () => widget.onDeliver(choice!),
+            onContinue: () => widget.onDeliver(_choiceFor(choice!, list, saved.valueOrNull)),
           );
         },
         orElse: () => null,
@@ -105,6 +106,17 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
   /// How many dishes the order holds: the sum of each line's quantity.
   static int _itemCount(CheckoutDraft? draft) =>
       draft == null ? 0 : draft.lines.fold(0, (n, l) => n + l.quantity);
+
+  /// Turns the chosen option key into the delivery choice the checkout sheet reads.
+  DeliveryChoice _choiceFor(String key, List<DeliveryZone> zones, DeliveryPin? saved) {
+    // Step 1: the saved place carries its zone, rider words and map point.
+    if (key == _savedPlaceKey && saved != null) {
+      return DeliveryChoice(zone: saved.zone, place: saved.label, pin: saved);
+    }
+    // Step 2: a zone option uses the zone's name as the place words, with no map point yet.
+    final zone = _zoneFor(zones, key);
+    return DeliveryChoice(zone: zone?.zone, place: zone?.name ?? '');
+  }
 
   /// The option the guest ends up on: their tap, else their saved place, else the first zone.
   String? _effectiveChoice(List<DeliveryZone> zones, DeliveryPin? saved) {
