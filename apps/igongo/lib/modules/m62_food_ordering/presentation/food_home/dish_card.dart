@@ -1,156 +1,269 @@
-// One dish in the Food tab's grid: the picture (a placeholder until the dish has
-// one), a prep-time placeholder, the name, a star placeholder, a short
-// description and the price. The whole card is one tap target and only opens
-// the dish's info page, where options are picked and the dish is ordered. There
-// is no cart button on a card. Prep time and stars are placeholders until the
-// API provides them.
+// One dish in the Food tab's grid, drawn to the approved design: the picture with
+// the real prep time on its left corner and the dish's first tag (if it has one)
+// on its right corner, then the name, the price, a View button and a full-width
+// Order button. Both buttons open the dish's info page (the Dish Details screen),
+// where options are picked and the order continues to checkout. Every value comes
+// from the menu API; a missing prep time or tag is simply not shown.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/photo/photo_slot.dart';
-import 'placeholder_value.dart';
 
-/// The picture's height on every dish card, whatever the dish.
-const double kDishPhotoHeight = 116;
+/// The picture's height on the card (design: 96 pixels).
+const double kDishPhotoHeight = 96;
 
-/// The text area's height on every dish card, so all cards match whatever the name or description length.
-const double kDishBodyHeight = 152;
+/// The card's inner padding (design: 10 pixels, between the card edge and its text).
+const double kDishCardPadding = 10;
 
-/// The height of the name line area (room for two lines).
-const double kDishNameHeight = 40;
+/// The height of the text area under the picture (name, price row and Order button with their spacing).
+const double kDishBodyHeight = 104;
 
-/// The height of the description area (room for two lines).
-const double kDishDescriptionHeight = 36;
+/// The height of the small buttons (View and Order), 28 pixels in the design.
+const double kDishButtonHeight = 28;
 
 /// A dish card for the Food tab's grid.
 class DishCard extends StatelessWidget {
-  /// Creates the card.
-  const DishCard({super.key, required this.name, required this.price, this.description, this.photo, this.onOpen});
+  /// Creates the card. [amount] is the price without the currency, such as "18,500".
+  const DishCard({
+    super.key,
+    required this.name,
+    required this.amount,
+    required this.onOpen,
+    this.prepLabel,
+    this.tag,
+    this.photo,
+  });
 
   /// The dish's name.
   final String name;
 
-  /// The price as text, such as "UGX 5,000".
-  final String price;
+  /// The price without the currency word, such as "18,500"; the currency "UGX" is shown before it.
+  final String amount;
 
-  /// A short line about the dish, if any.
-  final String? description;
+  /// The prep time shown on the picture's left corner, such as "15m"; null hides it.
+  final String? prepLabel;
+
+  /// The dish's first tag shown on the picture's right corner, such as "Popular"; null hides it.
+  final String? tag;
 
   /// The picture's address or asset path, or null for the placeholder.
   final String? photo;
 
-  /// Called when the card is tapped (opens the dish's info page); null makes the card inert.
-  final VoidCallback? onOpen;
+  /// Called by both the View and Order buttons (opens the dish's info page).
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final text = context.text;
-    final line = description ?? '';
-    // Step 1: the card frame with a soft edge; the whole card is one tap target.
-    return Semantics(
-      button: onOpen != null,
-      label: '$name, $price',
-      child: Opacity(
-        opacity: onOpen == null ? 0.5 : 1,
-        child: SizedBox(
-          height: kDishPhotoHeight + kDishBodyHeight,
-          child: Material(
-            color: p.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(IgongoRadius.lg),
-              side: BorderSide(color: p.border),
+    // Step 1: the card frame, a soft white tile with a thin border and a light shadow.
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(IgongoRadius.lg),
+        border: Border.all(color: p.border),
+        boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.06), blurRadius: 4, offset: const Offset(0, 1))],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Step 2: the picture with the two corner pills (prep time left, tag right).
+          SizedBox(
+            height: kDishPhotoHeight,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                PhotoSlot(width: double.infinity, height: kDishPhotoHeight, asset: photo, icon: Icons.restaurant_outlined),
+                // Step 2a: the soft dark fade over the bottom of the picture, so the pills read.
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [Color(0x80000000), Color(0x00000000)],
+                    ),
+                  ),
+                ),
+                if (prepLabel != null)
+                  Positioned(
+                    top: IgongoSpace.sm,
+                    left: IgongoSpace.sm,
+                    child: _CornerPill(
+                      text: prepLabel!,
+                      icon: Icons.timer_outlined,
+                      iconColor: p.accent,
+                      background: const Color(0x99000000),
+                      foreground: const Color(0xFFFFFFFF),
+                    ),
+                  ),
+                if (tag != null)
+                  Positioned(
+                    top: IgongoSpace.sm,
+                    right: IgongoSpace.sm,
+                    child: _CornerPill(text: tag!, background: p.primary, foreground: p.onPrimary, bold: true),
+                  ),
+              ],
             ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: onOpen,
+          ),
+          // Step 3: the name, the price and the two buttons, in the design's order and gaps.
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(kDishCardPadding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Step 2: the picture, with the prep-time placeholder on its corner.
-                  Stack(
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: p.text),
+                  ),
+                  const Spacer(),
+                  // Step 3a: the price row, with the currency small and the amount bold, and the View button on the right.
+                  Row(
                     children: [
-                      PhotoSlot(
-                        width: double.infinity,
-                        height: kDishPhotoHeight,
-                        asset: photo,
-                        icon: Icons.restaurant_outlined,
-                      ),
-                      Positioned(
-                        right: IgongoSpace.xs,
-                        bottom: IgongoSpace.xs,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: p.surface,
-                            borderRadius: BorderRadius.circular(IgongoRadius.sm),
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: IgongoSpace.xs, vertical: IgongoSpace.xxs),
-                            child: PlaceholderValue(icon: Icons.timer_outlined, text: '— min'),
-                          ),
+                      Expanded(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text('UGX', style: text.labelSmall?.copyWith(fontWeight: FontWeight.w500, color: p.primaryText)),
+                            const SizedBox(width: IgongoSpace.xs),
+                            Flexible(
+                              child: Text(
+                                amount,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700, color: p.primaryText),
+                              ),
+                            ),
+                          ],
                         ),
+                      ),
+                      _SmallButton(
+                        label: 'View',
+                        icon: Icons.visibility_outlined,
+                        onPressed: onOpen,
+                        filled: false,
                       ),
                     ],
                   ),
-                  // Step 3: name with a star placeholder, description, then the price.
-                  // The text area has a fixed height, so the card keeps the same size whatever the text.
+                  const SizedBox(height: IgongoSpace.sm),
+                  // Step 3b: the full-width Order button in the brand red.
                   SizedBox(
-                    height: kDishBodyHeight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(IgongoSpace.sm),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: SizedBox(
-                                  height: kDishNameHeight,
-                                  child: Text(
-                                    name,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: p.text),
-                                  ),
-                                ),
-                              ),
-                              const PlaceholderValue(icon: Icons.star_outline),
-                            ],
-                          ),
-                          const SizedBox(height: IgongoSpace.xxs),
-                          // The description keeps its space even when empty, so the cards line up.
-                          SizedBox(
-                            height: kDishDescriptionHeight,
-                            child: Text(
-                              line,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.bodySmall?.copyWith(color: p.textMuted),
-                            ),
-                          ),
-                          const SizedBox(height: IgongoSpace.sm),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  price,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: p.primaryText),
-                                ),
-                              ),
-                              // The chevron shows the card opens the dish; the card itself is the tap target.
-                              Icon(Icons.chevron_right, size: 18, color: p.textMuted),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    width: double.infinity,
+                    child: _SmallButton(label: 'Order', icon: Icons.add, onPressed: onOpen, filled: true),
                   ),
                 ],
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A small rounded pill on a picture's corner: optional icon, then the text.
+class _CornerPill extends StatelessWidget {
+  /// Creates the pill.
+  const _CornerPill({
+    required this.text,
+    required this.background,
+    required this.foreground,
+    this.icon,
+    this.iconColor,
+    this.bold = false,
+  });
+
+  /// The pill's words.
+  final String text;
+
+  /// The icon before the words, if any.
+  final IconData? icon;
+
+  /// The icon's colour, if it has an icon.
+  final Color? iconColor;
+
+  /// The pill's fill colour.
+  final Color background;
+
+  /// The words' colour.
+  final Color foreground;
+
+  /// True for the bold tag style.
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[Icon(icon, size: 13, color: iconColor), const SizedBox(width: 4)],
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelSmall?.copyWith(color: foreground, fontWeight: bold ? FontWeight.w600 : null),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A 28-pixel button: the outline "View" style, or the filled brand "Order" style.
+class _SmallButton extends StatelessWidget {
+  /// Creates the button.
+  const _SmallButton({required this.label, required this.icon, required this.onPressed, required this.filled});
+
+  /// The words on the button.
+  final String label;
+
+  /// The icon before the words.
+  final IconData icon;
+
+  /// Called when the button is tapped.
+  final VoidCallback onPressed;
+
+  /// True for the filled brand style, false for the outline style.
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final style = context.text.labelSmall?.copyWith(fontWeight: FontWeight.w500);
+    // Step 1: the button's colours depend on its style.
+    final fg = filled ? p.onPrimary : p.textMuted;
+    return SizedBox(
+      height: kDishButtonHeight,
+      child: Material(
+        color: filled ? p.primary : p.surfaceAlt,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(IgongoRadius.md),
+          side: filled ? BorderSide.none : BorderSide(color: p.border),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(IgongoRadius.md),
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 13, color: fg),
+                const SizedBox(width: 4),
+                Text(label, style: style?.copyWith(color: fg)),
+              ],
             ),
           ),
         ),
