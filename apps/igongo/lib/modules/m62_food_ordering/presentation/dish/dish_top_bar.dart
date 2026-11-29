@@ -6,9 +6,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/theme.dart';
-import 'dish_glass_button.dart';
 import 'dish_glass_frame.dart';
-import 'dish_placeholder.dart';
 
 /// The floating top bar. [titleShown] fades the dish name in.
 class DishTopBar extends StatelessWidget {
@@ -65,8 +63,6 @@ class DishTopBar extends StatelessWidget {
                 ),
               ),
             ),
-            // Step 3: share, shown but disabled until it is wired.
-            const DishGlassButton(icon: Icons.ios_share, tooltip: dishComingSoon),
           ],
         ),
       ),

@@ -1,7 +1,6 @@
-// The card under the photo: the menu section, the kitchen, the serves count,
-// the dish name, the price with calories, the description, dietary tags and
-// allergens. Words and prices come from the menu API; the kitchen, serves and
-// calories are placeholders until the menu has them.
+// The card under the photo: the menu section, the dish name, the price, the
+// description, dietary tags and allergens. Every value comes from the menu API;
+// a value the menu does not have yet is left out rather than shown as a placeholder.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +10,6 @@ import '../../../../shared/format/ugx.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../domain/menu_item.dart';
 import 'dish_badge.dart';
-import 'dish_placeholder.dart';
 
 /// The dish's name, price, description and tags.
 class DishOverviewCard extends StatelessWidget {
@@ -35,36 +33,19 @@ class DishOverviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Step 1: the menu section in the red accent, with the serves count on the right.
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  item.section.toUpperCase(),
-                  style: text.labelSmall?.copyWith(color: palette.primaryText, letterSpacing: 1.2),
-                ),
-              ),
-              const SizedBox(width: IgongoSpace.sm),
-              DishBadge(label: 'Serves $dishNoValue', background: palette.surfaceAlt, foreground: palette.textMuted),
-            ],
+          // Step 1: the menu section in the red accent (the kitchen and serves are not in the menu yet, so they are not shown).
+          Text(
+            item.section.toUpperCase(),
+            style: text.labelSmall?.copyWith(color: palette.primaryText, letterSpacing: 1.2),
           ),
-          // Step 2: the kitchen, a placeholder until the menu names it.
-          Text('Kitchen: $dishComingSoon', style: text.labelSmall?.copyWith(color: palette.textMuted)),
           const SizedBox(height: IgongoSpace.xs),
           // Step 3: the name, in the brand face.
           Text(item.name, style: text.displaySmall),
           const SizedBox(height: IgongoSpace.sm),
-          // Step 4: the price, then the calories (a placeholder until the menu has them).
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: IgongoSpace.sm,
-            children: [
-              Text(
-                ugx(item.price),
-                style: text.titleLarge?.copyWith(color: palette.primaryText, fontWeight: FontWeight.w700),
-              ),
-              Text('• approx. $dishNoValue kcal', style: text.labelLarge?.copyWith(color: palette.textMuted)),
-            ],
+          // Step 4: the price, from the menu.
+          Text(
+            ugx(item.price),
+            style: text.titleLarge?.copyWith(color: palette.primaryText, fontWeight: FontWeight.w700),
           ),
           // Step 5: the description, when the restaurant wrote one.
           if (item.description case final d? when d.isNotEmpty) ...[
