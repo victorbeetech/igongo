@@ -3,8 +3,8 @@
  * the guest home banners, so a file for staff or a fault report is never public.
  */
 
-/** The purposes whose pictures are public: the home banners. */
-export const PUBLIC_PICTURE_PURPOSES: readonly string[] = ["banner"];
+/** The purposes whose pictures are public: the home banners and the logo. */
+export const PUBLIC_PICTURE_PURPOSES: readonly string[] = ["banner", "logo"];
 
 /** True when [file] is a picture for a public purpose, which guests and visitors may open. */
 export function isPublicPicture(file: { purpose: string; type: string }): boolean {

@@ -71,6 +71,8 @@ export interface GuestTexts {
 
 /** The whole guest content document. Every list is empty until the super admin adds items. */
 export interface GuestContent {
+  /** The super admin's logo, as an https address, or null to keep the built-in logo. */
+  logoUrl: string | null;
   texts: GuestTexts;
   banners: Banner[];
   stories: Story[];
@@ -84,6 +86,7 @@ export const EMPTY_GUEST_TEXTS: GuestTexts = { greetingMorning: "", greetingAfte
 
 /** An empty document: what a new install shows before the super admin adds anything. */
 export const EMPTY_GUEST_CONTENT: GuestContent = {
+  logoUrl: null,
   texts: EMPTY_GUEST_TEXTS,
   banners: [],
   stories: [],

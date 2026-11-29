@@ -14,6 +14,11 @@ describe("isPublicPicture", () => {
     expect(isPublicPicture({ purpose: "banner", type: "application/pdf" })).toBe(false);
   });
 
+  // The logo is public too, as a picture.
+  it("makes a logo picture public", () => {
+    expect(isPublicPicture({ purpose: "logo", type: "image/png" })).toBe(true);
+  });
+
   // Staff and fault photos stay private, even though they are pictures.
   it("keeps other modules' pictures private", () => {
     expect(isPublicPicture({ purpose: "faults-maintenance", type: "image/png" })).toBe(false);

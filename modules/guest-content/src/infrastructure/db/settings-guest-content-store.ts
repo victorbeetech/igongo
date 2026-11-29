@@ -15,9 +15,9 @@ export class SettingsGuestContentStore implements GuestContentStore {
     this.store = new ModuleSettings(db, settings);
   }
 
-  /** Reads the document; any list not saved yet is empty. */
+  /** Reads the document; anything not saved yet (a list, or the logo from before it existed) takes its empty value. */
   read(): Promise<GuestContent> {
-    return this.store.read(KEY, EMPTY_GUEST_CONTENT);
+    return this.store.read(KEY, EMPTY_GUEST_CONTENT).then((saved) => ({ ...EMPTY_GUEST_CONTENT, ...saved }));
   }
 
   /** Writes the whole document. */
