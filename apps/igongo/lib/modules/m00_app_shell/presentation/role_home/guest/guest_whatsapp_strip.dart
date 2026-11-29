@@ -7,6 +7,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/contact/open_whatsapp_chat.dart';
+import '../../../../../shared/contact/whatsapp_number_provider.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/whatsapp/whatsapp_icon.dart';
 
@@ -17,6 +18,8 @@ class GuestWhatsappStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Step 0: no number set yet means no strip.
+    if (ref.watch(hotelWhatsappDigitsProvider).isEmpty) return const SizedBox.shrink();
     final p = context.palette;
     // Step 1: the whole strip is one tappable card.
     return Material(

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../contact/open_whatsapp_chat.dart';
+import '../../../contact/whatsapp_number_provider.dart';
 import '../../../theme/theme.dart';
 import '../../../ui/whatsapp/whatsapp_icon.dart';
 
@@ -15,6 +16,8 @@ class FloatingConcierge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Step 1: no number set yet means no bubble.
+    if (ref.watch(hotelWhatsappDigitsProvider).isEmpty) return const SizedBox.shrink();
     final p = context.palette;
     return Tooltip(
       message: 'Chat with Concierge',

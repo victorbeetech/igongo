@@ -19,7 +19,7 @@ const _withWifi = PublicSettings(
     name: 'Igongo Country Hotel & Cultural Centre',
     address: 'Km 12 Mbarara-Masaka Highway, Biharwe',
     phone: '+256393262050',
-    whatsapp: '256793128137',
+    whatsapp: '256000000002',
     email: 'reservations@igongo.co.ug',
     hours: 'Reception open 24/7',
     wifiNetwork: 'Igongo-Guest',

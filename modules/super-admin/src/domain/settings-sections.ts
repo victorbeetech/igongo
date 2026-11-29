@@ -13,7 +13,7 @@ const hotel = z.object({
   shortName: z.string().max(40),
   address: z.string().max(300),
   phone: z.string().max(40),
-  /** The company WhatsApp number guests chat with (digits with the country code, such as 256793128137). */
+  /** The company WhatsApp number guests chat with (digits with the country code, such as 256700000000). */
   whatsapp: z.string().regex(/^\+?[0-9 ]{0,20}$/),
   email: z.string().max(120),
   /** Opening hours shown on the Contact Us screen, such as "24/7" or "08:00 - 22:00". */

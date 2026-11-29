@@ -1,6 +1,6 @@
 // Turns a typed phone number into the digits WhatsApp needs (country code, no symbols).
 
-/// "0793 128 137" becomes 256793128137 (Uganda's country code replaces a leading 0). Other digits pass through.
+/// "0700 000 000" becomes 256700000000 (Uganda's country code replaces a leading 0). Other digits pass through.
 String whatsappDigits(String typed) {
   // Step 1: keep digits only.
   final digits = typed.replaceAll(RegExp(r'[^0-9]'), '');

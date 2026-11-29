@@ -6,6 +6,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/contact/open_whatsapp_chat.dart';
+import '../../../../../shared/contact/whatsapp_number_provider.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/card/igongo_card.dart';
 import '../../../../../shared/ui/icons/round_icon_button.dart';
@@ -46,7 +47,8 @@ class PersonalHelpBanner extends ConsumerWidget {
           RoundIconButton(
             icon: Icons.forum_outlined,
             tooltip: 'Chat with the Igongo front desk on WhatsApp',
-            onPressed: () => openWhatsappChat(context, ref),
+            // Step 1: with no number set, the button is disabled (null disables it).
+            onPressed: ref.watch(hotelWhatsappDigitsProvider).isEmpty ? null : () => openWhatsappChat(context, ref),
           ),
         ],
       ),
