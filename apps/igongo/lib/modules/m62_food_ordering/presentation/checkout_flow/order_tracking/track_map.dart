@@ -51,11 +51,27 @@ class _TrackMapState extends State<TrackMap> {
     // Step 3: the rider in the brand colour, the delivery point white with a brand ring.
     final rider = widget.rider;
     if (rider != null) {
-      await controller.addCircle(CircleOptions(geometry: LatLng(rider.lat, rider.lng), circleColor: hex, circleRadius: 9, circleStrokeColor: '#FFFFFF', circleStrokeWidth: 2));
+      await controller.addCircle(
+        CircleOptions(
+          geometry: LatLng(rider.lat, rider.lng),
+          circleColor: hex,
+          circleRadius: 9,
+          circleStrokeColor: '#FFFFFF',
+          circleStrokeWidth: 2,
+        ),
+      );
     }
     final destination = widget.destination;
     if (destination != null) {
-      await controller.addCircle(CircleOptions(geometry: LatLng(destination.lat, destination.lng), circleColor: '#FFFFFF', circleRadius: 7, circleStrokeColor: hex, circleStrokeWidth: 3));
+      await controller.addCircle(
+        CircleOptions(
+          geometry: LatLng(destination.lat, destination.lng),
+          circleColor: '#FFFFFF',
+          circleRadius: 7,
+          circleStrokeColor: hex,
+          circleStrokeWidth: 3,
+        ),
+      );
     }
   }
 

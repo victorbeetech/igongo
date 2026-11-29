@@ -41,7 +41,9 @@ class RunnerInstructionsCard extends StatelessWidget {
             controller: controller,
             maxLines: 3,
             minLines: 3,
-            decoration: const InputDecoration(hintText: 'For example: ring the chalet chime twice, place the tray on the verandah table'),
+            decoration: const InputDecoration(
+              hintText: 'For example: ring the chalet chime twice, place the tray on the verandah table',
+            ),
           ),
           const SizedBox(height: IgongoSpace.sm),
           // Step 3: the suggestion chips, wrapping onto a new line when they do not fit.
@@ -50,19 +52,13 @@ class RunnerInstructionsCard extends StatelessWidget {
             runSpacing: IgongoSpace.sm,
             children: [
               for (final s in _suggestions)
-                ActionChip(
-                  label: Text('+ $s'),
-                  onPressed: () => _addSuggestion(controller, s),
-                ),
+                ActionChip(label: Text('+ $s'), onPressed: () => _addSuggestion(controller, s)),
             ],
           ),
           const SizedBox(height: IgongoSpace.md),
           // Step 4: the runner's contact line, or a note when it is not set.
           DecoratedBox(
-            decoration: BoxDecoration(
-              color: palette.background,
-              borderRadius: BorderRadius.circular(IgongoRadius.md),
-            ),
+            decoration: BoxDecoration(color: palette.background, borderRadius: BorderRadius.circular(IgongoRadius.md)),
             child: Padding(
               padding: const EdgeInsets.all(IgongoSpace.md),
               child: Row(
@@ -74,10 +70,7 @@ class RunnerInstructionsCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Contact for runner', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
-                        Text(
-                          contactNumber ?? 'Not set yet',
-                          style: context.text.titleSmall,
-                        ),
+                        Text(contactNumber ?? 'Not set yet', style: context.text.titleSmall),
                       ],
                     ),
                   ),

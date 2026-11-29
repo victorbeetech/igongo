@@ -171,7 +171,7 @@ class _TrackBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('On the Way', style: context.text.titleSmall),
+                Text('Resort Transit Route', style: context.text.titleSmall),
                 const SizedBox(height: IgongoSpace.md),
                 TrackMap(rider: track.rider, destination: track.destination),
               ],
@@ -179,10 +179,7 @@ class _TrackBody extends StatelessWidget {
           ),
         ],
         // Step 5: the order's lines and money, when the delivery is a food order.
-        if (track.order case final order?) ...[
-          const SizedBox(height: IgongoSpace.md),
-          _OrderCard(order: order),
-        ],
+        if (track.order case final order?) ...[const SizedBox(height: IgongoSpace.md), _OrderCard(order: order)],
         // Step 6: where the rider takes it, when the order says so.
         if (track.order case final order? when order.room != null || order.notes != null) ...[
           const SizedBox(height: IgongoSpace.md),
@@ -236,25 +233,20 @@ class _OrderCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Your Order', style: context.text.titleSmall),
+          Text('Order Summary', style: context.text.titleSmall),
           const SizedBox(height: IgongoSpace.md),
           // Step 1: one row per line, the quantity and name, its options under it, and its total on the right.
           for (final line in order.lines) ...[
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text('${line.quantity} × ${line.name}', style: context.text.bodyMedium),
-                ),
+                Expanded(child: Text('${line.quantity} × ${line.name}', style: context.text.bodyMedium)),
                 const SizedBox(width: IgongoSpace.sm),
                 Text(ugx(line.lineTotal), style: context.text.bodyMedium),
               ],
             ),
             if (line.options.isNotEmpty)
-              Text(
-                line.options.join(', '),
-                style: context.text.bodySmall?.copyWith(color: palette.textMuted),
-              ),
+              Text(line.options.join(', '), style: context.text.bodySmall?.copyWith(color: palette.textMuted)),
             const SizedBox(height: IgongoSpace.sm),
           ],
           const Divider(height: IgongoSpace.lg),
@@ -270,7 +262,7 @@ class _OrderCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: 2),
                   child: Text(
-                    'Paid with ${_paidWithLabel(order.paidBy!)}',
+                    'PAID • ${_paidWithLabel(order.paidBy!)}',
                     style: context.text.labelSmall?.copyWith(color: palette.success, fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -280,7 +272,7 @@ class _OrderCard extends StatelessWidget {
           // Step 3: the total, with VAT included in the price.
           Row(
             children: [
-              Expanded(child: Text('Total', style: context.text.titleSmall)),
+              Expanded(child: Text('Total Paid', style: context.text.titleSmall)),
               Text(ugx(order.total), style: context.text.titleSmall),
             ],
           ),
@@ -341,16 +333,16 @@ class _DestinationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Delivering To', style: context.text.titleSmall),
+          Text('Delivery Room', style: context.text.titleSmall),
           // Step 1: the room, when the order has one.
           if (order.room != null) ...[
             const SizedBox(height: IgongoSpace.sm),
-            Text('Room ${order.room}', style: context.text.bodyMedium),
+            Text(order.room!, style: context.text.bodyMedium),
           ],
           // Step 2: the guest's instructions for the rider, when given.
           if (order.notes != null) ...[
             const SizedBox(height: IgongoSpace.sm),
-            Text('Instructions', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
+            Text('Serving Instructions', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
             Text(order.notes!, style: context.text.bodyMedium),
           ],
         ],
