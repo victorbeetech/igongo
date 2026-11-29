@@ -31,6 +31,19 @@ abstract final class IgongoColorsLight {
   static const clientViewBanner = Color(0xFF2F6690);
   static const primaryText = Color(0xFFB8292F);
   static const accent = Color(0xFFC2822B);
+  static const wine = Color(0xFF8B1D2C);
+  static const wineDeep = Color(0xFF5C0F1B);
+  static const wineHero = Color(0xFFA53443);
+  static const wineDark = Color(0xFF6A121F);
+  static const pageCream = Color(0xFFFFF8F6);
+  static const creamBorder = Color(0xFFF2DFD7);
+  static const whatsapp = Color(0xFF25D366);
+  static const whatsappBorder = Color(0xFFE8ECE6);
+  static const scrim = Color(0xFF000000);
+  static const emerald800 = Color(0xFF065F46);
+  static const amber700 = Color(0xFFB45309);
+  static const starGold = Color(0xFFFCD34D);
+  static const heroSoft = Color(0xFFFFE4E6);
 }
 
 /// Colours for dark mode. Igongo red and deep red are the same in both modes.
@@ -61,6 +74,19 @@ abstract final class IgongoColorsDark {
   static const clientViewBanner = Color(0xFF8DB9DE);
   static const primaryText = Color(0xFFF6F1EC);
   static const accent = Color(0xFFE0A95A);
+  static const wine = Color(0xFF8B1D2C);
+  static const wineDeep = Color(0xFF5C0F1B);
+  static const wineHero = Color(0xFFA53443);
+  static const wineDark = Color(0xFF6A121F);
+  static const pageCream = Color(0xFF1A1210);
+  static const creamBorder = Color(0xFF3D302B);
+  static const whatsapp = Color(0xFF25D366);
+  static const whatsappBorder = Color(0xFF2A332B);
+  static const scrim = Color(0xFF000000);
+  static const emerald800 = Color(0xFF065F46);
+  static const amber700 = Color(0xFFB45309);
+  static const starGold = Color(0xFFFCD34D);
+  static const heroSoft = Color(0xFFFFE4E6);
 }
 
 /// Text styles at the Standard text size: size, line height and weight.
@@ -133,4 +159,6 @@ abstract final class IgongoQuickAction {
 abstract final class IgongoFonts {
   static const brand = 'Cinzel';
   static const body = 'Lato';
+  static const serif = 'Playfair Display';
+  static const sans = 'Plus Jakarta Sans';
 }
