@@ -10,7 +10,9 @@ import '../../shared/contact/whatsapp_float_button.dart';
 import '../../shared/home_content/application/home_content_provider.dart';
 import '../../shared/layout/igongo_scaffold.dart';
 import '../../shared/preferences/preferences.dart';
+import '../../shared/session/guest_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/states/view_state.dart';
 import '../../shared/ui/banner/status_banner.dart';
 import '../navigation/open_target.dart';
@@ -37,7 +39,7 @@ class AppShell extends ConsumerWidget {
     final signedIn = ChromeRules.signedIn(spec);
     // Step 1b: a signed-in guest sees the guest tabs, not the staff menu. Preview and signed-out builds keep the menu.
     final session = ref.watch(sessionProvider).valueOrNull;
-    final guestOnly = session != null && !session.isStaff && !session.isSuperAdmin;
+    final guestOnly = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
     // Step 1a: a guest's home (signed in, or a real visitor) has no app bar: its own header, with the
     // greeting and the bell, sits where the "Home" title was.
     final guestHome = spec.id == 'S00-21' && (guestOnly || (session == null && !ViewRules.previewOn(prefs, session)));

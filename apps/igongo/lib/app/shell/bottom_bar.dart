@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../shared/layout/application/layout_providers.dart';
+import '../../shared/session/guest_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/ui/bar/wavy_top_clipper.dart';
 import '../../shared/ui/icons/module_icons.dart';
@@ -39,7 +41,7 @@ class BottomBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).valueOrNull;
-    final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+    final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
     final tabs = isGuest ? _guestTabs : _staffTabs(ref);
     // Step 1: a food screen keeps the Food tab lit; any other screen not in the bar keeps Home.
     final activeId = _foodFlow.contains(currentId) ? _food.$1 : currentId;
@@ -104,7 +106,7 @@ class BottomBar extends ConsumerWidget {
 /// never shows a Back arrow; only pushed pages do.
 List<String> bottomBarTabIds(WidgetRef ref) {
   final session = ref.watch(sessionProvider).valueOrNull;
-  final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+  final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
   final tabs = isGuest ? BottomBar._guestTabs : BottomBar._staffTabs(ref);
   return [for (final t in tabs) t.$1 == 'home' ? 'S00-21' : t.$1];
 }

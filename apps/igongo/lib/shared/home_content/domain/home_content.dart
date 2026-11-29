@@ -20,27 +20,22 @@ class HomeContent {
     required this.whatsappOn,
   });
 
-  /// What the home shows before the server answers or when it cannot be reached:
-  /// the five quick actions the home has always had, and no stories.
-  static const fallback = HomeContent(
-    storiesOn: true,
+  /// What the home shows before the server answers, or when it cannot be reached:
+  /// nothing from the super admin's home section, so no demo tiles or stories.
+  /// The WhatsApp button stays on, because it is the support line.
+  static const empty = HomeContent(
+    storiesOn: false,
     stories: [],
-    quickActionsOn: true,
-    quickActions: [
-      HomeQuickAction(title: 'Book stay', subtitle: 'Rooms and huts', icon: 'hotel', screenId: 'S67-01'),
-      HomeQuickAction(title: 'Dine in', subtitle: 'Reserve table', icon: 'restaurant', screenId: 'S62-01'),
-      HomeQuickAction(title: 'Museum', subtitle: 'Cultural tour', icon: 'museum', screenId: 'S68-01'),
-      HomeQuickAction(title: 'Spa', subtitle: 'Massage and steam', icon: 'spa', screenId: ''),
-      HomeQuickAction(title: 'Pool', subtitle: 'Swim and relax', icon: 'pool', screenId: ''),
-    ],
-    restaurantOn: true,
+    quickActionsOn: false,
+    quickActions: [],
+    restaurantOn: false,
     whatsappOn: true,
   );
 
-  /// Reads the "home" section from the public settings JSON. A missing section or
-  /// block uses the fallback's value for it.
+  /// Reads the "home" section from the public settings JSON. A missing section
+  /// gives [empty]; a missing block is switched off, with no demo items.
   factory HomeContent.fromJson(Json? json) {
-    if (json == null) return fallback;
+    if (json == null) return empty;
     final stories = _block(json, 'stories');
     final quick = _block(json, 'quickActions');
     return HomeContent(
@@ -48,7 +43,7 @@ class HomeContent {
       stories: [for (final s in readObjects(stories?['items'])) if (readSwitch(s['enabled'])) HomeStory.fromJson(s)],
       quickActionsOn: readSwitch(quick?['enabled']),
       quickActions: quick == null
-          ? fallback.quickActions
+          ? const []
           : [
               for (final a in readObjects(quick['items'])) if (readSwitch(a['enabled'])) HomeQuickAction.fromJson(a),
             ],

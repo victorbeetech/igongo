@@ -2,6 +2,7 @@
 // state, in a phone-sized window. Shared by every screen test.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'home_content_fixture.dart';
 import 'package:igongo/app/igongo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo/shared/clock/app_clock.dart';
@@ -67,7 +68,7 @@ Future<void> openApp(
       initialLocation: location,
       preferences: prefs,
       // The public settings fixture, plus empty guest content so no test calls the API.
-      overrides: [_pinnedClock, publicSettingsFixture(settings), ...emptyGuestContentOverrides, ...overrides],
+      overrides: [_pinnedClock, publicSettingsFixture(settings), homeContentFixture(), ...emptyGuestContentOverrides, ...overrides],
     ),
   );
   // Step 3: a few frames for the theme; animations are not waited for (they loop).

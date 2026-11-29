@@ -1,14 +1,20 @@
 // The dialog to add or edit one banner. It returns the banner as JSON when saved,
 // or null when cancelled. Fields left empty save as empty (the app then shows none).
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/api/api_client.dart';
+import '../../../../shared/api/api_config.dart';
+import '../../../../shared/files/upload_photo.dart';
+import '../../../../shared/session/session_controller.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/field/igongo_field.dart';
+import '../../../../shared/ui/toast/igongo_toast.dart';
 
 /// Edits one banner. [banner] is the banner to edit, or a new one.
-class BannerEditDialog extends StatefulWidget {
+class BannerEditDialog extends ConsumerStatefulWidget {
   /// Creates the dialog for [banner].
   const BannerEditDialog({super.key, required this.banner});
 
@@ -16,10 +22,13 @@ class BannerEditDialog extends StatefulWidget {
   final Json banner;
 
   @override
-  State<BannerEditDialog> createState() => _BannerEditDialogState();
+  ConsumerState<BannerEditDialog> createState() => _BannerEditDialogState();
 }
 
-class _BannerEditDialogState extends State<BannerEditDialog> {
+class _BannerEditDialogState extends ConsumerState<BannerEditDialog> {
+  // True while a picture is being uploaded, so the button shows it.
+  bool _uploading = false;
+
   // One controller per text field, filled from the banner when the dialog opens.
   late final _title = TextEditingController(text: widget.banner['title'] as String? ?? '');
   late final _subtitle = TextEditingController(text: widget.banner['subtitle'] as String? ?? '');
@@ -35,6 +44,24 @@ class _BannerEditDialogState extends State<BannerEditDialog> {
     _imageUrl.dispose();
     _linkTarget.dispose();
     super.dispose();
+  }
+
+  /// Lets the super admin pick a picture from the phone, uploads it to storage, and puts its
+  /// address in the picture field. Guests then see it in the banner.
+  Future<void> _choosePicture() async {
+    // Step 1: pick one picture from the gallery.
+    final file = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+    if (file == null || !mounted) return;
+    setState(() => _uploading = true);
+    try {
+      // Step 2: upload it for the banner purpose, then build its public address from the API's file route.
+      final id = await uploadPhoto(ref.read(apiClientProvider), file, 'banner');
+      if (mounted) _imageUrl.text = '$igongoApiUrl/api/files/$id';
+    } on Exception catch (e) {
+      if (mounted) showIgongoToast(context, 'Could not upload the picture. $e');
+    }
+    // Step 3: the button returns to normal, whether the upload worked or not.
+    if (mounted) setState(() => _uploading = false);
   }
 
   /// Returns the edited banner, with empty text saved as null.
@@ -61,6 +88,8 @@ class _BannerEditDialogState extends State<BannerEditDialog> {
         children: [
           IgongoField(label: 'Title', controller: _title),
           IgongoField(label: 'Subtitle', controller: _subtitle),
+          // The picture: choose one from the phone, or paste a link that starts with https.
+          IgongoButton(label: _uploading ? 'Uploading…' : 'Choose picture', onPressed: _uploading ? null : _choosePicture),
           IgongoField(label: 'Picture link (https)', controller: _imageUrl, keyboardType: TextInputType.url),
           IgongoField(label: 'Tap goes to (app route or https link)', controller: _linkTarget),
           // Step 3: the switch shows the banner in the guest app or hides it.

@@ -33,6 +33,8 @@ describe("settings", () => {
     expect((await readSection(store, "regional"))["currency"]).toBe("UGX");
     await updateSection(store, ctx, "branding", { announcement: "Pool closed today" });
     expect((await readSection(store, "branding"))["announcement"]).toBe("Pool closed today");
+    // The Bookings banner and the Resort Experiences cards start empty (no sample values stored).
+    expect((await readSection(store, "branding"))["resortExperiences"]).toEqual([]);
     await expect(updateSection(store, ctx, "regional", { currency: "shillings" })).rejects.toThrow(/currency/);
   });
 
