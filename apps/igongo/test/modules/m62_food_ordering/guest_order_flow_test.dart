@@ -361,7 +361,7 @@ void main() {
     await _tapVisible(tester, _inSheet('Place order'));
     // The review step opens for a pay-later delivery; placing it there opens the live tracker.
     expect(find.byType(ReviewOrderScreen), findsOneWidget);
-    await _tapVisible(tester, find.descendant(of: find.byType(ReviewOrderScreen), matching: find.text('Place order')));
+    await _tapVisible(tester, find.descendant(of: find.byType(ReviewOrderScreen), matching: find.text('PLACE YOUR ORDER')).first);
     expect(find.text('Track your order'), findsOneWidget);
   });
 }
