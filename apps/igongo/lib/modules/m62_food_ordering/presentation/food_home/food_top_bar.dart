@@ -16,11 +16,15 @@ const double kFoodBarCircle = 36;
 
 /// The Food tab's top bar.
 class FoodTopBar extends StatelessWidget {
-  /// Creates the bar for [venue]; [onHistory] opens past orders, or null to hide the button.
-  const FoodTopBar({super.key, required this.venue, this.onHistory});
+  /// Creates the bar for [venue]; [location] is the hotel's address line (null or empty hides it);
+  /// [onHistory] opens past orders, or null to hide the button.
+  const FoodTopBar({super.key, required this.venue, this.location, this.onHistory});
 
   /// The venue the order is for, shown under the caption.
   final String venue;
+
+  /// The hotel's address from the admin, shown with a pin above the venue name; null when none is set.
+  final String? location;
 
   /// Called when the history button is tapped; null hides the button.
   final VoidCallback? onHistory;
@@ -48,13 +52,34 @@ class FoodTopBar extends StatelessWidget {
                   child: Icon(Icons.restaurant, size: 18, color: p.onPrimary),
                 ),
                 const SizedBox(width: IgongoSpace.md),
-                // Step 3: the venue name, cut short with dots if it is long.
+                // Step 3: the location (a pin and the hotel's address) above the venue name; both are cut short if long.
                 Expanded(
-                  child: Text(
-                    venue,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w500, color: p.text),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (location != null && location!.isNotEmpty)
+                        Row(
+                          children: [
+                            Icon(Icons.location_on_outlined, size: 14, color: p.textMuted),
+                            const SizedBox(width: IgongoSpace.xxs),
+                            Expanded(
+                              child: Text(
+                                location!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.labelSmall?.copyWith(color: p.textMuted),
+                              ),
+                            ),
+                          ],
+                        ),
+                      Text(
+                        venue,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w500, color: p.text),
+                      ),
+                    ],
                   ),
                 ),
                 // Step 4: the round past-orders button, only when it can open.

@@ -13,6 +13,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/catalog/catalog.dart';
+import '../../../shared/hotel/application/public_settings_providers.dart';
 import '../../../app/navigation/open_target.dart';
 import '../../../shared/format/ugx.dart';
 import '../../../shared/screens/home/tile_grid.dart';
@@ -91,7 +92,12 @@ class OrderFoodScreen extends ConsumerWidget {
       return Column(
         children: [
           // Step 4: the top bar: the venue on screen, and the round button that opens past orders.
-          FoodTopBar(venue: venue.name, onHistory: () => openTarget(context, 'S62-09')),
+          // The hotel's address from the admin is the location line; it stays empty until the admin sets one.
+          FoodTopBar(
+            venue: venue.name,
+            location: ref.watch(publicSettingsProvider).valueOrNull?.hotel.address,
+            onHistory: () => openTarget(context, 'S62-09'),
+          ),
           Expanded(
             child: ScreenListView(
               children: [

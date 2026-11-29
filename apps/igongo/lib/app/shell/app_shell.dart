@@ -47,7 +47,8 @@ class AppShell extends ConsumerWidget {
     // runs under the status bar and acts as the app bar, with safe-area spacing for the title.
     final guestProfile = spec.id == 'S00-31' && guestOnly;
     // Step 1a-3: a signed-in guest's Food tab (S62-01) draws its own one-row top bar (the venue).
-    final guestFood = spec.id == 'S62-01' && guestOnly;
+    // Food home (S62-01) draws its own top row (the venue, its location and past orders), so the app bar is hidden for everyone there.
+    final foodHome = spec.id == 'S62-01';
     // Step 1a-4: a signed-in guest's Updates (S00-28) draws its own top row (logo, bell, photo), so the app bar is hidden there.
     final guestUpdates = spec.id == 'S00-28' && guestOnly;
     // Step 1: the banner: offline when the preview says so.
@@ -68,7 +69,7 @@ class AppShell extends ConsumerWidget {
       showAppBar:
           !guestHome &&
           !guestProfile &&
-          !guestFood &&
+          !foodHome &&
           !guestUpdates &&
           !(spec.id == 'S67-01' && guestOnly) &&
           !ChromeRules.drawsOwnTop(spec),
@@ -79,7 +80,9 @@ class AppShell extends ConsumerWidget {
       bottomBar: signedIn ? BottomBar(currentId: spec.id) : null,
       // Step 4: the one floating WhatsApp button, in the bottom corner on every guest screen.
       // The super admin can switch it off in the home settings (on until the settings load).
-      floatingAction: (guestOnly || guestHome) && (ref.watch(homeContentProvider).valueOrNull?.whatsappOn ?? true) ? const WhatsappFloatButton() : null,
+      floatingAction: (guestOnly || guestHome) && (ref.watch(homeContentProvider).valueOrNull?.whatsappOn ?? true)
+          ? const WhatsappFloatButton()
+          : null,
       actions: [
         // Search joins real accounts once it is live (docs/APP-WIRING.md).
         if (signedIn && ViewRules.previewOn(prefs, ref.watch(sessionProvider).valueOrNull))
