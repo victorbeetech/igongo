@@ -62,7 +62,7 @@ void main() {
       const SizedBox(
         width: 170,
         height: 210,
-        child: const ExperienceTile(
+        child: ExperienceTile(
           experience: ResortExperience(
             title: 'Accommodations',
             subtitle: 'Chalets',
