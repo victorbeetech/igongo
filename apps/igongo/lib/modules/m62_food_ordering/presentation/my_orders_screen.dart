@@ -22,7 +22,7 @@ import '../../../shared/ui/card/igongo_card.dart';
 import '../../../shared/ui/chip/status_chip.dart';
 import '../../../shared/ui/toast/igongo_toast.dart';
 import '../application/orders_providers.dart';
-import 'checkout_flow/order_tracking/order_tracking_screen.dart';
+import 'checkout_flow/order_tracking/live_tracker_screen.dart';
 import '../domain/order.dart';
 import '../domain/order_type.dart';
 import 'checkout_sheet.dart';
@@ -122,7 +122,7 @@ class MyOrdersScreen extends ConsumerWidget {
                             label: 'Track',
                             icon: Icons.route_outlined,
                             variant: ButtonVariant.secondary,
-                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => OrderTrackingScreen(orderId: o.id))),
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LiveTrackerScreen(orderId: o.id))),
                           ),
                         if (o.canRate)
                           IgongoButton(

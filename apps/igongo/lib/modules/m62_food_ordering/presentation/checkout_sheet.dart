@@ -24,11 +24,17 @@ import '../../../shared/ui/toast/igongo_toast.dart';
 import '../application/last_delivery_provider.dart';
 import '../application/orders_providers.dart';
 import '../application/saved_pin_providers.dart';
+import '../application/checkout_draft_provider.dart';
+import '../domain/payment_choice.dart';
+import 'checkout_flow/payment/payment_step_screen.dart';
+import 'checkout_flow/review/review_order_screen.dart';
+import 'checkout_flow/order_tracking/live_tracker_screen.dart';
+import '../../../shared/payments/application/payments_providers.dart';
+import '../../../shared/payments/domain/pay_method.dart';
 import '../../m57_loyalty/points/application/points_providers.dart';
 import '../../m57_loyalty/points/presentation/points_use_switch.dart';
 import '../domain/delivery_choice.dart';
 import '../domain/delivery_pin.dart';
-import '../application/checkout_draft_provider.dart';
 import '../domain/dish_line.dart';
 import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
@@ -38,7 +44,9 @@ import 'map/delivery_pin_map.dart';
 /// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
 Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) {
   // Step 1: store the order as the shared checkout draft, so the checkout screens read the same live order.
-  ProviderScope.containerOf(context).read(checkoutDraftProvider.notifier).set(CheckoutDraft(outlet: outlet, lines: lines));
+  ProviderScope.containerOf(context)
+      .read(checkoutDraftProvider.notifier)
+      .set(CheckoutDraft(outlet: outlet, lines: lines));
   // Step 2: open the sheet as before, with the same outlet and lines.
   return showModalBottomSheet<bool>(
     context: context,
@@ -75,6 +83,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// The server's price for the chosen order type, once "Apply" has asked for it.
   OrderQuote? _quote;
+
   /// Whether the guest wants to spend points on this order (only offered while the programme is on).
   bool _usePoints = false;
 
@@ -191,7 +200,14 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       'arriveAt': ?_arriveAt?.toUtc().toIso8601String(),
       // Delivery sends the map point too, when the guest chose one on the map for this place.
       // The room number is sent only when the guest typed one.
-      if (type == 'delivery') 'deliverTo': {'label': place ?? '', 'zone': _zone, 'lat': _confirmedPin?.lat, 'lng': _confirmedPin?.lng, 'room': ?_text(_room)},
+      if (type == 'delivery')
+        'deliverTo': {
+          'label': place ?? '',
+          'zone': _zone,
+          'lat': _confirmedPin?.lat,
+          'lng': _confirmedPin?.lng,
+          'room': ?_text(_room),
+        },
       if (type == 'room_service') 'deliverTo': {'label': 'Room $place', 'zone': null, 'lat': null, 'lng': null},
       if (type == 'dine_in') 'table': place,
       'notes': ?notes,
@@ -216,6 +232,52 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     }
   }
 
+  /// Opens the payment step and returns the guest's choice, or null when they back out.
+  Future<PaymentChoice?> _choosePayment() {
+    return Navigator.of(context).push<PaymentChoice>(
+      MaterialPageRoute(
+        builder: (routeContext) => PaymentStepScreen(onChoose: (c) => Navigator.of(routeContext).pop(c)),
+      ),
+    );
+  }
+
+  /// The payment method the guest chose on the payment step, passed on to the pay sheet.
+  String? _payMethod;
+
+  /// True when the server's rules want money before or at ordering for [type].
+  bool _paysNow(String type) {
+    final pay = ref.read(orderingRulesProvider).valueOrNull?.types[type]?.payment;
+    return pay == 'before' || pay == 'deposit';
+  }
+
+  /// Opens the review step with the delivery place, the payment and the order; true when the guest places it.
+  Future<bool?> _reviewOrder(PaymentChoice? choice, String? payLabel, {required bool payLater}) {
+    final draft = ref.read(checkoutDraftProvider);
+    return Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (routeContext) => ReviewOrderScreen(
+          draft: draft,
+          delivery: DeliveryChoice(zone: _zone, place: _text(_place) ?? '', pin: _confirmedPin),
+          payment: choice,
+          paymentLabel: payLabel,
+          payLater: payLater,
+          quote: _quote,
+          deliveryMinutes: ref.read(zonesProvider).valueOrNull?.where((z) => z.zone == _zone).firstOrNull?.minutes ?? 0,
+          onPlace: () => Navigator.of(routeContext).pop(true),
+        ),
+      ),
+    );
+  }
+
+  /// The display name of a payment method key, or null when the methods are not loaded.
+  String? _methodName(String key) {
+    final methods = ref.read(payMethodsProvider((module: 'food-ordering', outlet: widget.outlet))).valueOrNull;
+    for (final m in methods ?? <PayMethod>[]) {
+      if (m.method == key) return m.name;
+    }
+    return null;
+  }
+
   /// Places the order, then pays when money is due now.
   Future<void> _placeOrder() async {
     final type = _type;
@@ -232,6 +294,21 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     if (type == 'delivery' && !_isConfirmed) return showIgongoToast(context, 'Confirm the delivery location.');
     // A visitor signs in first; their choices stay on screen.
     if (!signedInOrAsk(context, ref)) return;
+    // Step 3a: for delivery, the guest chooses how to pay, then reviews the order before it is sent.
+    // The rules say when money is due: "before" or "deposit" opens the payment step; "later" does not.
+    if (type == 'delivery') {
+      final paysNow = _paysNow(type);
+      PaymentChoice? choice;
+      String? payLabel;
+      if (paysNow) {
+        choice = await _choosePayment();
+        if (choice == null || !mounted) return;
+        payLabel = _methodName(choice.method);
+        _payMethod = choice.method;
+      }
+      final reviewed = await _reviewOrder(choice, payLabel, payLater: !paysNow);
+      if (reviewed != true || !mounted) return;
+    }
     setState(() => _busy = true);
     try {
       // Step 2: place it; the API prices it again and applies the rules and the code.
@@ -239,12 +316,18 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       final wallet = ref.read(pointsWalletProvider).valueOrNull;
       final quote = _quote;
       final points = _usePoints && wallet != null && quote != null ? wallet.pointsFor(quote.total) : 0;
-      final order = await ref.read(ordersApiProvider).place({..._body(type), 'requestKey': _requestKey, if (points > 0) 'pointsToSpend': points});
+      final order = await ref.read(ordersApiProvider).place({
+        ..._body(type),
+        'requestKey': _requestKey,
+        if (points > 0) 'pointsToSpend': points,
+      });
       if (type == 'delivery') ref.read(lastDeliveryProvider.notifier).set(_zone, _text(_place) ?? '');
       ref.invalidate(myOrdersProvider);
       if (!mounted) return;
       // Step 3: close the sheet (the dish page then closes too) and pay now when the order waits for payment.
-      Navigator.of(context).pop(true);
+      // Keep the navigator: the sheet closes, and the tracker opens from the same navigator.
+      final navigator = Navigator.of(context);
+      navigator.pop(true);
       if (order.status == 'awaiting_payment' && order.owed > 0) {
         await showPaySheet(
           context,
@@ -253,8 +336,16 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           label: 'Order ${order.number}',
           owed: order.owed,
           outlet: widget.outlet,
+          // The method chosen on the payment step is already selected in the pay sheet.
+          preselect: _payMethod,
         );
         ref.invalidate(myOrdersProvider);
+      } else if (type == 'delivery') {
+        // Step 3c: a delivery order opens its live tracker straight away.
+        // Open it once the sheet has left the screen, so the new route is not removed with it.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          navigator.push(MaterialPageRoute<void>(builder: (_) => LiveTrackerScreen(orderId: order.id)));
+        });
       } else {
         showIgongoToast(context, 'Order ${order.number} placed');
       }
