@@ -33,7 +33,9 @@ abstract final class ViewRules {
     if (session.isSuperAdmin) return roles['super-admin'] ?? CatalogIndex.instance.defaultRole;
     // The person's most specific role the app knows, else their base role.
     final known = session.roleKeys.where(roles.containsKey).toList();
-    final key = known.firstWhere((k) => !_baseRoles.contains(k), orElse: () => known.isEmpty ? 'guest' : known.first);
+    // A staff account always has the base role, even when its role list came back empty.
+    final fallback = session.isStaff ? 'staff-base' : 'guest';
+    final key = known.firstWhere((k) => !_baseRoles.contains(k), orElse: () => known.isEmpty ? fallback : known.first);
     return roles[key]!;
   }
 
