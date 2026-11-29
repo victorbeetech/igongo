@@ -1,39 +1,46 @@
-// One tile in the Resort Experiences grid on the Bookings tab: its name, a
-// short line under it, its icon, its picture and the screen it opens.
+// One Resort Experiences card on the Bookings tab, as the super admin set it in
+// the public settings (branding.resortExperiences). The app shows only the fields
+// that are filled in; nothing here is a sample value.
 
-import 'package:material_ui/material_ui.dart';
+import '../../api/api_client.dart';
 
-/// A resort experience tile.
+/// One Resort Experiences card.
 class ResortExperience {
-  /// Creates a tile. [screenId] is the screen it opens, or null when no screen exists yet.
+  /// Creates a card.
   const ResortExperience({
-    required this.label,
-    required this.caption,
+    required this.title,
+    required this.subtitle,
+    required this.badge,
+    required this.priceLabel,
+    required this.priceText,
     required this.icon,
-    this.screenId,
-    this.photo,
-    this.badge,
-    this.priceLabel = 'From',
   });
 
-  /// The tile's name, such as `Spa & Sauna`.
-  final String label;
+  /// Reads one card from the API's JSON; missing fields read as empty text.
+  factory ResortExperience.fromJson(Json json) => ResortExperience(
+    title: '${json['title'] ?? ''}',
+    subtitle: '${json['subtitle'] ?? ''}',
+    badge: '${json['badge'] ?? ''}',
+    priceLabel: '${json['priceLabel'] ?? ''}',
+    priceText: '${json['priceText'] ?? ''}',
+    icon: '${json['icon'] ?? 'stay'}',
+  );
 
-  /// The short line under the name (a description, not a price).
-  final String caption;
+  /// The card's name, such as `Accommodations`.
+  final String title;
 
-  /// The icon beside the name.
-  final IconData icon;
+  /// The short line under the name.
+  final String subtitle;
 
-  /// The screen number it opens, such as `S72-01`; null when that experience has no screen yet.
-  final String? screenId;
+  /// The chip on the picture (empty for none).
+  final String badge;
 
-  /// The tile's picture (asset path), or null for the placeholder until the hotel sends one.
-  final String? photo;
-
-  /// The small chip on the picture, such as `Chalet Stay` (fixed copy), or null for none.
-  final String? badge;
-
-  /// The word before the price, such as `From` or `Entry`.
+  /// The word before the price, such as `From` (empty for none).
   final String priceLabel;
+
+  /// The price as written by the super admin, such as `UGX 180K` (empty for none).
+  final String priceText;
+
+  /// The icon key: stay, dining, museum, hike, pool, spa, events or shop.
+  final String icon;
 }

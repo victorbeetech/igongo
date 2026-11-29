@@ -1,123 +1,104 @@
-// One Resort Experiences tile: a picture with a small badge chip on top, then
-// the name with its icon, a short line, and a price row. The price is a
-// placeholder until the API sends it. The whole tile is one tap target; a tile
-// with no screen is not tappable.
+// One Resort Experiences card: a picture area with the badge chip, then the name
+// with its icon, a short line, and the price row. The picture is the placeholder
+// (the super admin's card has no photo yet). Text ellipsises on small phones.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../theme/theme.dart';
-import '../../../ui/photo/photo_slot.dart';
-import '../../domain/placeholder_copy.dart';
 import '../../domain/resort_experience.dart';
+import 'experience_style.dart';
 
-/// A resort experience tile.
+/// One card from the super admin's Resort Experiences list.
 class ExperienceTile extends StatelessWidget {
-  /// Creates the tile for [experience]; [onTap] is null when it has no screen yet.
-  const ExperienceTile({super.key, required this.experience, this.onTap});
+  /// Creates the card for [experience].
+  const ExperienceTile({super.key, required this.experience});
 
-  /// What the tile shows.
+  /// What the card shows.
   final ResortExperience experience;
-
-  /// Opens the experience's screen, or null for no tap action.
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final radius = BorderRadius.circular(IgongoRadius.md + 4);
-    // The tile is one screen-reader node: its name, and the button role when tappable.
+    final radius = BorderRadius.circular(IgongoRadius.lg);
+    // Step 1: the card is one screen-reader item, named by its title.
     return Semantics(
-      button: onTap != null,
-      label: experience.label,
+      label: experience.title,
       excludeSemantics: true,
       child: DecoratedBox(
-        // Step 1: a soft shadow and a fine warm border, as on the reference cards.
         decoration: BoxDecoration(
           color: p.surface,
           borderRadius: radius,
           border: Border.all(color: p.border),
           boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 4))],
         ),
-        child: Material(
-          color: Colors.transparent,
+        child: ClipRRect(
           borderRadius: radius,
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Step 2: the picture with its badge chip, or the placeholder until the hotel sends one.
-                Expanded(
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      PhotoSlot(
-                        width: double.infinity,
-                        height: double.infinity,
-                        asset: experience.photo,
-                        icon: experience.icon,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Step 2: the picture area with its badge chip in the top left.
+              Expanded(
+                flex: 5,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ColoredBox(
+                      color: p.surfaceAlt,
+                      child: Center(child: Icon(experienceIcon(experience.icon), size: 28, color: p.textMuted)),
+                    ),
+                    if (experience.badge.isNotEmpty)
+                      Positioned(
+                        top: IgongoSpace.sm,
+                        left: IgongoSpace.sm,
+                        child: _Badge(text: experience.badge, fill: experienceBadgeColour(p, experience.icon)),
                       ),
-                      if (experience.badge != null)
-                        Positioned(
-                          top: IgongoSpace.sm,
-                          left: IgongoSpace.sm,
-                          child: _Badge(text: experience.badge!),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
-                // Step 3: the name with its icon, and the short line under it.
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(IgongoSpace.sm, IgongoSpace.sm, IgongoSpace.sm, 0),
+              ),
+              // Step 3: the name and its line, then the price row at the foot of the card.
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.all(IgongoSpace.md),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        spacing: IgongoSpace.xs,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: IgongoSpace.xxs,
                         children: [
-                          Icon(experience.icon, size: 18, color: p.primaryText),
-                          Expanded(
-                            child: Text(
-                              experience.label,
-                              style: context.text.titleSmall,
+                          Row(
+                            spacing: IgongoSpace.xs,
+                            children: [
+                              Icon(experienceIcon(experience.icon), size: 14, color: p.primaryText),
+                              Expanded(
+                                child: Text(
+                                  experience.title,
+                                  style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (experience.subtitle.isNotEmpty)
+                            Text(
+                              experience.subtitle,
+                              style: context.text.labelSmall?.copyWith(color: p.textMuted),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                          ),
                         ],
                       ),
-                      Text(
-                        experience.caption,
-                        style: context.text.bodySmall?.copyWith(color: p.textMuted),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      if (experience.priceLabel.isNotEmpty || experience.priceText.isNotEmpty)
+                        _PriceRow(label: experience.priceLabel, price: experience.priceText),
                     ],
                   ),
                 ),
-                // Step 4: the price row (placeholder text until the API sends prices).
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(IgongoSpace.sm, IgongoSpace.xs, IgongoSpace.sm, IgongoSpace.sm),
-                  child: Row(
-                    children: [
-                      Text(experience.priceLabel, style: context.text.bodySmall?.copyWith(color: p.textMuted)),
-                      const SizedBox(width: IgongoSpace.xs),
-                      Expanded(
-                        child: Text(
-                          pricePlaceholder,
-                          style: context.text.labelMedium?.copyWith(color: p.primaryText),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.end,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -125,25 +106,68 @@ class ExperienceTile extends StatelessWidget {
   }
 }
 
-/// The small chip on a tile's picture (for example `Chalet Stay`).
-class _Badge extends StatelessWidget {
-  /// Creates the chip with [text].
-  const _Badge({required this.text});
+/// The price row: the label on the left and the price in bold red on the right, above a soft divider.
+class _PriceRow extends StatelessWidget {
+  /// Creates the row.
+  const _PriceRow({required this.label, required this.price});
 
-  /// The words on the chip.
-  final String text;
+  /// The word before the price (may be empty).
+  final String label;
+
+  /// The price text (may be empty).
+  final String price;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.xs, vertical: IgongoSpace.xxs),
-      decoration: BoxDecoration(
-        // Nearly opaque surface behind the words, so they read over any picture.
-        color: p.surface.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(IgongoRadius.sm),
+      padding: const EdgeInsets.only(top: IgongoSpace.sm),
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
+      child: Row(
+        children: [
+          if (label.isNotEmpty)
+            Text(label, style: context.text.labelSmall?.copyWith(color: p.textMuted), maxLines: 1),
+          const Spacer(),
+          // The price may be long on a small phone, so it shrinks to one line rather than wrapping.
+          Flexible(
+            child: Text(
+              price,
+              style: context.text.labelMedium?.copyWith(color: p.primaryText, fontWeight: FontWeight.w700),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+            ),
+          ),
+        ],
       ),
-      child: Text(text, style: context.text.labelSmall?.copyWith(color: p.primaryText), maxLines: 1),
+    );
+  }
+}
+
+/// The small chip on the picture: white words on a coloured pill.
+class _Badge extends StatelessWidget {
+  /// Creates the badge.
+  const _Badge({required this.text, required this.fill});
+
+  /// The badge words.
+  final String text;
+
+  /// The pill's colour (from the theme, by kind).
+  final Color fill;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 140),
+      padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: IgongoSpace.xxs),
+      decoration: BoxDecoration(color: fill.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+      child: Text(
+        text,
+        style: context.text.labelSmall?.copyWith(color: p.onPrimary, fontWeight: FontWeight.w600),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

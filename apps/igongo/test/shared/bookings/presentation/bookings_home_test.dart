@@ -1,39 +1,53 @@
-// Tests for the Bookings home's static pieces: the eight resort experience tiles,
-// the status words, and the experience tile's tap and screen-reader name.
+// Tests for the Bookings home's pieces: the live Resort Experiences cards and
+// public settings parsing, the icon and badge mapping, the status words, and the
+// card's tap and screen-reader name.
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/shared/bookings/domain/booking_status_label.dart';
-import 'package:igongo/shared/bookings/domain/placeholder_copy.dart';
-import 'package:igongo/shared/bookings/domain/resort_experiences.dart';
+import 'package:igongo/shared/bookings/domain/resort_experience.dart';
+import 'package:igongo/shared/bookings/presentation/home/experience_style.dart';
 import 'package:igongo/shared/bookings/presentation/home/experience_tile.dart';
+import 'package:igongo/shared/public_settings/domain/public_settings.dart';
 
 import '../../../support/pump_component.dart';
 
 void main() {
-  test('the home has the eight resort experiences in order', () {
-    expect(resortExperiences.map((e) => e.label), [
-      'Accommodations',
-      'Dining & Bars',
-      'Erijukiro Museum',
-      'Eclipse Hill',
-      'Heated Pool',
-      'Spa & Sauna',
-      'Conferences',
-      'Craft Village',
-    ]);
+  test('a resort card reads its fields from the settings JSON, empty when missing', () {
+    final card = ResortExperience.fromJson({'title': 'Accommodations', 'priceLabel': 'From', 'priceText': 'UGX 180K'});
+    expect(card.title, 'Accommodations');
+    expect(card.priceText, 'UGX 180K');
+    expect(card.subtitle, isEmpty);
+    expect(card.icon, 'stay');
   });
 
-  test('the experiences without a screen yet have no screen number (placeholder)', () {
-    final none = resortExperiences.where((e) => e.screenId == null).map((e) => e.label);
-    expect(none, ['Eclipse Hill']);
+  test('public settings give the address, the banner and the cards in the order saved', () {
+    final settings = PublicSettings.fromJson({
+      'hotel': {'address': 'Mbarara, Uganda', 'whatsapp': '256700000000'},
+      'branding': {
+        'bannerTitle': 'Welcome',
+        'bannerSubtitle': 'Hospitality',
+        'bannerTag': 'Tag',
+        'resortExperiences': [
+          {'title': 'First'},
+          {'title': 'Second'},
+        ],
+      },
+    });
+    expect(settings.address, 'Mbarara, Uganda');
+    expect(settings.bannerTitle, 'Welcome');
+    expect(settings.experiences.map((e) => e.title), ['First', 'Second']);
   });
 
-  test('the price slot shows a placeholder, never a number', () {
-    expect(RegExp(r'\d').hasMatch(pricePlaceholder), isFalse);
-    for (final e in resortExperiences) {
-      expect(e.priceLabel, isNotEmpty);
-    }
+  test('with no settings saved, the banner is empty and there are no cards (no sample values)', () {
+    final settings = PublicSettings.fromJson({});
+    expect(settings.bannerTitle, isEmpty);
+    expect(settings.experiences, isEmpty);
+  });
+
+  test('each kind of experience has its icon, and an unknown kind shows the house icon', () {
+    expect(experienceIcon('museum'), isNot(experienceIcon('stay')));
+    expect(experienceIcon('unknown-kind'), experienceIcon('stay'));
   });
 
   test('booking status codes read as words, and unknown codes show as they are', () {
@@ -42,20 +56,25 @@ void main() {
     expect(bookingStatusLabel('something_new'), 'something_new');
   });
 
-  bothModes('an experience tile has its name for screen readers and reports a tap', (tester, dark) async {
-    var taps = 0;
+  bothModes('a resort card has its name for screen readers', (tester, dark) async {
     await pumpComponent(
       tester,
-      // The tile fills the space it is given, so it gets a box of its own.
       SizedBox(
         width: 170,
         height: 210,
-        child: ExperienceTile(experience: resortExperiences.first, onTap: () => taps++),
+        child: ExperienceTile(
+          experience: const ResortExperience(
+            title: 'Accommodations',
+            subtitle: 'Chalets',
+            badge: 'Chalet Stay',
+            priceLabel: 'From',
+            priceText: 'UGX 180K',
+            icon: 'stay',
+          ),
+        ),
       ),
       dark: dark,
     );
     expect(find.bySemanticsLabel('Accommodations'), findsOneWidget);
-    await tester.tap(find.byType(ExperienceTile));
-    expect(taps, 1);
   });
 }
