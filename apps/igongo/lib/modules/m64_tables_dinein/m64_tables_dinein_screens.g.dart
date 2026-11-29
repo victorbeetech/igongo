@@ -61,7 +61,7 @@ final m64TablesDineinModule = ModuleSpec(
       route: '/tables-dinein/table-qr-menu',
       kind: ScreenKind.list,
       surfaces: [Surface.public],
-      opens: ['S62-04'],
+      opens: ['S62-01'],
       dialogs: ['D64-02'],
       fields: [],
     ),

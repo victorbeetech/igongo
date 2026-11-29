@@ -38,7 +38,7 @@ function rank(item: MenuItem, words: string[]): number {
  * The dishes that match [words], best match first, then by name. Only the
  * dishes passed in are looked at, so callers filter to the client view first.
  */
-export function matchItems(items: MenuItem[], words: string[], now: Date): MenuSearchItem[] {
+export function matchItems(items: MenuItem[], words: string[], now: Date, thumbs: Map<string, string> = new Map()): MenuSearchItem[] {
   return items
     .map((item) => ({ item, score: rank(item, words) }))
     .filter((m) => m.score >= 0)
@@ -50,7 +50,7 @@ export function matchItems(items: MenuItem[], words: string[], now: Date): MenuS
       name: item.name,
       price: item.price,
       available: isAvailable(item, now),
-      photoUrl: item.photoUrl,
+      photoUrl: thumbs.get(item.id) ?? item.photoUrl,
     }));
 }
 
@@ -60,6 +60,18 @@ export function matchOutlets(outlets: MenuSearchOutlet[], words: string[]): Menu
     const text = `${o.name} ${o.key}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
+}
+
+/**
+ * The outlets to list for a search: those whose name matches the words, plus
+ * every outlet that sells one of the matched dishes, so a guest can filter a
+ * dish search by outlet. Kept in the order the outlets were given.
+ */
+export function outletsForSearch(outlets: MenuSearchOutlet[], words: string[], sellingKeys: Set<string>): MenuSearchOutlet[] {
+  // Step 1: the outlets whose own name matches the words.
+  const byName = new Set(matchOutlets(outlets, words).map((o) => o.key));
+  // Step 2: keep an outlet when its name matches or it sells a matched dish.
+  return outlets.filter((o) => byName.has(o.key) || sellingKeys.has(o.key));
 }
 
 /** The whole answer: the matched dishes and outlets, each cut to its limit. */

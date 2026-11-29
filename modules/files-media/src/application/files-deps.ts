@@ -1,7 +1,6 @@
 /** Everything Files & Media's use cases need, given by the gateway per request. */
 
-import type { ChangeContext } from "@igongo/core";
-import type { BlobStore } from "./ports/blob-store";
+import type { BlobStore, ChangeContext } from "@igongo/core";
 import type { FileRepository } from "./ports/file-repository";
 import type { FileRulesStore } from "./ports/rules-store";
 

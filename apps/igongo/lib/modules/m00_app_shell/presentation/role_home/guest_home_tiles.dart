@@ -1,5 +1,5 @@
 // What the guest home shows of the guest role's tiles: the areas of the
-// hotel only. Bookings, the cart and the account live in the bottom bar, so
+// hotel only. Bookings and the account live in the bottom bar, so
 // they are not repeated here, and brackets are dropped from labels so every
 // tile is one short line.
 
