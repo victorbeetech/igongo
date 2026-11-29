@@ -26,12 +26,7 @@ class Outlet {
     final hours = rawHours is List ? [for (final d in rawHours) DayHours.fromJsonOrNull(d)] : null;
     // Step 2: the gallery's addresses, in order.
     final rawPhotos = json['photos'];
-    final photos = rawPhotos is List
-        ? [
-            for (final p in rawPhotos)
-              if (p is Map && p['url'] != null) '${p['url']}',
-          ]
-        : const <String>[];
+    final photos = rawPhotos is List ? [for (final p in rawPhotos) if (p is Map && p['url'] != null) '${p['url']}'] : const <String>[];
     // Step 3: the rest of the fields.
     return Outlet(
       key: '${json['key']}',

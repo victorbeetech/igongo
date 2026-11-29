@@ -42,12 +42,7 @@ class _DishGalleryState extends State<DishGallery> {
     final urls = widget.photoUrls;
     // Step 1: no photo or one photo needs no swiping and no dots.
     if (urls.length <= 1) {
-      return PhotoSlot(
-        width: double.infinity,
-        height: widget.height,
-        asset: urls.isEmpty ? null : urls.first,
-        icon: Icons.restaurant_outlined,
-      );
+      return PhotoSlot(width: double.infinity, height: widget.height, asset: urls.isEmpty ? null : urls.first, icon: Icons.restaurant_outlined);
     }
     // Step 2: several photos swipe, with a dot for each.
     return Stack(
@@ -59,12 +54,7 @@ class _DishGalleryState extends State<DishGallery> {
           onPageChanged: (i) => setState(() => _page = i),
           itemBuilder: (_, i) => Semantics(
             label: 'Photo ${i + 1} of ${urls.length}',
-            child: PhotoSlot(
-              width: double.infinity,
-              height: widget.height,
-              asset: urls[i],
-              icon: Icons.restaurant_outlined,
-            ),
+            child: PhotoSlot(width: double.infinity, height: widget.height, asset: urls[i], icon: Icons.restaurant_outlined),
           ),
         ),
         // Step 3: the dots, above the badges at the bottom of the photo.

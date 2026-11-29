@@ -21,7 +21,10 @@ class QuantityStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     return Container(
-      decoration: BoxDecoration(color: palette.surfaceAlt, borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+      decoration: BoxDecoration(
+        color: palette.surfaceAlt,
+        borderRadius: BorderRadius.circular(IgongoRadius.pill),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

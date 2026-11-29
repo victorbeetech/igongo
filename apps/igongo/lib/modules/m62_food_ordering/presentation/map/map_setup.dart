@@ -25,12 +25,7 @@ const double kMapStartZoom = 14;
 String get mapStyle => jsonEncode({
   'version': 8,
   'sources': {
-    'base': {
-      'type': 'raster',
-      'tiles': [kMapTileUrl],
-      'tileSize': 256,
-      'attribution': kMapAttribution,
-    },
+    'base': {'type': 'raster', 'tiles': [kMapTileUrl], 'tileSize': 256, 'attribution': kMapAttribution},
   },
   'layers': [
     {'id': 'base', 'type': 'raster', 'source': 'base'},

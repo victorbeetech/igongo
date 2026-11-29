@@ -96,10 +96,7 @@ class MyOrdersScreen extends ConsumerWidget {
                     if (o.promoCode case final code?)
                       Text('Code $code: ${ugx(o.discount)} off', style: context.text.bodySmall),
                     if (o.arriveAt case final at? when o.status != 'delivered' && o.status != 'cancelled')
-                      Text(
-                        'For ${DateTime.tryParse(at) == null ? at : dayTime(DateTime.parse(at).toLocal())}',
-                        style: context.text.bodySmall,
-                      ),
+                      Text('For ${DateTime.tryParse(at) == null ? at : dayTime(DateTime.parse(at).toLocal())}', style: context.text.bodySmall),
                     if (o.tracking) _Track(orderId: o.id),
                     Wrap(
                       spacing: IgongoSpace.sm,
@@ -125,9 +122,7 @@ class MyOrdersScreen extends ConsumerWidget {
                             label: 'Track',
                             icon: Icons.route_outlined,
                             variant: ButtonVariant.secondary,
-                            onPressed: () =>
-                                Navigator.of(context)
-                                    .push(MaterialPageRoute<void>(builder: (_) => OrderTrackingScreen(orderId: o.id))),
+                            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => OrderTrackingScreen(orderId: o.id))),
                           ),
                         if (o.canRate)
                           IgongoButton(
