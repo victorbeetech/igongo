@@ -1,9 +1,9 @@
 /**
  * The guest home's content, edited by the super admin in the "home" settings
  * section. Every item can be switched off or removed, so the app shows only what
- * the hotel has entered. Nothing here is sample data: the defaults hold only the
- * five quick actions the home has always shown (their words and screens) and
- * an empty list of stories. The hero banners are in the "content" section.
+ * the hotel has entered. Nothing here is sample data: the defaults hold no quick
+ * actions and no stories, so the guest home shows the resort services until the
+ * super admin adds quick actions. The hero banners are in the "content" section.
  *
  * Images are web addresses (https://...) or an empty string for no picture.
  * Screen IDs use the catalogue form S00-00; an empty screen ID opens the
@@ -54,18 +54,12 @@ export const homeSection = z.object({
 
 export type HomeSection = z.infer<typeof homeSection>;
 
-/** The starting home content: the five quick actions as the home has always shown them, and nothing else. */
+/** The starting home content: no quick actions and no stories, so the home shows the services. */
 export const HOME_DEFAULTS: HomeSection = {
   stories: { enabled: true, items: [] },
   quickActions: {
     enabled: true,
-    items: [
-      { enabled: true, title: "Book stay", subtitle: "Rooms and huts", icon: "hotel", screenId: "S67-01", imageUrl: "" },
-      { enabled: true, title: "Dine in", subtitle: "Reserve table", icon: "restaurant", screenId: "S62-01", imageUrl: "" },
-      { enabled: true, title: "Museum", subtitle: "Cultural tour", icon: "museum", screenId: "S68-01", imageUrl: "" },
-      { enabled: true, title: "Spa", subtitle: "Massage and steam", icon: "spa", screenId: "", imageUrl: "" },
-      { enabled: true, title: "Pool", subtitle: "Swim and relax", icon: "pool", screenId: "", imageUrl: "" },
-    ],
+    items: [],
   },
   restaurant: { enabled: true },
   whatsappButton: { enabled: true },
