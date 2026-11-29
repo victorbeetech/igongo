@@ -49,7 +49,8 @@ class ResortExperiencesGrid extends StatelessWidget {
   }
 }
 
-/// The two-column grid of cards; the cards keep the super admin's order.
+/// The two-column layout of cards, in rows. Each row is as tall as its tallest card, so text
+/// that wraps on a narrow phone never overflows, and the cards keep the super admin's order.
 class _Grid extends StatelessWidget {
   /// Creates the grid.
   const _Grid({required this.items});
@@ -59,16 +60,26 @@ class _Grid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: IgongoSpace.md,
-      mainAxisSpacing: IgongoSpace.md,
-      // Step 1: each card is a little taller than wide, as on the design.
-      childAspectRatio: 0.8,
-      children: [for (final e in items) ExperienceTile(experience: e)],
-    );
+    // Step 1: group the cards in pairs; a single last card leaves an empty half.
+    final rows = <Widget>[];
+    for (var i = 0; i < items.length; i += 2) {
+      final second = i + 1 < items.length ? ExperienceTile(experience: items[i + 1]) : const SizedBox.shrink();
+      // Step 2: one row: two equal columns with the gap between them, each as tall as the row needs.
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: IgongoSpace.md,
+            children: [
+              Expanded(child: ExperienceTile(experience: items[i])),
+              Expanded(child: second),
+            ],
+          ),
+        ),
+      );
+    }
+    // Step 3: stack the rows with the same gap as between the columns.
+    return Column(spacing: IgongoSpace.md, children: rows);
   }
 }
 

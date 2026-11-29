@@ -36,10 +36,12 @@ class ExperienceTile extends StatelessWidget {
           borderRadius: radius,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              // Step 2: the picture area with its badge chip in the top left.
-              Expanded(
-                flex: 5,
+              // Step 2: the picture area (112 pixels tall, as on the design) with its badge chip in the top left.
+              SizedBox(
+                height: 112,
+                width: double.infinity,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -56,46 +58,44 @@ class ExperienceTile extends StatelessWidget {
                   ],
                 ),
               ),
-              // Step 3: the name and its line, then the price row at the foot of the card.
-              Expanded(
-                flex: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(IgongoSpace.md),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: IgongoSpace.xxs,
-                        children: [
-                          Row(
-                            spacing: IgongoSpace.xs,
-                            children: [
-                              Icon(experienceIcon(experience.icon), size: 14, color: p.primaryText),
-                              Expanded(
-                                child: Text(
-                                  experience.title,
-                                  style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+              // Step 3: the name and its line, then the price row; the body grows with its text, so nothing is cut off.
+              Padding(
+                padding: const EdgeInsets.all(IgongoSpace.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: IgongoSpace.sm,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: IgongoSpace.xxs,
+                      children: [
+                        Row(
+                          spacing: IgongoSpace.xs,
+                          children: [
+                            Icon(experienceIcon(experience.icon), size: 14, color: p.primaryText),
+                            Expanded(
+                              child: Text(
+                                experience.title,
+                                style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                            ],
-                          ),
-                          if (experience.subtitle.isNotEmpty)
-                            Text(
-                              experience.subtitle,
-                              style: context.text.labelSmall?.copyWith(color: p.textMuted),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
-                        ],
-                      ),
-                      if (experience.priceLabel.isNotEmpty || experience.priceText.isNotEmpty)
-                        _PriceRow(label: experience.priceLabel, price: experience.priceText),
-                    ],
-                  ),
+                          ],
+                        ),
+                        if (experience.subtitle.isNotEmpty)
+                          Text(
+                            experience.subtitle,
+                            style: context.text.labelSmall?.copyWith(color: p.textMuted),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
+                    ),
+                    if (experience.priceLabel.isNotEmpty || experience.priceText.isNotEmpty)
+                      _PriceRow(label: experience.priceLabel, price: experience.priceText),
+                  ],
                 ),
               ),
             ],
