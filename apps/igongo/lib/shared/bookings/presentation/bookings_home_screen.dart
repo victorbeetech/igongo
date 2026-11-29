@@ -1,13 +1,13 @@
 // The Bookings home (the Bookings tab), laid out as the design: the title row,
-// the banner, the WhatsApp card (or the next stay's card), the pill tabs, the
-// Resort Experiences cards and the floating chat button. Everything comes from the
+// the banner, the WhatsApp card (or the next stay's card), the Resort Experiences
+// cards and the floating chat button. The receipts, bookings and calendar are
+// opened from the title row's buttons, so there is no tab row between them. Everything comes from the
 // API and the super admin's settings; nothing is sample data.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../bookings/application/guest_invoice_count_provider.dart';
 import '../../catalog/catalog.dart';
 import '../../format/day_key.dart';
 import '../../public_settings/application/public_settings_provider.dart';
@@ -17,7 +17,6 @@ import '../domain/booking.dart';
 import '../domain/booking_place.dart';
 import 'home/active_reservation_card.dart';
 import 'home/book_on_whatsapp_card.dart';
-import 'home/booking_segment_tabs.dart';
 import 'home/bookings_hero.dart';
 import 'home/bookings_home_header.dart';
 import 'home/floating_concierge_button.dart';
@@ -25,10 +24,10 @@ import 'home/resort_experiences_grid.dart';
 
 /// The Bookings home for [screen]; [rooms] is where the stays live in the API.
 class BookingsHomeScreen extends ConsumerWidget {
-  /// Creates the home; tiles and pills open their screens through `screen.open`.
+  /// Creates the home; tiles and buttons open their screens through `screen.open`.
   const BookingsHomeScreen(this.screen, this.rooms, {super.key});
 
-  /// The screen's context, for opening the pills and buttons.
+  /// The screen's context, for opening the tiles and buttons.
   final ScreenContext screen;
 
   /// The room booking place (the next stay and the bookings list come from it).
@@ -56,22 +55,13 @@ class BookingsHomeScreen extends ConsumerWidget {
     return upcoming.firstOrNull;
   }
 
-  /// How many stays are upcoming (not cancelled, from today on): the Active Stays count.
-  static int upcomingCount(List<Booking> all, DateTime today) {
-    final from = dayKey(today);
-    return [for (final b in all) if (b.status != 'cancelled' && (b.date ?? '').compareTo(from) >= 0) b].length;
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Step 1: read the live data. Each one may still be loading or failed; the screen shows that per part.
     final settings = ref.watch(publicSettingsProvider);
-    final bookings = ref.watch(myBookingsProvider(rooms));
-    final all = bookings.valueOrNull ?? const <Booking>[];
-    final invoices = ref.watch(guestInvoiceCountProvider).valueOrNull;
+    final all = ref.watch(myBookingsProvider(rooms)).valueOrNull ?? const <Booking>[];
     final s = settings.valueOrNull;
-    final today = DateTime.now();
-    final stay = nextStay(all, today);
+    final stay = nextStay(all, DateTime.now());
     return ColoredBox(
       // The page colour: the warm cream page (a dark page in dark mode).
       color: context.palette.warmCream,
@@ -111,16 +101,7 @@ class BookingsHomeScreen extends ConsumerWidget {
                           onVenue: () => screen.open(_myBookingsId),
                         ),
                 ),
-                // Step 5: the pill tabs, with their live counts.
-                Padding(
-                  padding: const EdgeInsets.only(top: IgongoSpace.sm),
-                  child: BookingSegmentTabs(
-                    activeCount: bookings.hasValue ? upcomingCount(all, today) : null,
-                    invoiceCount: invoices,
-                    open: screen.open,
-                  ),
-                ),
-                // Step 6: the Resort Experiences cards from the settings.
+                // Step 5: the Resort Experiences cards from the settings.
                 Padding(
                   padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
                   child: ResortExperiencesGrid(experiences: settings.whenData((v) => v.experiences)),
@@ -128,17 +109,16 @@ class BookingsHomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          // Step 7: the floating chat button, just above the bottom of the page.
+          // Step 6: the floating chat button, just above the bottom of the page.
           const Positioned(right: IgongoSpace.lg, bottom: IgongoSpace.lg, child: FloatingConcierge()),
         ],
       ),
     );
   }
 
-  /// Reloads the settings, the bookings and the invoice count (pull to refresh).
+  /// Reloads the settings and the bookings (pull to refresh).
   Future<void> _refresh(WidgetRef ref) async {
     ref.invalidate(publicSettingsProvider);
     ref.invalidate(myBookingsProvider(rooms));
-    ref.invalidate(guestInvoiceCountProvider);
   }
 }

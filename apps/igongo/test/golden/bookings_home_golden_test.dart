@@ -1,5 +1,5 @@
 // Golden test for the Bookings & Services screen's layout: the title row, the
-// banner, the WhatsApp card, the pill tabs and the Resort Experiences cards, in
+// banner, the WhatsApp card and the Resort Experiences cards, in
 // light and dark mode at a small (360) and a large (430) phone width. The cards
 // use fixed test values here (test data only; the app itself reads the API).
 // Compare the picture with the design before merging.
@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/shared/bookings/domain/resort_experience.dart';
 import 'package:igongo/shared/bookings/presentation/home/book_on_whatsapp_card.dart';
-import 'package:igongo/shared/bookings/presentation/home/booking_segment_tabs.dart';
 import 'package:igongo/shared/bookings/presentation/home/bookings_home_header.dart';
 import 'package:igongo/shared/bookings/presentation/home/bookings_hero.dart';
 import 'package:igongo/shared/bookings/presentation/home/resort_experiences_grid.dart';
@@ -67,7 +66,7 @@ void main() {
               darkTheme: IgongoTheme.dark,
               themeMode: mode,
               home: Scaffold(
-                // Step 3: the page in the same order as the screen: title, banner, WhatsApp card, pills, cards.
+                // Step 3: the page in the same order as the screen: title, banner, WhatsApp card, cards.
                 body: ListView(
                   children: [
                     BookingsHomeHeader(onCalendar: () {}, onReceipts: () {}, onHistory: () {}),
@@ -81,7 +80,6 @@ void main() {
                       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       child: BookOnWhatsappCard(),
                     ),
-                    BookingSegmentTabs(activeCount: 0, invoiceCount: 0, open: (_) {}),
                     const Padding(
                       padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
                       child: ResortExperiencesGrid(experiences: AsyncValue.data(cards)),
