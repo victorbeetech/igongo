@@ -197,7 +197,7 @@ Future<void> _openCheckout(WidgetTester tester) async {
   await _tapDish(tester, 'Test snack');
   await _settle(tester);
   // The dish's info page: Order now opens checkout for this dish.
-  await tester.tap(find.textContaining('Order now'));
+  await tester.tap(find.textContaining('Order Now'));
   await _settle(tester);
 }
 
@@ -232,7 +232,7 @@ void main() {
     // Step 2: tapping the card opens the dish's info page; Order now opens checkout for it.
     await _tapDish(tester, 'Test snack');
     await _settle(tester);
-    await tester.tap(find.textContaining('Order now'));
+    await tester.tap(find.textContaining('Order Now'));
     await _settle(tester);
     // Step 3: choose takeaway, place the order.
     await tester.tap(_inSheet('Takeaway'));
@@ -321,7 +321,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'no tomatoes');
     await _settle(tester);
     // Order now checks this dish out: checkout opens with it, its add-on, its note and the total.
-    await tester.tap(find.textContaining('Order now'));
+    await tester.tap(find.textContaining('Order Now'));
     await _settle(tester);
     expect(find.byType(CheckoutSheet), findsOneWidget);
     expect(find.text('Grilled tilapia'), findsOneWidget);
