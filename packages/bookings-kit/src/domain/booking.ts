@@ -30,6 +30,10 @@ export interface Booking {
   /** The check-out day, for nights. */
   endDate: string | null;
   slot: string | null;
+  /** The room or cottage number, once staff assign one (null until then). */
+  unit: string | null;
+  /** The gate code for the guest, once staff set one (null until then). */
+  gateCode: string | null;
   /** Rooms, people or items. */
   units: number;
   total: number;

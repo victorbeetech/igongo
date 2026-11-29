@@ -13,7 +13,8 @@ export class SettingsMenuStore implements MenuSettingsStore {
   }
 
   read(): Promise<MenuSettings> {
-    return this.store.read("menu", DEFAULT_MENU_SETTINGS);
+    // Saved before the meal lists existed: fill the missing lists with empty ones.
+    return this.store.read("menu", DEFAULT_MENU_SETTINGS).then((s) => ({ ...DEFAULT_MENU_SETTINGS, ...s }));
   }
 
   write(value: MenuSettings, by: string | null, now: Date): Promise<void> {

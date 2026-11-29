@@ -7,9 +7,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../shared/catalog/catalog.dart';
 import '../../shared/contact/whatsapp_float_button.dart';
+import '../../shared/home_content/application/home_content_provider.dart';
 import '../../shared/layout/igongo_scaffold.dart';
 import '../../shared/preferences/preferences.dart';
+import '../../shared/session/guest_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/states/view_state.dart';
 import '../../shared/ui/banner/status_banner.dart';
 import '../navigation/open_target.dart';
@@ -36,14 +39,14 @@ class AppShell extends ConsumerWidget {
     final signedIn = ChromeRules.signedIn(spec);
     // Step 1b: a signed-in guest sees the guest tabs, not the staff menu. Preview and signed-out builds keep the menu.
     final session = ref.watch(sessionProvider).valueOrNull;
-    final guestOnly = session != null && !session.isStaff && !session.isSuperAdmin;
+    final guestOnly = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
     // Step 1a: a guest's home (signed in, or a real visitor) has no app bar: its own header, with the
     // greeting and the bell, sits where the "Home" title was.
     final guestHome = spec.id == 'S00-21' && (guestOnly || (session == null && !ViewRules.previewOn(prefs, session)));
     // Step 1a-2: a signed-in guest's My profile (Me tab) has no app bar either: its red banner
     // runs under the status bar and acts as the app bar, with safe-area spacing for the title.
     final guestProfile = spec.id == 'S00-31' && guestOnly;
-    // Step 1a-3: a signed-in guest's Food tab (S62-01) draws its own one-row top bar (venue, wish list, WhatsApp).
+    // Step 1a-3: a signed-in guest's Food tab (S62-01) draws its own one-row top bar (the venue).
     final guestFood = spec.id == 'S62-01' && guestOnly;
     // Step 1a-4: a signed-in guest's Updates (S00-28) draws its own top row (logo, bell, photo), so the app bar is hidden there.
     final guestUpdates = spec.id == 'S00-28' && guestOnly;
@@ -62,7 +65,6 @@ class AppShell extends ConsumerWidget {
       title: spec.id == 'S00-21' ? 'Home' : spec.name,
       banners: banners,
       // The Bookings home (S67-01) draws its own slideshow at the top, so a guest sees no app bar there.
-      // The Cart (S62-04) blends its photo banner into the top of the screen, so it has no app bar either.
       showAppBar:
           !guestHome &&
           !guestProfile &&
@@ -76,7 +78,8 @@ class AppShell extends ConsumerWidget {
       drawer: signedIn && !guestOnly ? const RoleDrawer() : null,
       bottomBar: signedIn ? BottomBar(currentId: spec.id) : null,
       // Step 4: the one floating WhatsApp button, in the bottom corner on every guest screen.
-      floatingAction: (guestOnly || guestHome) ? const WhatsappFloatButton() : null,
+      // The super admin can switch it off in the home settings (on until the settings load).
+      floatingAction: (guestOnly || guestHome) && (ref.watch(homeContentProvider).valueOrNull?.whatsappOn ?? true) ? const WhatsappFloatButton() : null,
       actions: [
         // Search joins real accounts once it is live (docs/APP-WIRING.md).
         if (signedIn && ViewRules.previewOn(prefs, ref.watch(sessionProvider).valueOrNull))
