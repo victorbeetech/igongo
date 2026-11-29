@@ -48,22 +48,27 @@ class GuestDishCard extends StatelessWidget {
   /// Called when the card or its add button is tapped.
   final VoidCallback? onTap;
 
-  /// The card's width, public so the row can scroll by one card.
-  static const width = 260.0;
-
-  /// Every card has this height, so the row's cards line up.
+  /// The height every card has at standard text size, so the cards in a grid line up.
   static const _cardHeight = 306.0;
 
   /// The picture's height, in logical pixels.
   static const _pictureHeight = 200.0;
 
+  /// The price-and-add-button row's height: the 48 pixel add button with 4 and 8 pixels of padding.
+  static const _footerHeight = 60.0;
+
+  /// The least height of the name and description block, so the price row sits at the card's foot
+  /// at standard text size. Larger text makes the block taller and the card grows with it.
+  static const _textMinHeight = _cardHeight - _pictureHeight - _footerHeight;
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final radius = BorderRadius.circular(IgongoRadius.lg);
-    return SizedBox(
-      width: width,
-      height: _cardHeight,
+    // Step 0: the width comes from the grid cell (the card fills it). The height is at least the
+    // standard height, and grows when the text is larger, so nothing is cut off.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _cardHeight),
       child: Material(
         color: p.surface,
         shape: RoundedRectangleBorder(
@@ -89,21 +94,36 @@ class GuestDishCard extends StatelessWidget {
                     left: IgongoSpace.sm,
                     child: _Pill(text: tag, fill: p.primary, ink: p.onPrimary),
                   ),
+                  // Step 1b: the rating and prep time share the bottom edge; each can shrink
+                  // on a narrow card, so the two never run past the picture.
                   Positioned(
                     bottom: IgongoSpace.sm,
                     left: IgongoSpace.sm,
-                    child: _Pill(text: rating, fill: p.surface, ink: p.text, icon: Icons.star, iconColor: p.warning),
-                  ),
-                  Positioned(
-                    bottom: IgongoSpace.sm,
                     right: IgongoSpace.sm,
-                    child: _Pill(text: prepTime, fill: p.text, ink: p.surface, icon: Icons.schedule),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: _Pill(
+                            text: rating,
+                            fill: p.surface,
+                            ink: p.text,
+                            icon: Icons.star,
+                            iconColor: p.warning,
+                          ),
+                        ),
+                        Flexible(
+                          child: _Pill(text: prepTime, fill: p.text, ink: p.surface, icon: Icons.schedule),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-              // Step 2: the name and a short description. It takes the space left over,
-              // so every card is the same height whatever its text.
-              Expanded(
+              // Step 2: the name and a short description. It fills at least the standard space,
+              // and takes more only when the text is larger, so the text is never cut off.
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: _textMinHeight),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(IgongoSpace.md, IgongoSpace.sm, IgongoSpace.md, 0),
                   child: Column(
@@ -189,9 +209,14 @@ class _Pill extends StatelessWidget {
             Icon(icon, size: IgongoSpace.md, color: iconColor ?? ink),
             const SizedBox(width: IgongoSpace.xxs),
           ],
-          Text(
-            text,
-            style: context.text.labelSmall?.copyWith(color: ink, fontWeight: FontWeight.w700),
+          // Step 2: the words shrink to one line with an ellipsis if the card is narrow.
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelSmall?.copyWith(color: ink, fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),
