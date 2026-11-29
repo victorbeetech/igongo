@@ -28,8 +28,10 @@ describe("services catalogue", () => {
     const owner = await t.owner();
     const guest = t.phone();
 
-    // Nothing is built in: a fresh hotel lists no demo services for guests.
-    expect(((await guest("GET", "/api/services/catalog")).body["items"] as unknown[]).length).toBe(0);
+    // The hotel's own services are seeded; the hidden Safari is not shown to guests.
+    const seeded = (await guest("GET", "/api/services/catalog")).body["items"] as Array<{ name: string }>;
+    expect(seeded.length).toBe(8);
+    expect(seeded.map((s) => s.name)).not.toContain("Safari");
 
     // The super admin adds a service with its cover photo and the booking type.
     const added = await owner("POST", "/api/services/catalog", service());
@@ -39,14 +41,17 @@ describe("services catalogue", () => {
 
     // A guest sees it.
     const shown = (await guest("GET", "/api/services/catalog")).body["items"] as Array<{ name: string }>;
-    expect(shown.map((s) => s.name)).toEqual(["Herbal massage"]);
+    expect(shown.map((s) => s.name)).toContain("Herbal massage");
+    expect(shown.length).toBe(9);
 
     // Hidden: gone from the guest list and the guest cannot open it.
     expect((await owner("PATCH", `/api/services/catalog/${id}`, { visibleToClients: false })).status).toBe(200);
-    expect(((await guest("GET", "/api/services/catalog")).body["items"] as unknown[]).length).toBe(0);
+    const afterHide = (await guest("GET", "/api/services/catalog")).body["items"] as Array<{ name: string }>;
+    expect(afterHide.map((s) => s.name)).not.toContain("Herbal massage");
     expect((await guest("GET", `/api/services/catalog/${id}`)).status).toBe(404);
-    // Staff still see it with all=1.
-    expect(((await owner("GET", "/api/services/catalog?all=1")).body["items"] as unknown[]).length).toBe(1);
+    // Staff still see it with all=1, along with the hidden Safari.
+    const staff = (await owner("GET", "/api/services/catalog?all=1")).body["items"] as Array<{ name: string }>;
+    expect(staff.map((s) => s.name)).toEqual(expect.arrayContaining(["Herbal massage", "Safari"]));
 
     // Deleted: gone for good.
     expect((await owner("DELETE", `/api/services/catalog/${id}`)).status).toBe(200);
