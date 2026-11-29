@@ -45,8 +45,8 @@ class RoleHomeScreen extends ConsumerWidget {
     final role = screen.role;
     final session = ref.watch(sessionProvider).valueOrNull;
     final name = session?.name;
-    // Step 0: the guest home's content from the super admin's settings (the fallback until it loads).
-    final home = ref.watch(homeContentProvider).valueOrNull ?? HomeContent.fallback;
+    // Step 0: the guest home's content from the super admin's settings; nothing from the section until it loads.
+    final home = ref.watch(homeContentProvider).valueOrNull ?? HomeContent.empty;
     return ScreenListView(
       children: [
         // Step 1: the greeting. Guests get the top row (with search) and the status strip.

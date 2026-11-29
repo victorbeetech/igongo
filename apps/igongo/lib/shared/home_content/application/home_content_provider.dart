@@ -1,5 +1,5 @@
 // The guest home's content, read once from the public settings and kept for the
-// session. If the server cannot be reached, the home shows [HomeContent.fallback].
+// session. If the server cannot be reached, the home shows [HomeContent.empty]: no demo content.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +15,7 @@ final homeContentProvider = FutureProvider<HomeContent>((ref) async {
     // Step 2: read the section into the content the screens use.
     return HomeContent.fromJson(settings['home'] as Json?);
   } on Object {
-    // Step 3: no answer from the server, so show the fallback content.
-    return HomeContent.fallback;
+    // Step 3: no answer from the server, so show nothing from the home section (no demo content).
+    return HomeContent.empty;
   }
 });
