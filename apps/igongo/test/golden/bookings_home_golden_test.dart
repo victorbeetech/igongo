@@ -84,7 +84,7 @@ void main() {
                     BookingSegmentTabs(activeCount: 0, invoiceCount: 0, open: (_) {}),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                      child: ResortExperiencesGrid(experiences: const AsyncValue.data(cards)),
+                      child: ResortExperiencesGrid(experiences: AsyncValue.data(cards)),
                     ),
                   ],
                 ),
