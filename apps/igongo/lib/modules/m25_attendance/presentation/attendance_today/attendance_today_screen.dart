@@ -39,7 +39,14 @@ class AttendanceTodayScreen extends ConsumerWidget {
           // Step 2: an empty scope shows a plain line; otherwise the totals first.
           if (rows.isEmpty) const IgongoListRow(title: 'No staff in your scope'),
           if (rows.isNotEmpty) IgongoListRow(title: 'In today: $inCount', subtitle: 'Not clocked in: $absentCount'),
-          // Step 3: one row per person, with their times when they have clocked in.
+          // Step 3: a link to the detail screen, where one person's clock events are picked and shown.
+          IgongoListRow(
+            title: "Look up one person's day",
+            subtitle: 'Every clock-in and out today',
+            leading: const Icon(Icons.manage_search_outlined),
+            onTap: () => screen.open('S25-07'),
+          ),
+          // Step 4: one row per person, with their times when they have clocked in.
           for (final r in rows)
             IgongoListRow(
               title: r.name,
