@@ -77,7 +77,7 @@ class ReviewOrderScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.sm, IgongoSpace.lg, IgongoSpace.lg),
         children: [
           // Step 2: the three-step indicator, on the last step.
-          const CheckoutThreeStepIndicator(currentStep: 3),
+          const CheckoutThreeStepIndicator(currentStep: 3, names: ['1. Location', '2. Payment', '3. Place Order']),
           const SizedBox(height: IgongoSpace.lg),
           // Step 3: the order-ready card with the total and the place button.
           _ReadyCard(total: total, canPlace: canPlace, busy: busy, onPlace: onPlace),
@@ -99,11 +99,6 @@ class ReviewOrderScreen extends StatelessWidget {
           // Step 7: the summary from the server's quote; its lines show only when it is known.
           _SummaryCard(draft: draft, quote: quote, payable: payLater ? null : (paymentLabel ?? payment?.method)),
           const SizedBox(height: IgongoSpace.md),
-          Text(
-            'By placing your order you agree to the resort policies.',
-            textAlign: TextAlign.center,
-            style: context.text.labelSmall?.copyWith(color: palette.textMuted),
-          ),
         ],
       ),
     );
@@ -139,7 +134,7 @@ class _ReadyCard extends StatelessWidget {
               Expanded(
                 child: Text('ORDER READY', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
               ),
-              _Pill(text: 'Fast prep', color: palette.success),
+              _Pill(text: 'Fast Prep', color: palette.success),
             ],
           ),
           const SizedBox(height: IgongoSpace.xs),
@@ -150,6 +145,13 @@ class _ReadyCard extends StatelessWidget {
             icon: Icons.arrow_forward,
             expand: true,
             onPressed: canPlace ? onPlace : null,
+          ),
+          const SizedBox(height: IgongoSpace.sm),
+          // The agreement under the button, as the design words it.
+          Text(
+            'By placing your order, you agree to Igongo Country Hotel resort policies.',
+            textAlign: TextAlign.center,
+            style: context.text.bodySmall?.copyWith(color: palette.textMuted),
           ),
         ],
       ),
@@ -175,31 +177,46 @@ class _DestinationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('Resort Destination', style: context.text.titleSmall)),
-              Text('CHANGE', style: context.text.labelSmall?.copyWith(color: palette.primary)),
-            ],
-          ),
+          const _CardHeader(icon: Icons.bed_outlined, title: 'Resort Destination', action: 'CHANGE'),
           const SizedBox(height: IgongoSpace.sm),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.location_on_outlined, size: 18, color: palette.primary),
-              const SizedBox(width: IgongoSpace.xs),
-              Expanded(child: LimitedText(place, maxLines: 2, style: context.text.bodyMedium)),
-            ],
-          ),
-          if (minutes > 0) ...[
-            const SizedBox(height: IgongoSpace.xs),
-            Row(
+          // The place and its arrival time, in a tinted box.
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(IgongoSpace.md),
+            decoration: BoxDecoration(color: palette.surfaceAlt, borderRadius: BorderRadius.circular(IgongoRadius.md)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.schedule, size: 18, color: palette.success),
-                const SizedBox(width: IgongoSpace.xs),
-                Text('Est. arrival $minutes mins', style: context.text.bodySmall?.copyWith(color: palette.success)),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.location_on_outlined, size: 18, color: palette.primary),
+                    const SizedBox(width: IgongoSpace.xs),
+                    Expanded(
+                      child: LimitedText(
+                        place,
+                        maxLines: 2,
+                        style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+                if (minutes > 0) ...[
+                  const SizedBox(height: IgongoSpace.xs),
+                  Row(
+                    children: [
+                      Icon(Icons.schedule, size: 18, color: palette.success),
+                      const SizedBox(width: IgongoSpace.xs),
+                      Text(
+                        'Est. arrival: $minutes mins',
+                        style: context.text.bodySmall?.copyWith(color: palette.success),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
-          ],
+          ),
         ],
       ),
     );
@@ -207,6 +224,40 @@ class _DestinationCard extends StatelessWidget {
 }
 
 /// The payment card: the method's badge, its name and the phone its prompt goes to.
+/// A card header: a round icon, the title, and an action word on the right.
+class _CardHeader extends StatelessWidget {
+  /// Creates the header.
+  const _CardHeader({required this.icon, required this.title, required this.action});
+
+  /// The icon in the round badge.
+  final IconData icon;
+
+  /// The card's title.
+  final String title;
+
+  /// The word on the right, such as CHANGE.
+  final String action;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(color: palette.primary.withValues(alpha: 0.08), shape: BoxShape.circle),
+          child: Icon(icon, size: 18, color: palette.primary),
+        ),
+        const SizedBox(width: IgongoSpace.sm),
+        Expanded(child: Text(title, style: context.text.titleSmall)),
+        Text(action, style: context.text.labelSmall?.copyWith(color: palette.primary)),
+      ],
+    );
+  }
+}
+
 class _PaymentCard extends StatelessWidget {
   /// Creates the card.
   const _PaymentCard({required this.name, required this.phone});
@@ -225,38 +276,40 @@ class _PaymentCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('Payment Method', style: context.text.titleSmall)),
-              Text('CHANGE', style: context.text.labelSmall?.copyWith(color: palette.primary)),
-            ],
-          ),
+          const _CardHeader(icon: Icons.payments_outlined, title: 'Payment Method', action: 'CHANGE'),
           const SizedBox(height: IgongoSpace.sm),
-          Row(
-            children: [
-              // The method's first letter in a tinted tile, in place of its logo.
-              Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: palette.primary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(IgongoRadius.md),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(IgongoSpace.md),
+            decoration: BoxDecoration(color: palette.surfaceAlt, borderRadius: BorderRadius.circular(IgongoRadius.md)),
+            child: Row(
+              children: [
+                // The method's first letter in a tinted tile, in place of its logo.
+                Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: palette.primary.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(IgongoRadius.md),
+                  ),
+                  child: Text(letter, style: context.text.titleSmall?.copyWith(color: palette.primary)),
                 ),
-                child: Text(letter, style: context.text.titleSmall?.copyWith(color: palette.primary)),
-              ),
-              const SizedBox(width: IgongoSpace.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(name, style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                    if (phone != null && phone!.isNotEmpty)
-                      Text(phone!, style: context.text.bodySmall?.copyWith(color: palette.textMuted)),
-                  ],
+                const SizedBox(width: IgongoSpace.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                      if (phone != null && phone!.isNotEmpty)
+                        Text(phone!, style: context.text.bodySmall?.copyWith(color: palette.textMuted)),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                // A check mark for the chosen method, as the design shows.
+                Icon(Icons.verified_outlined, size: 18, color: palette.success),
+              ],
+            ),
           ),
         ],
       ),
