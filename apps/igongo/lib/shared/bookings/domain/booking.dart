@@ -75,6 +75,28 @@ class Booking {
   /// What is still owed now (nothing for requests or cancelled bookings).
   int get owed => status == 'requested' || status == 'cancelled' ? 0 : total - paid;
 
+  /// True when the booking is confirmed, has a price and nothing is paid yet: the guest pays on arrival.
+  bool get payOnArrival => status == 'confirmed' && total > 0 && paid <= 0;
+
+  /// True when the price is paid in full (nothing owed on a booking that has a price).
+  bool get paidInFull => total > 0 && owed <= 0;
+
+  /// This booking with [amount] recorded as paid. Used to show the receipt straight after a payment.
+  Booking withPaid(int amount) => Booking(
+    id: id,
+    code: code,
+    qr: qr,
+    offeringName: offeringName,
+    units: units,
+    total: total,
+    paid: amount,
+    status: status,
+    date: date,
+    endDate: endDate,
+    slot: slot,
+    unit: unit,
+  );
+
   /// When it is for, in words.
   String get when =>
       [date, if (endDate != null) 'to $endDate', if (slot != null) 'at $slot'].whereType<String>().join(' ');

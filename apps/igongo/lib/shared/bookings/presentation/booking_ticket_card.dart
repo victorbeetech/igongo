@@ -97,10 +97,8 @@ class BookingTicketCard extends StatelessWidget {
               children: [
                 TicketQrCode(data: booking.qr, size: _qrSize),
                 BarcodeStrip(code: booking.code, height: IgongoSpace.xl),
-                Text(
-                  '${ugx(booking.paid)} paid of ${ugx(booking.total)}',
-                  style: t.bodySmall?.copyWith(color: p.textMuted),
-                ),
+                // Step 4a: what is paid, or that the guest pays on arrival.
+                Text(_paymentWords(booking), style: t.bodySmall?.copyWith(color: p.textMuted)),
                 Text('Show this at the door.', style: t.bodySmall?.copyWith(color: p.textMuted)),
               ],
             ),
@@ -109,6 +107,17 @@ class BookingTicketCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The payment line under the QR: "Pay on arrival", "Paid in full", "No payment needed" or "paid of total".
+String _paymentWords(Booking booking) {
+  // Step 1: nothing to charge for a free booking.
+  if (booking.total <= 0) return 'No payment needed';
+  // Step 2: a confirmed booking with nothing paid is paid at the door.
+  if (booking.payOnArrival) return 'Pay on arrival: ${ugx(booking.total)}';
+  // Step 3: everything paid, or part paid so far.
+  if (booking.paidInFull) return '${ugx(booking.total)} paid in full';
+  return '${ugx(booking.paid)} paid of ${ugx(booking.total)}';
 }
 
 /// One labelled value on the ticket, such as "Check-in" and "Tue, 28 Apr".
