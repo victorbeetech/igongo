@@ -298,3 +298,13 @@ Note for Claude: the menu names come from Cloudflare's current documentation and
 - Quiet hours are not in the rule model yet.
 - Topic broadcasts (everyone, guests, staff) send to phones only and do not write Updates inbox items, because a topic has no list of people. The web page only posts to roles, so this affects nothing in the app today.
 - Staff-side booking cancellations (from the desk) may not tell the guest, because only the guest's booking services carry the notifier. Check when the desk screens are wired.
+
+---
+
+## Safari bookings: connect Apex HTI (your details needed)
+
+**Status:** the safari design screen is built but not connected. Nothing is booked for safaris yet.
+
+**Why Claude could not do it:** safaris are run by your separate Apex HTI system, not by a module in this app, so there is no safari data to show or book until the app connects to it.
+
+**Needed from you:** the Apex HTI connection details (its API address, how the app signs in, and the list of safari trips with prices and dates). Once you send them, the safari screen is connected to that system.
