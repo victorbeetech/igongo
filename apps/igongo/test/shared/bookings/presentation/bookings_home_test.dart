@@ -59,11 +59,11 @@ void main() {
   bothModes('a resort card has its name for screen readers', (tester, dark) async {
     await pumpComponent(
       tester,
-      SizedBox(
+      const SizedBox(
         width: 170,
         height: 210,
-        child: ExperienceTile(
-          experience: const ResortExperience(
+        child: const ExperienceTile(
+          experience: ResortExperience(
             title: 'Accommodations',
             subtitle: 'Chalets',
             badge: 'Chalet Stay',

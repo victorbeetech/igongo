@@ -39,7 +39,7 @@ class ResortExperiencesGrid extends StatelessWidget {
           loading: () => const Center(
             child: Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: CircularProgressIndicator()),
           ),
-          error: (_, _) => _Message(text: 'Could not load the resort experiences. Pull down to try again.'),
+          error: (_, _) => const _Message(text: 'Could not load the resort experiences. Pull down to try again.'),
           data: (items) => items.isEmpty
               ? const _Message(text: 'Resort experiences will appear here once the hotel adds them.')
               : _Grid(items: items),
