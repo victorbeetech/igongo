@@ -80,18 +80,14 @@ class RoleHomeScreen extends ConsumerWidget {
         : const <GuestExperience>[];
     return ScreenListView(
       children: [
-        // Step 1: the greeting. Guests get the top row (with search) and the status strip.
+        // Step 1: the greeting. Guests get the top row (with the Wi-Fi and bell) and the status strip.
         if (role.isClient) ...[
           // Step 1a: the top row sits below the status bar and any notch, so it is never hidden under them.
           SafeArea(
             bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
-              child: GuestTopBar(
-                name: name,
-                onBell: () => screen.open('S00-28'),
-                onSearch: () => screen.open('S00-25'),
-              ),
+              child: GuestTopBar(name: name, onBell: () => screen.open('S00-28')),
             ),
           ),
           const Padding(

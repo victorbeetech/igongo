@@ -1,4 +1,4 @@
-// Tests the guest Wi-Fi fields on the hotel profile: the footer's Wi-Fi line
+// Tests the guest Wi-Fi fields on the hotel profile: the top bar's Wi-Fi button
 // shows only when the super admin has set a network.
 
 import 'package:flutter_test/flutter_test.dart';

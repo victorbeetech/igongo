@@ -1,6 +1,6 @@
 // The contact footer at the foot of the guest home: the hotel's address, the front desk
 // hours, and a button that calls the front desk. The numbers and address come from the
-// one shared contact file.
+// one shared contact file. The Wi-Fi details moved to the top bar (see guest_top_bar.dart).
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -23,9 +23,6 @@ class GuestContactFooter extends ConsumerWidget {
     final address = hotel?.address.trim() ?? '';
     final phone = hotel?.phone.trim() ?? '';
     final hours = hotel?.hours.trim() ?? '';
-    // Step 0b: the guest Wi-Fi line shows only when the super admin has set a network.
-    final wifiNetwork = hotel?.wifiNetwork.trim() ?? '';
-    final wifiPassword = hotel?.wifiPassword ?? '';
     // Step 1: a soft card with the address and the hours, centred as the design shows.
     return Container(
       width: double.infinity,
@@ -33,66 +30,27 @@ class GuestContactFooter extends ConsumerWidget {
       decoration: BoxDecoration(color: p.warmCard, borderRadius: BorderRadius.circular(IgongoRadius.lg)),
       child: Column(
         children: [
-          // Step 1b: the address and the hours on one wrapped line, joined by a dot as the design shows.
+          // Step 1a: the address and the hours on one wrapped line, joined by a dot as the design shows.
           if (address.isNotEmpty || hours.isNotEmpty)
             Text(
               [address, hours].where((t) => t.isNotEmpty).join(' • '),
               textAlign: TextAlign.center,
               style: context.text.titleSmall?.copyWith(color: p.textMuted, fontWeight: FontWeight.w400),
             ),
-          // Step 2: the links row, as the design shows: Call Front Desk and the Wi-Fi line side by side,
-          // with a dot between them. Each link appears only when the super admin has set its value.
-          if (phone.isNotEmpty || wifiNetwork.isNotEmpty)
+          // Step 2: the Call Front Desk link, shown only when the super admin has set a phone number.
+          if (phone.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: IgongoSpace.xs),
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (phone.isNotEmpty)
-                    _FooterLink(
-                      icon: Icons.call_outlined,
-                      label: 'Call Front Desk',
-                      onTap: () => callNumber(context, phone),
-                    ),
-                  if (phone.isNotEmpty && wifiNetwork.isNotEmpty)
-                    Text('•', style: context.text.titleSmall?.copyWith(color: p.onPrimaryContainer)),
-                  if (wifiNetwork.isNotEmpty)
-                    _FooterLink(
-                      icon: Icons.wifi,
-                      label: 'Guest High-Speed Wi-Fi',
-                      onTap: () => _showWifi(context, wifiNetwork, wifiPassword),
-                    ),
-                ],
+              child: _FooterLink(
+                icon: Icons.call_outlined,
+                label: 'Call Front Desk',
+                onTap: () => callNumber(context, phone),
               ),
             ),
         ],
       ),
     );
   }
-}
-
-/// Shows the Wi-Fi network name and password in a dialog. An empty password means an open network.
-Future<void> _showWifi(BuildContext context, String network, String password) {
-  // Step 1: a dialog with the network and, when there is one, the password.
-  return showDialog<void>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: const Text('Guest High-Speed Wi-Fi'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Network: $network'),
-          const SizedBox(height: IgongoSpace.xs),
-          Text(password.isEmpty ? 'No password needed.' : 'Password: $password'),
-        ],
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: const Text('Close')),
-      ],
-    ),
-  );
 }
 
 /// One tappable footer link: a small icon and primary-coloured text, with a compact tap area.

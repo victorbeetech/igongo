@@ -240,8 +240,11 @@ void main() {
     await tester.tap(_inSheet('Takeaway'));
     await _settle(tester);
     await tester.tap(_inSheet('Place order'));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Order F-0001 placed'), findsWidgets);
+    await _settle(tester);
+    // Step 4: the review step comes next; placing from it opens the live tracker for every order type.
+    await _tapVisible(tester, find.text('PLACE YOUR ORDER').last);
+    await _settle(tester, seconds: 2);
+    expect(find.text('Live Tracker'), findsOneWidget);
   });
 
   testWidgets('food search shows an empty state, and a section chip narrows the dishes', (tester) async {

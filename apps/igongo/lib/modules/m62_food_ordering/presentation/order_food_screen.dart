@@ -40,11 +40,9 @@ import 'dish/dish_gallery.dart';
 import 'food_home/dish_card.dart';
 import '../application/dining_mode_provider.dart';
 import 'food_home/category_pills.dart';
-import 'food_home/dining_mode_switch.dart';
 import 'food_home/empty/food_empty_view.dart';
-import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
-import 'food_home/food_top_bar.dart';
+import 'food_home/food_header_card.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
 import 'item_page.dart';
@@ -93,32 +91,26 @@ class OrderFoodScreen extends ConsumerWidget {
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 4: the top bar: the venue on screen, and the round button that opens past orders.
+          // Step 4: the one unified header (app row, search and filter, Dine-in / Delivery / Takeaway).
           // The hotel's address from the admin is the location line; it stays empty until the admin sets one.
-          FoodTopBar(
-            venue: venue.name,
-            location: ref.watch(publicSettingsProvider).valueOrNull?.hotel.address,
-            onHistory: () => openTarget(context, 'S62-09'),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.sm, IgongoSpace.lg, IgongoSpace.sm),
+              child: FoodHeaderCard(
+                venue: venue.name,
+                location: ref.watch(publicSettingsProvider).valueOrNull?.hotel.address,
+                onHistory: () => openTarget(context, 'S62-09'),
+                onSearch: (text) => ref.read(menuSearchProvider.notifier).set(text),
+                onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
+                orderType: ref.watch(diningModeProvider),
+                onOrderType: (type) => ref.read(diningModeProvider.notifier).set(type),
+              ),
+            ),
           ),
           Expanded(
             child: ScreenListView(
               children: [
-                // Step 5: the search row with the filter button.
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
-                  child: FoodSearchBar(
-                    onChanged: (text) => ref.read(menuSearchProvider.notifier).set(text),
-                    onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
-                  ),
-                ),
-                // Step 3c: the dining switch (Dine-in, Deli very, Takeaway) under the search row.
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
-                  child: DiningModeSwitch(
-                    selected: ref.watch(diningModeProvider),
-                    onSelected: (type) => ref.read(diningModeProvider.notifier).set(type),
-                  ),
-                ),
                 // Step 5b: the chosen restaurant's photos (swipe to see each), and a notice when it is shut for now.
                 if (venue.photos.isNotEmpty)
                   Padding(

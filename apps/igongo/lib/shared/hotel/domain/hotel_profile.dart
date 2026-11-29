@@ -51,12 +51,12 @@ class HotelProfile {
   /// False when the super admin has switched the Contact Us details off.
   final bool contactUsOn;
 
-  /// The guest Wi-Fi network name ("" hides the Wi-Fi line in the guest footer).
+  /// The guest Wi-Fi network name ("" hides the Wi-Fi button in the guest Home top bar).
   final String wifiNetwork;
 
   /// The guest Wi-Fi password ("" for an open network).
   final String wifiPassword;
 
-  /// True when the super admin has set a Wi-Fi network, so the footer shows the line.
+  /// True when the super admin has set a Wi-Fi network, so the top bar shows the Wi-Fi button.
   bool get hasWifi => wifiNetwork.trim().isNotEmpty;
 }
