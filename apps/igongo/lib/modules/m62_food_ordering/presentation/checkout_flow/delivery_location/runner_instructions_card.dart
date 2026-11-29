@@ -19,7 +19,7 @@ class RunnerInstructionsCard extends StatelessWidget {
   final String? contactNumber;
 
   /// The quick suggestions, each added to the note when tapped.
-  static const List<String> _suggestions = ['Patio table', 'Ring chime', 'Call on arrival'];
+  static const List<String> _suggestions = ['Patio Table', 'Ring Chime', 'Call on Arrival'];
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class RunnerInstructionsCard extends StatelessWidget {
           // Step 1: the heading and the word "Optional".
           Row(
             children: [
-              Expanded(child: Text('Instructions for resort runner', style: context.text.titleSmall)),
+              Expanded(child: Text('Instructions for Resort Runner', style: context.text.titleSmall)),
               Text('Optional', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
             ],
           ),
