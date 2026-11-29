@@ -37,6 +37,27 @@ export interface StaffDirectory {
   active(department?: string): Promise<StaffRef[]>;
 }
 
+/** A sign-in account HR can link a staff record to, as Users & Login describes it. */
+export interface LinkableAccount {
+  /** The internal account ID. */
+  id: string;
+  /** The person's ID (6 to 10 digits) shown on their profile and written on their card. */
+  displayId: string;
+  name: string;
+  email: string;
+}
+
+/**
+ * Finds the account for a person's ID. Given by the gateway from Users & Login,
+ * so HR never reads that module's tables.
+ */
+export interface AccountLookup {
+  /** The account that holds this ID (6 to 10 digits), or null. */
+  byDisplayNumber(displayId: string): Promise<LinkableAccount | null>;
+  /** The account with this internal ID, or null. */
+  byId(id: string): Promise<LinkableAccount | null>;
+}
+
 /** Events this module emits. */
 export const HR_EVENTS = {
   staffEnrolled: "staff.enrolled",
