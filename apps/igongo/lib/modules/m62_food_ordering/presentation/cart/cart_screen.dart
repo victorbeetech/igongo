@@ -12,7 +12,7 @@ import '../../../../shared/format/hotel_day.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../application/cart_controller.dart';
-import '../checkout_sheet.dart';
+import '../checkout_flow/open_checkout.dart';
 import 'cart_banner.dart';
 import 'cart_item_card.dart';
 import 'cart_summary.dart';
@@ -71,16 +71,12 @@ class CartScreen extends ConsumerWidget {
                 const SizedBox(height: IgongoSpace.sm),
                 CartSummary(lines: lines),
                 const SizedBox(height: IgongoSpace.lg),
-                // Step 6: the prominent checkout button, which opens the checkout sheet.
+                // Step 6: the prominent checkout button, which opens the checkout steps.
                 IgongoButton(
                   label: 'Proceed to Checkout',
                   icon: Icons.account_balance_wallet_outlined,
                   expand: true,
-                  onPressed: () => showModalBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (_) => const CheckoutSheet(),
-                  ),
+                  onPressed: () => openCheckout(context, ref),
                 ),
               ],
             ),

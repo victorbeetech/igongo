@@ -18,7 +18,7 @@ class CheckoutStepBar extends StatelessWidget {
   final String stepName;
 
   /// The three step names, in order.
-  static const List<String> _names = ['Order review', 'Guest details', 'Payment'];
+  static const List<String> _names = ['Location', 'Payment', 'Review'];
 
   @override
   Widget build(BuildContext context) {

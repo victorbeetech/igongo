@@ -1,59 +1,70 @@
-// Golden (screenshot) tests for the checkout and order-tracking screens:
-// booking review, guest details, payment selection, reservation confirmed,
-// and the order tracker in its live and delivered states. Each screen is
-// made on a large phone in light and dark mode. Regenerate with
+// Golden (screenshot) tests for the checkout steps: location, payment, review
+// and the live tracker, each drawn on a large phone in light and dark mode with
+// fake live data (no network). Regenerate with
 // `flutter test --update-goldens --tags golden test/golden/checkout`.
-
 @Tags(['golden'])
 library;
 
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/booking_review_screen.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/guest_details_screen.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_confirmed_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_tracking/order_tracking_screen.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/payment_selection_screen.dart';
-import 'package:igongo/shared/theme/igongo_theme.dart';
 
-import '../../support/open_app.dart';
+import '../../support/checkout_fakes.dart';
+import '../../support/load_fonts.dart';
 
 void main() {
-  // Step 1: each named screen, paired with the file name its picture is saved under.
-  final screens = <String, Widget Function()>{
-    'booking_review': () => const BookingReviewScreen(),
-    'guest_details': () => const GuestDetailsScreen(),
-    'payment_selection': () => const PaymentSelectionScreen(),
-    'order_confirmed': () => const OrderConfirmedScreen(),
-    'order_tracking_live': () => const OrderTrackingScreen(status: TrackingStatus.live),
-    'order_tracking_delivered': () => const OrderTrackingScreen(status: TrackingStatus.delivered),
-  };
+  setUpAll(loadAppFonts);
 
-  // Step 2: the two modes, each shown with the same brand theme.
-  const modes = {'light': ThemeMode.light, 'dark': ThemeMode.dark};
+  for (final dark in [false, true]) {
+    final mode = dark ? 'dark' : 'light';
 
-  for (final MapEntry(key: name, value: build) in screens.entries) {
-    for (final MapEntry(key: modeName, value: mode) in modes.entries) {
-      testWidgets('$name on a large phone, $modeName', (tester) async {
-        // Step 3: a large phone window at two device pixels each.
-        usePhoneWindow(tester, width: 430, height: 932, ratio: 2);
-        // Step 4: the screen under the app's light or dark theme.
-        await tester.pumpWidget(
-          ProviderScope(
-            child: MaterialApp(
-              debugShowCheckedModeBanner: false,
-              theme: IgongoTheme.light,
-              darkTheme: IgongoTheme.dark,
-              themeMode: mode,
-              home: build(),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        // Step 5: compare with the approved picture.
-        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$modeName/checkout_$name.png'));
-      });
-    }
+    testWidgets('location step, $mode', (tester) async {
+      final api = CheckoutFakeApi(payment: 'later', placed: [], paid: []).client;
+      await pumpCheckout(tester, api, dark: dark);
+      await tester.tap(find.text('Takeaway'));
+      await settleCheckout(tester);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/location_$mode.png'));
+    }, tags: ['golden']);
+
+    testWidgets('payment step, $mode', (tester) async {
+      final api = CheckoutFakeApi(payment: 'before', placed: [], paid: []).client;
+      await pumpCheckout(tester, api, dark: dark);
+      await tester.tap(find.text('Takeaway'));
+      await settleCheckout(tester);
+      await tester.ensureVisible(find.text('Continue'));
+      await tester.tap(find.text('Continue'));
+      await settleCheckout(tester);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/payment_$mode.png'));
+    }, tags: ['golden']);
+
+    testWidgets('review step, $mode', (tester) async {
+      final api = CheckoutFakeApi(payment: 'later', placed: [], paid: []).client;
+      await pumpCheckout(tester, api, dark: dark);
+      await tester.tap(find.text('Takeaway'));
+      await settleCheckout(tester);
+      await tester.ensureVisible(find.text('Continue'));
+      await tester.tap(find.text('Continue'));
+      await settleCheckout(tester);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/review_$mode.png'));
+    }, tags: ['golden']);
+
+    testWidgets('live tracker for a delivery on the way, $mode', (tester) async {
+      final seeded = {
+        'id': 'ord_1',
+        'number': 'F-0001',
+        'outlet': 'restaurant',
+        'type': 'delivery',
+        'status': 'on_the_way',
+        'lines': [
+          {'name': 'Rolex', 'quantity': 1, 'lineTotal': 5000},
+        ],
+        'total': 8000,
+        'paid': 8000,
+        'readyAt': '2026-11-29T12:00:00.000Z',
+      };
+      final api = CheckoutFakeApi(payment: 'later', placed: [], paid: [], seeded: seeded).client;
+      await pumpCheckout(tester, api, dark: dark, home: const OrderTrackingScreen(orderId: 'ord_1'));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/tracker_$mode.png'));
+    }, tags: ['golden']);
   }
 }

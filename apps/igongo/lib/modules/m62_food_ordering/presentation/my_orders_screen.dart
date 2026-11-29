@@ -25,7 +25,7 @@ import '../application/cart_controller.dart';
 import '../application/orders_providers.dart';
 import '../domain/order.dart';
 import '../domain/order_type.dart';
-import 'checkout_sheet.dart';
+import 'checkout_flow/open_checkout.dart';
 import 'rate_order_sheet.dart';
 
 /// The guest's orders.
@@ -55,11 +55,7 @@ class MyOrdersScreen extends ConsumerWidget {
       if (again.lines.isEmpty) return showIgongoToast(context, 'None of these dishes are on the menu today.');
       ref.read(cartProvider.notifier).refill(again.outlet, again.lines);
       if (again.missing.isNotEmpty) showIgongoToast(context, 'Not available today: ${again.missing.join(', ')}');
-      await showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        builder: (_) => const CheckoutSheet(),
-      );
+      if (context.mounted) openCheckout(context, ref);
     } on Exception catch (e) {
       if (context.mounted) showIgongoToast(context, '$e');
     }

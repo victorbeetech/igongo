@@ -2,7 +2,7 @@
 // prep time), the overview card (section, name, price, description, tags and
 // allergens), the customisation sections the restaurant set up (radio or
 // checkbox), a note for the kitchen, and a bottom bar with the quantity and
-// Add to Order. Every word and price comes from the menu API; the total is
+// Order now. Every word and price comes from the menu API; the total is
 // worked out from the picks and the quantity on this screen.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +21,7 @@ import 'dish/dish_note_field.dart';
 import 'dish/dish_option_section.dart';
 import 'dish/dish_order_bar.dart';
 import 'dish/dish_overview_card.dart';
+import 'checkout_flow/open_checkout.dart';
 import 'dish/dish_top_bar.dart';
 
 /// Opens [item]'s page over the current screen (it has a Back arrow).
@@ -95,7 +96,7 @@ class _ItemPageState extends ConsumerState<ItemPage> {
   /// Flips [choice] in a multi-choice (checkbox) group.
   void _toggle(OptionGroup group, String choice) => setState(() => _picks = dishTogglePick(_picks, group, choice));
 
-  /// Adds the dish to the cart once every required group has a pick, then goes back to the menu.
+  /// Adds the dish to the cart once every required group has a pick, then opens the checkout steps.
   void _add() {
     final item = widget.item;
     // Step 1: stop and say which required group still needs a pick.
@@ -115,8 +116,8 @@ class _ItemPageState extends ConsumerState<ItemPage> {
             notes: note.isEmpty ? null : note,
           ),
         );
-    // Step 3: back to the menu.
-    Navigator.of(context).pop();
+    // Step 3: order now, through the checkout steps (the cart holds this dish too).
+    openCheckout(context, ref);
   }
 
   @override

@@ -26,7 +26,7 @@ import '../domain/cart_total.dart';
 import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
-import 'checkout_sheet.dart';
+import 'checkout_flow/open_checkout.dart';
 import 'food_home/category_pills.dart';
 import 'food_home/dish_card.dart';
 import 'food_home/farm_tip.dart';
@@ -46,10 +46,6 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// The screen's context.
   final ScreenContext screen;
-
-  /// Opens [sheet] from the bottom.
-  static Future<void> _open(BuildContext context, Widget sheet) =>
-      showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
   /// A venue's photo: Kaahwa Kanuzire has its photo, and any other venue shows
   /// the placeholder until the server sends one.
@@ -235,7 +231,7 @@ class OrderFoodScreen extends ConsumerWidget {
           ),
           // Step 11: the Your order bar, only while the cart has dishes.
           if (count > 0)
-            OrderSummaryBar(count: count, total: total, onView: () => _open(context, const CheckoutSheet())),
+            OrderSummaryBar(count: count, total: total, onView: () => openCheckout(context, ref)),
         ],
       );
     },
