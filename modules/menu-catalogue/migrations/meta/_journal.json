@@ -8,6 +8,20 @@
       "when": 1795652774927,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795899547456,
+      "tag": "0001_menu_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795969174956,
+      "tag": "0002_dish_details",
+      "breakpoints": true
     }
   ]
 }

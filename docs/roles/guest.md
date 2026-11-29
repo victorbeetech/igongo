@@ -49,7 +49,7 @@ Any visitor or customer: hotel guests, diners, museum visitors, swimmers, spa cl
 | [Receipts & Invoicing](../modules/78-receipts-invoicing.md) | view, export | Own records |
 | [Lost & Found](../modules/46-lost-found.md) | create | Own records |
 
-**Main screens:** Home, Explore, Food menu and cart, Order tracking, Bookings, Tickets with QR, Membership card, Receipts, Profile and privacy
+**Main screens:** Home, Explore, Food menu (dish info and Order now), Order tracking, Bookings, Tickets with QR, Membership card, Receipts, Profile and privacy
 
 ## Approval limits
 

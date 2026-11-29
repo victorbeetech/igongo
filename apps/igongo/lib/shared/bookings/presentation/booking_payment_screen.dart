@@ -1,8 +1,9 @@
 // The payment step after a booking is made: what is owed, and "Pay now" which
 // opens the pay sheet (mobile money or card, from the methods the super admin
 // switched on). Until a live gateway is on, the screen says it is a demo and
-// nothing is charged. A paid booking opens its receipt; "Pay later" keeps the
-// booking, to pay from My bookings.
+// nothing is charged. A paid booking opens its receipt. "Pay on arrival" (a
+// confirmed booking with nothing paid) opens the same receipt, which says the
+// guest pays at the door.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -43,8 +44,27 @@ class BookingPaymentScreen extends ConsumerWidget {
     );
     ref.invalidate(myBookingsProvider(place));
     if (!paid || !context.mounted) return;
-    // Step 1: paid, so the receipt is generated and replaces this step.
+    // Step 1: read the booking again, so the receipt shows the amount now paid and its new status.
+    final Booking fresh;
+    try {
+      fresh = await ref.read(bookingsApiProvider(place)).one(booking.id);
+    } on Exception catch (e) {
+      if (context.mounted) showIgongoToast(context, 'Paid, but the receipt could not load: $e');
+      return;
+    }
+    if (!context.mounted) return;
+    // Step 2: paid, so the receipt replaces this step.
     await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => BookingConfirmedScreen(booking: fresh, place: place),
+      ),
+    );
+  }
+
+  /// Pay on arrival: the booking is already confirmed, so the receipt opens now and the guest pays at the door.
+  void _payOnArrival(BuildContext context) {
+    // Step 1: the receipt replaces this step; the amount owed shows on the ticket.
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => BookingConfirmedScreen(booking: booking, place: place),
       ),
@@ -97,16 +117,15 @@ class BookingPaymentScreen extends ConsumerWidget {
           const SizedBox(height: IgongoSpace.xl),
           IgongoButton(label: 'Pay now', expand: true, onPressed: () => _pay(context, ref)),
           const SizedBox(height: IgongoSpace.sm),
-          IgongoButton(
-            label: 'Pay later',
-            variant: ButtonVariant.text,
-            expand: true,
-            onPressed: () {
-              // Step 4: keep the booking, go back to its start, and say where to pay it later.
-              showIgongoToast(context, 'Booked. Pay from My bookings.');
-              Navigator.of(context).popUntil((route) => route.isFirst);
-            },
-          ),
+          // Pay on arrival is offered only when the booking is confirmed with nothing paid
+          // (a deposit still due must be paid now).
+          if (booking.payOnArrival)
+            IgongoButton(
+              label: 'Pay on arrival',
+              variant: ButtonVariant.text,
+              expand: true,
+              onPressed: () => _payOnArrival(context),
+            ),
         ],
       ),
     );

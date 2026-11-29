@@ -2,7 +2,7 @@
  * Use case: price a cart and estimate its ready time without saving it
  * (S62-04 cart, S62-06 pre-order). Placing an order uses the same steps,
  * so every price and total is always worked out here, on the server:
- *   1. the order type must be on at this outlet,
+ *   1. the outlet must be found, open (not shut by staff, within its hours unless scheduled), and the order type must be on there,
  *   2. every item must exist, be at this outlet and be available today,
  *   3. each line is priced with its options,
  *   4. a delivery gets its zone's fee and travel time,
@@ -14,11 +14,12 @@
 
 import type { DeliveryPlace, OrderType } from "@igongo/contracts/food-ordering";
 import type { PromoQuote } from "@igongo/contracts/promotions-vouchers";
-import { AppError } from "@igongo/core";
+import { AppError, isOpenAt } from "@igongo/core";
 import type { OrderLine } from "../../domain/order-line";
 import { checkLineDay } from "../../domain/line-day";
 import { readyTime, SCHEDULABLE_TYPES, typeAllowed, type OrderingRules } from "../../domain/ordering-rules";
 import { priceLine } from "../../domain/price-line";
+import { vatIncluded } from "../../domain/vat";
 import type { OrderingDeps } from "../ordering-deps";
 
 export interface CartInput {
@@ -41,6 +42,8 @@ export interface PricedCart {
   /** The takeaway container fee the super admin set (0 = free). */
   containerFee: number;
   total: number;
+  /** VAT already inside the total (menu prices include it); shown, never added. */
+  tax: number;
   readyAt: Date;
   rules: OrderingRules;
 }
@@ -49,7 +52,13 @@ export async function priceCart(deps: OrderingDeps, cart: CartInput): Promise<Pr
   const now = deps.change.now;
   const rules = await deps.rules.read();
   // 1. Type and outlet.
-  if (!(await deps.menu.outlet(cart.outlet))) throw new AppError("not_found", "That outlet was not found.");
+  // 1b. The venue must be found, not shut by staff for now, and open at this time (a scheduled order may be for later).
+  const venue = await deps.menu.outlet(cart.outlet);
+  if (!venue) throw new AppError("not_found", "That outlet was not found.");
+  if (venue.temporarilyClosed) throw new AppError("method_disabled", venue.closedNote || `${venue.name} is closed for now.`);
+  if (!cart.arriveAt && cart.type !== "pre_order" && !isOpenAt(venue.hours, now)) {
+    throw new AppError("method_disabled", `${venue.name} is closed right now. Schedule the order for when it is open.`);
+  }
   if (!typeAllowed(rules, cart.type, cart.outlet)) throw new AppError("method_disabled", `${cart.type.replace(/_/g, " ")} orders are not taken at this outlet.`);
   // 2. Items.
   const items = new Map((await deps.menu.items(cart.lines.map((l) => l.itemId))).map((i) => [i.itemId, i]));
@@ -98,5 +107,7 @@ export async function priceCart(deps: OrderingDeps, cart: CartInput): Promise<Pr
   }
   // 7. Ready time.
   const readyAt = readyTime({ now, prepMinutes: prep, queued: await deps.orders.queued(cart.outlet), arriveAt: scheduled ? (cart.arriveAt ?? null) : null, travelMinutes, rules });
-  return { lines, subtotal, promo, discount, deliveryFee, containerFee, total: subtotal - discount + deliveryFee + containerFee, readyAt, rules };
+  // Step 2: the total, and the VAT already included in it (no extra charge).
+  const total = subtotal - discount + deliveryFee + containerFee;
+  return { lines, subtotal, promo, discount, deliveryFee, containerFee, total, tax: vatIncluded(total), readyAt, rules };
 }

@@ -41,6 +41,8 @@ function clientPaths(): string[] {
       // A parameter for the action itself (`/api/cards/${id}/${action}`) cannot be filled in here.
       // A kit place (`path: "/api/spa"`) is a base, checked through the kit's own addresses.
       if (m[1]) found.add(`${BASE}${path}`);
+      // The services screen calls `/api/<module>/offerings` for each booking module: each module's own router test covers it.
+      else if (/^\/api\/x\/offerings(\/|$)/.test(path)) continue;
       else if (path.split("/").length > 3 && !/\/x\/x$/.test(path)) found.add(path);
     }
   }

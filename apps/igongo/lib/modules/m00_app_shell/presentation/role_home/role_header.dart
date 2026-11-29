@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/catalog/catalog.dart';
 import '../../../../shared/theme/theme.dart';
-import '../../../../shared/ui/logo/igongo_logo.dart';
+import '../../../../shared/ui/logo/uploaded_logo.dart';
 
 /// The greeting card at the top of a role home.
 class RoleHeader extends StatelessWidget {
@@ -30,7 +30,7 @@ class RoleHeader extends StatelessWidget {
       child: Row(
         spacing: IgongoSpace.md,
         children: [
-          const IgongoLogo(height: 44, onRed: true),
+          const UploadedLogo(height: 44, onRed: true),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

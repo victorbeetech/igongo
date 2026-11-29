@@ -1,14 +1,15 @@
 // The bottom bar of the signed-in app.
-// Guests: Home, Food, Bookings, Cart (with the item count) and Me.
+// Guests: Home, Food, Bookings and Me.
 // Staff: Home, the tabs the super admin set for the person's roles (up to
 // three), and Me.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../modules/m62_food_ordering/application/cart_controller.dart';
 import '../../shared/layout/application/layout_providers.dart';
+import '../../shared/session/guest_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/ui/bar/wavy_top_clipper.dart';
 import '../../shared/ui/icons/module_icons.dart';
@@ -30,21 +31,18 @@ class BottomBar extends ConsumerWidget {
   static const _me = ('S00-31', 'Me', Icons.person_outline);
   static const _food = ('S62-01', 'Food', Icons.restaurant_outlined);
   static const _bookings = ('S67-01', 'Bookings', Icons.event_available_outlined);
-  static const _cart = ('S62-04', 'Cart', Icons.shopping_bag_outlined);
 
   /// The guest tabs, always the same.
-  static const _guestTabs = <_Tab>[_home, _food, _bookings, _cart, _me];
+  static const _guestTabs = <_Tab>[_home, _food, _bookings, _me];
 
-  /// Food screens that keep the Food tab lit (the order flow, not the cart).
+  /// Food screens that keep the Food tab lit (the order flow).
   static const _foodFlow = {'S62-02', 'S62-03', 'S62-05', 'S62-06', 'S62-07', 'S62-08', 'S62-16'};
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider).valueOrNull;
-    final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+    final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
     final tabs = isGuest ? _guestTabs : _staffTabs(ref);
-    // The cart's badge: how many dishes are in it.
-    final cartCount = ref.watch(cartProvider).lines.fold(0, (n, l) => n + l.quantity);
     // Step 1: a food screen keeps the Food tab lit; any other screen not in the bar keeps Home.
     final activeId = _foodFlow.contains(currentId) ? _food.$1 : currentId;
     final selected = tabs.indexWhere((t) => t.$1 == activeId).clamp(0, tabs.length - 1);
@@ -52,17 +50,10 @@ class BottomBar extends ConsumerWidget {
       selectedIndex: selected,
       onDestinationSelected: (i) => openTab(context, tabs[i].$1),
       destinations: [
-        for (final t in tabs)
-          NavigationDestination(
-            // Step 2: the Cart tab carries the count of dishes in it.
-            icon: t.$1 == _cart.$1
-                ? Badge(isLabelVisible: cartCount > 0, label: Text('$cartCount'), child: Icon(t.$3))
-                : Icon(t.$3),
-            label: t.$2,
-          ),
+        for (final t in tabs) NavigationDestination(icon: Icon(t.$3), label: t.$2),
       ],
     );
-    // Step 3: guests get the dark red bar (cream pill on the open tab); staff keep the plain one.
+    // Step 2: guests get the dark red bar (cream pill on the open tab); staff keep the plain one.
     if (!isGuest) return bar;
     final p = context.palette;
     final text = Theme.of(context).textTheme.labelSmall;
@@ -115,7 +106,7 @@ class BottomBar extends ConsumerWidget {
 /// never shows a Back arrow; only pushed pages do.
 List<String> bottomBarTabIds(WidgetRef ref) {
   final session = ref.watch(sessionProvider).valueOrNull;
-  final isGuest = session != null && !session.isStaff && !session.isSuperAdmin;
+  final isGuest = showsGuestApp(session, staffView: ref.watch(staffViewProvider));
   final tabs = isGuest ? BottomBar._guestTabs : BottomBar._staffTabs(ref);
   return [for (final t in tabs) t.$1 == 'home' ? 'S00-21' : t.$1];
 }
