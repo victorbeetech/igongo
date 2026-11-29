@@ -15,6 +15,7 @@ import '../../../shared/api/api_exception.dart';
 import '../../../shared/catalog/catalog.dart';
 import '../../../shared/files/crop_photo_screen.dart';
 import '../../../shared/files/profile_photo_providers.dart';
+import '../../../shared/session/session_controller.dart';
 import '../../../shared/live/live_view.dart';
 import '../../../shared/screens/parts/screen_list_view.dart';
 import '../../../shared/screens/screen_layout.dart';
@@ -100,6 +101,8 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
       // Step 4: the message choices, with the time the server records.
       await api.consent(sms: _sms, whatsapp: _whatsapp, email: _emailMessages);
       ref.invalidate(myProfileProvider);
+      // Step 5: reload the person's name and email, so the Me card shows the saved change.
+      await ref.read(sessionProvider.notifier).refresh();
       if (mounted) showIgongoToast(context, 'Saved');
     } on ApiException catch (e) {
       if (mounted) showIgongoToast(context, e.message);
@@ -116,7 +119,8 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
     final bytes = await file.readAsBytes();
     if (!mounted) return;
     // Step 2: crop it to a round photo. Cancel returns null and nothing is saved.
-    final cropped = await Navigator.of(context).push<Uint8List>(MaterialPageRoute(builder: (_) => CropPhotoScreen(source: bytes)));
+    final cropped = await Navigator.of(context)
+        .push<Uint8List>(MaterialPageRoute(builder: (_) => CropPhotoScreen(source: bytes)));
     if (cropped == null || !mounted) return;
     // Step 3: save it, then reload the photo so the avatar shows it.
     try {
@@ -158,7 +162,8 @@ class _AccountFormState extends ConsumerState<_AccountForm> {
                   const RoyalMemberLabel(),
                   ListenableBuilder(
                     listenable: _name,
-                    builder: (context, _) => ProfilePhotoEditor(name: _name.text, onChangePhoto: _changePhoto, photo: photo),
+                    builder: (context, _) =>
+                        ProfilePhotoEditor(name: _name.text, onChangePhoto: _changePhoto, photo: photo),
                   ),
                   PersonalInfoCard(name: _name, phone: _phone, email: _email, accommodation: _accommodation),
                   PreferencesCard(likes: _likes, allergies: _allergies),
