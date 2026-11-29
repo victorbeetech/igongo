@@ -12,6 +12,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:igongo/shared/bookings/presentation/flow/common/flow_dates.dart';
 import 'package:igongo/shared/bookings/presentation/flow/screens/boarding_pass_confirmation_screen.dart';
 import 'package:igongo/shared/bookings/presentation/flow/screens/cottage_guest_details_screen.dart';
 import 'package:igongo/shared/bookings/presentation/flow/screens/safari_dates_guests_screen.dart';
@@ -21,6 +22,10 @@ import 'package:igongo/shared/theme/igongo_theme.dart';
 import '../../support/open_app.dart';
 
 void main() {
+  // Step 0: freeze "today" so the date strips draw the same days on every run.
+  setUpAll(() => flowNow = () => DateTime(2026, 12, 1, 9));
+  tearDownAll(() => flowNow = DateTime.now);
+
   // Step 1: each screen, paired with the file name its picture is saved under.
   final screens = <String, Widget Function()>{
     'safari_dates_guests': () => const SafariDatesGuestsScreen(),
