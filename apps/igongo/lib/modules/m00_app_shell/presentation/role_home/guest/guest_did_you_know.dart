@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/home_content/domain/home_story.dart';
 import '../../../../../shared/theme/theme.dart';
+import '../../../../../shared/ui/text/limited_text.dart';
 
 /// The heritage card for [story].
 class GuestDidYouKnow extends StatelessWidget {
@@ -44,13 +45,14 @@ class GuestDidYouKnow extends StatelessWidget {
           ),
           const SizedBox(height: IgongoSpace.sm),
           // Step 3: the story's title, then its line of words.
-          Text(
+          LimitedText(
             story.title,
+            maxLines: 2,
             style: context.text.titleMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
           ),
           if (story.subtitle.isNotEmpty) ...[
             const SizedBox(height: IgongoSpace.xxs),
-            Text(story.subtitle, style: context.text.bodyMedium?.copyWith(color: p.text)),
+            LimitedText(story.subtitle, maxLines: 3, style: context.text.bodyMedium?.copyWith(color: p.text)),
           ],
         ],
       ),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/format/ugx.dart';
 import '../../../../../shared/theme/theme.dart';
+import '../../../../../shared/ui/text/limited_text.dart';
 import '../../../../m62_food_ordering/domain/menu_item.dart';
 import '../../../../m62_food_ordering/presentation/dish/dish_hero.dart';
 
@@ -45,10 +46,9 @@ class GuestDishTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Step 3: the name on one line, then the price and the View button on one row.
-                Text(
+                LimitedText(
                   item.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
                   style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: IgongoSpace.xxs),
