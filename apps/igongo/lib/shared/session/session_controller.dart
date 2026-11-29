@@ -39,6 +39,9 @@ class SessionController extends AsyncNotifier<Session?> {
     try {
       return await _load(token);
     } on ApiException catch (e) {
+      // A server that cannot be reached, or fails, keeps the token and lets the splash offer a retry.
+      if (e.offline || e.status >= 500 || e.code == 'bad_response') rethrow;
+      // Any other refusal is a dead token: forget it and go to sign-in.
       if (e.needsSignIn) await ref.read(sessionStoreProvider).clear();
       return null;
     }
