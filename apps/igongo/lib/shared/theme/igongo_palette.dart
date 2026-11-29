@@ -32,19 +32,6 @@ class IgongoPalette extends ThemeExtension<IgongoPalette> {
     required this.warmCream,
     required this.warmCard,
     required this.accent,
-    required this.wine,
-    required this.wineDeep,
-    required this.wineHero,
-    required this.wineDark,
-    required this.pageCream,
-    required this.creamBorder,
-    required this.whatsapp,
-    required this.whatsappBorder,
-    required this.scrim,
-    required this.emerald800,
-    required this.amber700,
-    required this.starGold,
-    required this.heroSoft,
   });
 
   /// Light mode. Igongo red is the same as in dark mode.
@@ -72,19 +59,6 @@ class IgongoPalette extends ThemeExtension<IgongoPalette> {
     warmCream: IgongoColorsLight.warmCream,
     warmCard: IgongoColorsLight.warmCard,
     accent: IgongoColorsLight.accent,
-    wine: IgongoColorsLight.wine,
-    wineDeep: IgongoColorsLight.wineDeep,
-    wineHero: IgongoColorsLight.wineHero,
-    wineDark: IgongoColorsLight.wineDark,
-    pageCream: IgongoColorsLight.pageCream,
-    creamBorder: IgongoColorsLight.creamBorder,
-    whatsapp: IgongoColorsLight.whatsapp,
-    whatsappBorder: IgongoColorsLight.whatsappBorder,
-    scrim: IgongoColorsLight.scrim,
-    emerald800: IgongoColorsLight.emerald800,
-    amber700: IgongoColorsLight.amber700,
-    starGold: IgongoColorsLight.starGold,
-    heroSoft: IgongoColorsLight.heroSoft,
   );
 
   /// Dark mode. Only backgrounds, text, borders and status colours change.
@@ -112,19 +86,6 @@ class IgongoPalette extends ThemeExtension<IgongoPalette> {
     warmCream: IgongoColorsDark.warmCream,
     warmCard: IgongoColorsDark.warmCard,
     accent: IgongoColorsDark.accent,
-    wine: IgongoColorsDark.wine,
-    wineDeep: IgongoColorsDark.wineDeep,
-    wineHero: IgongoColorsDark.wineHero,
-    wineDark: IgongoColorsDark.wineDark,
-    pageCream: IgongoColorsDark.pageCream,
-    creamBorder: IgongoColorsDark.creamBorder,
-    whatsapp: IgongoColorsDark.whatsapp,
-    whatsappBorder: IgongoColorsDark.whatsappBorder,
-    scrim: IgongoColorsDark.scrim,
-    emerald800: IgongoColorsDark.emerald800,
-    amber700: IgongoColorsDark.amber700,
-    starGold: IgongoColorsDark.starGold,
-    heroSoft: IgongoColorsDark.heroSoft,
   );
 
   /// Igongo red: buttons, bars, badges and the logo.
@@ -198,45 +159,6 @@ class IgongoPalette extends ThemeExtension<IgongoPalette> {
   /// Ochre gold: highlights, rating stars, status chips and small dividers (the reference's accent).
   final Color accent;
 
-  /// Design wine red: the Bookings title, active pills and links.
-  final Color wine;
-
-  /// Deep wine: the end of the hero gradient.
-  final Color wineDeep;
-
-  /// Lighter wine: the start of the hero gradient.
-  final Color wineHero;
-
-  /// Dark wine: the 10 AM badge on a resort card.
-  final Color wineDark;
-
-  /// Cream page of the Bookings tab (a dark page in dark mode).
-  final Color pageCream;
-
-  /// Warm border on white cards and pills.
-  final Color creamBorder;
-
-  /// WhatsApp green: the floating chat button's inner circle.
-  final Color whatsapp;
-
-  /// Soft green-grey border on the WhatsApp card.
-  final Color whatsappBorder;
-
-  /// Black: the badge on a chalet photo.
-  final Color scrim;
-
-  /// Emerald: the dine-in badge on a resort card.
-  final Color emerald800;
-
-  /// Amber: the hike badge on a resort card.
-  final Color amber700;
-
-  /// Gold star on the hero tag.
-  final Color starGold;
-
-  /// Soft rose text on the hero card.
-  final Color heroSoft;
-
   /// Every colour by its token name, for the design system showcase.
   Map<String, Color> get named => {
     'primary': primary,
@@ -294,19 +216,6 @@ class IgongoPalette extends ThemeExtension<IgongoPalette> {
       warmCream: mix(warmCream, other.warmCream),
       warmCard: mix(warmCard, other.warmCard),
       accent: mix(accent, other.accent),
-      wine: mix(wine, other.wine),
-      wineDeep: mix(wineDeep, other.wineDeep),
-      wineHero: mix(wineHero, other.wineHero),
-      wineDark: mix(wineDark, other.wineDark),
-      pageCream: mix(pageCream, other.pageCream),
-      creamBorder: mix(creamBorder, other.creamBorder),
-      whatsapp: mix(whatsapp, other.whatsapp),
-      whatsappBorder: mix(whatsappBorder, other.whatsappBorder),
-      scrim: mix(scrim, other.scrim),
-      emerald800: mix(emerald800, other.emerald800),
-      amber700: mix(amber700, other.amber700),
-      starGold: mix(starGold, other.starGold),
-      heroSoft: mix(heroSoft, other.heroSoft),
     );
   }
 }

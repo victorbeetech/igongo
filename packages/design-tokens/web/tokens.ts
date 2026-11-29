@@ -29,20 +29,7 @@ export const tokens = {
       "info": "#2F6690",
       "clientViewBanner": "#2F6690",
       "primaryText": "#B8292F",
-      "accent": "#C2822B",
-      "wine": "#8B1D2C",
-      "wineDeep": "#5C0F1B",
-      "wineHero": "#A53443",
-      "wineDark": "#6A121F",
-      "pageCream": "#FFF8F6",
-      "creamBorder": "#F2DFD7",
-      "whatsapp": "#25D366",
-      "whatsappBorder": "#E8ECE6",
-      "scrim": "#000000",
-      "emerald800": "#065F46",
-      "amber700": "#B45309",
-      "starGold": "#FCD34D",
-      "heroSoft": "#FFE4E6"
+      "accent": "#C2822B"
     },
     "dark": {
       "primary": "#B8292F",
@@ -70,29 +57,14 @@ export const tokens = {
       "info": "#8DB9DE",
       "clientViewBanner": "#8DB9DE",
       "primaryText": "#F6F1EC",
-      "accent": "#E0A95A",
-      "wine": "#8B1D2C",
-      "wineDeep": "#5C0F1B",
-      "wineHero": "#A53443",
-      "wineDark": "#6A121F",
-      "pageCream": "#1A1210",
-      "creamBorder": "#3D302B",
-      "whatsapp": "#25D366",
-      "whatsappBorder": "#2A332B",
-      "scrim": "#000000",
-      "emerald800": "#065F46",
-      "amber700": "#B45309",
-      "starGold": "#FCD34D",
-      "heroSoft": "#FFE4E6"
+      "accent": "#E0A95A"
     }
   },
   "font": {
     "brand": "Cinzel",
     "body": "Lato",
     "numbers": "Lato (tabular figures)",
-    "files": "packages/brand/fonts",
-    "serif": "Playfair Display",
-    "sans": "Plus Jakarta Sans"
+    "files": "packages/brand/fonts"
   },
   "type": {
     "note": "Sizes in logical pixels at the Standard text size. Small by default, as requested.",
@@ -184,9 +156,5 @@ export const tokens = {
     "standard": 200,
     "slow": 320,
     "reduceMotionRespected": true
-  },
-  "quickAction": {
-    "width": 112,
-    "height": 136
   }
 } as const;

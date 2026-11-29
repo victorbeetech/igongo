@@ -323,7 +323,7 @@ def dart_tokens(tokens: dict) -> str:
             if isinstance(v, (int, float)) and not isinstance(v, bool):
                 out.append(f"  static const {key} = {float(v)};")
         out += ["}", ""]
-    out.append(f"/// Font families from the brand package.\nabstract final class IgongoFonts {{\n  static const brand = '{tokens['font']['brand']}';\n  static const body = '{tokens['font']['body']}';\n  static const serif = '{tokens['font']['serif']}';\n  static const sans = '{tokens['font']['sans']}';\n}}\n")
+    out.append(f"/// Font families from the brand package.\nabstract final class IgongoFonts {{\n  static const brand = '{tokens['font']['brand']}';\n  static const body = '{tokens['font']['body']}';\n}}\n")
     return "\n".join(out)
 
 
