@@ -55,7 +55,7 @@ class DishOrderBar extends StatelessWidget {
               // Step 2: Order now, with the live total; disabled when the dish is out today.
               Expanded(
                 child: IgongoButton(
-                  label: canAdd ? 'Order now  •  ${ugx(total)}' : 'Not available today',
+                  label: canAdd ? 'Order Now  •  ${ugx(total)}' : 'Not available today',
                   expand: true,
                   onPressed: canAdd ? onOrder : null,
                 ),

@@ -40,7 +40,7 @@ class DishOverviewCard extends StatelessWidget {
           ),
           const SizedBox(height: IgongoSpace.xs),
           // Step 3: the name, in the brand face.
-          Text(item.name, style: text.displaySmall),
+          Text(item.name, style: text.headlineSmall),
           const SizedBox(height: IgongoSpace.sm),
           // Step 4: the price, from the menu.
           Text(
