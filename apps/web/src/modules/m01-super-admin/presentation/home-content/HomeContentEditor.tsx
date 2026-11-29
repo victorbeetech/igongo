@@ -10,6 +10,7 @@ import { SwitchRow } from "@/shared/ui/switch/SwitchRow";
 import { TextInput } from "@/shared/ui/field/TextInput";
 import { SelectInput } from "@/shared/ui/field/SelectInput";
 import { HomeBlock } from "./HomeBlock";
+import { PictureField } from "@/shared/files/PictureField";
 import { HOME_ICON_OPTIONS, HOME_LIMITS, NEW_ACTION, NEW_STORY, type HomeQuickAction, type HomeSettings, type HomeStory } from "./home-content-types";
 
 /** The editor for the whole guest home section. */
@@ -58,6 +59,14 @@ export function HomeContentEditor({ initial }: { initial: HomeSettings }) {
             <TextInput label="Subtitle" value={a.subtitle} onChange={(v) => change({ ...a, subtitle: v })} />
             <SelectInput label="Icon" value={a.icon} options={HOME_ICON_OPTIONS} onChange={(v) => change({ ...a, icon: v as HomeQuickAction["icon"] })} />
             <TextInput label="Screen ID (such as S67-01, blank for coming soon)" value={a.screenId} onChange={(v) => change({ ...a, screenId: v.trim() })} />
+            <PictureField
+              label="Tile picture"
+              purpose="home"
+              value={a.imageUrl}
+              onChange={(url) => change({ ...a, imageUrl: url ?? "" })}
+              onBusyChange={() => undefined}
+              alt={`Picture for ${a.title || "this tile"}`}
+            />
           </div>
         )}
       />

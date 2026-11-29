@@ -12,6 +12,7 @@ class GuestExperience {
     required this.subtitle,
     required this.icon,
     required this.screenId,
+    this.imageUrl = '',
   });
 
   /// The short name under the icon, such as "Museum".
@@ -25,4 +26,7 @@ class GuestExperience {
 
   /// The screen the tile opens, by its ID (such as S68-01).
   final String screenId;
+
+  /// The tile's picture address, or '' for the brand-red tile.
+  final String imageUrl;
 }
