@@ -1,5 +1,5 @@
 {
-  "id": "12eb7784-1859-495d-8564-e467fb3f594e",
+  "id": "e78339b4-6642-45c0-9b79-02a30839c4fc",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -70,6 +70,18 @@
         },
         "slot": {
           "name": "slot",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gate_code": {
+          "name": "gate_code",
           "type": "text",
           "primaryKey": false,
           "notNull": false

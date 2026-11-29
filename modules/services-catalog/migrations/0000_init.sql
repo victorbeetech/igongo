@@ -12,6 +12,8 @@ CREATE TABLE "services"."bookings" (
 	"date" text,
 	"end_date" text,
 	"slot" text,
+	"unit" text,
+	"gate_code" text,
 	"units" integer NOT NULL,
 	"total" integer NOT NULL,
 	"paid" integer NOT NULL,
