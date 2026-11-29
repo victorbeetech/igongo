@@ -14,6 +14,10 @@ export interface Booking {
   date: string | null;
   endDate: string | null;
   slot: string | null;
+  /** The room or cottage number, once staff assign one. */
+  unit: string | null;
+  /** The gate code for the guest, once staff set one. */
+  gateCode: string | null;
   units: number;
   total: number;
   paid: number;

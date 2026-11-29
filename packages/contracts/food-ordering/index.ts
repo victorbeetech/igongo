@@ -19,6 +19,8 @@ export interface DeliveryPlace {
   zone: string | null;
   lat: number | null;
   lng: number | null;
+  /** The guest's room number for a delivery to a room, or null. The rider reads it with the place. */
+  room?: string | null;
 }
 
 /** An order as other modules see it. */
