@@ -175,6 +175,14 @@ class MyProfileScreen extends ConsumerWidget {
                 tone: ProfileRowTone.neutral,
                 onTap: () => _signOut(context, ref),
               ),
+              // Step 3a: staff can see the app as a guest does (the client view), as the staff base role says.
+              if (session.isStaff)
+                ProfileActionRow(
+                  title: 'Switch to client view',
+                  icon: Icons.swap_horiz,
+                  tone: ProfileRowTone.neutral,
+                  onTap: () => screen.open('S00-23'),
+                ),
               if (!session.isStaff)
                 ProfileActionRow(
                   title: 'Delete Account',
