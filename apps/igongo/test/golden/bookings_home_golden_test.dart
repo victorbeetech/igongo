@@ -12,6 +12,8 @@ import 'package:igongo/shared/bookings/presentation/home/bookings_home_header.da
 import 'package:igongo/shared/bookings/presentation/home/bookings_hero.dart';
 import 'package:igongo/shared/bookings/presentation/home/resort_experiences_grid.dart';
 import 'package:igongo/shared/theme/theme.dart';
+
+import '../support/public_settings_fixture.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -61,6 +63,7 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           ProviderScope(
+            overrides: [publicSettingsFixture()],
             child: MaterialApp(
               theme: IgongoTheme.light,
               darkTheme: IgongoTheme.dark,

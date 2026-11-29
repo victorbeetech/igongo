@@ -7,6 +7,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../contact/open_whatsapp_chat.dart';
+import '../../contact/whatsapp_number_provider.dart';
 import '../../theme/theme.dart';
 import '../../ui/button/igongo_button.dart';
 import '../frame/account_dialog_frame.dart';
@@ -171,7 +172,8 @@ class _DeleteAccountDialogState extends ConsumerState<DeleteAccountDialog> {
                   ),
                 ),
                 TextButton.icon(
-                  onPressed: () => openWhatsappChat(context, ref),
+                  // Disabled (null) until the super admin sets a WhatsApp number.
+                  onPressed: ref.watch(hotelWhatsappDigitsProvider).isEmpty ? null : () => openWhatsappChat(context, ref),
                   icon: const Icon(Icons.north_east, size: 14),
                   label: const Text('WhatsApp'),
                 ),

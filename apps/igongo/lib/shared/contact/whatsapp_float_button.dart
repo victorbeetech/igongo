@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/theme_context.dart';
 import '../ui/whatsapp/whatsapp_icon.dart';
 import 'open_whatsapp_chat.dart';
+import 'whatsapp_number_provider.dart';
 
 /// The floating WhatsApp button: the WhatsApp glyph inside a round themed disc.
 class WhatsappFloatButton extends ConsumerWidget {
@@ -24,7 +25,9 @@ class WhatsappFloatButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Step 1: read the theme colours for the current mode (light or dark).
+    // Step 1: no number set yet means no button (it would have nothing to open).
+    if (ref.watch(hotelWhatsappDigitsProvider).isEmpty) return const SizedBox.shrink();
+    // Step 2: read the theme colours for the current mode (light or dark).
     final p = context.palette;
     return FloatingActionButton(
       tooltip: 'Chat with us on WhatsApp',

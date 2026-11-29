@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/contact/contact_launchers.dart';
 import '../../../../shared/contact/open_whatsapp_chat.dart';
+import '../../../../shared/contact/whatsapp_number_provider.dart';
 import '../../../../shared/hotel/application/public_settings_providers.dart';
 import '../../../../shared/hotel/domain/hotel_profile.dart';
 import '../../../../shared/theme/theme.dart';
@@ -107,7 +108,8 @@ class _ContactBody extends ConsumerWidget {
             actionIcon: Icons.chat_bubble_outline,
             actionColor: p.success,
             actionTextColor: p.onPrimary,
-            onAction: () => openWhatsappChat(context, ref),
+            // Step 1: with no number set, the button is disabled (null disables it).
+            onAction: ref.watch(hotelWhatsappDigitsProvider).isEmpty ? null : () => openWhatsappChat(context, ref),
           ),
           const SizedBox(height: IgongoSpace.lg),
           // Step 4: the location strip at the foot of the page, from the hotel's address.
