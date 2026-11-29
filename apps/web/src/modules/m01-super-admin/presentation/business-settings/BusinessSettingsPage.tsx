@@ -5,9 +5,10 @@
 
 import { useState } from "react";
 import { useSaveSection, useSettings } from "@/modules/m01-super-admin/data/consoleApi";
+import { useGuestContentDoc } from "@/modules/m01-super-admin/data/guestContentApi";
 import { HomeContentEditor } from "@/modules/m01-super-admin/presentation/home-content/HomeContentEditor";
 import { ContentBannersEditor } from "@/modules/m01-super-admin/presentation/home-content/ContentBannersEditor";
-import type { ContentSettings, HomeSettings } from "@/modules/m01-super-admin/presentation/home-content/home-content-types";
+import type { HomeSettings } from "@/modules/m01-super-admin/presentation/home-content/home-content-types";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
 import { PurposeText } from "@/shared/screens/parts/PurposeText";
@@ -17,23 +18,24 @@ import { SectionHeader } from "@/shared/ui/section/SectionHeader";
 import { SwitchRow } from "@/shared/ui/switch/SwitchRow";
 
 /** Readable names for each section. */
-const TITLES: Record<string, string> = { hotel: "Hotel profile", branding: "Branding and banner", regional: "Time, money and formats", home: "Guest home", content: "Home banners" };
+const TITLES: Record<string, string> = { hotel: "Hotel profile", branding: "Branding and banner", regional: "Time, money and formats", home: "Guest home" };
 
 /** The settings page. */
 export function BusinessSettingsPage({ screen }: { screen: ScreenContext }) {
   const settings = useSettings();
+  // The home banners come from the guest app's own content document, the one guests read.
+  const guestContent = useGuestContentDoc();
   return (
     <>
       <PurposeText text={screen.spec.purpose} />
       <LiveData query={settings} name={screen.spec.name}>
         {(d) => (
           <div className="grid gap-4 p-4">
-            {Object.entries(d).map(([name, values]) =>
-              // The guest home and the banners hold lists, so each has its own editor; the other sections are flat fields.
-              name === "home" ? <HomeContentEditor key={name} initial={values as unknown as HomeSettings} />
-              : name === "content" ? <ContentBannersEditor key={name} initial={values as unknown as ContentSettings} />
-              : <SectionForm key={name} name={name} initial={values} />,
-            )}
+            <LiveData query={guestContent} name="Home banners">{(doc) => <ContentBannersEditor initial={doc} />}</LiveData>
+            {Object.entries(d)
+              // The guest home holds lists, so it has its own editor; the other sections are flat fields. The old "content" section is not shown: the banners live in the guest content document.
+              .filter(([name]) => name !== "content")
+              .map(([name, values]) => (name === "home" ? <HomeContentEditor key={name} initial={values as unknown as HomeSettings} /> : <SectionForm key={name} name={name} initial={values} />))}
           </div>
         )}
       </LiveData>
