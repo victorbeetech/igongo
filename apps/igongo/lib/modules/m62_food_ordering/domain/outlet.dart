@@ -17,6 +17,7 @@ class Outlet {
     this.temporarilyClosed = false,
     this.closedNote,
     this.open = true,
+    this.description,
   });
 
   /// Reads one from the API's JSON.
@@ -37,6 +38,7 @@ class Outlet {
       temporarilyClosed: json['temporarilyClosed'] == true,
       closedNote: json['closedNote'] as String?,
       open: json['open'] != false,
+      description: json['description'] as String?,
     );
   }
 
@@ -63,4 +65,7 @@ class Outlet {
 
   /// True when the restaurant takes orders at this moment.
   final bool open;
+
+  /// A short line about the venue for guests, or null when the hotel has not written one.
+  final String? description;
 }

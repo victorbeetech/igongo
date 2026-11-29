@@ -26,18 +26,26 @@ import '../application/orders_providers.dart';
 import '../application/saved_pin_providers.dart';
 import '../../m57_loyalty/points/application/points_providers.dart';
 import '../../m57_loyalty/points/presentation/points_use_switch.dart';
+import '../domain/delivery_choice.dart';
 import '../domain/delivery_pin.dart';
+import '../application/checkout_draft_provider.dart';
 import '../domain/dish_line.dart';
 import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
+import 'checkout_flow/delivery_location/delivery_location_screen.dart';
 import 'map/delivery_pin_map.dart';
 
 /// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
-Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) => showModalBottomSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
-);
+Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) {
+  // Step 1: store the order as the shared checkout draft, so the checkout screens read the same live order.
+  ProviderScope.containerOf(context).read(checkoutDraftProvider.notifier).set(CheckoutDraft(outlet: outlet, lines: lines));
+  // Step 2: open the sheet as before, with the same outlet and lines.
+  return showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+  );
+}
 
 /// The checkout sheet for the dishes being ordered now at [outlet].
 class CheckoutSheet extends ConsumerStatefulWidget {
@@ -108,6 +116,24 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     var at = DateTime(earliest.year, earliest.month, earliest.day, time.hour, time.minute);
     if (at.isBefore(earliest)) at = at.add(const Duration(days: 1));
     setState(() => _arriveAt = at);
+  }
+
+  /// Opens the delivery step; when the guest continues, its zone, place and map point fill this sheet.
+  Future<void> _chooseDeliveryPlace() async {
+    final choice = await Navigator.of(context).push<DeliveryChoice>(
+      MaterialPageRoute<DeliveryChoice>(
+        builder: (routeContext) => DeliveryLocationScreen(
+          // Step 2: the step returns the choice to the sheet by closing itself with it.
+          onDeliver: (c) => Navigator.of(routeContext).pop(c),
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    setState(() {
+      _zone = choice.zone;
+      _place.text = choice.place;
+      _pin = choice.pin;
+    });
   }
 
   /// Text of [c], or null when empty.
@@ -308,6 +334,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
               ),
             // Delivery: the guest's saved pin can be reused, and the map (when set up) picks a point.
             if (_type == 'delivery') ...[
+              // Step 1: open the delivery step, which fills the zone and place here when the guest continues.
+              ActionChip(label: const Text('Choose delivery place'), onPressed: _chooseDeliveryPlace),
               if (ref.watch(savedPinProvider).valueOrNull case final saved?)
                 ActionChip(label: Text('Use my saved place: ${saved.label}'), onPressed: () => _useSavedPin(saved)),
               DeliveryPinMap(pin: _confirmedPin, onPinned: _onPinned),

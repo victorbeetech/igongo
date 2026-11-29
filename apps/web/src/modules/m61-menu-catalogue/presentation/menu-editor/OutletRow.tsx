@@ -22,9 +22,15 @@ export function OutletRow({ outlet, clientVisible }: { outlet: Outlet; clientVis
   // Step 3: save a new name only when it is valid and different.
   const rename = () => edit.mutate({ key: outlet.key, patch: { name: trimmed } });
   const canRename = !edit.isPending && trimmed.length >= 2 && trimmed !== outlet.name;
+  // Step 3b: the short line guests read about the venue (up to 160 letters); empty clears it.
+  const [about, setAbout] = useState(outlet.description ?? "");
+  const aboutTrimmed = about.trim();
+  const saveAbout = () => edit.mutate({ key: outlet.key, patch: { description: aboutTrimmed === "" ? null : aboutTrimmed } });
+  const canSaveAbout = !edit.isPending && aboutTrimmed !== (outlet.description ?? "") && aboutTrimmed.length <= 160;
   return (
     <div className="grid gap-2 border-t border-line pt-3">
       <TextInput label="Venue name" value={name} onChange={setName} />
+      <TextInput label="Short line for guests" hint="Up to 160 letters, such as Fresh roasts and garden breakfasts" value={about} onChange={setAbout} />
       <SwitchRow
         label="Show to guests"
         hint={clientVisible ? "Guests can order here" : "Hidden from guests"}
@@ -35,6 +41,9 @@ export function OutletRow({ outlet, clientVisible }: { outlet: Outlet; clientVis
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={rename} disabled={!canRename}>
           Save name
+        </Button>
+        <Button variant="secondary" onClick={saveAbout} disabled={!canSaveAbout}>
+          Save line
         </Button>
         {/* Step 4: removing takes two taps; the first only asks. */}
         {asking ? (

@@ -19,7 +19,6 @@ import '../../../../shared/ui/list_row/igongo_list_row.dart';
 import '../../../../shared/ui/section/section_header.dart';
 import '../../../../shared/ui/tile/home_tile.dart';
 import 'area_card.dart';
-import 'guest/guest_did_you_know.dart';
 import 'guest/guest_dish_row.dart';
 import 'guest/guest_hero_section.dart';
 import 'guest/guest_quick_actions.dart';
@@ -118,8 +117,6 @@ class RoleHomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          // Step 6: the heritage story card at the foot of the home.
-          const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: GuestDidYouKnow()),
         ] else ...[
           // Staff: the role's tiles, then the staff shortcuts.
           const SectionHeader('Today'),
