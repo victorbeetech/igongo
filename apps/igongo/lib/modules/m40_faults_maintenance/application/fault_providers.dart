@@ -21,3 +21,9 @@ final faultProvider = FutureProvider.autoDispose.family<FaultPage, String>((ref,
   ref.watch(sessionProvider);
   return ref.watch(faultsApiProvider).fault(id);
 });
+
+/// The fault board: open faults in my scope; reloads when the session changes.
+final faultBoardProvider = FutureProvider.autoDispose<List<Fault>>((ref) {
+  ref.watch(sessionProvider);
+  return ref.watch(faultsApiProvider).board();
+});

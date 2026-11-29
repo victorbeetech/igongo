@@ -17,6 +17,12 @@ class FaultsApi {
     return [for (final f in json['items'] as List) Fault.fromJson(f as Json)];
   }
 
+  /// Open faults in my scope, for the fault board (S40-03): the API narrows them to what I may see.
+  Future<List<Fault>> board() async {
+    final json = await _api.get('/api/faults?limit=100&open=1');
+    return [for (final f in json['items'] as List) Fault.fromJson(f as Json)];
+  }
+
   /// One fault (S40-04).
   Future<FaultPage> fault(String id) async => FaultPage.fromJson(await _api.get('/api/faults/$id'));
 
