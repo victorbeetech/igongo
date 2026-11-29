@@ -7,12 +7,11 @@
 import { useState } from "react";
 import { useSaveGuestContent } from "@/modules/m01-super-admin/data/guestContentApi";
 import type { GuestBanner, GuestContentDoc } from "@/modules/m01-super-admin/presentation/home-content/guest-content-types";
-import { uploadPhoto, fileUrl } from "@/shared/files/uploadPhoto";
+import { PictureField } from "@/shared/files/PictureField";
 import { SectionHeader } from "@/shared/ui/section/SectionHeader";
 import { Button } from "@/shared/ui/button/Button";
 import { SwitchRow } from "@/shared/ui/switch/SwitchRow";
 import { TextInput } from "@/shared/ui/field/TextInput";
-import { showToast } from "@/shared/ui/toast/toast";
 
 /** The most banners the carousel keeps in this editor. */
 const MAX_BANNERS = 10;
@@ -30,20 +29,9 @@ export function ContentBannersEditor({ initial }: { initial: GuestContentDoc }) 
   // Step 2: replace the banner at [index] with [next].
   const change = (index: number, next: GuestBanner) => setBanners(banners.map((b, i) => (i === index ? next : b)));
 
-  // Step 3: upload the chosen picture for the banner at [index], then store its address on the banner.
-  const pick = async (index: number, file: File | undefined) => {
-    if (!file) return;
-    const id = banners[index]?.id ?? "";
-    setUploading(id);
-    try {
-      const fileId = await uploadPhoto(file, "banner");
-      change(index, { ...banners[index]!, imageUrl: fileUrl(fileId) });
-    } catch (error) {
-      showToast(`The picture did not upload. ${error instanceof Error ? error.message : ""}`);
-    } finally {
-      setUploading(null);
-    }
-  };
+  // Step 3: store the picture's address on the banner with this ID. The functional update keeps
+  // any edit made while the picture was uploading.
+  const setImage = (id: string, imageUrl: string | null) => setBanners((prev) => prev.map((b) => (b.id === id ? { ...b, imageUrl } : b)));
 
   // Step 4: save the banners in their order, with every other list of the document as it is.
   const onSave = () => save.mutate({ ...initial, banners: banners.map((b, sortOrder) => ({ ...b, sortOrder })) });
@@ -60,12 +48,14 @@ export function ContentBannersEditor({ initial }: { initial: GuestContentDoc }) 
             <Button variant="danger" onClick={() => setBanners(banners.filter((_, i) => i !== index))}>Remove</Button>
           </div>
           <SwitchRow label="Show this banner" on={b.active} onChange={(on) => change(index, { ...b, active: on })} />
-          <label className="grid gap-1">
-            <span className="text-label font-bold">Picture (JPEG, PNG or WebP)</span>
-            <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading === b.id} onChange={(e) => void pick(index, e.target.files?.[0])} />
-            {uploading === b.id && <span className="text-caption text-muted">Uploading…</span>}
-            {b.imageUrl && <span className="text-caption text-muted">A picture is set for this banner.</span>}
-          </label>
+          <PictureField
+            label="Banner picture"
+            purpose="banner"
+            value={b.imageUrl}
+            onChange={(url) => setImage(b.id, url)}
+            onBusyChange={(busy) => setUploading(busy ? b.id : null)}
+            alt={`Picture for banner ${index + 1}`}
+          />
           <div className="grid gap-3 sm:grid-cols-2">
             <TextInput label="Title" value={b.title} onChange={(v) => change(index, { ...b, title: v })} />
             <TextInput label="Subtitle" value={b.subtitle ?? ""} onChange={(v) => change(index, { ...b, subtitle: v.trim() || null })} />
