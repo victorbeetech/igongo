@@ -33,36 +33,37 @@ class GuestContactFooter extends ConsumerWidget {
       decoration: BoxDecoration(color: p.surfaceAlt, borderRadius: BorderRadius.circular(IgongoRadius.lg)),
       child: Column(
         children: [
-          if (address.isNotEmpty)
+          // Step 1b: the address and the hours on one wrapped line, joined by a dot as the design shows.
+          if (address.isNotEmpty || hours.isNotEmpty)
             Text(
-              address,
+              [address, hours].where((t) => t.isNotEmpty).join(' • '),
               textAlign: TextAlign.center,
               style: context.text.bodySmall?.copyWith(color: p.textMuted),
             ),
-          if (hours.isNotEmpty)
-            Text(
-              hours,
-              textAlign: TextAlign.center,
-              style: context.text.bodySmall?.copyWith(color: p.textMuted),
-            ),
-          // Step 2: the call button, only when the super admin has set a front desk number.
-          if (phone.isNotEmpty)
-            TextButton.icon(
-              onPressed: () => callNumber(context, phone),
-              icon: Icon(Icons.call_outlined, size: IgongoSpace.md, color: p.primary),
-              label: Text(
-                'Call Front Desk',
-                style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
-              ),
-            ),
-          // Step 3: the guest Wi-Fi line, only when a network is set; it opens the network and password.
-          if (wifiNetwork.isNotEmpty)
-            TextButton.icon(
-              onPressed: () => _showWifi(context, wifiNetwork, wifiPassword),
-              icon: Icon(Icons.wifi, size: IgongoSpace.md, color: p.primary),
-              label: Text(
-                'Guest High-Speed Wi-Fi',
-                style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+          // Step 2: the links row, as the design shows: Call Front Desk and the Wi-Fi line side by side,
+          // with a dot between them. Each link appears only when the super admin has set its value.
+          if (phone.isNotEmpty || wifiNetwork.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: IgongoSpace.xs),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (phone.isNotEmpty)
+                    _FooterLink(
+                      icon: Icons.call_outlined,
+                      label: 'Call Front Desk',
+                      onTap: () => callNumber(context, phone),
+                    ),
+                  if (phone.isNotEmpty && wifiNetwork.isNotEmpty)
+                    Text('•', style: context.text.bodySmall?.copyWith(color: p.textMuted)),
+                  if (wifiNetwork.isNotEmpty)
+                    _FooterLink(
+                      icon: Icons.wifi,
+                      label: 'Guest High-Speed Wi-Fi',
+                      onTap: () => _showWifi(context, wifiNetwork, wifiPassword),
+                    ),
+                ],
               ),
             ),
         ],
@@ -92,4 +93,43 @@ Future<void> _showWifi(BuildContext context, String network, String password) {
       ],
     ),
   );
+}
+
+/// One tappable footer link: a small icon and primary-coloured text, with a compact tap area.
+class _FooterLink extends StatelessWidget {
+  /// Creates a link with its [icon], [label] and tap action.
+  const _FooterLink({required this.icon, required this.label, required this.onTap});
+
+  /// The icon before the label.
+  final IconData icon;
+
+  /// The link text.
+  final String label;
+
+  /// Runs when the link is tapped.
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    // Step 1: the icon and label in one row, with a small padded tap area.
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(IgongoRadius.sm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.xs, vertical: IgongoSpace.xxs),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: IgongoSpace.md, color: p.primary),
+            const SizedBox(width: IgongoSpace.xxs),
+            Text(
+              label,
+              style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
