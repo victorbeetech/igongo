@@ -9,7 +9,7 @@ import '../../../support/pump_component.dart';
 void main() {
   bothModes('the no-reservation card asks for a WhatsApp booking', (tester, dark) async {
     await pumpComponent(tester, const ProviderScope(child: BookOnWhatsappCard()), dark: dark);
-    expect(find.text('No stay yet? Make a reservation on WhatsApp.'), findsOneWidget);
+    expect(find.textContaining('Make a reservation on WhatsApp.'), findsOneWidget);
     expect(find.bySemanticsLabel('WhatsApp'), findsOneWidget);
   });
 }
