@@ -35,7 +35,9 @@ import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
 import 'dish/dish_gallery.dart';
 import 'food_home/dish_card.dart';
+import '../application/dining_mode_provider.dart';
 import 'food_home/category_pills.dart';
+import 'food_home/dining_mode_switch.dart';
 import 'food_home/empty/food_empty_view.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
@@ -99,6 +101,14 @@ class OrderFoodScreen extends ConsumerWidget {
                   child: FoodSearchBar(
                     onChanged: (text) => ref.read(menuSearchProvider.notifier).set(text),
                     onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
+                  ),
+                ),
+                // Step 3c: the dining switch (Dine-in, Deli very, Takeaway) under the search row.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
+                  child: DiningModeSwitch(
+                    selected: ref.watch(diningModeProvider),
+                    onSelected: (type) => ref.read(diningModeProvider.notifier).set(type),
                   ),
                 ),
                 // Step 5b: the chosen restaurant's photos (swipe to see each), and a notice when it is shut for now.

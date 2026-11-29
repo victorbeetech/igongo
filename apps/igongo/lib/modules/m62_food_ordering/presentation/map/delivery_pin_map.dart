@@ -63,7 +63,15 @@ class _DeliveryPinMapState extends State<DeliveryPinMap> {
     final pin = widget.pin;
     if (pin == null) return;
     // Step 4: draw a dot at the chosen point.
-    await controller.addCircle(CircleOptions(geometry: LatLng(pin.lat, pin.lng), circleColor: hex, circleRadius: 10, circleStrokeColor: '#FFFFFF', circleStrokeWidth: 2));
+    await controller.addCircle(
+      CircleOptions(
+        geometry: LatLng(pin.lat, pin.lng),
+        circleColor: hex,
+        circleRadius: 10,
+        circleStrokeColor: '#FFFFFF',
+        circleStrokeWidth: 2,
+      ),
+    );
   }
 
   @override

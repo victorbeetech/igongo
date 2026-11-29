@@ -25,8 +25,11 @@ import 'dish/dish_top_bar.dart';
 
 /// Opens [item]'s info page over the current screen (it has a Back arrow).
 /// [outlet] is the venue the dish is ordered from.
-Future<void> openItemPage(BuildContext context, MenuItem item, String outlet) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ItemPage(item: item, outlet: outlet)));
+Future<void> openItemPage(BuildContext context, MenuItem item, String outlet) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => ItemPage(item: item, outlet: outlet),
+  ),
+);
 
 /// The info page for [item].
 class ItemPage extends StatefulWidget {

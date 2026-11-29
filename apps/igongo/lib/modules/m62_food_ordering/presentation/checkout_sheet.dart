@@ -33,11 +33,12 @@ import '../domain/order_type.dart';
 import 'map/delivery_pin_map.dart';
 
 /// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
-Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) => showModalBottomSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
-);
+Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) =>
+    showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+    );
 
 /// The checkout sheet for the dishes being ordered now at [outlet].
 class CheckoutSheet extends ConsumerStatefulWidget {
@@ -67,6 +68,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// The server's price for the chosen order type, once "Apply" has asked for it.
   OrderQuote? _quote;
+
   /// Whether the guest wants to spend points on this order (only offered while the programme is on).
   bool _usePoints = false;
 
@@ -165,7 +167,14 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       'arriveAt': ?_arriveAt?.toUtc().toIso8601String(),
       // Delivery sends the map point too, when the guest chose one on the map for this place.
       // The room number is sent only when the guest typed one.
-      if (type == 'delivery') 'deliverTo': {'label': place ?? '', 'zone': _zone, 'lat': _confirmedPin?.lat, 'lng': _confirmedPin?.lng, 'room': ?_text(_room)},
+      if (type == 'delivery')
+        'deliverTo': {
+          'label': place ?? '',
+          'zone': _zone,
+          'lat': _confirmedPin?.lat,
+          'lng': _confirmedPin?.lng,
+          'room': ?_text(_room),
+        },
       if (type == 'room_service') 'deliverTo': {'label': 'Room $place', 'zone': null, 'lat': null, 'lng': null},
       if (type == 'dine_in') 'table': place,
       'notes': ?notes,
@@ -213,7 +222,11 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       final wallet = ref.read(pointsWalletProvider).valueOrNull;
       final quote = _quote;
       final points = _usePoints && wallet != null && quote != null ? wallet.pointsFor(quote.total) : 0;
-      final order = await ref.read(ordersApiProvider).place({..._body(type), 'requestKey': _requestKey, if (points > 0) 'pointsToSpend': points});
+      final order = await ref.read(ordersApiProvider).place({
+        ..._body(type),
+        'requestKey': _requestKey,
+        if (points > 0) 'pointsToSpend': points,
+      });
       if (type == 'delivery') ref.read(lastDeliveryProvider.notifier).set(_zone, _text(_place) ?? '');
       ref.invalidate(myOrdersProvider);
       if (!mounted) return;

@@ -70,14 +70,22 @@ class _OrderTrackingScreenState extends ConsumerState<OrderTrackingScreen> {
       body: orders.when(
         loading: () => const Center(child: SpiralLoader()),
         error: (_, _) => const Center(
-          child: StateMessage(icon: Icons.error_outline, title: 'Order could not load', message: 'Check your connection and try again.'),
+          child: StateMessage(
+            icon: Icons.error_outline,
+            title: 'Order could not load',
+            message: 'Check your connection and try again.',
+          ),
         ),
         data: (all) {
           // Step 1: find this order; a missing order is shown as not found.
           final order = all.where((o) => o.id == widget.orderId).firstOrNull;
           if (order == null) {
             return const Center(
-              child: StateMessage(icon: Icons.search_off, title: 'Order not found', message: 'This order is not on your account.'),
+              child: StateMessage(
+                icon: Icons.search_off,
+                title: 'Order not found',
+                message: 'This order is not on your account.',
+              ),
             );
           }
           return _body(context, order);
@@ -171,7 +179,12 @@ class _LiveStageCard extends StatelessWidget {
           const SizedBox(height: IgongoSpace.md),
           ClipRRect(
             borderRadius: BorderRadius.circular(IgongoRadius.pill),
-            child: LinearProgressIndicator(value: progress, minHeight: 6, backgroundColor: palette.border, color: palette.primary),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 6,
+              backgroundColor: palette.border,
+              color: palette.primary,
+            ),
           ),
           const SizedBox(height: IgongoSpace.md),
           // The arrival time, when the API gives one.

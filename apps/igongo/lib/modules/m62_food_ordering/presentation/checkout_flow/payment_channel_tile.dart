@@ -43,7 +43,10 @@ class PaymentChannelTile extends StatelessWidget {
               Row(
                 children: [
                   // Step 1: the radio mark, filled when selected.
-                  Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: selected ? palette.primary : palette.outline),
+                  Icon(
+                    selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                    color: selected ? palette.primary : palette.outline,
+                  ),
                   const SizedBox(width: IgongoSpace.sm),
                   Expanded(child: Text(info.title, style: context.text.titleSmall)),
                   if (info.tag != null) _Tag(text: info.tag!),
@@ -69,12 +72,20 @@ class PaymentChannelTile extends StatelessWidget {
 
   /// The title, short detail and optional tag for each channel.
   static ({String title, String detail, String? tag}) _info(PaymentChannel c) => switch (c) {
-        PaymentChannel.mtnMomo => (title: 'MTN Mobile Money', detail: 'Prompt sent to your phone', tag: 'MoMo'),
-        PaymentChannel.airtelMoney => (title: 'Airtel Money', detail: 'Instant push notification on Airtel', tag: 'Airtel'),
-        PaymentChannel.card => (title: 'Credit / debit card', detail: 'Visa, Mastercard and UnionPay', tag: null),
-        PaymentChannel.roomFolio => (title: 'Charge to room folio', detail: 'Billed to your cottage, settled at check-out', tag: 'Room'),
-        PaymentChannel.cash => (title: 'Cash to waiter / room service', detail: 'Pay cash in Ugandan shillings on delivery', tag: null),
-      };
+    PaymentChannel.mtnMomo => (title: 'MTN Mobile Money', detail: 'Prompt sent to your phone', tag: 'MoMo'),
+    PaymentChannel.airtelMoney => (title: 'Airtel Money', detail: 'Instant push notification on Airtel', tag: 'Airtel'),
+    PaymentChannel.card => (title: 'Credit / debit card', detail: 'Visa, Mastercard and UnionPay', tag: null),
+    PaymentChannel.roomFolio => (
+      title: 'Charge to room folio',
+      detail: 'Billed to your cottage, settled at check-out',
+      tag: 'Room',
+    ),
+    PaymentChannel.cash => (
+      title: 'Cash to waiter / room service',
+      detail: 'Pay cash in Ugandan shillings on delivery',
+      tag: null,
+    ),
+  };
 }
 
 /// The small coloured tag next to a channel's title (for example "MoMo").

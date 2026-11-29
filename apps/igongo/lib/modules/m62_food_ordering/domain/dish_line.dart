@@ -37,10 +37,5 @@ class DishLine {
   int get lineTotal => unitPrice * quantity;
 
   /// The line as the API takes it: the ID, count, picks, and the note only when there is one.
-  Map<String, Object> toJson() => {
-    'itemId': itemId,
-    'quantity': quantity,
-    'options': options,
-    'notes': ?notes,
-  };
+  Map<String, Object> toJson() => {'itemId': itemId, 'quantity': quantity, 'options': options, 'notes': ?notes};
 }
