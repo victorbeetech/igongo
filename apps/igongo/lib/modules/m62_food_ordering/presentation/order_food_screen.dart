@@ -13,6 +13,8 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/catalog/catalog.dart';
+import '../../../shared/hotel/application/public_settings_providers.dart';
+import '../../../app/navigation/open_target.dart';
 import '../../../shared/clock/app_clock.dart';
 import '../../../shared/format/ugx.dart';
 import '../../../shared/screens/home/tile_grid.dart';
@@ -36,14 +38,15 @@ import '../domain/outlet.dart';
 import '../domain/venue_hours.dart';
 import 'dish/dish_gallery.dart';
 import 'food_home/dish_card.dart';
+import '../application/dining_mode_provider.dart';
 import 'food_home/category_pills.dart';
+import 'food_home/dining_mode_switch.dart';
 import 'food_home/empty/food_empty_view.dart';
 import 'food_home/food_search_bar.dart';
 import 'food_home/food_section_title.dart';
 import 'food_home/food_top_bar.dart';
 import 'food_home/venue_card.dart';
 import 'food_home/venue_row.dart';
-import 'food_home/venue_switch_sheet.dart';
 import 'item_page.dart';
 
 /// The guest's food ordering screen.
@@ -53,10 +56,6 @@ class OrderFoodScreen extends ConsumerWidget {
 
   /// The screen's context.
   final ScreenContext screen;
-
-  /// Opens [sheet] from the bottom.
-  static Future<void> _open(BuildContext context, Widget sheet) =>
-      showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => sheet);
 
   /// A venue's photo: the thumbnail the restaurant set in Menus first. Until a
   /// restaurant has one, Kaahwa Kanuzire shows its built-in photo, and any other venue shows the placeholder.
@@ -94,20 +93,12 @@ class OrderFoodScreen extends ConsumerWidget {
       final rules = ref.watch(orderingRulesProvider).valueOrNull;
       return Column(
         children: [
-          // Step 4: the top bar; Switch opens the venue list and the chosen venue shows its menu.
+          // Step 4: the top bar: the venue on screen, and the round button that opens past orders.
+          // The hotel's address from the admin is the location line; it stays empty until the admin sets one.
           FoodTopBar(
             venue: venue.name,
-            onSwitch: () => _open(
-              context,
-              VenueSwitchSheet(
-                venues: outlets,
-                selected: outletKey,
-                onPick: (key) {
-                  ref.read(menuCategoryProvider.notifier).set(null);
-                  ref.read(selectedOutletProvider.notifier).choose(key);
-                },
-              ),
-            ),
+            location: ref.watch(publicSettingsProvider).valueOrNull?.hotel.address,
+            onHistory: () => openTarget(context, 'S62-09'),
           ),
           Expanded(
             child: ScreenListView(
@@ -120,6 +111,14 @@ class OrderFoodScreen extends ConsumerWidget {
                     onFilter: () => showIgongoToast(context, 'Filters are coming soon.'),
                   ),
                 ),
+                // Step 3c: the dining switch (Dine-in, Deli very, Takeaway) under the search row.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
+                  child: DiningModeSwitch(
+                    selected: ref.watch(diningModeProvider),
+                    onSelected: (type) => ref.read(diningModeProvider.notifier).set(type),
+                  ),
+                ),
                 // Step 5b: the chosen restaurant's photos (swipe to see each), and a notice when it is shut for now.
                 if (venue.photos.isNotEmpty)
                   Padding(
@@ -130,7 +129,8 @@ class OrderFoodScreen extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
                     child: Text(
-                      venue.closedNote ?? '${venue.name} is closed right now. You can schedule an order for when it opens.',
+                      venue.closedNote ??
+                          '${venue.name} is closed right now. You can schedule an order for when it opens.',
                       style: context.text.bodyMedium,
                     ),
                   ),
@@ -269,7 +269,7 @@ class OrderFoodScreen extends ConsumerWidget {
     final n = onToday.length;
     // Step 2: the section's title, then its dishes as a two-column grid of dish cards (design).
     return [
-      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'item' : 'items'}'),
+      FoodSectionTitle(title: section, trailing: '$n ${n == 1 ? 'dish' : 'dishes'} available'),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
         child: TileGrid(
