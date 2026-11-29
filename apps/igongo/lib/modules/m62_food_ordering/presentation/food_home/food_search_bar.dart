@@ -37,7 +37,7 @@ class FoodSearchBar extends StatelessWidget {
               hintText: 'Search dishes, drinks, local specials...',
               prefixIcon: const Icon(Icons.search),
               filled: true,
-              fillColor: p.surfaceAlt,
+              fillColor: p.surface,
               // No outline in any state: the design's search field is a plain soft pill.
               border: _pill,
               enabledBorder: _pill,
