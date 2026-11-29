@@ -133,6 +133,16 @@ class SessionController extends AsyncNotifier<Session?> {
     state = const AsyncData(null);
   }
 
+  /// Reloads the signed-in person's name, email and access from the server, so
+  /// the profile card shows a saved change. Does nothing when nobody is signed in.
+  Future<void> refresh() async {
+    // Step 1: no token means nobody is signed in, so there is nothing to reload.
+    final token = state.valueOrNull?.token;
+    if (token == null) return;
+    // Step 2: read the person again and publish the new session.
+    state = AsyncData(await _load(token));
+  }
+
   /// Removes this phone's push token for the signed-in person, if there is one.
   /// Never throws, so it cannot block sign-out or deletion.
   Future<void> _stopPush() async {
