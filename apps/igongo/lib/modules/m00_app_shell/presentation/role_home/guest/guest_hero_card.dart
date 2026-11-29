@@ -93,11 +93,10 @@ class _GuestHeroCardState extends State<GuestHeroCard> {
                       itemCount: banners.length,
                       itemBuilder: (_, i) => GuestHeroSlide(banner: banners[i], onTap: () => widget.onTap(banners[i])),
                     ),
-                    // Step 3b: the dots at the very bottom, the current slide's dot wide.
+                    // Step 3b: the dots at the top right, the current slide's dot wide, as the design shows.
                     Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: IgongoSpace.xs,
+                      top: IgongoSpace.md,
+                      right: IgongoSpace.md,
                       child: GuestHeroDots(count: banners.length, current: _index.clamp(0, banners.length - 1)),
                     ),
                   ],

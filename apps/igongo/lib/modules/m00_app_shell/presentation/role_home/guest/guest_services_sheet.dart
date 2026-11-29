@@ -5,6 +5,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/theme/theme.dart';
+import '../../../../../shared/ui/text/limited_text.dart';
 import 'guest_experience.dart';
 
 /// Opens the sheet listing [items]. [onOpen] receives the screen ID of the tapped row.
@@ -38,8 +39,8 @@ Future<void> showGuestServicesSheet(
             final item = items[i];
             return ListTile(
               leading: Icon(item.icon, color: p.primary),
-              title: Text(item.label, style: sheetContext.text.titleSmall),
-              subtitle: Text(item.subtitle, style: sheetContext.text.bodySmall?.copyWith(color: p.textMuted)),
+              title: LimitedText(item.label, maxLines: 2, style: sheetContext.text.titleSmall),
+              subtitle: LimitedText(item.subtitle, maxLines: 3, style: sheetContext.text.bodySmall?.copyWith(color: p.textMuted)),
               trailing: Icon(Icons.chevron_right, color: p.primary),
               onTap: () {
                 // Step 2: close the sheet, then open the tapped screen.
