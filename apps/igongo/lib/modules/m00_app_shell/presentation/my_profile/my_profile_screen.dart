@@ -23,6 +23,7 @@ import '../../../m54_crm_guests/presentation/past_visits_screen.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/card/igongo_card.dart';
 import '../../../../shared/ui/toast/igongo_toast.dart';
+import '../id_lookup/id_lookup_screen.dart';
 import 'profile_action_group.dart';
 import 'profile_action_row.dart';
 import 'profile_banner.dart';
@@ -166,6 +167,14 @@ class MyProfileScreen extends ConsumerWidget {
           const ProfileSectionTitle('Account & Security'),
           ProfileActionGroup(
             children: [
+              // Step 3-0: the super admin finds a person by their ID and gives them a role.
+              if (session.isSuperAdmin)
+                ProfileActionRow(
+                  title: 'Find a Person by ID',
+                  subtitle: 'Enter an ID to give a role',
+                  icon: Icons.person_search_outlined,
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const IdLookupScreen())),
+                ),
               // Step 3a: staff with a staff role switch between the guest app and the staff app here.
               if (session.isStaff)
                 ProfileActionRow(
