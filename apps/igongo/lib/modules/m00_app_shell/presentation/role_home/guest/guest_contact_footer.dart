@@ -30,7 +30,7 @@ class GuestContactFooter extends ConsumerWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(IgongoSpace.md),
-      decoration: BoxDecoration(color: p.surfaceAlt, borderRadius: BorderRadius.circular(IgongoRadius.lg)),
+      decoration: BoxDecoration(color: p.warmCard, borderRadius: BorderRadius.circular(IgongoRadius.lg)),
       child: Column(
         children: [
           // Step 1b: the address and the hours on one wrapped line, joined by a dot as the design shows.
@@ -38,7 +38,7 @@ class GuestContactFooter extends ConsumerWidget {
             Text(
               [address, hours].where((t) => t.isNotEmpty).join(' • '),
               textAlign: TextAlign.center,
-              style: context.text.bodySmall?.copyWith(color: p.textMuted),
+              style: context.text.titleSmall?.copyWith(color: p.textMuted, fontWeight: FontWeight.w400),
             ),
           // Step 2: the links row, as the design shows: Call Front Desk and the Wi-Fi line side by side,
           // with a dot between them. Each link appears only when the super admin has set its value.
@@ -56,7 +56,7 @@ class GuestContactFooter extends ConsumerWidget {
                       onTap: () => callNumber(context, phone),
                     ),
                   if (phone.isNotEmpty && wifiNetwork.isNotEmpty)
-                    Text('•', style: context.text.bodySmall?.copyWith(color: p.textMuted)),
+                    Text('•', style: context.text.titleSmall?.copyWith(color: p.onPrimaryContainer)),
                   if (wifiNetwork.isNotEmpty)
                     _FooterLink(
                       icon: Icons.wifi,
@@ -121,11 +121,11 @@ class _FooterLink extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: IgongoSpace.md, color: p.primary),
+            Icon(icon, size: IgongoSpace.md, color: p.onPrimaryContainer),
             const SizedBox(width: IgongoSpace.xxs),
             Text(
               label,
-              style: context.text.labelMedium?.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+              style: context.text.titleSmall?.copyWith(color: p.onPrimaryContainer, fontWeight: FontWeight.w700),
             ),
           ],
         ),
