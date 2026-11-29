@@ -17,9 +17,9 @@ async function setup() {
 }
 
 describe("module switches", () => {
-  it("lists all 84 modules on, switches one off, and keeps core modules on", async () => {
+  it("lists all 85 modules on, switches one off, and keeps core modules on", async () => {
     const { store, ctx, audit } = await setup();
-    expect(await listModules(store)).toHaveLength(84);
+    expect(await listModules(store)).toHaveLength(85);
     await setModuleState(store, ctx, "pool", { enabled: false, message: "Closed for cleaning" });
     expect(await moduleSwitchReader(store).stateOf("pool")).toMatchObject({ enabled: false, message: "Closed for cleaning" });
     await expect(setModuleState(store, ctx, "audit-trail", { enabled: false })).rejects.toThrow(/cannot be switched off/);

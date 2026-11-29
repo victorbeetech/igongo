@@ -85,6 +85,7 @@
     "@igongo/room-bookings": "workspace:*",
     "@igongo/security-incidents": "workspace:*",
     "@igongo/shifts-rosters": "workspace:*",
+    "@igongo/services-catalog": "workspace:*",
     "@igongo/spa": "workspace:*",
     "@igongo/staff-cards": "workspace:*",
     "@igongo/staff-meals": "workspace:*",

@@ -10,7 +10,7 @@ export type { BookingsDeps } from "./application/bookings-deps";
 export type { Booking, BookingStatus } from "./domain/booking";
 export { bookingCode, depositOf, nightsBetween, priceOf, startingStatus } from "./domain/booking-math";
 export { DEFAULT_BOOKING_RULES, type BookingRules } from "./domain/booking-rules";
-export type { Offering, OfferingKind } from "./domain/offering";
+export { OFFERING_KINDS, type Offering, type OfferingKind } from "./domain/offering";
 export { bookingTables, type BookingTables } from "./infrastructure/db/booking-tables";
 export { bookingKpis } from "./infrastructure/booking-kpis";
 export { bookingPayable } from "./infrastructure/booking-payable";
