@@ -284,12 +284,10 @@ void main() {
     await _scrollToDish(tester, 'Test snack');
     expect(find.text('Test snack'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
-    // A pushed page (Spa, opened from the Explore tile below the quick actions) keeps its Back arrow.
+    // A pushed page (Spa, opened from its tile in the Resort Experiences grid) keeps its Back arrow.
     await tester.tap(find.text('Home').last);
     await _settle(tester);
     await tester.scrollUntilVisible(find.text('Spa').last, 200, scrollable: find.byType(Scrollable).first);
-    // Lift it clear of the bottom bar before tapping.
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
     await _settle(tester);
     await tester.tap(find.text('Spa').last);
     await _settle(tester);

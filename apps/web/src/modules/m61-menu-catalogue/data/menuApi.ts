@@ -16,6 +16,7 @@ export interface OutletPatch {
   hours?: (DayHours | null)[] | null;
   temporarilyClosed?: boolean;
   closedNote?: string | null;
+  description?: string | null;
 }
 import type { ItemGallery } from "@/shared/api/types/itemGallery";
 import { base64Of } from "@/shared/files/uploadPhoto";

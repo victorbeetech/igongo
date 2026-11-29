@@ -18,17 +18,18 @@ import '../../../../shared/ui/icons/module_icons.dart';
 import '../../../../shared/ui/list_row/igongo_list_row.dart';
 import '../../../../shared/ui/section/section_header.dart';
 import '../../../../shared/ui/tile/home_tile.dart';
-import 'area_card.dart';
-import 'guest/guest_did_you_know.dart';
-import 'guest/guest_dish_row.dart';
 import 'guest/guest_hero_section.dart';
-import 'guest/guest_quick_actions.dart';
+import 'guest/guest_contact_footer.dart';
+import 'guest/guest_dish_section.dart';
+import 'guest/guest_did_you_know.dart';
+import 'guest/guest_experience.dart';
+import 'guest/guest_experience_grid.dart';
 import 'guest/guest_section_title.dart';
+import 'guest/guest_services_sheet.dart';
+import 'guest/guest_whatsapp_strip.dart';
 import 'guest/guest_status_strip.dart';
-import 'guest/guest_stories_row.dart';
 import 'guest/guest_top_bar.dart';
 import 'guest_home_tiles.dart';
-import 'guest_tile_list.dart';
 import 'role_header.dart';
 import 'role_shortcuts.dart';
 
@@ -47,6 +48,24 @@ class RoleHomeScreen extends ConsumerWidget {
     final name = session?.name;
     // Step 0: the guest home's content from the super admin's settings; nothing from the section until it loads.
     final home = ref.watch(homeContentProvider).valueOrNull ?? HomeContent.empty;
+    // Step 0b: the grid's tiles: the super admin's quick actions when on, else the guest role's tiles.
+    final experiences = role.isClient
+        ? (home.showQuickActions
+              ? [
+                  for (final a in home.quickActions)
+                    GuestExperience(label: a.title, subtitle: a.subtitle, icon: ModuleIcons.of(a.icon), screenId: a.screenId),
+                ]
+              : [
+                  for (final tile in role.tiles)
+                    if (!hiddenGuestTileIds.contains(tile.screenId))
+                      GuestExperience(
+                        label: shortTileLabel(tile.label),
+                        subtitle: guestTileSubtitles[tile.screenId] ?? guestTileSubtitleFallback,
+                        icon: ModuleIcons.of(tile.screenId.substring(1, 3)),
+                        screenId: tile.screenId,
+                      ),
+                ])
+        : const <GuestExperience>[];
     return ScreenListView(
       children: [
         // Step 1: the greeting. Guests get the top row (with search) and the status strip.
@@ -83,43 +102,42 @@ class RoleHomeScreen extends ConsumerWidget {
             ),
           ),
         if (role.isClient) ...[
-          // Step 2: the stories row (only when the super admin has switched it on and added stories),
-          // then the banner carousel the super admin fills from the banners.
-          if (home.showStories) GuestStoriesRow(stories: home.stories),
+          // Step 2: the banner carousel (the super admin's banners), then the WhatsApp assistance strip.
           Padding(
             padding: const EdgeInsets.only(top: IgongoSpace.sm),
             child: GuestHeroSection(screen: screen),
           ),
-          // Step 3: the quick actions, set by the super admin (hidden when off or empty).
-          if (home.showQuickActions)
-            Padding(
-              padding: const EdgeInsets.only(top: IgongoSpace.lg),
-              child: GuestQuickActions(items: home.quickActions, onOpen: (id) => screen.open(id)),
-            ),
-          // Step 4: the dishes with a link to the full menu. The row hides itself when there are no dishes.
-          if (home.restaurantOn)
-            GuestDishRow(onFullMenu: () => screen.open('S62-01')),
-          // Step 5: the areas of the hotel, two to a row, as the design shows.
-          const GuestSectionTitle('Explore Igongo'),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.md, IgongoSpace.lg, 0),
+            child: GuestWhatsappStrip(),
+          ),
+          // Step 3: the resort experiences: the super admin's quick actions when on, else the guest role's tiles (up to nine).
+          GuestSectionTitle(
+            'Resort Experiences',
+            action: 'See more services',
+            onAction: () => showGuestServicesSheet(context, items: experiences, onOpen: (id) => screen.open(id)),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-            child: GuestTileList(
-              columns: 2,
-              children: [
-                for (final tile in role.tiles)
-                  if (!hiddenGuestTileIds.contains(tile.screenId))
-                    AreaCard(
-                      label: shortTileLabel(tile.label),
-                      // The subtitle comes from the guest tile list, with a fallback for new tiles.
-                      subtitle: guestTileSubtitles[tile.screenId] ?? guestTileSubtitleFallback,
-                      icon: ModuleIcons.of(tile.screenId.substring(1, 3)),
-                      onTap: () => screen.open(tile.screenId),
-                    ),
-              ],
-            ),
+            child: GuestExperienceGrid(items: experiences, onOpen: (id) => screen.open(id)),
           ),
-          // Step 6: the heritage story card at the foot of the home.
-          const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: GuestDidYouKnow()),
+          // Step 4: the dishes from the API in a two-column grid, with the link to the full menu.
+          if (home.restaurantOn)
+            Padding(
+              padding: const EdgeInsets.only(top: IgongoSpace.lg),
+              child: GuestDishSection(onFullMenu: () => screen.open('S62-01')),
+            ),
+          // Step 5: the heritage card, from the first enabled story; hidden when there is none.
+          if (home.stories.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
+              child: GuestDidYouKnow(story: home.stories.first),
+            ),
+          // Step 6: the contact footer.
+          const Padding(
+            padding: EdgeInsets.all(IgongoSpace.lg),
+            child: GuestContactFooter(),
+          ),
         ] else ...[
           // Staff: the role's tiles, then the staff shortcuts.
           const SectionHeader('Today'),
