@@ -19,6 +19,7 @@ import type { OrderLine } from "../../domain/order-line";
 import { checkLineDay } from "../../domain/line-day";
 import { readyTime, SCHEDULABLE_TYPES, typeAllowed, type OrderingRules } from "../../domain/ordering-rules";
 import { priceLine } from "../../domain/price-line";
+import { vatIncluded } from "../../domain/vat";
 import type { OrderingDeps } from "../ordering-deps";
 
 export interface CartInput {
@@ -41,6 +42,8 @@ export interface PricedCart {
   /** The takeaway container fee the super admin set (0 = free). */
   containerFee: number;
   total: number;
+  /** VAT already inside the total (menu prices include it); shown, never added. */
+  tax: number;
   readyAt: Date;
   rules: OrderingRules;
 }
@@ -104,5 +107,7 @@ export async function priceCart(deps: OrderingDeps, cart: CartInput): Promise<Pr
   }
   // 7. Ready time.
   const readyAt = readyTime({ now, prepMinutes: prep, queued: await deps.orders.queued(cart.outlet), arriveAt: scheduled ? (cart.arriveAt ?? null) : null, travelMinutes, rules });
-  return { lines, subtotal, promo, discount, deliveryFee, containerFee, total: subtotal - discount + deliveryFee + containerFee, readyAt, rules };
+  // Step 2: the total, and the VAT already included in it (no extra charge).
+  const total = subtotal - discount + deliveryFee + containerFee;
+  return { lines, subtotal, promo, discount, deliveryFee, containerFee, total, tax: vatIncluded(total), readyAt, rules };
 }

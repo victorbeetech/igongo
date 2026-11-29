@@ -147,6 +147,8 @@ extension on ReviewOrderScreen {
       if (q.containerFee > 0) _Row(label: 'Container', value: ugx(q.containerFee)),
       const SizedBox(height: IgongoSpace.sm),
       _Row(label: 'Total', value: ugx(q.total), strong: true),
+      // The tax is already in the prices: shown as a part of the total, not added.
+      _Row(label: 'Includes VAT (18%)', value: ugx(q.tax)),
     ];
   }
 }

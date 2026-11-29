@@ -53,7 +53,7 @@ void main() {
               delivery: const DeliveryChoice(zone: 'biharwe', place: 'Chalet 14 - Mugore Wing'),
               payment: const PaymentChoice(method: 'mtn_momo', phone: '0770000000'),
               paymentLabel: 'MTN MoMo',
-              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, readyAt: ''),
+              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, tax: 3661, readyAt: ''),
               deliveryMinutes: 30,
               onPlace: () {},
             ),
