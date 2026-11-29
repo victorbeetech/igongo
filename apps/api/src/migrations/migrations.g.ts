@@ -215,6 +215,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE TABLE \"menu\".\"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"owner_kind\" text NOT NULL,\n\t\"owner_key\" text NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"key\" text NOT NULL,\n\t\"thumbnail\" boolean NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE INDEX \"photos_owner_idx\" ON \"menu\".\"photos\" USING btree (\"owner_kind\",\"owner_key\",\"sort_order\");"
  },
  {
+  "module": "menu-catalogue",
+  "name": "0002_dish_details",
+  "checksum": "283d74855fee3c46",
+  "sql": "ALTER TABLE \"menu\".\"items\" ADD COLUMN \"calories\" integer;--> statement-breakpoint\nALTER TABLE \"menu\".\"items\" ADD COLUMN \"serves\" integer;--> statement-breakpoint\nALTER TABLE \"menu\".\"items\" ADD COLUMN \"compare_at_price\" integer;"
+ },
+ {
   "module": "guest-content",
   "name": "0000_orange_maximus",
   "checksum": "5b1b591b6b12efc1",

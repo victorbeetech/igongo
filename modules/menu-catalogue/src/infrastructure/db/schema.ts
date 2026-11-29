@@ -20,6 +20,12 @@ export const items = menuSchema.table(
     description: text("description"),
     price: integer("price").notNull(),
     prepMinutes: integer("prep_minutes").notNull(),
+    /** Kilocalories per portion, or null when the kitchen has not set it. */
+    calories: integer("calories"),
+    /** How many people one portion serves, or null. */
+    serves: integer("serves"),
+    /** The higher "was" price shown struck through, or null for no discount. */
+    compareAtPrice: integer("compare_at_price"),
     options: jsonb("options").$type<OptionGroup[]>().notNull(),
     tags: jsonb("tags").$type<string[]>().notNull(),
     allergens: jsonb("allergens").$type<string[]>().notNull(),

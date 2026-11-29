@@ -17,6 +17,12 @@ export interface MenuItem {
   /** Base price in whole shillings, set by staff (never in code). */
   price: number;
   prepMinutes: number;
+  /** Kilocalories per portion, or null when not set. */
+  calories: number | null;
+  /** How many people one portion serves, or null when not set. */
+  serves: number | null;
+  /** The higher "was" price in shillings shown struck through, or null for no discount. */
+  compareAtPrice: number | null;
   options: OptionGroup[];
   /** Dietary tags, such as `vegetarian`, `halal`, `spicy`. */
   tags: string[];
