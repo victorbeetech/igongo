@@ -1,6 +1,7 @@
-// Golden (screenshot) tests for the guest Home footer: the address, the hours,
-// Call Front Desk and the guest Wi-Fi line, in light and dark mode. The footer is
-// shown with the hotel details the design shows, so it can be compared with the design.
+// Golden (screenshot) tests for the guest Home footer: the address, the hours and
+// Call Front Desk, in light and dark mode. The Wi-Fi button now lives in the top bar
+// (see guest_top_bar_wifi_golden_test.dart). The footer is shown with the hotel details
+// the design shows, so it can be compared with the design.
 
 @Tags(['golden'])
 library;
@@ -15,7 +16,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../support/open_app.dart';
 
-/// The hotel details the design's footer shows, with the Wi-Fi network set.
+/// The hotel details the design's footer shows.
 const _designSettings = PublicSettings(
   hotel: HotelProfile(
     name: 'Igongo Country Hotel & Cultural Centre',
@@ -24,8 +25,6 @@ const _designSettings = PublicSettings(
     whatsapp: '256793128137',
     email: 'reservations@igongo.co.ug',
     hours: 'Reception open 24/7',
-    wifiNetwork: 'Igongo-Guest',
-    wifiPassword: 'welcome2026',
   ),
   banners: [HotelContentItem(id: 'b1', title: 'Heritage Suite', subtitle: 'Two nights', imageFileId: '', screen: '')],
   findings: [],
@@ -37,7 +36,7 @@ void main() {
   const modes = {'light': ThemeMode.light, 'dark': ThemeMode.dark};
 
   for (final MapEntry(key: modeName, value: mode) in modes.entries) {
-    testWidgets('Guest Home footer with address, front desk and Wi-Fi, $modeName', (tester) async {
+    testWidgets('Guest Home footer with address and front desk, $modeName', (tester) async {
       // Step 2: a phone-sized window, three device pixels each, as the design screenshots are.
       usePhoneWindow(tester, width: 390, height: 844, ratio: 3);
       // Step 3: open the guest Home signed out, with the design's hotel details.
@@ -54,7 +53,7 @@ void main() {
       // The Home list builds its rows lazily, so scroll it until the footer is on screen.
       await tester.scrollUntilVisible(footer, 300, scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
-      await expectLater(footer, matchesGoldenFile('goldens/$modeName/guest_footer_wifi.png'));
+      await expectLater(footer, matchesGoldenFile('goldens/$modeName/guest_footer.png'));
     });
   }
 }
