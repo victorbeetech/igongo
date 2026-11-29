@@ -329,7 +329,8 @@ void main() {
     await tester.tap(find.textContaining('Order Now'));
     await _settle(tester);
     expect(find.byType(CheckoutSheet), findsOneWidget);
-    expect(find.text('Grilled tilapia'), findsOneWidget);
+    // The checkout is a full page now, so the dish page behind it is offstage: only the checkout's "1 × Grilled tilapia" line shows.
+    expect(find.textContaining('Grilled tilapia'), findsOneWidget);
     expect(find.textContaining('UGX 34,000'), findsWidgets);
   });
 
@@ -362,6 +363,9 @@ void main() {
     expect(find.text('Confirm the delivery location.'), findsOneWidget);
     // Confirm the location, then the order goes through.
     await _tapVisible(tester, find.textContaining('Confirm delivery to Lodge grounds: Pool terrace'));
+    // The refused order's toast sits over the bottom button; let it leave before placing the order.
+    await tester.pump(const Duration(seconds: 5));
+    await _settle(tester);
     await _tapVisible(tester, _inSheet('Place order'));
     // The review step opens for a pay-later delivery; placing it there opens the live tracker.
     expect(find.byType(ReviewOrderScreen), findsOneWidget);
