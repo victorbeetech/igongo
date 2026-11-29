@@ -50,15 +50,28 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
   // Text fields, filled from the meal when the dialog opens.
   late final _name = TextEditingController(text: widget.item['name'] as String? ?? '');
   late final _price = TextEditingController(text: widget.item['price'] == null ? '' : '${widget.item['price']}');
-  late final _prep = TextEditingController(text: widget.item['prepMinutes'] == null ? '' : '${widget.item['prepMinutes']}');
+  late final _prep = TextEditingController(
+    text: widget.item['prepMinutes'] == null ? '' : '${widget.item['prepMinutes']}',
+  );
+  // The optional dish details: blank means the kitchen has not set them.
+  late final _calories = TextEditingController(text: _optionalText('calories'));
+  late final _serves = TextEditingController(text: _optionalText('serves'));
+  late final _compareAt = TextEditingController(text: _optionalText('compareAtPrice'));
   late bool _active = widget.item['active'] as bool? ?? true;
   // The restaurant the meal belongs to: its own, or the default for a new meal.
   late String _outlet = widget.item['outlet'] as String? ?? widget.outletKey;
   // The section: its own, or the first one on the list for a new meal.
-  late String? _section = (widget.item['section'] as String?) ?? (widget.sections.isEmpty ? null : widget.sections.first);
+  late String? _section =
+      (widget.item['section'] as String?) ?? (widget.sections.isEmpty ? null : widget.sections.first);
   // The ticked tags and allergens.
   late final List<String> _tags = _listOf('tags');
   late final List<String> _allergens = _listOf('allergens');
+
+  /// The number stored on the meal under [field] as text, or empty when it is not set.
+  String _optionalText(String field) => widget.item[field] == null ? '' : '${widget.item[field]}';
+
+  /// Turns the text in [c] into a whole number, or null when it is blank or not a number.
+  int? _optionalInt(TextEditingController c) => int.tryParse(c.text.trim());
 
   /// The ticked list stored on the meal under [field], as strings.
   List<String> _listOf(String field) => ((widget.item[field] as List<dynamic>?) ?? const []).cast<String>().toList();
@@ -69,6 +82,9 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
     _name.dispose();
     _price.dispose();
     _prep.dispose();
+    _calories.dispose();
+    _serves.dispose();
+    _compareAt.dispose();
     super.dispose();
   }
 
@@ -89,6 +105,9 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
       'section': _section,
       'price': price,
       'prepMinutes': prep,
+      'calories': _optionalInt(_calories),
+      'serves': _optionalInt(_serves),
+      'compareAtPrice': _optionalInt(_compareAt),
       'active': _active,
       'visibleToClients': widget.item['visibleToClients'] ?? true,
       'options': widget.item['options'] ?? const <dynamic>[],
@@ -117,16 +136,32 @@ class _ItemEditDialogState extends State<ItemEditDialog> {
           // Step 4: the section, from the super admin's list. An empty list means the admin has not added any yet.
           DropdownButtonFormField<String>(
             initialValue: widget.sections.contains(_section) ? _section : null,
-            decoration: InputDecoration(labelText: 'Section', helperText: widget.sections.isEmpty ? 'Add sections in the admin first' : null),
+            decoration: InputDecoration(
+              labelText: 'Section',
+              helperText: widget.sections.isEmpty ? 'Add sections in the admin first' : null,
+            ),
             items: [for (final s in widget.sections) DropdownMenuItem(value: s, child: Text(s))],
             onChanged: (v) => setState(() => _section = v),
           ),
           IgongoField(label: 'Meal name', controller: _name),
           IgongoField(label: 'Price (UGX)', controller: _price, keyboardType: TextInputType.number),
           IgongoField(label: 'Prep time (minutes)', controller: _prep, keyboardType: TextInputType.number),
+          // Step 4b: optional details the guest sees: calories, how many it serves, and the higher 'was' price.
+          IgongoField(
+            label: 'Calories per portion (optional)',
+            controller: _calories,
+            keyboardType: TextInputType.number,
+          ),
+          IgongoField(label: 'Serves (people, optional)', controller: _serves, keyboardType: TextInputType.number),
+          IgongoField(label: 'Was price, UGX (optional)', controller: _compareAt, keyboardType: TextInputType.number),
           // Step 5: tags and allergens as tick boxes, from the lists.
           _TickGroup(title: 'Tags', choices: widget.tags, picked: _tags, onToggle: (k) => _toggle(_tags, k)),
-          _TickGroup(title: 'Allergens', choices: widget.allergens, picked: _allergens, onToggle: (k) => _toggle(_allergens, k)),
+          _TickGroup(
+            title: 'Allergens',
+            choices: widget.allergens,
+            picked: _allergens,
+            onToggle: (k) => _toggle(_allergens, k),
+          ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('On the menu'),
@@ -174,7 +209,8 @@ class _TickGroup extends StatelessWidget {
           Wrap(
             spacing: 8,
             children: [
-              for (final c in choices) FilterChip(label: Text(c), selected: picked.contains(c), onSelected: (_) => onToggle(c)),
+              for (final c in choices)
+                FilterChip(label: Text(c), selected: picked.contains(c), onSelected: (_) => onToggle(c)),
             ],
           ),
         ],

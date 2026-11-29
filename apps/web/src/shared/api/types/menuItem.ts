@@ -12,6 +12,12 @@ export interface MenuItem {
   description: string | null;
   price: number;
   prepMinutes: number;
+  /** Kilocalories per portion, or null when the kitchen has not set it. */
+  calories: number | null;
+  /** How many people one portion serves, or null. */
+  serves: number | null;
+  /** The higher "was" price in shillings shown struck through, or null for no discount. */
+  compareAtPrice: number | null;
   options: OptionGroup[];
   tags: string[];
   allergens: string[];

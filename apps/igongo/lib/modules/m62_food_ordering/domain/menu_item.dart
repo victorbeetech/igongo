@@ -20,6 +20,9 @@ class MenuItem {
     this.photos = const [],
     this.prepMinutes = 0,
     this.tags = const [],
+    this.calories,
+    this.serves,
+    this.compareAtPrice,
   });
 
   /// Reads one from the API's JSON.
@@ -36,6 +39,9 @@ class MenuItem {
     photos: [for (final p in json['photos'] as List<dynamic>? ?? const []) MenuPhoto.fromJson(p as Json)],
     prepMinutes: (json['prepMinutes'] as num?)?.toInt() ?? 0,
     tags: [for (final t in json['tags'] as List<dynamic>? ?? const []) '$t'],
+    calories: (json['calories'] as num?)?.toInt(),
+    serves: (json['serves'] as num?)?.toInt(),
+    compareAtPrice: (json['compareAtPrice'] as num?)?.toInt(),
   );
 
   /// The item's ID.
@@ -86,4 +92,13 @@ class MenuItem {
 
   /// Dietary and feature tags from the menu, such as `gluten-free`.
   final List<String> tags;
+
+  /// Kilocalories per portion, or null when the restaurant has not set them.
+  final int? calories;
+
+  /// How many people one portion serves, or null when not set.
+  final int? serves;
+
+  /// The higher 'was' price in shillings shown struck through, or null for no discount.
+  final int? compareAtPrice;
 }

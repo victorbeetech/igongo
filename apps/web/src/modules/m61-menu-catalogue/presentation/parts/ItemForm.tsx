@@ -17,7 +17,7 @@ export function ItemForm({ settings }: { settings: MenuSettings }) {
   const add = useAddItem();
   const restaurants: [string, string][] = settings.outlets.map((o) => [o.key, o.name]);
   // Blank values: the first restaurant and section, nothing ticked. Pickers keep their last choice after a save.
-  const blank = { outlet: "", section: "", name: "", description: "", price: "", prepMinutes: "15", options: "", tags: [] as string[], allergens: [] as string[] };
+  const blank = { outlet: "", section: "", name: "", description: "", price: "", prepMinutes: "15", calories: "", serves: "", compareAtPrice: "", options: "", tags: [] as string[], allergens: [] as string[] };
   const [v, setV] = useState(blank);
   // The drop-downs show the first choice until one is picked, so the save always matches what is on screen.
   const outlet = v.outlet || restaurants[0]?.[0] || "";
@@ -30,7 +30,7 @@ export function ItemForm({ settings }: { settings: MenuSettings }) {
     setV({ ...v, [field]: v[field].includes(key) ? v[field].filter((k) => k !== key) : [...v[field], key] });
   const submit = () =>
     add.mutate(
-      { outlet, section, name: v.name, description: v.description || null, price: Number(v.price) || 0, prepMinutes: Number(v.prepMinutes) || 0, options: parseOptions(v.options), tags: v.tags, allergens: v.allergens },
+      { outlet, section, name: v.name, description: v.description || null, price: Number(v.price) || 0, prepMinutes: Number(v.prepMinutes) || 0, calories: optionalNumber(v.calories), serves: optionalNumber(v.serves), compareAtPrice: optionalNumber(v.compareAtPrice), options: parseOptions(v.options), tags: v.tags, allergens: v.allergens },
       { onSuccess: () => setV({ ...blank, outlet, section, tags: [], allergens: [] }) },
     );
   return (
@@ -42,6 +42,9 @@ export function ItemForm({ settings }: { settings: MenuSettings }) {
         <TextInput label="Meal name" value={v.name} onChange={(name) => setV({ ...v, name })} />
         <TextInput label="Price (UGX)" type="number" value={v.price} onChange={(price) => setV({ ...v, price })} />
         <TextInput label="Prep time (minutes)" type="number" value={v.prepMinutes} onChange={(prepMinutes) => setV({ ...v, prepMinutes })} />
+        <TextInput label="Calories per portion (optional)" type="number" value={v.calories} onChange={(calories) => setV({ ...v, calories })} />
+        <TextInput label="Serves (people, optional)" type="number" value={v.serves} onChange={(serves) => setV({ ...v, serves })} />
+        <TextInput label="Was price, UGX (optional)" type="number" value={v.compareAtPrice} onChange={(compareAtPrice) => setV({ ...v, compareAtPrice })} />
       </div>
       <TickBoxes title="Tags" choices={settings.tags} picked={v.tags} onToggle={(k) => toggle("tags", k)} empty="No tags yet. Add them under Meal lists." />
       <TickBoxes title="Allergens" choices={settings.allergens} picked={v.allergens} onToggle={(k) => toggle("allergens", k)} empty="No allergens yet. Add them under Meal lists." />
@@ -51,6 +54,12 @@ export function ItemForm({ settings }: { settings: MenuSettings }) {
       {missing && <p className="text-label">{missing}</p>}
     </Card>
   );
+}
+
+/** Turns a typed number into a whole number, or null when the box is left blank (the field is optional). */
+function optionalNumber(text: string): number | null {
+  const n = Number(text);
+  return text.trim() === "" || !Number.isFinite(n) ? null : Math.round(n);
 }
 
 /** A group of tick boxes: one box per choice in [choices], ticked when it is in [picked]. */
