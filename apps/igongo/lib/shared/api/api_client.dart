@@ -51,8 +51,15 @@ class ApiClient {
     } on Exception {
       throw const ApiException(0, 'offline', "We couldn't reach Igongo. Check your connection and try again.");
     }
-    // Step 3: read the reply and turn refusals into ApiException.
-    final data = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
+    // Step 3: read the reply as JSON. A reply that is not JSON (an error page or plain text from the
+    // server or its network) becomes an ApiException, so no screen crashes on a FormatException.
+    final Object? data;
+    try {
+      data = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
+    } on FormatException {
+      throw ApiException(response.statusCode, 'bad_response', 'Igongo sent a reply the app could not read. Try again.');
+    }
+    // Step 4: a list reply is wrapped as `items`, then refusals turn into ApiException.
     final json = data is Json ? data : <String, dynamic>{'items': data};
     if (response.statusCode >= 300) {
       throw ApiException(
