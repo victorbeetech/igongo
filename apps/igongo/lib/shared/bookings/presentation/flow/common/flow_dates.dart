@@ -1,8 +1,8 @@
 // Date helpers for the booking-flow date strips. Days start from today, so the
 // strip always shows the next few real days.
 
-/// The clock the booking-flow date strips read. Golden tests replace it with a
-/// fixed date so their pictures do not change from one day to the next.
+/// What "now" is for the date strips. It is the real clock; only tests replace it,
+/// so a screenshot test shows the same days on every day it runs.
 DateTime Function() flowNow = DateTime.now;
 
 /// Returns [count] consecutive days starting today, at midnight.

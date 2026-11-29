@@ -3,8 +3,7 @@
 // guests, spa payment and confirmation, pool accommodation, stay room choice,
 // primary guest details and the boarding pass confirmation. Each screen is
 // drawn on a large phone, tall enough to show the top of the screen, in light
-// and dark mode. The date strips read a fixed day (see setUpAll below), so the
-// pictures stay the same on every run. Regenerate with
+// and dark mode. Regenerate with
 // `flutter test --update-goldens --tags golden test/golden/bookings_flow`.
 
 @Tags(['golden'])
@@ -23,9 +22,10 @@ import 'package:igongo/shared/theme/igongo_theme.dart';
 import '../../support/open_app.dart';
 
 void main() {
-  // Step 0: freeze "today" so the date strips draw the same days on every run.
-  setUpAll(() => flowNow = () => DateTime(2026, 12, 1, 9));
-  tearDownAll(() => flowNow = DateTime.now);
+  // Step 0: the date strips start from "today", so freeze today. Without this the
+  // pictures go out of date every midnight. The day is fixed, not the real one.
+  setUp(() => flowNow = () => DateTime(2026, 11, 28, 9));
+  tearDown(() => flowNow = DateTime.now);
 
   // Step 1: each screen, paired with the file name its picture is saved under.
   final screens = <String, Widget Function()>{

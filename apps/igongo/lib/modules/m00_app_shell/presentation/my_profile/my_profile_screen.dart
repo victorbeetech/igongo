@@ -16,7 +16,9 @@ import '../../../../shared/dialogs/delete_account/delete_account_dialog.dart';
 import '../../../../shared/dialogs/sign_out/sign_out_dialog.dart';
 import '../../../../shared/preferences/preferences.dart';
 import '../../../../shared/screens/parts/screen_list_view.dart';
+import '../../../../shared/session/guest_view.dart';
 import '../../../../shared/session/session_controller.dart';
+import '../../../../shared/session/staff_view.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../../m54_crm_guests/presentation/past_visits_screen.dart';
 import '../../../m57_loyalty/points/application/points_providers.dart';
@@ -24,6 +26,7 @@ import '../../../m57_loyalty/points/presentation/points_activity_row.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/card/igongo_card.dart';
 import '../../../../shared/ui/toast/igongo_toast.dart';
+import '../id_lookup/id_lookup_screen.dart';
 import 'profile_action_group.dart';
 import 'profile_action_row.dart';
 import 'profile_banner.dart';
@@ -83,7 +86,9 @@ class MyProfileScreen extends ConsumerWidget {
     // The super admin's switches: a loading or failed read keeps both actions shown (the server still checks).
     final actions = ref.watch(accountActionsProvider).valueOrNull ?? AccountActions.defaults;
     final prefs = PreferencesScope.of(context);
-    final guest = session != null && !session.isStaff;
+    final staffView = ref.watch(staffViewProvider);
+    // Staff see the guest app here until they switch to the staff app with the tile below.
+    final guest = showsGuestApp(session, staffView: staffView);
     // Step 1b: the points wallet, read here so the points row is left out entirely when it is not needed.
     final wallet = ref.watch(pointsWalletProvider).valueOrNull;
     // Step 1: the banner height includes the status bar, so the card overlaps the same spot as the design.
@@ -117,6 +122,7 @@ class MyProfileScreen extends ConsumerWidget {
                         ProfileCard(
                           name: session.name,
                           email: session.email,
+                          displayId: session.displayId,
                           isStaff: session.isStaff,
                           onEdit: () => screen.open('S54-05'),
                         ),
@@ -163,6 +169,27 @@ class MyProfileScreen extends ConsumerWidget {
           const ProfileSectionTitle('Account & Security'),
           ProfileActionGroup(
             children: [
+              // Step 3-0: the super admin finds a person by their ID and gives them a role.
+              if (session.isSuperAdmin)
+                ProfileActionRow(
+                  title: 'Find a Person by ID',
+                  subtitle: 'Enter an ID to give a role',
+                  icon: Icons.person_search_outlined,
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const IdLookupScreen())),
+                ),
+              // Step 3a: staff with a staff role switch between the guest app and the staff app here.
+              if (session.isStaff)
+                ProfileActionRow(
+                  title: staffView ? 'Switch to Guest App' : 'Switch to Staff App',
+                  subtitle: staffView ? 'See the app as a guest' : 'Open your staff screens',
+                  icon: Icons.swap_horiz,
+                  tone: ProfileRowTone.solid,
+                  onTap: () {
+                    // Step 3b: flip the view, then open the home of the app now shown.
+                    ref.read(staffViewProvider.notifier).state = !staffView;
+                    screen.open('S00-21');
+                  },
+                ),
               // The devices signed in to the account (S00-36).
               ProfileActionRow(
                 title: 'Signed-in Devices',
