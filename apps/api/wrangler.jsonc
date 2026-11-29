@@ -18,6 +18,8 @@
   // Daily at 04:00 UTC (7 AM Kampala): new migrations, then scheduled saved reports.
   "triggers": { "crons": ["0 4 * * *"] },
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "aa97bc9835a7454d9b149a7a5f9befb3" }],
+  // The R2 bucket for uploaded files and menu photos (binding FILES, bucket igongo-uploads).
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "igongo-uploads" }],
   "vars": {
     "ENVIRONMENT": "production",
     "API_BASE_URL": "https://igongo-api.victorbee.com",

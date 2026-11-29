@@ -44,9 +44,14 @@ class CheckoutAppBar extends StatelessWidget implements PreferredSizeWidget {
             kHotelName.toUpperCase(),
             style: context.text.labelSmall?.copyWith(color: palette.accent, letterSpacing: 1.4),
           ),
-          Text(
-            title,
-            style: context.text.titleLarge?.copyWith(color: palette.primary, fontFamily: IgongoFonts.brand),
+          // Step 3: a long title shrinks to fit the bar rather than cutting off.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              title,
+              maxLines: 1,
+              style: context.text.titleLarge?.copyWith(color: palette.primary, fontFamily: IgongoFonts.brand),
+            ),
           ),
         ],
       ),

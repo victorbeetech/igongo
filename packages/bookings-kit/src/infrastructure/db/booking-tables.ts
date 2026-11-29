@@ -46,6 +46,10 @@ export function bookingTables(schema: PgSchema) {
       date: text("date"),
       endDate: text("end_date"),
       slot: text("slot"),
+      /** The room or cottage number, set when staff assign one (null until then). */
+      unit: text("unit"),
+      /** The gate code the guest walks through, set by staff (null until then). */
+      gateCode: text("gate_code"),
       units: integer("units").notNull(),
       total: integer("total").notNull(),
       paid: integer("paid").notNull(),

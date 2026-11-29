@@ -39,19 +39,8 @@ final m62FoodOrderingModule = ModuleSpec(
       route: '/food-ordering/item-detail/:id',
       kind: ScreenKind.detail,
       surfaces: [Surface.app, Surface.public],
-      opens: ['S62-04'],
-      dialogs: [],
-      fields: [],
-    ),
-    ScreenSpec(
-      id: 'S62-04',
-      name: 'Cart',
-      purpose: 'Items, notes, order type and ready time estimate',
-      route: '/food-ordering/cart',
-      kind: ScreenKind.form,
-      surfaces: [Surface.app, Surface.public],
       opens: ['S62-05'],
-      dialogs: ['D62-01'],
+      dialogs: [],
       fields: [],
     ),
     ScreenSpec(
@@ -189,14 +178,6 @@ final m62FoodOrderingModule = ModuleSpec(
   ],
   overrides: m62Overrides,
   dialogs: const [
-    DialogSpec(
-      id: 'D62-01',
-      name: 'Edit cart item',
-      purpose: 'Change options or quantity',
-      slug: 'edit-cart-item',
-      tone: DialogTone.sheet,
-      opens: [],
-    ),
     DialogSpec(
       id: 'D62-02',
       name: 'Cancel order',

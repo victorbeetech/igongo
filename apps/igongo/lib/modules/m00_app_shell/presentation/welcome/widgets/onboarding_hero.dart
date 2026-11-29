@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/logo/igongo_logo.dart';
+import '../../../../../shared/ui/logo/uploaded_logo.dart';
 import '../../../../../shared/ui/photo/guest_photo.dart';
 import '../../../../../shared/ui/wave/wave_edge_clipper.dart';
 
@@ -102,7 +103,7 @@ class _EmblemCard extends StatelessWidget {
         boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       // Step 2: the horizontal logo, drawn from the brand kit, never redrawn.
-      child: const IgongoLogo(shape: LogoShape.horizontal, height: 36),
+      child: const UploadedLogo(shape: LogoShape.horizontal, height: 36),
     );
   }
 }
