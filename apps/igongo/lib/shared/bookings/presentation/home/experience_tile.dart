@@ -128,13 +128,11 @@ class _PriceRow extends StatelessWidget {
           if (label.isNotEmpty)
             Text(label, style: context.text.labelSmall?.copyWith(color: p.textMuted), maxLines: 1),
           const Spacer(),
-          // The price may be long on a small phone, so it shrinks to one line rather than wrapping.
+          // The price is always shown in full: on a narrow phone it wraps onto a second line rather than being cut off.
           Flexible(
             child: Text(
               price,
               style: context.text.labelMedium?.copyWith(color: p.primaryText, fontWeight: FontWeight.w700),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.end,
             ),
           ),

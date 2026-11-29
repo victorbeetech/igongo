@@ -83,6 +83,27 @@ class BookingsHero extends StatelessWidget {
                     subtitle,
                     style: context.text.bodySmall?.copyWith(color: p.onPrimary.withValues(alpha: 0.9)),
                   ),
+                // Step 4: the three page dots of the design: the first is the long white pill, the others small and faint.
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: IgongoSpace.xs,
+                  children: [
+                    Container(
+                      width: 20,
+                      height: 6,
+                      decoration: BoxDecoration(color: p.onPrimary, borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+                    ),
+                    for (var i = 0; i < 2; i++)
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: p.onPrimary.withValues(alpha: 0.4),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                  ],
+                ),
               ],
             ),
           ],
