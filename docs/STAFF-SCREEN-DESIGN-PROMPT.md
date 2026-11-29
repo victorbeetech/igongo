@@ -9,7 +9,7 @@
 - [App wiring](APP-WIRING.md): which staff screens are built and which are not yet.
 - [Task list](TASK-LIST.md): the owner's rule that a staff member who wants the guest view uses a separate account (no role switch).
 
-**Open point to confirm with the owner:** the role files and the README still mention a "Switch to client view" tile. The task list (27 Nov, item 4.5) and the app (no client view) say there is no switch. The prompt follows the task list. If the owner wants the switch back, add a Me row for it.
+**Decided (coordinator, 29 Nov):** the staff Me screen has "Switch to Guest App". The prompt includes it. Phone size 390 x 844 matches the golden tests.
 
 ---
 
@@ -44,11 +44,11 @@ Motion: 120 to 320 ms. Show a still frame for reduced motion.
 
 SHELL (the same on every role)
 - Top bar: screen title (Headline). Back arrow only on pages opened from a tab. Bell on the right with an unread dot.
-- Bottom bar, four tabs: Home, Tasks, Chat, Me. Labels always visible. Active tab in Igongo red.
+- Bottom bar: the tabs depend on the role's tiles. Full set: Home, Tasks, Chat, Me. A role with no tasks or chat shows Home and Me only. Design both variants. Labels always visible. Active tab in Igongo red.
 - Home: a grid of tiles, two per row, all the same size. Each tile: icon, title on one line, and a status line in Caption (for example "3 open" or "On duty").
 - Offline banner at the top of any screen when there is no connection, with the time of the last sync.
-- Me: profile card (name, staff number, roles), My card (the staff card), text size, theme (light, dark or phone setting), signed-in devices, sign out. Payslips open only after a PIN or fingerprint.
-- Do not design a role switch or a client view. A staff member who wants the guest view uses a separate guest account.
+- Me: profile card (name, staff number, roles), My card (the staff card), text size, theme (light, dark or phone setting), "Switch to Guest App" (and "Switch to Staff App" when in guest view), signed-in devices, sign out. Payslips open only after a PIN or fingerprint.
+- Account and security section on Me: Switch to Guest App, Signed-in Devices, Sign Out.
 
 STATES: every data screen needs these, as separate frames when they differ
 - Loading: grey skeleton blocks in the shape of the content. Full-page waits use the Igongo spiral.
@@ -173,5 +173,5 @@ RULES
 ## Notes for the team
 
 - The prompt's token values come from [docs/design/theme.md](design/theme.md) (version 0.4). If `tokens.json` changes, update the prompt to match.
-- Phone size 390 x 844 comes from the project brief. The repo docs do not state it, so confirm it against the owner's design file if it differs.
+- Phone size 390 x 844 is the size the golden tests use.
 - Managers' large reports are on the web portal and are out of scope here, as the app wiring table says.
