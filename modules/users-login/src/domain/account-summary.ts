@@ -4,7 +4,7 @@ import type { AccountStatus } from "./account-status";
 
 export interface AccountSummary {
   id: string;
-  /** Short profile number, zero-padded (`00001`). Shown to the person; the internal `id` is not. */
+  /** The person's ID: 6 to 10 random digits. Shown on their profile and written on staff cards; the internal `id` is not shown. */
   displayId: string;
   name: string;
   email: string;

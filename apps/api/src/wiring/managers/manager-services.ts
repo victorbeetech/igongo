@@ -24,13 +24,13 @@ import { chatKpis, DrizzleChatRepository, SettingsChatStore, type ChatDeps } fro
 import type { AuditReader } from "@igongo/contracts/audit-trail";
 import type { ModuleSwitchReader } from "@igongo/contracts/super-admin";
 import type { KpiSource } from "@igongo/contracts/reports-analytics";
-import type { ChangeContext, Database } from "@igongo/core";
+import type { BlobStore, ChangeContext, Database } from "@igongo/core";
 import { craftsBookshopKpis } from "@igongo/crafts-bookshop";
 import { guestKpis } from "@igongo/crm-guests";
 import type { EarningsDeps } from "@igongo/earnings-statements";
 import { eventsConferencesKpis } from "@igongo/events-conferences";
 import { DrizzleFaultRepository, faultKpis, faultReporter, SettingsFaultStore, type FaultsDeps } from "@igongo/faults-maintenance";
-import { DrizzleFileRepository, fileDirectory, SettingsFileRulesStore, type BlobStore, type FilesDeps } from "@igongo/files-media";
+import { DrizzleFileRepository, fileDirectory, SettingsFileRulesStore, type FilesDeps } from "@igongo/files-media";
 import { orderKpis } from "@igongo/food-ordering";
 import { DrizzleInspectionRepository, inspectionKpis, SettingsInspectionStore, type InspectionsDeps } from "@igongo/inspections";
 import { museumKpis } from "@igongo/museum";

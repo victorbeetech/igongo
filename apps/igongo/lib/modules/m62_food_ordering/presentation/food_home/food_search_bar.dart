@@ -17,6 +17,12 @@ class FoodSearchBar extends StatelessWidget {
   /// Called when the filter button is tapped.
   final VoidCallback onFilter;
 
+  /// The borderless pill shape used in every state of the search field.
+  static final _pill = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(IgongoRadius.pill),
+    borderSide: BorderSide.none,
+  );
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -32,18 +38,22 @@ class FoodSearchBar extends StatelessWidget {
               prefixIcon: const Icon(Icons.search),
               filled: true,
               fillColor: p.surfaceAlt,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(IgongoRadius.pill), borderSide: BorderSide.none),
+              // No outline in any state: the design's search field is a plain soft pill.
+              border: _pill,
+              enabledBorder: _pill,
+              focusedBorder: _pill,
+              disabledBorder: _pill,
             ),
           ),
         ),
         const SizedBox(width: IgongoSpace.sm),
-        // Step 2: the filter button (filters are not built yet; it shows a notice).
+        // Step 2: the filter button in Igongo red (filters are not built yet; it shows a notice).
         IconButton(
           tooltip: 'Filter menu',
           onPressed: onFilter,
           style: IconButton.styleFrom(
-            backgroundColor: p.surfaceAlt,
-            foregroundColor: p.text,
+            backgroundColor: p.primary,
+            foregroundColor: p.onPrimary,
             minimumSize: const Size.square(IgongoTouch.minimum),
           ),
           icon: const Icon(Icons.tune),

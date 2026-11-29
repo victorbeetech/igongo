@@ -17,11 +17,17 @@ const draft = z.object({
   userId: z.string().max(80).nullable(),
 });
 
-/** `POST /hr/staff`. */
-export const enrolBody = draft.partial().extend({ name: draft.shape.name });
+/** The person's ID from their profile: 6 to 10 digits. Finds the account, and fills in name and email. */
+const accountNumber = z.string().trim().regex(/^\d{6,10}$/, "An ID is 6 to 10 digits.");
+
+/** `POST /hr/staff`. The name may be left out when an ID is given: it comes from the account. */
+export const enrolBody = draft
+  .partial()
+  .extend({ accountNumber: accountNumber.optional() })
+  .refine((b) => !!b.name || !!b.accountNumber, { message: "Give a name, or the person's ID.", path: ["name"] });
 
 /** `PATCH /hr/staff/:id`. */
-export const updateBody = draft.partial();
+export const updateBody = draft.partial().extend({ accountNumber: accountNumber.optional() });
 
 /** `GET /hr/staff`. */
 export const searchQuery = z.object({
