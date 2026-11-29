@@ -25,7 +25,7 @@ class DiningOption {
 /// The three options, in the design's order.
 const diningOptions = [
   DiningOption('dine_in', 'Dine-in', Icons.table_restaurant_outlined),
-  DiningOption('delivery', 'Deli very', Icons.delivery_dining_outlined),
+  DiningOption('delivery', 'Delivery', Icons.delivery_dining_outlined),
   DiningOption('takeaway', 'Takeaway', Icons.takeout_dining_outlined),
 ];
 
