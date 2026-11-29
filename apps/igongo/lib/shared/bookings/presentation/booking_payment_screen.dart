@@ -1,9 +1,9 @@
 // The payment step after a booking is made: what is owed, and "Pay now" which
 // opens the pay sheet (mobile money or card, from the methods the super admin
 // switched on). Until a live gateway is on, the screen says it is a demo and
-// nothing is charged. A paid booking reloads from the server and opens its
-// receipt. "Pay on arrival" (a confirmed booking with nothing paid) opens the
-// same receipt, which says the guest pays at the door.
+// nothing is charged. A paid booking opens its receipt. "Pay on arrival" (a
+// confirmed booking with nothing paid) opens the same receipt, which says the
+// guest pays at the door.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -16,6 +16,7 @@ import '../../payments/presentation/pay_sheet.dart';
 import '../../theme/theme.dart';
 import '../../ui/button/igongo_button.dart';
 import '../../ui/card/igongo_card.dart';
+import '../../ui/toast/igongo_toast.dart';
 import '../application/bookings_providers.dart';
 import '../domain/booking.dart';
 import '../domain/booking_place.dart';
@@ -41,27 +42,23 @@ class BookingPaymentScreen extends ConsumerWidget {
       label: '${booking.offeringName} ${booking.code}',
       owed: booking.owed,
     );
+    ref.invalidate(myBookingsProvider(place));
     if (!paid || !context.mounted) return;
-    // Step 1: paid, so reread the booking from the server for the receipt's amounts.
-    final latest = await _latestBooking(ref);
+    // Step 1: read the booking again, so the receipt shows the amount now paid and its new status.
+    final Booking fresh;
+    try {
+      fresh = await ref.read(bookingsApiProvider(place)).one(booking.id);
+    } on Exception catch (e) {
+      if (context.mounted) showIgongoToast(context, 'Paid, but the receipt could not load: $e');
+      return;
+    }
     if (!context.mounted) return;
-    // Step 2: the receipt is generated and replaces this step.
+    // Step 2: paid, so the receipt replaces this step.
     await Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => BookingConfirmedScreen(booking: latest, place: place),
+        builder: (_) => BookingConfirmedScreen(booking: fresh, place: place),
       ),
     );
-  }
-
-  /// This booking as the server has it now. If the reread fails, the payment the guest just made is
-  /// shown as the amount paid, so the receipt never says the booking is still unpaid.
-  Future<Booking> _latestBooking(WidgetRef ref) async {
-    try {
-      final all = await ref.refresh(myBookingsProvider(place).future);
-      return all.firstWhere((b) => b.id == booking.id, orElse: () => booking.withPaid(booking.total));
-    } on Exception {
-      return booking.withPaid(booking.total);
-    }
   }
 
   /// Pay on arrival: the booking is already confirmed, so the receipt opens now and the guest pays at the door.
@@ -120,7 +117,7 @@ class BookingPaymentScreen extends ConsumerWidget {
           const SizedBox(height: IgongoSpace.xl),
           IgongoButton(label: 'Pay now', expand: true, onPressed: () => _pay(context, ref)),
           const SizedBox(height: IgongoSpace.sm),
-          // Step 4: pay on arrival is offered only when the booking is confirmed with nothing paid
+          // Pay on arrival is offered only when the booking is confirmed with nothing paid
           // (a deposit still due must be paid now).
           if (booking.payOnArrival)
             IgongoButton(

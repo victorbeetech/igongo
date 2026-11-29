@@ -83,6 +83,36 @@ export const MIGRATIONS: Migration[] = [
   "sql": "-- The owner asked that the super admin can do everything (26 Nov 2026). Grants\n-- every permission key in the system to the super admin role, through the\n-- roles tables, so it can be changed in the app later. The list is every key\n-- the modules define or seed. ON CONFLICT DO NOTHING keeps any change already made.\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", p.key, 'all' FROM \"roles\".\"roles\" r CROSS JOIN (VALUES\n('access-zones.records.create'),\n('access-zones.records.export'),\n('access-zones.records.view'),\n('access-zones.settings.edit'),\n('accounting-export.records.export'),\n('accounting-export.records.view'),\n('accounting-export.settings.edit'),\n('advances-loans.requests.approve'),\n('advances-loans.requests.create'),\n('advances-loans.requests.edit'),\n('advances-loans.requests.view'),\n('advances-loans.settings.edit'),\n('app-builder.layouts.edit'),\n('app-builder.layouts.view'),\n('app-builder.settings.edit'),\n('asset-register.records.export'),\n('asset-register.records.view'),\n('asset-register.settings.edit'),\n('attendance.clock.create'),\n('attendance.records.edit'),\n('attendance.records.view'),\n('attendance.rules.edit'),\n('attendance.station.create'),\n('audit-trail.chain.view'),\n('audit-trail.entries.view'),\n('bonuses-rewards.bonuses.approve'),\n('bonuses-rewards.bonuses.create'),\n('bonuses-rewards.bonuses.view'),\n('bonuses-rewards.buffet.edit'),\n('bonuses-rewards.settings.edit'),\n('buffet.records.create'),\n('buffet.records.export'),\n('buffet.records.view'),\n('buffet.settings.edit'),\n('campaigns.records.export'),\n('campaigns.records.view'),\n('campaigns.settings.edit'),\n('cash-up.records.export'),\n('cash-up.records.view'),\n('cash-up.settings.edit'),\n('chat.messages.create'),\n('chat.messages.view'),\n('chat.settings.edit'),\n('company-calendar.records.export'),\n('company-calendar.records.view'),\n('company-calendar.settings.edit'),\n('corporate-accounts.records.export'),\n('corporate-accounts.records.view'),\n('corporate-accounts.settings.edit'),\n('crafts-bookshop.bookings.view'),\n('crafts-bookshop.offerings.edit'),\n('crafts-bookshop.settings.edit'),\n('crm-guests.profiles.create'),\n('crm-guests.profiles.edit'),\n('crm-guests.profiles.view'),\n('crm-guests.settings.edit'),\n('daily-reports.reports.approve'),\n('daily-reports.reports.comment'),\n('daily-reports.reports.create'),\n('daily-reports.reports.view'),\n('daily-reports.templates.edit'),\n('data-import-export.records.export'),\n('data-import-export.records.view'),\n('data-import-export.settings.edit'),\n('delivery-riders.jobs.edit'),\n('delivery-riders.jobs.view'),\n('delivery-riders.rules.edit'),\n('devices-stations.records.export'),\n('devices-stations.records.view'),\n('devices-stations.settings.edit'),\n('discipline.records.create'),\n('discipline.records.export'),\n('discipline.records.view'),\n('discipline.settings.edit'),\n('earnings-statements.statements.export'),\n('earnings-statements.statements.view'),\n('events-conferences.bookings.view'),\n('events-conferences.offerings.edit'),\n('events-conferences.settings.edit'),\n('faults-maintenance.faults.approve'),\n('faults-maintenance.faults.comment'),\n('faults-maintenance.faults.create'),\n('faults-maintenance.faults.edit'),\n('faults-maintenance.faults.like'),\n('faults-maintenance.faults.view'),\n('faults-maintenance.settings.edit'),\n('files-media.files.create'),\n('files-media.files.delete'),\n('files-media.files.view'),\n('files-media.settings.edit'),\n('fleet-transport.records.create'),\n('fleet-transport.records.export'),\n('fleet-transport.records.view'),\n('fleet-transport.settings.edit'),\n('food-ordering.orders.create'),\n('food-ordering.orders.edit'),\n('food-ordering.orders.view'),\n('food-ordering.rules.edit'),\n('forms-builder.records.create'),\n('forms-builder.records.export'),\n('forms-builder.records.view'),\n('forms-builder.settings.edit'),\n('guest-feedback.records.create'),\n('guest-feedback.records.export'),\n('guest-feedback.records.view'),\n('guest-feedback.settings.edit'),\n('guest-requests.records.create'),\n('guest-requests.records.export'),\n('guest-requests.records.view'),\n('guest-requests.settings.edit'),\n('housekeeping.records.export'),\n('housekeeping.records.view'),\n('housekeeping.settings.edit'),\n('hr-records.staff.create'),\n('hr-records.staff.edit'),\n('hr-records.staff.view'),\n('inspections.checklists.edit'),\n('inspections.runs.comment'),\n('inspections.runs.create'),\n('inspections.runs.like'),\n('inspections.runs.view'),\n('inspections.settings.edit'),\n('key-control.records.export'),\n('key-control.records.view'),\n('key-control.settings.edit'),\n('kitchen-display.records.export'),\n('kitchen-display.records.view'),\n('kitchen-display.settings.edit'),\n('kitchen-display.tickets.edit'),\n('kitchen-display.tickets.view'),\n('knowledge-base.records.export'),\n('knowledge-base.records.view'),\n('knowledge-base.settings.edit'),\n('laundry.records.create'),\n('laundry.records.export'),\n('laundry.records.view'),\n('laundry.settings.edit'),\n('leave.records.create'),\n('leave.records.export'),\n('leave.records.view'),\n('leave.settings.edit'),\n('locations-departments.records.export'),\n('locations-departments.records.view'),\n('locations-departments.settings.edit'),\n('lost-found.records.create'),\n('lost-found.records.export'),\n('lost-found.records.view'),\n('lost-found.settings.edit'),\n('loyalty.records.create'),\n('loyalty.records.export'),\n('loyalty.records.view'),\n('loyalty.settings.edit'),\n('meetings.records.export'),\n('meetings.records.view'),\n('meetings.settings.edit'),\n('menu-catalogue.items.create'),\n('menu-catalogue.items.edit'),\n('menu-catalogue.items.view'),\n('menu-catalogue.settings.edit'),\n('menu-catalogue.stock.edit'),\n('museum.bookings.view'),\n('museum.offerings.edit'),\n('museum.settings.edit'),\n('notice-board.posts.comment'),\n('notice-board.posts.create'),\n('notice-board.posts.delete'),\n('notice-board.posts.edit'),\n('notice-board.posts.like'),\n('notice-board.posts.view'),\n('notice-board.settings.edit'),\n('onboarding-exit.records.create'),\n('onboarding-exit.records.export'),\n('onboarding-exit.records.view'),\n('onboarding-exit.settings.edit'),\n('payments.manual.create'),\n('payments.methods.edit'),\n('payments.payments.create'),\n('payments.payments.view'),\n('payments.refunds.approve'),\n('payments.reports.view'),\n('payroll.profiles.edit'),\n('payroll.profiles.view'),\n('payroll.runs.approve'),\n('payroll.runs.create'),\n('payroll.runs.edit'),\n('payroll.runs.export'),\n('payroll.runs.view'),\n('payroll.settings.edit'),\n('performance.records.create'),\n('performance.records.export'),\n('performance.records.view'),\n('performance.settings.edit'),\n('petty-cash.records.create'),\n('petty-cash.records.export'),\n('petty-cash.records.view'),\n('petty-cash.settings.edit'),\n('pool.bookings.view'),\n('pool.offerings.edit'),\n('pool.settings.edit'),\n('pricing-tax.records.export'),\n('pricing-tax.records.view'),\n('pricing-tax.settings.edit'),\n('promotions-vouchers.records.create'),\n('promotions-vouchers.records.export'),\n('promotions-vouchers.records.view'),\n('promotions-vouchers.settings.edit'),\n('receipts-invoicing.records.export'),\n('receipts-invoicing.records.view'),\n('receipts-invoicing.settings.edit'),\n('records-search.records.export'),\n('records-search.records.view'),\n('recruitment.records.export'),\n('recruitment.records.view'),\n('recruitment.settings.edit'),\n('reports-analytics.dashboard.export'),\n('reports-analytics.dashboard.view'),\n('reports-analytics.settings.edit'),\n('roles-permissions.assignments.create'),\n('roles-permissions.assignments.delete'),\n('roles-permissions.assignments.view'),\n('roles-permissions.report.view'),\n('roles-permissions.roles.create'),\n('roles-permissions.roles.delete'),\n('roles-permissions.roles.edit'),\n('roles-permissions.roles.view'),\n('room-bookings.bookings.view'),\n('room-bookings.offerings.edit'),\n('room-bookings.settings.edit'),\n('security-incidents.records.create'),\n('security-incidents.records.export'),\n('security-incidents.records.view'),\n('security-incidents.settings.edit'),\n('shifts-rosters.records.create'),\n('shifts-rosters.records.export'),\n('shifts-rosters.records.view'),\n('shifts-rosters.settings.edit'),\n('spa.bookings.view'),\n('spa.offerings.edit'),\n('spa.settings.edit'),\n('staff-cards.cards.create'),\n('staff-cards.cards.edit'),\n('staff-cards.cards.view'),\n('staff-cards.designs.edit'),\n('staff-meals.claims.create'),\n('staff-meals.claims.view'),\n('staff-meals.rules.edit'),\n('staff-welfare.records.create'),\n('staff-welfare.records.export'),\n('staff-welfare.records.view'),\n('staff-welfare.settings.edit'),\n('stock-inventory.items.edit'),\n('stock-inventory.movements.approve'),\n('stock-inventory.movements.create'),\n('stock-inventory.movements.edit'),\n('stock-inventory.records.create'),\n('stock-inventory.records.export'),\n('stock-inventory.records.view'),\n('stock-inventory.settings.edit'),\n('stock-inventory.stock.export'),\n('stock-inventory.stock.view'),\n('stock-inventory.values.view'),\n('super-admin.keys.delete'),\n('super-admin.keys.edit'),\n('super-admin.keys.view'),\n('super-admin.modules.edit'),\n('super-admin.modules.view'),\n('super-admin.settings.edit'),\n('super-admin.settings.view'),\n('surveys-polls.records.create'),\n('surveys-polls.records.export'),\n('surveys-polls.records.view'),\n('surveys-polls.settings.edit'),\n('tables-dinein.bookings.view'),\n('tables-dinein.offerings.edit'),\n('tables-dinein.settings.edit'),\n('tasks.records.export'),\n('tasks.records.view'),\n('tasks.settings.edit'),\n('training.records.create'),\n('training.records.export'),\n('training.records.view'),\n('training.settings.edit'),\n('users-login.accounts.edit'),\n('users-login.accounts.view'),\n('users-login.methods.view'),\n('users-login.security.approve'),\n('users-login.sessions.delete'),\n('users-login.staff-accounts.approve'),\n('users-login.staff-match.approve'),\n('venues-equipment.bookings.view'),\n('venues-equipment.offerings.edit'),\n('venues-equipment.settings.edit'),\n('visitor-management.records.create'),\n('visitor-management.records.export'),\n('visitor-management.records.view'),\n('visitor-management.settings.edit'),\n('workflow-approvals.records.create'),\n('workflow-approvals.records.export'),\n('workflow-approvals.records.view'),\n('workflow-approvals.settings.edit'),\n('wristbands.bands.create'),\n('wristbands.bands.edit'),\n('wristbands.bands.view')\n) AS p(key) WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n"
  },
  {
+  "module": "roles-permissions",
+  "name": "0011_guest_content_permissions",
+  "checksum": "c5dfe41a9d35d4df",
+  "sql": "-- Guest content (banners, stories, featured stays, did-you-know cards and\n-- restaurant slides): the super admin can view and edit everything the guest\n-- app shows, without code. Other roles get these keys from the super admin screens.\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", p.key, 'all' FROM \"roles\".\"roles\" r CROSS JOIN (VALUES ('guest-content.content.edit'), ('guest-content.content.view')) AS p(key) WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n"
+ },
+ {
+  "module": "roles-permissions",
+  "name": "0011_super_admin_notify_permissions",
+  "checksum": "10d8fe72b7c40e69",
+  "sql": "-- The super admin posts updates and notifications from the web portal, which\n-- calls POST /api/notifications/push/broadcast (needs notifications.broadcast.send)\n-- and sends a test push (needs notifications.push.test). Migration 0010 granted\n-- the super admin every key the modules defined then, and these two were not in\n-- that list, so the super admin got \"permission_denied\". Grants them now.\n-- ON CONFLICT DO NOTHING keeps any change already made in the app.\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") VALUES\n('role_super-admin','notifications.broadcast.send','all'),\n('role_super-admin','notifications.push.test','all')\nON CONFLICT DO NOTHING;\n"
+ },
+ {
+  "module": "roles-permissions",
+  "name": "0012_points_rewards_permissions",
+  "checksum": "e724843e4a5d2716",
+  "sql": "-- Points rewards: the super admin can view and change the points rules,\n-- run expiry and adjust a guest's points by hand, without code. Other roles\n-- get these keys from the super admin screens.\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", p.key, 'all' FROM \"roles\".\"roles\" r CROSS JOIN (VALUES ('points-rewards.rules.view'), ('points-rewards.rules.edit'), ('points-rewards.points.adjust')) AS p(key) WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n"
+ },
+ {
+  "module": "roles-permissions",
+  "name": "0013_booking_calendar_permissions",
+  "checksum": "29891b199d8fa13a",
+  "sql": "-- The booking calendar's settings (on/off, opening days, full rule, window)\n-- are changed by the super admin. Granted to the super admin role through the\n-- roles tables, like every other role permission, so the super admin can change\n-- the role later in the app. ON CONFLICT DO NOTHING keeps any change already made.\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", 'booking-calendar.settings.view', 'all' FROM \"roles\".\"roles\" r WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", 'booking-calendar.settings.edit', 'all' FROM \"roles\".\"roles\" r WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n"
+ },
+ {
+  "module": "roles-permissions",
+  "name": "0014_super_admin_delete_accounts",
+  "checksum": "bfeb90e8b85614f3",
+  "sql": "-- The super admin deletes guest accounts from the web (Account detail). Needs\n-- users-login.accounts.delete. Granted here through the roles tables, like every\n-- other role permission, so the super admin role can be changed in the app\n-- later. ON CONFLICT DO NOTHING keeps any change the super admin already made.\n--> statement-breakpoint\nINSERT INTO \"roles\".\"role_permissions\" (\"role_id\",\"permission_key\",\"scope\") SELECT r.\"id\", 'users-login.accounts.delete', 'all' FROM \"roles\".\"roles\" r WHERE r.\"id\" = 'role_super-admin' ON CONFLICT DO NOTHING;\n"
+ },
+ {
   "module": "users-login",
   "name": "0000_users_login",
   "checksum": "26c20af258cc84a8",
@@ -99,6 +129,12 @@ export const MIGRATIONS: Migration[] = [
   "name": "0002_display_number",
   "checksum": "377f3fc908077bca",
   "sql": "-- Short profile number per account (shown as 00001). Hand-written so existing\n-- accounts are numbered in creation order; drizzle's generated version would\n-- fail on existing rows (NOT NULL with no value).\nCREATE SEQUENCE \"users_login\".\"user_display_number_seq\" AS bigint START 1;\n--> statement-breakpoint\nALTER TABLE \"users_login\".\"user\" ADD COLUMN \"display_number\" bigint;\n--> statement-breakpoint\n-- Backfill: oldest account gets 1, then 2, and so on (ties broken by ID so the result is stable).\nUPDATE \"users_login\".\"user\" AS u SET \"display_number\" = o.rn FROM (SELECT \"id\", row_number() OVER (ORDER BY \"created_at\", \"id\") AS rn FROM \"users_login\".\"user\") AS o WHERE u.\"id\" = o.\"id\";\n--> statement-breakpoint\n-- The next number is one above the highest existing one (1 when there are no accounts yet).\nSELECT setval('\"users_login\".\"user_display_number_seq\"', COALESCE((SELECT MAX(\"display_number\") FROM \"users_login\".\"user\"), 0) + 1, false);\n--> statement-breakpoint\nALTER SEQUENCE \"users_login\".\"user_display_number_seq\" OWNED BY \"users_login\".\"user\".\"display_number\";\n--> statement-breakpoint\nALTER TABLE \"users_login\".\"user\" ALTER COLUMN \"display_number\" SET DEFAULT nextval('\"users_login\".\"user_display_number_seq\"');\n--> statement-breakpoint\nALTER TABLE \"users_login\".\"user\" ALTER COLUMN \"display_number\" SET NOT NULL;\n--> statement-breakpoint\nALTER TABLE \"users_login\".\"user\" ADD CONSTRAINT \"user_display_number_unique\" UNIQUE (\"display_number\");\n"
+ },
+ {
+  "module": "users-login",
+  "name": "0003_random_display_number",
+  "checksum": "b55ce54a73c00311",
+  "sql": "-- Random account numbers instead of a counting sequence (0002).\n-- A person's number is their ID: 6 to 10 digits, random, never sequential,\n-- never starting with 1 by design, and never handed out twice. It is plain\n-- digits so it can be written on an NFC staff card.\n\n-- Numbers that were given to an account and then removed stay reserved here,\n-- so a deleted account's number is never reissued. Account deletion (a later\n-- step) will add a row here before it removes the account.\nCREATE TABLE \"users_login\".\"retired_display_number\" (\n  \"number\" bigint PRIMARY KEY,\n  \"retired_at\" timestamp with time zone NOT NULL DEFAULT now()\n);\n--> statement-breakpoint\n-- Picks a new number: a random whole number from 100000 to 9999999999 that no\n-- account holds now and that is not retired. The random part comes from a\n-- UUID (48 random bits), reduced to the 9,900,000,000 values in range.\n-- The loop repeats only on the very rare clash.\nCREATE FUNCTION \"users_login\".\"new_display_number\"() RETURNS bigint\nLANGUAGE plpgsql AS $$\nDECLARE\n  candidate bigint;\nBEGIN\n  LOOP\n    -- Step 1: take 12 hex digits (48 random bits) from a new UUID and read them as a number.\n    -- Step 2: reduce them to the range, then move the start up to 100000 (six digits).\n    candidate := 100000 + ((('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 12))::bit(48)::bigint) % 9900000000);\n    -- Step 3: stop once no account and no retired number uses it.\n    EXIT WHEN NOT EXISTS (SELECT 1 FROM \"users_login\".\"user\" WHERE \"display_number\" = candidate)\n      AND NOT EXISTS (SELECT 1 FROM \"users_login\".\"retired_display_number\" WHERE \"number\" = candidate);\n  END LOOP;\n  RETURN candidate;\nEND;\n$$;\n--> statement-breakpoint\n-- The counting sequence goes. Its default goes first, because the column uses it.\nALTER TABLE \"users_login\".\"user\" ALTER COLUMN \"display_number\" DROP DEFAULT;\n--> statement-breakpoint\nDROP SEQUENCE \"users_login\".\"user_display_number_seq\";\n--> statement-breakpoint\n-- Existing accounts get new random numbers. One account at a time, so every\n-- new number is checked against the ones already given out in this run.\nDO $$\nDECLARE\n  r record;\nBEGIN\n  FOR r IN SELECT \"id\" FROM \"users_login\".\"user\" ORDER BY \"created_at\", \"id\" LOOP\n    UPDATE \"users_login\".\"user\" SET \"display_number\" = \"users_login\".\"new_display_number\"() WHERE \"id\" = r.id;\n  END LOOP;\nEND;\n$$;\n--> statement-breakpoint\n-- Every new account gets a random number when it is created, whichever sign-up path makes it.\nALTER TABLE \"users_login\".\"user\" ALTER COLUMN \"display_number\" SET DEFAULT \"users_login\".\"new_display_number\"();\n"
  },
  {
   "module": "super-admin",
@@ -173,6 +209,30 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"menu\";\n--> statement-breakpoint\nCREATE TABLE \"menu\".\"items\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"outlet\" text NOT NULL,\n\t\"section\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"prep_minutes\" integer NOT NULL,\n\t\"options\" jsonb NOT NULL,\n\t\"tags\" jsonb NOT NULL,\n\t\"allergens\" jsonb NOT NULL,\n\t\"photo_url\" text,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"out_of_stock_on\" text,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"menu\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE INDEX \"items_outlet_idx\" ON \"menu\".\"items\" USING btree (\"outlet\",\"section\",\"sort_order\");"
  },
  {
+  "module": "menu-catalogue",
+  "name": "0001_menu_photos",
+  "checksum": "5fbff8542fa6f5eb",
+  "sql": "CREATE TABLE \"menu\".\"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"owner_kind\" text NOT NULL,\n\t\"owner_key\" text NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"key\" text NOT NULL,\n\t\"thumbnail\" boolean NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE INDEX \"photos_owner_idx\" ON \"menu\".\"photos\" USING btree (\"owner_kind\",\"owner_key\",\"sort_order\");"
+ },
+ {
+  "module": "menu-catalogue",
+  "name": "0002_dish_details",
+  "checksum": "283d74855fee3c46",
+  "sql": "ALTER TABLE \"menu\".\"items\" ADD COLUMN \"calories\" integer;--> statement-breakpoint\nALTER TABLE \"menu\".\"items\" ADD COLUMN \"serves\" integer;--> statement-breakpoint\nALTER TABLE \"menu\".\"items\" ADD COLUMN \"compare_at_price\" integer;"
+ },
+ {
+  "module": "guest-content",
+  "name": "0000_orange_maximus",
+  "checksum": "5b1b591b6b12efc1",
+  "sql": "CREATE SCHEMA \"guest_content\";\n--> statement-breakpoint\nCREATE TABLE \"guest_content\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n"
+ },
+ {
+  "module": "points-rewards",
+  "name": "0000_good_nebula",
+  "checksum": "9fcc723ea20585e3",
+  "sql": "CREATE SCHEMA \"points_rewards\";\n--> statement-breakpoint\nCREATE TABLE \"points_rewards\".\"events\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"guest_id\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"points\" integer NOT NULL,\n\t\"source_ref\" text NOT NULL,\n\t\"note\" text NOT NULL,\n\t\"created_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"points_rewards\".\"lots\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"guest_id\" text NOT NULL,\n\t\"earned\" integer NOT NULL,\n\t\"remaining\" integer NOT NULL,\n\t\"earned_at\" timestamp with time zone NOT NULL,\n\t\"expires_at\" timestamp with time zone,\n\t\"source_ref\" text NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"points_rewards\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"events_source_ref_key\" ON \"points_rewards\".\"events\" USING btree (\"source_ref\");--> statement-breakpoint\nCREATE UNIQUE INDEX \"lots_source_ref_key\" ON \"points_rewards\".\"lots\" USING btree (\"source_ref\");"
+ },
+ {
   "module": "food-ordering",
   "name": "0000_init",
   "checksum": "6deacf7e8c1f1d68",
@@ -203,6 +263,18 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE TABLE \"orders\".\"delivery_pins\" (\n\t\"user_id\" text PRIMARY KEY NOT NULL,\n\t\"label\" text NOT NULL,\n\t\"zone\" text,\n\t\"lat\" double precision NOT NULL,\n\t\"lng\" double precision NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n"
  },
  {
+  "module": "food-ordering",
+  "name": "0005_lethal_millenium_guard",
+  "checksum": "85d3e3cf7ee8403c",
+  "sql": "ALTER TABLE \"orders\".\"orders\" ADD COLUMN \"points_spent\" integer DEFAULT 0 NOT NULL;--> statement-breakpoint\nALTER TABLE \"orders\".\"orders\" ADD COLUMN \"points_discount\" integer DEFAULT 0 NOT NULL;"
+ },
+ {
+  "module": "food-ordering",
+  "name": "0006_saved_dishes",
+  "checksum": "390ab13b75a3da0b",
+  "sql": "CREATE TABLE \"orders\".\"saved_dishes\" (\n\t\"user_id\" text NOT NULL,\n\t\"item_id\" text NOT NULL,\n\t\"outlet\" text NOT NULL,\n\t\"saved_at\" timestamp with time zone NOT NULL,\n\tCONSTRAINT \"saved_dishes_user_id_item_id_pk\" PRIMARY KEY(\"user_id\",\"item_id\")\n);\n--> statement-breakpoint\nCREATE INDEX \"saved_dishes_user_idx\" ON \"orders\".\"saved_dishes\" USING btree (\"user_id\",\"saved_at\");"
+ },
+ {
   "module": "delivery-riders",
   "name": "0000_init",
   "checksum": "c2b38ace91546101",
@@ -227,10 +299,40 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"rooms\";\n--> statement-breakpoint\nCREATE TABLE \"rooms\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"rooms\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"rooms\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"rooms\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"rooms\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"rooms\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"rooms\".\"bookings\" USING btree (\"date\",\"status\");"
  },
  {
+  "module": "room-bookings",
+  "name": "0001_booking_unit",
+  "checksum": "b5b0c71b647450d7",
+  "sql": "ALTER TABLE \"rooms\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "room-bookings",
+  "name": "0002_booking_gate_code",
+  "checksum": "572f39e693c8676a",
+  "sql": "ALTER TABLE \"rooms\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
+  "module": "booking-calendar",
+  "name": "0000_loving_piledriver",
+  "checksum": "8d5fb90b5dd54eee",
+  "sql": "CREATE SCHEMA \"booking_calendar\";\n--> statement-breakpoint\nCREATE TABLE \"booking_calendar\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n"
+ },
+ {
   "module": "museum",
   "name": "0000_init",
   "checksum": "7a067e46e5a7c343",
   "sql": "CREATE SCHEMA \"museum\";\n--> statement-breakpoint\nCREATE TABLE \"museum\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"museum\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"museum\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"museum\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"museum\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"museum\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"museum\".\"bookings\" USING btree (\"date\",\"status\");"
+ },
+ {
+  "module": "museum",
+  "name": "0001_booking_unit",
+  "checksum": "a42972dcaef97fa1",
+  "sql": "ALTER TABLE \"museum\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "museum",
+  "name": "0002_booking_gate_code",
+  "checksum": "60be8be5f0331e18",
+  "sql": "ALTER TABLE \"museum\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "events-conferences",
@@ -239,16 +341,52 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"events\";\n--> statement-breakpoint\nCREATE TABLE \"events\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"events\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"events\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"events\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"events\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"events\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"events\".\"bookings\" USING btree (\"date\",\"status\");"
  },
  {
+  "module": "events-conferences",
+  "name": "0001_booking_unit",
+  "checksum": "63208b80a6b66626",
+  "sql": "ALTER TABLE \"events\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "events-conferences",
+  "name": "0002_booking_gate_code",
+  "checksum": "c3c871e15b341baf",
+  "sql": "ALTER TABLE \"events\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "pool",
   "name": "0000_init",
   "checksum": "dc3146ba2bfe3895",
   "sql": "CREATE SCHEMA \"pool\";\n--> statement-breakpoint\nCREATE TABLE \"pool\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"pool\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"pool\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"pool\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"pool\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"pool\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"pool\".\"bookings\" USING btree (\"date\",\"status\");"
  },
  {
+  "module": "pool",
+  "name": "0001_booking_unit",
+  "checksum": "b43e0bdf0acb2c30",
+  "sql": "ALTER TABLE \"pool\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "pool",
+  "name": "0002_booking_gate_code",
+  "checksum": "0e822009a5e920b7",
+  "sql": "ALTER TABLE \"pool\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "crafts-bookshop",
   "name": "0000_init",
   "checksum": "cdc7b3c0c9e55167",
   "sql": "CREATE SCHEMA \"shop\";\n--> statement-breakpoint\nCREATE TABLE \"shop\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"shop\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"shop\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"shop\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"shop\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"shop\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"shop\".\"bookings\" USING btree (\"date\",\"status\");"
+ },
+ {
+  "module": "crafts-bookshop",
+  "name": "0001_booking_unit",
+  "checksum": "d09e386c61f8145b",
+  "sql": "ALTER TABLE \"shop\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "crafts-bookshop",
+  "name": "0002_booking_gate_code",
+  "checksum": "dacbcb2f190500d1",
+  "sql": "ALTER TABLE \"shop\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "files-media",
@@ -557,16 +695,52 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"spa\";\n--> statement-breakpoint\nCREATE TABLE \"spa\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"spa\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"spa\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"spa\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"spa\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"spa\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"spa\".\"bookings\" USING btree (\"date\",\"status\");"
  },
  {
+  "module": "spa",
+  "name": "0001_booking_unit",
+  "checksum": "ed15eeb54c0bc942",
+  "sql": "ALTER TABLE \"spa\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "spa",
+  "name": "0002_booking_gate_code",
+  "checksum": "4d4241ab16e8fc59",
+  "sql": "ALTER TABLE \"spa\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "venues-equipment",
   "name": "0000_init",
   "checksum": "57bf5334089d595f",
   "sql": "CREATE SCHEMA \"venues\";\n--> statement-breakpoint\nCREATE TABLE \"venues\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"venues\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"venues\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"venues\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"venues\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"venues\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"venues\".\"bookings\" USING btree (\"date\",\"status\");"
  },
  {
+  "module": "venues-equipment",
+  "name": "0001_booking_unit",
+  "checksum": "fc89d1681bbe19b2",
+  "sql": "ALTER TABLE \"venues\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "venues-equipment",
+  "name": "0002_booking_gate_code",
+  "checksum": "6769bf79c53bcd51",
+  "sql": "ALTER TABLE \"venues\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
+ },
+ {
   "module": "tables-dinein",
   "name": "0000_init",
   "checksum": "43352be2083131e2",
   "sql": "CREATE SCHEMA \"tables\";\n--> statement-breakpoint\nCREATE TABLE \"tables\".\"bookings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"code\" text NOT NULL,\n\t\"offering_id\" text NOT NULL,\n\t\"offering_name\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"user_id\" text,\n\t\"guest_name\" text NOT NULL,\n\t\"guest_phone\" text,\n\t\"date\" text,\n\t\"end_date\" text,\n\t\"slot\" text,\n\t\"units\" integer NOT NULL,\n\t\"total\" integer NOT NULL,\n\t\"paid\" integer NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"notes\" text,\n\t\"created_by\" text,\n\t\"cancel_reason\" text,\n\t\"checked_in_at\" timestamp with time zone,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"tables\".\"offerings\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"description\" text,\n\t\"price\" integer NOT NULL,\n\t\"capacity\" integer NOT NULL,\n\t\"slots\" jsonb NOT NULL,\n\t\"on_date\" text,\n\t\"photo_url\" text,\n\t\"details\" jsonb NOT NULL,\n\t\"active\" boolean NOT NULL,\n\t\"visible_to_clients\" boolean NOT NULL,\n\t\"sort_order\" integer NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL\n);\n--> statement-breakpoint\nCREATE TABLE \"tables\".\"settings\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE UNIQUE INDEX \"bookings_code_key\" ON \"tables\".\"bookings\" USING btree (\"code\");--> statement-breakpoint\nCREATE INDEX \"bookings_offering_idx\" ON \"tables\".\"bookings\" USING btree (\"offering_id\",\"date\");--> statement-breakpoint\nCREATE INDEX \"bookings_user_idx\" ON \"tables\".\"bookings\" USING btree (\"user_id\",\"created_at\");--> statement-breakpoint\nCREATE INDEX \"bookings_day_idx\" ON \"tables\".\"bookings\" USING btree (\"date\",\"status\");"
+ },
+ {
+  "module": "tables-dinein",
+  "name": "0001_booking_unit",
+  "checksum": "46b4c8aaaf06bd5e",
+  "sql": "ALTER TABLE \"tables\".\"bookings\" ADD COLUMN IF NOT EXISTS \"unit\" text;\n"
+ },
+ {
+  "module": "tables-dinein",
+  "name": "0002_booking_gate_code",
+  "checksum": "2c3a3a6d0b639a2b",
+  "sql": "ALTER TABLE \"tables\".\"bookings\" ADD COLUMN IF NOT EXISTS \"gate_code\" text;\n"
  },
  {
   "module": "app-builder",

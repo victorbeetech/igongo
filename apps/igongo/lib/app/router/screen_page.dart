@@ -19,6 +19,7 @@ import '../navigation/open_target.dart';
 import '../shell/app_shell.dart';
 import '../shell/chrome_rules.dart';
 import 'view_rules.dart';
+import 'hand_made_screens.dart';
 
 /// The page for one screen of the inventory.
 class ScreenPage extends ConsumerStatefulWidget {
@@ -69,7 +70,8 @@ class _ScreenPageState extends ConsumerState<ScreenPage> {
     );
 
     // Step 2: the content: web-only notice, the previewed state, a hand-made screen or the shared layout.
-    final override = module.overrides[spec.id];
+    // A module's own hand-made screen wins; otherwise the app's registry is checked.
+    final override = module.overrides[spec.id] ?? handMadeScreens[spec.id];
     final Widget body;
     if (!spec.inApp) {
       body = WebOnlyLayout(screen);

@@ -14,7 +14,6 @@ import '../../../ui/photo/guest_photos.dart';
 import '../../../ui/photo/photo_slot.dart';
 import '../../domain/booking.dart';
 import '../../domain/booking_status_label.dart';
-import '../../domain/placeholder_copy.dart';
 import 'booking_status_chip.dart';
 
 /// The active reservation card for the guest's next stay.
@@ -114,13 +113,6 @@ class ActiveReservationCard extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
-                    // The guests and view line, in the red accent (placeholder until the API sends it).
-                    Text(
-                      stayGuestsPlaceholder,
-                      style: context.text.labelMedium?.copyWith(color: p.primaryText),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),

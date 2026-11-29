@@ -1,7 +1,7 @@
 /**
  * Delivery & Riders HTTP routes, mounted by the gateway at `/api/delivery`.
  *
- *   GET   /delivery/zones                 zones and fees, for the cart (S62-07)
+ *   GET   /delivery/zones                 zones and fees, for ordering (S62-07)
  *   GET|PUT /delivery/rules               the delivery rules (S66-02)
  *   GET   /delivery/board                 dispatch board (S66-01)
  *   GET   /delivery/riders                riders and their status (S66-11)
@@ -52,7 +52,10 @@ const TRACKER_DAYS = 30;
 async function trackFor(c: Context<ActorEnv>, deps: DeliveryDeps, job: DeliveryJob | null) {
   if (!job) throw new AppError("not_found", "No delivery for this yet.");
   if (job.customerUserId !== actorOf(c).userId) throw new AppError("permission_denied", "This delivery is not yours.");
-  return trackingOf(job, job.riderUserId ? await deps.riders.byUserId(job.riderUserId) : null);
+  // The source's own details (food: lines, money, room), read from the module the delivery came from.
+  const order = await deps.trackers[job.source]?.details?.(job.orderId) ?? null;
+  const riderPhone = job.riderUserId && deps.riderPhone ? await deps.riderPhone(job.riderUserId) : null;
+  return trackingOf(job, job.riderUserId ? await deps.riders.byUserId(job.riderUserId) : null, order, riderPhone);
 }
 
 /** A job without the guest's code (riders must ask the guest for it). */
