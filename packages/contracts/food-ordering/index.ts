@@ -71,12 +71,22 @@ export interface OrderTrackDetails {
   room: string | null;
   /** The guest's notes for the order, or null. */
   notes: string | null;
+  /** The most recent succeeded payment on the order (its receipt), or null when nothing is paid yet. */
+  receiptId: string | null;
 }
 
-/** Reads the payment methods that succeeded on an order, for the tracker's "paid by". */
+/** One succeeded payment on an order, as the tracker needs it. */
+export interface OrderPayment {
+  /** The payment's ID, which opens its receipt. */
+  id: string;
+  /** The payment method's key, such as `mtn_momo`. */
+  method: string;
+}
+
+/** Reads the succeeded payments on an order, for the tracker's "paid by" and receipt. */
 export interface OrderPaymentReader {
-  /** The methods of the succeeded payments on [orderId], oldest first. */
-  paidMethods(orderId: string): Promise<string[]>;
+  /** The succeeded payments on [orderId], oldest first. */
+  succeededPayments(orderId: string): Promise<OrderPayment[]>;
 }
 
 /** Events this module emits. */

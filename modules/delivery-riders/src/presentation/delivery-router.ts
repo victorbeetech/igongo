@@ -54,7 +54,8 @@ async function trackFor(c: Context<ActorEnv>, deps: DeliveryDeps, job: DeliveryJ
   if (job.customerUserId !== actorOf(c).userId) throw new AppError("permission_denied", "This delivery is not yours.");
   // The source's own details (food: lines, money, room), read from the module the delivery came from.
   const order = await deps.trackers[job.source]?.details?.(job.orderId) ?? null;
-  return trackingOf(job, job.riderUserId ? await deps.riders.byUserId(job.riderUserId) : null, order);
+  const riderPhone = job.riderUserId && deps.riderPhone ? await deps.riderPhone(job.riderUserId) : null;
+  return trackingOf(job, job.riderUserId ? await deps.riders.byUserId(job.riderUserId) : null, order, riderPhone);
 }
 
 /** A job without the guest's code (riders must ask the guest for it). */

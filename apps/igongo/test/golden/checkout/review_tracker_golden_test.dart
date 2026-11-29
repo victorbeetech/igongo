@@ -42,6 +42,7 @@ void main() {
         paidBy: 'mtn_momo',
         room: '14',
         notes: 'Leave at the door',
+        receiptId: 'pay_test_1',
       ),
     ),
   );

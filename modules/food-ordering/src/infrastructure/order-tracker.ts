@@ -31,8 +31,10 @@ export function orderTracker(deps: OrderingDeps, payments?: OrderPaymentReader):
       // Step 1: the order itself; no order, no details.
       const o = await deps.orders.byId(id);
       if (!o) return null;
-      // Step 2: who paid, the first succeeded method, if any.
-      const paidBy = payments ? ((await payments.paidMethods(id))[0] ?? null) : null;
+      // Step 2: who paid (the first succeeded method) and the receipt (the latest succeeded payment), if any.
+      const paid = payments ? await payments.succeededPayments(id) : [];
+      const paidBy = paid[0]?.method ?? null;
+      const receiptId = paid.at(-1)?.id ?? null;
       // Step 3: the lines, the money and where it goes.
       return {
         lines: o.lines.map((l) => ({ name: l.name, quantity: l.quantity, lineTotal: l.lineTotal, options: l.options.map((x) => x.name) })),
@@ -41,6 +43,7 @@ export function orderTracker(deps: OrderingDeps, payments?: OrderPaymentReader):
         paidBy,
         room: o.deliverTo?.room ?? null,
         notes: o.notes,
+        receiptId,
       };
     },
   };

@@ -39,6 +39,7 @@ class TrackOrder {
     required this.paidBy,
     required this.room,
     required this.notes,
+    required this.receiptId,
   });
 
   /// Reads it from the API's JSON.
@@ -49,6 +50,7 @@ class TrackOrder {
     paidBy: json['paidBy'] as String?,
     room: json['room'] as String?,
     notes: json['notes'] as String?,
+    receiptId: json['receiptId'] as String?,
   );
 
   /// The lines as ordered.
@@ -68,4 +70,7 @@ class TrackOrder {
 
   /// The guest's notes for the order, or null.
   final String? notes;
+
+  /// The payment whose receipt the guest can open (its ID), or null when nothing is paid yet.
+  final String? receiptId;
 }

@@ -152,6 +152,10 @@ describe("the food side", () => {
     // The line is the 1 kg portion; the total adds the Kakoba delivery fee on top of it.
     expect(track.order?.lines[0]?.lineTotal).toBe(38000);
     expect(order.total).toBeGreaterThan(38000);
+    // The receipt is the cash payment's id; the rider's staff profile has no phone here, and Kakoba has no map point.
+    expect(track.order?.receiptId).toBeTruthy();
+    expect((track as { riderPhone: unknown }).riderPhone).toBeNull();
+    expect((track as { destination: unknown }).destination).toBeNull();
     // A parcel has no food order behind it.
     expect(((await grace.call("GET", `/api/delivery/track/job/${parcel.id}`)).body as { order: unknown }).order).toBeNull();
     expect((await grace.call("GET", `/api/orders/${order.id}`)).body).toMatchObject({ status: "on_the_way" });

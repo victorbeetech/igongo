@@ -7,12 +7,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../modules/m78_receipts_invoicing/receipts_public.dart';
+import '../../../../../shared/contact/contact_launchers.dart';
 import '../../../../../shared/format/ugx.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/button/igongo_button.dart';
+import '../../../../../shared/ui/toast/igongo_toast.dart';
 import '../../../application/orders_providers.dart';
 import '../../../domain/delivery_track.dart';
 import '../../../domain/track_order.dart';
+import 'track_map.dart';
 import '../checkout_app_bar.dart';
 import '../checkout_section_card.dart';
 
@@ -147,9 +151,33 @@ class _TrackBody extends StatelessWidget {
                 Text('Code for the rider', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
                 Text(track.code, style: context.text.headlineMedium),
               ],
+              // Step 5: a call button only when the rider's profile has a number.
+              if (track.riderPhone != null) ...[
+                const SizedBox(height: IgongoSpace.md),
+                IgongoButton(
+                  label: 'Call rider',
+                  icon: Icons.call_outlined,
+                  expand: true,
+                  onPressed: () => callNumber(context, track.riderPhone!),
+                ),
+              ],
             ],
           ),
         ),
+        // Step 4b: the transit map, when there is a rider position or a delivery point to show.
+        if (track.rider != null || track.destination != null) ...[
+          const SizedBox(height: IgongoSpace.md),
+          CheckoutSectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('On the Way', style: context.text.titleSmall),
+                const SizedBox(height: IgongoSpace.md),
+                TrackMap(rider: track.rider, destination: track.destination),
+              ],
+            ),
+          ),
+        ],
         // Step 5: the order's lines and money, when the delivery is a food order.
         if (track.order case final order?) ...[
           const SizedBox(height: IgongoSpace.md),
@@ -256,8 +284,44 @@ class _OrderCard extends StatelessWidget {
               Text(ugx(order.total), style: context.text.titleSmall),
             ],
           ),
+          // Step 4: the e-receipt, once something is paid.
+          if (order.receiptId != null) ...[
+            const SizedBox(height: IgongoSpace.md),
+            _ReceiptButton(paymentId: order.receiptId!),
+          ],
         ],
       ),
+    );
+  }
+}
+
+/// Opens the e-receipt of the payment [paymentId] in the receipt ticket.
+/// Finds it in the guest's own receipts; says so when it is not there.
+class _ReceiptButton extends ConsumerWidget {
+  /// Creates the button for [paymentId].
+  const _ReceiptButton({required this.paymentId});
+
+  /// The payment whose receipt opens.
+  final String paymentId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return IgongoButton(
+      label: 'View e-receipt',
+      icon: Icons.receipt_long_outlined,
+      expand: true,
+      onPressed: () async {
+        // Step 1: read the guest's receipts and find this payment's.
+        final receipts = await ref.read(myReceiptsProvider.future);
+        final match = receipts.where((r) => r.id == paymentId).firstOrNull;
+        if (!context.mounted) return;
+        // Step 2: open its ticket, or say it is not there yet.
+        if (match == null) {
+          showIgongoToast(context, 'This receipt is not ready yet.');
+          return;
+        }
+        await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ReceiptDetailScreen(receipt: match)));
+      },
     );
   }
 }
