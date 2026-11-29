@@ -143,6 +143,12 @@ export const MIGRATIONS: Migration[] = [
   "sql": "CREATE SCHEMA \"super_admin\";\n--> statement-breakpoint\nCREATE TABLE \"super_admin\".\"module_switches\" (\n\t\"module_key\" text PRIMARY KEY NOT NULL,\n\t\"enabled\" boolean DEFAULT true NOT NULL,\n\t\"maintenance\" boolean DEFAULT false NOT NULL,\n\t\"message\" text,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"super_admin\".\"secrets\" (\n\t\"key\" text PRIMARY KEY NOT NULL,\n\t\"sealed\" text NOT NULL,\n\t\"last_four\" text NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n--> statement-breakpoint\nCREATE TABLE \"super_admin\".\"settings\" (\n\t\"section\" text PRIMARY KEY NOT NULL,\n\t\"value\" jsonb NOT NULL,\n\t\"updated_at\" timestamp with time zone DEFAULT now() NOT NULL,\n\t\"updated_by\" text\n);\n"
  },
  {
+  "module": "super-admin",
+  "name": "0001_clear_demo_quick_actions",
+  "checksum": "665fa1f75d7b18ac",
+  "sql": "-- Removes the five demo quick actions (Book stay, Dine in, Museum, Spa, Pool)\n-- from a saved home section, if the super admin never changed them. The app then\n-- shows the resort services on Home instead. Anything the super admin entered\n-- is kept: the update only runs when the saved list is exactly the five demo items.\nUPDATE \"super_admin\".\"settings\"\nSET \"value\" = jsonb_set(\"value\", '{quickActions,items}', '[]'::jsonb),\n    \"updated_at\" = now(),\n    \"updated_by\" = 'migration: clear demo quick actions'\nWHERE \"section\" = 'home'\n  AND jsonb_typeof(\"value\"->'quickActions'->'items') = 'array'\n  AND jsonb_array_length(\"value\"->'quickActions'->'items') = 5\n  AND \"value\"->'quickActions'->'items'->0->>'title' = 'Book stay'\n  AND \"value\"->'quickActions'->'items'->1->>'title' = 'Dine in'\n  AND \"value\"->'quickActions'->'items'->2->>'title' = 'Museum'\n  AND \"value\"->'quickActions'->'items'->3->>'title' = 'Spa'\n  AND \"value\"->'quickActions'->'items'->4->>'title' = 'Pool';\n"
+ },
+ {
   "module": "notifications",
   "name": "0000_device_tokens",
   "checksum": "6097f7ad63181d93",

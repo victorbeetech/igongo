@@ -89,11 +89,11 @@ describe("encrypted keys", () => {
 });
 
 describe("home content section", () => {
-  it("starts with the five quick actions and no stories", async () => {
+  it("starts with no quick actions and no stories", async () => {
     const { store } = await setup();
     const home = await readSection(store, "home");
     expect(home["stories"]).toMatchObject({ enabled: true, items: [] });
-    expect((home["quickActions"] as { items: unknown[] }).items).toHaveLength(5);
+    expect((home["quickActions"] as { items: unknown[] }).items).toHaveLength(0);
   });
 
   it("saves a story the super admin adds and refuses an unknown icon or a bad screen ID", async () => {
