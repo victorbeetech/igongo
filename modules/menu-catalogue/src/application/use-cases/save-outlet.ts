@@ -30,6 +30,8 @@ export interface OutletPatch {
   temporarilyClosed?: boolean;
   /** The note guests see while it is closed. */
   closedNote?: string | null;
+  /** The short line guests see about the venue, or null to clear it. */
+  description?: string | null;
 }
 
 /** A venue as the super admin sees it: its key, name and whether guests see it. */
@@ -70,6 +72,7 @@ export async function editOutlet(deps: MenuDeps, key: string, patch: OutletPatch
     hours: patch.hours !== undefined ? patch.hours : before.hours ?? null,
     temporarilyClosed: patch.temporarilyClosed ?? before.temporarilyClosed ?? false,
     closedNote: patch.closedNote !== undefined ? patch.closedNote : before.closedNote ?? null,
+    description: patch.description !== undefined ? patch.description : before.description ?? null,
   };
   // Step 3: the guest switch: add the key to the guest list to switch it on, take it out to switch it off.
   const wasOn = s.clientOutlets.includes(key);

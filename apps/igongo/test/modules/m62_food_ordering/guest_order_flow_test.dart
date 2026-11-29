@@ -10,6 +10,7 @@ import 'package:igongo/modules/m62_food_ordering/application/orders_providers.da
 import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_sheet.dart';
+import 'package:igongo/shared/screens/parts/screen_list_view.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/menu_item.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/ordering_rules.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/type_rule.dart';
@@ -154,7 +155,21 @@ class _OneVenueApi extends OrdersApi {
 
 /// Taps a dish card by its name. The menu is a long list, so the card can sit below the
 /// phone screen's fold: scroll it into view first, then tap it.
+/// Drags the Food menu up until the dish named [name] is built. A list builds only the part near the
+/// screen, and the venue cards are tall, so a dish may sit below the first screen.
+Future<void> _scrollToDish(WidgetTester tester, String name) async {
+  if (find.text(name).evaluate().isEmpty) {
+    await tester.dragUntilVisible(
+      find.text(name),
+      find.descendant(of: find.byType(ScreenListView), matching: find.byType(Scrollable)).first,
+      const Offset(0, -300),
+    );
+  }
+}
+
 Future<void> _tapDish(WidgetTester tester, String name) async {
+  // Bring the card into the built part of the menu first, then scroll it into view.
+  await _scrollToDish(tester, name);
   await tester.ensureVisible(find.text(name));
   // The scroll takes effect on the next frame, so draw one before the tap reads the card's position.
   await tester.pump();
@@ -208,6 +223,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 500));
     // Step 1: the menu shows its dishes, with the guest bar (4 tabs, no Cart).
+    await _scrollToDish(tester, 'Test snack');
     expect(find.text('Test snack'), findsOneWidget);
     for (final tab in ['Home', 'Food', 'Bookings', 'Me']) {
       expect(find.text(tab), findsWidgets);
@@ -265,6 +281,7 @@ void main() {
     // The Food tab, opened from the bar: no arrow.
     await tester.tap(find.text('Food').last);
     await _settle(tester);
+    await _scrollToDish(tester, 'Test snack');
     expect(find.text('Test snack'), findsOneWidget);
     expect(find.byType(BackButton), findsNothing);
     // A pushed page (Spa, opened from the Explore tile below the quick actions) keeps its Back arrow.
@@ -290,8 +307,10 @@ void main() {
       overrides: [sessionProvider.overrideWith(_Guest.new), ordersApiProvider.overrideWithValue(_OneVenueApi())],
     );
     await _settle(tester);
-    // Both dishes are listed on the Food tab, each as its own meal card.
+    // Both dishes are listed on the Food tab, each as its own meal card (scroll to each: the venue cards are tall).
+    await _scrollToDish(tester, 'Grilled tilapia');
     expect(find.text('Grilled tilapia'), findsOneWidget);
+    await _scrollToDish(tester, 'Test snack');
     expect(find.text('Test snack'), findsOneWidget);
     // The item page has a Back arrow, optional add-ons and an optional note. Tapping the card opens its info page.
     await _tapDish(tester, 'Grilled tilapia');

@@ -39,6 +39,8 @@ export interface OutletRef {
   temporarilyClosed?: boolean;
   /** Shown to guests while the venue is temporarily closed, such as "Closed for stocktake". */
   closedNote?: string | null;
+  /** A short line about the venue for guests, such as "Fresh roasts and garden breakfasts". */
+  description?: string | null;
 }
 
 /** A menu item as other modules see it. */
