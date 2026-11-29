@@ -47,8 +47,6 @@ class _ItemPageState extends State<ItemPage> {
   /// Height of the photo, in logical pixels.
   static const _heroHeight = 300.0;
 
-  /// How far the guest must scroll (pixels) before the dish name appears in the top bar.
-  static const _titleAfter = 180.0;
 
   /// The most dishes one order may hold for this dish.
   static const _maxQuantity = 20;
@@ -65,29 +63,11 @@ class _ItemPageState extends State<ItemPage> {
   /// The picked choice keys per option group.
   DishPicks _picks = {};
 
-  /// True once the guest has scrolled past the photo.
-  bool _titleShown = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Step 1: follow the scroll so the top bar can show the dish name.
-    _scroll.addListener(_onScroll);
-  }
-
   @override
   void dispose() {
-    _scroll
-      ..removeListener(_onScroll)
-      ..dispose();
+    _scroll.dispose();
     _note.dispose();
     super.dispose();
-  }
-
-  /// Shows the dish name in the top bar only after the guest scrolls past [_titleAfter].
-  void _onScroll() {
-    final shown = _scroll.hasClients && _scroll.offset > _titleAfter;
-    if (shown != _titleShown) setState(() => _titleShown = shown);
   }
 
   /// Sets the count, kept between 1 and [_maxQuantity].
@@ -166,7 +146,7 @@ class _ItemPageState extends State<ItemPage> {
             top: 0,
             left: 0,
             right: 0,
-            child: DishTopBar(name: item.name, titleShown: _titleShown, onBack: () => Navigator.of(context).maybePop()),
+            child: DishTopBar(onBack: () => Navigator.of(context).maybePop()),
           ),
           // Layer 3: the order bar sits at the bottom.
           Positioned(
