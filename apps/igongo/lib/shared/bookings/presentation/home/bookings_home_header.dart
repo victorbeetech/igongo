@@ -38,14 +38,21 @@ class BookingsHomeHeader extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(IgongoRadius.md),
                   onTap: onCalendar,
-                  child: Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: p.primaryContainer,
-                      borderRadius: BorderRadius.circular(IgongoRadius.md),
+                  // A 48 pixel tap area (the accessibility minimum) around the 36 pixel badge.
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Center(
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: p.primaryContainer,
+                          borderRadius: BorderRadius.circular(IgongoRadius.md),
+                        ),
+                        child: Icon(Icons.calendar_month_outlined, size: 20, color: p.primaryText),
+                      ),
                     ),
-                    child: Icon(Icons.calendar_month_outlined, size: 20, color: p.primaryText),
                   ),
                 ),
               ),
