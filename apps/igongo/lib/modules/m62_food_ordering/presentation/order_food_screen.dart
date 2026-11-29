@@ -13,6 +13,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/catalog/catalog.dart';
+import '../../../shared/clock/app_clock.dart';
 import '../../../shared/format/ugx.dart';
 import '../../../shared/screens/home/tile_grid.dart';
 import '../../../shared/live/live_view.dart';
@@ -32,6 +33,7 @@ import '../domain/menu_item.dart';
 import '../domain/order_type.dart';
 import '../domain/ordering_rules.dart';
 import '../domain/outlet.dart';
+import '../domain/venue_hours.dart';
 import 'dish/dish_gallery.dart';
 import 'food_home/dish_card.dart';
 import 'food_home/category_pills.dart';
@@ -145,6 +147,9 @@ class OrderFoodScreen extends ConsumerWidget {
                         badges: _badgesOf(o, rules),
                         selected: o.key == outletKey,
                         photo: _venuePhoto(o),
+                        // The hotel's own line about the venue, and today's hours from the API (null when always open).
+                        description: o.description,
+                        hoursLabel: todaysHoursLabel(o.hours, ref.read(clockProvider)().toUtc()),
                         onTap: () {
                           ref.read(menuCategoryProvider.notifier).set(null);
                           ref.read(selectedOutletProvider.notifier).choose(o.key);

@@ -23,4 +23,6 @@ export interface Outlet {
   closedNote: string | null;
   /** True when the venue takes orders at this moment (not closed, and inside its hours). */
   open: boolean;
+  /** A short line about the venue for guests, or null when none is written. */
+  description: string | null;
 }
