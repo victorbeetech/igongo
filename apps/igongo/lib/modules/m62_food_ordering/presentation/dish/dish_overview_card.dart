@@ -10,6 +10,7 @@ import '../../../../shared/format/ugx.dart';
 import '../../../../shared/theme/theme.dart';
 import '../../domain/menu_item.dart';
 import 'dish_badge.dart';
+import 'dish_description.dart';
 
 /// The dish's name, price, description and tags.
 class DishOverviewCard extends StatelessWidget {
@@ -40,7 +41,7 @@ class DishOverviewCard extends StatelessWidget {
           ),
           const SizedBox(height: IgongoSpace.xs),
           // Step 3: the name, in the brand face.
-          Text(item.name, style: text.headlineSmall),
+          Text(item.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.headlineSmall),
           const SizedBox(height: IgongoSpace.sm),
           // Step 4: the price, from the menu.
           Text(
@@ -50,7 +51,7 @@ class DishOverviewCard extends StatelessWidget {
           // Step 5: the description, when the restaurant wrote one.
           if (item.description case final d? when d.isNotEmpty) ...[
             const SizedBox(height: IgongoSpace.md),
-            Text(d, style: text.bodyMedium?.copyWith(color: palette.textMuted)),
+            DishDescription(text: d),
           ],
           // Step 6: dietary tags and allergens, with a divider above them.
           if (item.tags.isNotEmpty || item.allergens.isNotEmpty) ...[
