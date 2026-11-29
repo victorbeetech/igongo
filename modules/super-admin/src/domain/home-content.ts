@@ -38,6 +38,8 @@ export const homeQuickAction = z.object({
   subtitle: z.string().max(40),
   icon: z.enum(HOME_ICON_KEYS),
   screenId,
+  /** The tile's picture (https) or "" for the brand-red tile. Older saved items have none, so it defaults to "". */
+  imageUrl: imageUrl.default(""),
 });
 
 /** The whole "home" section: each block has its own switch, and the lists have a size limit. */
@@ -58,11 +60,11 @@ export const HOME_DEFAULTS: HomeSection = {
   quickActions: {
     enabled: true,
     items: [
-      { enabled: true, title: "Book stay", subtitle: "Rooms and huts", icon: "hotel", screenId: "S67-01" },
-      { enabled: true, title: "Dine in", subtitle: "Reserve table", icon: "restaurant", screenId: "S62-01" },
-      { enabled: true, title: "Museum", subtitle: "Cultural tour", icon: "museum", screenId: "S68-01" },
-      { enabled: true, title: "Spa", subtitle: "Massage and steam", icon: "spa", screenId: "" },
-      { enabled: true, title: "Pool", subtitle: "Swim and relax", icon: "pool", screenId: "" },
+      { enabled: true, title: "Book stay", subtitle: "Rooms and huts", icon: "hotel", screenId: "S67-01", imageUrl: "" },
+      { enabled: true, title: "Dine in", subtitle: "Reserve table", icon: "restaurant", screenId: "S62-01", imageUrl: "" },
+      { enabled: true, title: "Museum", subtitle: "Cultural tour", icon: "museum", screenId: "S68-01", imageUrl: "" },
+      { enabled: true, title: "Spa", subtitle: "Massage and steam", icon: "spa", screenId: "", imageUrl: "" },
+      { enabled: true, title: "Pool", subtitle: "Swim and relax", icon: "pool", screenId: "", imageUrl: "" },
     ],
   },
   restaurant: { enabled: true },

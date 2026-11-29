@@ -53,7 +53,7 @@ class RoleHomeScreen extends ConsumerWidget {
         ? (home.showQuickActions
               ? [
                   for (final a in home.quickActions)
-                    GuestExperience(label: a.title, subtitle: a.subtitle, icon: ModuleIcons.of(a.icon), screenId: a.screenId),
+                    GuestExperience(label: a.title, subtitle: a.subtitle, icon: ModuleIcons.of(a.icon), screenId: a.screenId, imageUrl: a.imageUrl),
                 ]
               : [
                   for (final tile in role.tiles)

@@ -1,5 +1,5 @@
-// One experience tile: a brand-red gradient with the icon at the top and the name and
-// its short line at the bottom. The gradient uses the theme's red in both light and dark mode.
+// One experience tile: the super admin's picture when set (under a red tint), else a brand-red
+// gradient; the icon at the top and the name and its short line at the bottom.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,7 +32,7 @@ class GuestExperienceCard extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(IgongoRadius.md),
           child: Ink(
-            // Step 2: the red gradient fills the tile and rounds its corners.
+            // Step 1b: the red gradient fills the tile and rounds its corners.
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(IgongoRadius.md),
               gradient: LinearGradient(
@@ -40,6 +40,15 @@ class GuestExperienceCard extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: [p.primary, p.primaryDark],
               ),
+              // Step 2: with a picture, it fills the tile under a red tint so the words read; a failed load keeps the red.
+              image: item.imageUrl.isEmpty
+                  ? null
+                  : DecorationImage(
+                      image: NetworkImage(item.imageUrl),
+                      fit: BoxFit.cover,
+                      onError: (_, _) {},
+                      colorFilter: ColorFilter.mode(p.primaryDark, BlendMode.multiply),
+                    ),
             ),
             child: Padding(
               padding: const EdgeInsets.all(IgongoSpace.sm),

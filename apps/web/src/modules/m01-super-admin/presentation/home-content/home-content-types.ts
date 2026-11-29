@@ -37,6 +37,8 @@ export interface HomeQuickAction {
   subtitle: string;
   icon: HomeIcon;
   screenId: string;
+  /** The tile's picture address, or "" for the brand-red tile. */
+  imageUrl: string;
 }
 
 /** The whole guest home section (the hero banners are in the content section). A type alias (not an interface) so it can be sent as the save body. */
@@ -52,5 +54,5 @@ export const HOME_LIMITS = { stories: 12, quickActions: 6 } as const;
 
 /** The blank item each Add button creates. */
 export const NEW_STORY: HomeStory = { enabled: true, title: "", subtitle: "", icon: "star", imageUrl: "" };
-export const NEW_ACTION: HomeQuickAction = { enabled: true, title: "", subtitle: "", icon: "star", screenId: "" };
+export const NEW_ACTION: HomeQuickAction = { enabled: true, title: "", subtitle: "", icon: "star", screenId: "", imageUrl: "" };
 
