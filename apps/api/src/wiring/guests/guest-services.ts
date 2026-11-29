@@ -27,10 +27,11 @@ import { DrizzlePointsStore, pointsDesk as buildPointsDesk, type PointsDeps } fr
 import { deliveryDesk, DrizzleJobRepository, DrizzleRiderRepository, SettingsDeliveryRulesStore, type DeliveryDeps } from "@igongo/delivery-riders";
 import { eventsConferencesDeps } from "@igongo/events-conferences";
 import { DrizzleLocationRepository, DrizzleOrderRepository, DrizzleRatingRepository, orderPayable, orderTracker, SettingsRulesStore, type OrderingDeps } from "@igongo/food-ordering";
+import { foodPaymentReader } from "./food-payment-reader";
 import { DrizzleItemRepository, DrizzleMenuPhotoRepository, menuReader, SettingsMenuStore, type MenuDeps } from "@igongo/menu-catalogue";
 import { museumDeps } from "@igongo/museum";
 import { DrizzlePaymentRepository, paymentProviders, resendReceiptMailer, SettingsMethodStore, type PaymentsDeps } from "@igongo/payments";
-import { loginUser } from "@igongo/users-login";
+import { DrizzleAccountStore, loginUser } from "@igongo/users-login";
 import { eq } from "drizzle-orm";
 import { poolDeps } from "@igongo/pool";
 import { promoDesk, promotionsVouchersDeps } from "@igongo/promotions-vouchers";
@@ -107,7 +108,10 @@ export class GuestServices {
     return {
       jobs: new DrizzleJobRepository(this.db), riders: new DrizzleRiderRepository(this.db), rules: new SettingsDeliveryRulesStore(this.db),
       // Food orders move on with their delivery; other sources (parcels, laundry) live in Delivery only.
-      trackers: { food: orderTracker(this.ordering()) }, notify: this.notify, change: this.change,
+      // The tracker's "paid by" comes from the payments module's records of each order.
+      trackers: { food: orderTracker(this.ordering(), foodPaymentReader(new DrizzlePaymentRepository(this.db))) }, notify: this.notify, change: this.change,
+      // The rider's number is on their staff profile; the tracker's call button uses it.
+      riderPhone: async (userId) => (await new DrizzleAccountStore(this.db).get(userId))?.phoneNumber ?? null,
     };
   }
 

@@ -17,6 +17,8 @@ import '../../../domain/delivery_choice.dart';
 import '../../../domain/delivery_pin.dart';
 import '../../../domain/delivery_zone.dart';
 import '../checkout_app_bar.dart';
+import 'add_place_button.dart';
+import 'add_place_sheet.dart';
 import 'checkout_three_step_indicator.dart';
 import 'delivery_location_bottom_bar.dart';
 import 'delivery_option_tile.dart';
@@ -81,7 +83,15 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
             data: (list) => _zoneWidgets(list, saved.valueOrNull, draft),
           ),
           const SizedBox(height: IgongoSpace.md),
-          // Step 3: the runner's instructions and contact.
+          // Step 3: add a place (room, suite or outdoor spot); the sheet saves it as the guest's place.
+          AddPlaceButton(
+            onTap: () async {
+              final saved = await showAddPlaceSheet(context);
+              if (saved == true && mounted) setState(() => _chosen = _savedPlaceKey);
+            },
+          ),
+          const SizedBox(height: IgongoSpace.lg),
+          // Step 4: the runner's instructions and contact.
           RunnerInstructionsCard(controller: _note, contactNumber: null),
         ],
       ),
@@ -104,8 +114,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
   }
 
   /// How many dishes the order holds: the sum of each line's quantity.
-  static int _itemCount(CheckoutDraft? draft) =>
-      draft == null ? 0 : draft.lines.fold(0, (n, l) => n + l.quantity);
+  static int _itemCount(CheckoutDraft? draft) => draft == null ? 0 : draft.lines.fold(0, (n, l) => n + l.quantity);
 
   /// Turns the chosen option key into the delivery choice the checkout sheet reads.
   DeliveryChoice _choiceFor(String key, List<DeliveryZone> zones, DeliveryPin? saved) {
@@ -135,11 +144,20 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
     return null;
   }
 
+  /// The standard resort delivery when nothing else is chosen: the first complimentary zone, else the first zone.
+  static DeliveryZone? _standardZone(List<DeliveryZone> zones) {
+    for (final z in zones) {
+      if (z.fee == 0) return z;
+    }
+    return zones.isEmpty ? null : zones.first;
+  }
+
   /// Builds the banner, the saved place and one card per zone.
   List<Widget> _zoneWidgets(List<DeliveryZone> zones, DeliveryPin? saved, CheckoutDraft? draft) {
     final palette = context.palette;
     final choice = _effectiveChoice(zones, saved);
     final zone = _zoneFor(zones, choice);
+    final bannerZone = zone ?? _zoneFor(zones, saved == null ? null : 'zone:${saved.zone}') ?? _standardZone(zones);
     // Step 1: no zones and no saved place means the guest cannot be delivered to yet.
     if (zones.isEmpty && saved == null) {
       return [
@@ -147,9 +165,9 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
       ];
     }
     return [
-      // Step 2: the banner shows the chosen zone's fee and time (or a neutral line when only a saved place exists).
-      if (zone != null) StandardDeliveryBanner(fee: zone.fee, minutes: zone.minutes),
-      if (zone != null) const SizedBox(height: IgongoSpace.md),
+      // Step 2: the banner shows the standard delivery's fee and time: the chosen zone, else the saved place's zone, else the first zone.
+      if (bannerZone != null) StandardDeliveryBanner(fee: bannerZone.fee, minutes: bannerZone.minutes),
+      if (bannerZone != null) const SizedBox(height: IgongoSpace.md),
       // Step 3: the saved place first, when the guest has one.
       if (saved != null) ...[
         DeliveryOptionTile(
@@ -165,7 +183,8 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
       for (final z in zones) ...[
         DeliveryOptionTile(
           title: 'External delivery in ${z.name}',
-          detail: '${z.minutes > 0 ? '${z.minutes} mins' : 'Time set by zone'} • ${z.fee == 0 ? 'Complimentary' : ugx(z.fee)}',
+          detail:
+              '${z.minutes > 0 ? '${z.minutes} mins' : 'Time set by zone'} • ${z.fee == 0 ? 'Complimentary' : ugx(z.fee)}',
           badge: z.fee == 0 ? null : ugx(z.fee),
           badgeIsPrice: true,
           selected: choice == 'zone:${z.zone}',

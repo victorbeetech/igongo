@@ -50,7 +50,7 @@ class StandardDeliveryBanner extends StatelessWidget {
                     runSpacing: IgongoSpace.xs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      Text('Standard resort delivery', style: context.text.titleSmall),
+                      Text('Standard Resort Delivery', style: context.text.titleSmall),
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: free ? palette.success : palette.accent,
@@ -69,7 +69,7 @@ class StandardDeliveryBanner extends StatelessWidget {
                   const SizedBox(height: IgongoSpace.xs),
                   // Step 3: the estimate, when the zone gives a time.
                   Text(
-                    minutes > 0 ? 'Estimated arrival $minutes minutes' : 'Estimated arrival is set by the zone',
+                    minutes > 0 ? 'Est. arrival $minutes mins' : 'Est. arrival is set by the zone',
                     style: context.text.bodySmall?.copyWith(color: palette.textMuted),
                   ),
                 ],

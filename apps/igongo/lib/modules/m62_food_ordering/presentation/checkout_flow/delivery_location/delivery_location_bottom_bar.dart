@@ -67,7 +67,7 @@ class DeliveryLocationBottomBar extends StatelessWidget {
             const SizedBox(height: IgongoSpace.sm),
             // Step 2: the main button, disabled until a place is chosen.
             IgongoButton(
-              label: 'Deliver to this location',
+              label: 'DELIVER TO THIS LOCATION',
               icon: Icons.arrow_forward,
               expand: true,
               onPressed: canContinue ? onContinue : null,

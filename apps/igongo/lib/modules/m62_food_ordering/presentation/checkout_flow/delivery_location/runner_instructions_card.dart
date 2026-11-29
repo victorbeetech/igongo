@@ -19,7 +19,7 @@ class RunnerInstructionsCard extends StatelessWidget {
   final String? contactNumber;
 
   /// The quick suggestions, each added to the note when tapped.
-  static const List<String> _suggestions = ['Patio table', 'Ring chime', 'Call on arrival'];
+  static const List<String> _suggestions = ['Patio Table', 'Ring Chime', 'Call on Arrival'];
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class RunnerInstructionsCard extends StatelessWidget {
           // Step 1: the heading and the word "Optional".
           Row(
             children: [
-              Expanded(child: Text('Instructions for resort runner', style: context.text.titleSmall)),
+              Expanded(child: Text('Instructions for Resort Runner', style: context.text.titleSmall)),
               Text('Optional', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
             ],
           ),
@@ -41,7 +41,9 @@ class RunnerInstructionsCard extends StatelessWidget {
             controller: controller,
             maxLines: 3,
             minLines: 3,
-            decoration: const InputDecoration(hintText: 'For example: ring the chalet chime twice, place the tray on the verandah table'),
+            decoration: const InputDecoration(
+              hintText: 'For example: ring the chalet chime twice, place the tray on the verandah table',
+            ),
           ),
           const SizedBox(height: IgongoSpace.sm),
           // Step 3: the suggestion chips, wrapping onto a new line when they do not fit.
@@ -50,19 +52,13 @@ class RunnerInstructionsCard extends StatelessWidget {
             runSpacing: IgongoSpace.sm,
             children: [
               for (final s in _suggestions)
-                ActionChip(
-                  label: Text('+ $s'),
-                  onPressed: () => _addSuggestion(controller, s),
-                ),
+                ActionChip(label: Text('+ $s'), onPressed: () => _addSuggestion(controller, s)),
             ],
           ),
           const SizedBox(height: IgongoSpace.md),
           // Step 4: the runner's contact line, or a note when it is not set.
           DecoratedBox(
-            decoration: BoxDecoration(
-              color: palette.background,
-              borderRadius: BorderRadius.circular(IgongoRadius.md),
-            ),
+            decoration: BoxDecoration(color: palette.background, borderRadius: BorderRadius.circular(IgongoRadius.md)),
             child: Padding(
               padding: const EdgeInsets.all(IgongoSpace.md),
               child: Row(
@@ -74,10 +70,7 @@ class RunnerInstructionsCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Contact for runner', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
-                        Text(
-                          contactNumber ?? 'Not set yet',
-                          style: context.text.titleSmall,
-                        ),
+                        Text(contactNumber ?? 'Not set yet', style: context.text.titleSmall),
                       ],
                     ),
                   ),

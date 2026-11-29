@@ -10,13 +10,16 @@ import '../../../../../shared/theme/theme.dart';
 /// Shows checkout progress across three named steps.
 class CheckoutThreeStepIndicator extends StatelessWidget {
   /// Creates the indicator for [currentStep] (1 to 3).
-  const CheckoutThreeStepIndicator({super.key, required this.currentStep});
+  const CheckoutThreeStepIndicator({super.key, required this.currentStep, this.names = _defaultNames});
 
   /// The step the guest is on, from 1 to 3.
   final int currentStep;
 
-  /// The three step names, in order.
-  static const List<String> _names = ['Location', 'Payment', 'Review'];
+  /// The three step names, in order. The review step words the last one "3. Place Order".
+  final List<String> names;
+
+  /// The names the delivery and payment steps show.
+  static const List<String> _defaultNames = ['Location', 'Payment', 'Review'];
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +30,9 @@ class CheckoutThreeStepIndicator extends StatelessWidget {
         children: [
           // Step 1: each step is a badge with its name under it, and a line
           // after every badge except the last.
-          for (var i = 0; i < _names.length; i++) ...[
-            _StepBadge(number: i + 1, name: _names[i], currentStep: currentStep),
-            if (i < _names.length - 1)
+          for (var i = 0; i < names.length; i++) ...[
+            _StepBadge(number: i + 1, name: names[i], currentStep: currentStep),
+            if (i < names.length - 1)
               Expanded(
                 child: Padding(
                   // Step 2: the connecting line sits level with the badge centres.

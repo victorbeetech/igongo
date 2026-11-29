@@ -13,6 +13,7 @@ class OrderQuote {
     required this.deliveryFee,
     this.containerFee = 0,
     required this.total,
+    this.tax = 0,
     required this.readyAt,
     this.promoLabel,
   });
@@ -24,6 +25,7 @@ class OrderQuote {
     deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,
     containerFee: (json['containerFee'] as num?)?.toInt() ?? 0,
     total: (json['total'] as num?)?.toInt() ?? 0,
+    tax: (json['tax'] as num?)?.toInt() ?? 0,
     readyAt: '${json['readyAt']}',
     promoLabel: (json['promo'] as Json?)?['label'] as String?,
   );
@@ -42,6 +44,9 @@ class OrderQuote {
 
   /// What the order will cost.
   final int total;
+
+  /// VAT already inside the total (menu prices include it). Shown, never added on top.
+  final int tax;
 
   /// When it should be ready (ISO time).
   final String readyAt;

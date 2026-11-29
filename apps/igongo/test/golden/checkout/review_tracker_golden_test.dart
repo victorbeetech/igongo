@@ -16,6 +16,7 @@ import 'package:igongo/modules/m62_food_ordering/domain/delivery_track.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/dish_line.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/payment_choice.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/track_order.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_tracking/live_tracker_screen.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/review/review_order_screen.dart';
 import 'package:igongo/shared/theme/igongo_theme.dart';
@@ -29,7 +30,21 @@ void main() {
 
   // Step 2: the tracker's delivery, as the live tracking API would send it.
   final trackOverride = trackProvider.overrideWith(
-    (ref, orderId) async => const DeliveryTrack(status: 'On the way', code: '4821', minutes: 20, riderName: 'Asiimwe'),
+    (ref, orderId) async => const DeliveryTrack(
+      status: 'On the way',
+      code: '4821',
+      minutes: 20,
+      riderName: 'Asiimwe',
+      order: TrackOrder(
+        lines: [TrackOrderLine(name: 'Wood-fired Artisanal Pizza', quantity: 1, lineTotal: 24000, options: [])],
+        total: 24000,
+        paid: 24000,
+        paidBy: 'mtn_momo',
+        room: '14',
+        notes: 'Leave at the door',
+        receiptId: 'pay_test_1',
+      ),
+    ),
   );
 
   // Step 3: the two modes, each under the brand theme.
@@ -53,7 +68,7 @@ void main() {
               delivery: const DeliveryChoice(zone: 'biharwe', place: 'Chalet 14 - Mugore Wing'),
               payment: const PaymentChoice(method: 'mtn_momo', phone: '0770000000'),
               paymentLabel: 'MTN MoMo',
-              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, readyAt: ''),
+              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, tax: 3661, readyAt: ''),
               deliveryMinutes: 30,
               onPlace: () {},
             ),

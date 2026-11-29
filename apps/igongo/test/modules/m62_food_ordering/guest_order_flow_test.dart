@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:igongo/modules/m62_food_ordering/application/orders_providers.dart';
 import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
+import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_tracking/live_tracker_screen.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/review/review_order_screen.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_sheet.dart';
 import 'package:igongo/shared/screens/parts/screen_list_view.dart';
@@ -361,7 +362,8 @@ void main() {
     await _tapVisible(tester, _inSheet('Place order'));
     // The review step opens for a pay-later delivery; placing it there opens the live tracker.
     expect(find.byType(ReviewOrderScreen), findsOneWidget);
-    await _tapVisible(tester, find.descendant(of: find.byType(ReviewOrderScreen), matching: find.text('Place order')));
-    expect(find.text('Track your order'), findsOneWidget);
+    await _tapVisible(tester, find.descendant(of: find.byType(ReviewOrderScreen), matching: find.text('PLACE YOUR ORDER')).first);
+    // The live tracker opens for the new delivery (its title is Live Tracker).
+    expect(find.byType(LiveTrackerScreen), findsOneWidget);
   });
 }
