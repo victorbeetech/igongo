@@ -27,17 +27,23 @@ import '../application/saved_pin_providers.dart';
 import '../../m57_loyalty/points/application/points_providers.dart';
 import '../../m57_loyalty/points/presentation/points_use_switch.dart';
 import '../domain/delivery_pin.dart';
+import '../application/checkout_draft_provider.dart';
 import '../domain/dish_line.dart';
 import '../domain/order_quote.dart';
 import '../domain/order_type.dart';
 import 'map/delivery_pin_map.dart';
 
 /// Opens the checkout for [lines] at [outlet] from the bottom. Resolves to true when the order was placed.
-Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) => showModalBottomSheet<bool>(
-  context: context,
-  isScrollControlled: true,
-  builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
-);
+Future<bool?> openCheckoutSheet(BuildContext context, {required String outlet, required List<DishLine> lines}) {
+  // Step 1: store the order as the shared checkout draft, so the checkout screens read the same live order.
+  ProviderScope.containerOf(context).read(checkoutDraftProvider.notifier).set(CheckoutDraft(outlet: outlet, lines: lines));
+  // Step 2: open the sheet as before, with the same outlet and lines.
+  return showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => CheckoutSheet(outlet: outlet, lines: lines),
+  );
+}
 
 /// The checkout sheet for the dishes being ordered now at [outlet].
 class CheckoutSheet extends ConsumerStatefulWidget {
