@@ -3,7 +3,8 @@
 // guests, spa payment and confirmation, pool accommodation, stay room choice,
 // primary guest details and the boarding pass confirmation. Each screen is
 // drawn on a large phone, tall enough to show the top of the screen, in light
-// and dark mode. Regenerate with
+// and dark mode. The date strips read a fixed day (see setUpAll below), so the
+// pictures stay the same on every run. Regenerate with
 // `flutter test --update-goldens --tags golden test/golden/bookings_flow`.
 
 @Tags(['golden'])
