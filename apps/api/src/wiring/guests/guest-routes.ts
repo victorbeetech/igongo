@@ -18,7 +18,7 @@
  *   /api/pool/*       pool passes and lessons                module 71
  *   /api/shop/*       crafts and bookshop                    module 73
  *   /api/spa/*        spa treatments (Humura)                module 72
- *   /api/services/*   the admin-managed services catalogue    module 85
+ *   /api/services/*   the admin-managed services catalogue    module 86
  *   /api/venues/*     venues and equipment hire              module 70
  *   /api/tables/*     table reservations                     module 64
  */
