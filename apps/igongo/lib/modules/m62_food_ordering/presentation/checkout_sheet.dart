@@ -250,6 +250,20 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     return pay == 'before' || pay == 'deposit';
   }
 
+  /// Where the order goes, for the review's destination card: the delivery place, or the room,
+  /// table, pickup or arrival words for the other types. Only a delivery has a zone and a map point.
+  DeliveryChoice _destination(String? type) {
+    final where = _text(_place) ?? '';
+    final words = switch (type) {
+      'delivery' => where,
+      'room_service' => 'Room $where',
+      'dine_in' => 'Table $where',
+      'takeaway' => 'Takeaway pickup',
+      _ => _arriveAt == null ? 'As soon as possible' : TimeOfDay.fromDateTime(_arriveAt!).format(context),
+    };
+    return DeliveryChoice(zone: type == 'delivery' ? _zone : null, place: words, pin: type == 'delivery' ? _confirmedPin : null);
+  }
+
   /// Opens the review step with the delivery place, the payment and the order; true when the guest places it.
   Future<bool?> _reviewOrder(PaymentChoice? choice, String? payLabel, {required bool payLater}) {
     final draft = ref.read(checkoutDraftProvider);
@@ -257,7 +271,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       MaterialPageRoute(
         builder: (routeContext) => ReviewOrderScreen(
           draft: draft,
-          delivery: DeliveryChoice(zone: _zone, place: _text(_place) ?? '', pin: _confirmedPin),
+          delivery: _destination(_type),
           payment: choice,
           paymentLabel: payLabel,
           payLater: payLater,
@@ -294,21 +308,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     if (type == 'delivery' && !_isConfirmed) return showIgongoToast(context, 'Confirm the delivery location.');
     // A visitor signs in first; their choices stay on screen.
     if (!signedInOrAsk(context, ref)) return;
-    // Step 3a: for delivery, the guest chooses how to pay, then reviews the order before it is sent.
+    // Step 3a: every order type chooses how to pay (when the rules ask for money first), then reviews the order.
     // The rules say when money is due: "before" or "deposit" opens the payment step; "later" does not.
-    if (type == 'delivery') {
-      final paysNow = _paysNow(type);
-      PaymentChoice? choice;
-      String? payLabel;
-      if (paysNow) {
-        choice = await _choosePayment();
-        if (choice == null || !mounted) return;
-        payLabel = _methodName(choice.method);
-        _payMethod = choice.method;
-      }
-      final reviewed = await _reviewOrder(choice, payLabel, payLater: !paysNow);
-      if (reviewed != true || !mounted) return;
+    final paysNow = _paysNow(type);
+    PaymentChoice? choice;
+    String? payLabel;
+    if (paysNow) {
+      choice = await _choosePayment();
+      if (choice == null || !mounted) return;
+      payLabel = _methodName(choice.method);
+      _payMethod = choice.method;
     }
+    final reviewed = await _reviewOrder(choice, payLabel, payLater: !paysNow);
+    if (reviewed != true || !mounted) return;
     setState(() => _busy = true);
     try {
       // Step 2: place it; the API prices it again and applies the rules and the code.
@@ -340,15 +352,12 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           preselect: _payMethod,
         );
         ref.invalidate(myOrdersProvider);
-      } else if (type == 'delivery') {
-        // Step 3c: a delivery order opens its live tracker straight away.
-        // Open it once the sheet has left the screen, so the new route is not removed with it.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          navigator.push(MaterialPageRoute<void>(builder: (_) => LiveTrackerScreen(orderId: order.id)));
-        });
-      } else {
-        showIgongoToast(context, 'Order ${order.number} placed');
       }
+      // Step 3c: every order type opens its live tracker straight away.
+      // Open it once the sheet has left the screen, so the new route is not removed with it.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        navigator.push(MaterialPageRoute<void>(builder: (_) => LiveTrackerScreen(orderId: order.id)));
+      });
     } on Exception catch (e) {
       if (mounted) showIgongoToast(context, '$e');
     } finally {
