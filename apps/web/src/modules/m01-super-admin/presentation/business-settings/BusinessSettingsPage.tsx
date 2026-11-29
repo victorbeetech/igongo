@@ -8,6 +8,7 @@ import { useSaveSection, useSettings } from "@/modules/m01-super-admin/data/cons
 import { useGuestContentDoc } from "@/modules/m01-super-admin/data/guestContentApi";
 import { HomeContentEditor } from "@/modules/m01-super-admin/presentation/home-content/HomeContentEditor";
 import { ContentBannersEditor } from "@/modules/m01-super-admin/presentation/home-content/ContentBannersEditor";
+import { LogoEditor } from "@/modules/m01-super-admin/presentation/home-content/LogoEditor";
 import type { HomeSettings } from "@/modules/m01-super-admin/presentation/home-content/home-content-types";
 import { LiveData } from "@/shared/api/LiveData";
 import type { ScreenContext } from "@/shared/catalog/types";
@@ -31,7 +32,14 @@ export function BusinessSettingsPage({ screen }: { screen: ScreenContext }) {
       <LiveData query={settings} name={screen.spec.name}>
         {(d) => (
           <div className="grid gap-4 p-4">
-            <LiveData query={guestContent} name="Home banners">{(doc) => <ContentBannersEditor initial={doc} />}</LiveData>
+            <LiveData query={guestContent} name="Home banners">
+              {(doc) => (
+                <>
+                  <LogoEditor initial={doc} />
+                  <ContentBannersEditor initial={doc} />
+                </>
+              )}
+            </LiveData>
             {Object.entries(d)
               // The guest home holds lists, so it has its own editor; the other sections are flat fields. The old "content" section is not shown: the banners live in the guest content document.
               .filter(([name]) => name !== "content")

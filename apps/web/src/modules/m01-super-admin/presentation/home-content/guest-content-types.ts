@@ -15,8 +15,8 @@ export type GuestBanner = {
   linkTarget: string | null;
 };
 
-/** The whole document. Only `banners` is edited here; every other list is kept as it came. */
-export type GuestContentDoc = { banners: GuestBanner[] } & Record<string, unknown>;
+/** The whole document. Only `logoUrl` and `banners` are edited here; every other list is kept as it came. */
+export type GuestContentDoc = { logoUrl: string | null; banners: GuestBanner[] } & Record<string, unknown>;
 
 /** The most banners the API keeps. */
 export const MAX_GUEST_BANNERS = 200;
