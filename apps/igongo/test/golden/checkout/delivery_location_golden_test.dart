@@ -8,10 +8,10 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:igongo/modules/m62_food_ordering/application/cart_controller.dart';
+import 'package:igongo/modules/m62_food_ordering/application/checkout_draft_provider.dart';
 import 'package:igongo/modules/m62_food_ordering/application/orders_providers.dart';
 import 'package:igongo/modules/m62_food_ordering/application/saved_pin_providers.dart';
-import 'package:igongo/modules/m62_food_ordering/domain/cart_line.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/dish_line.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_pin.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_zone.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/delivery_location/delivery_location_screen.dart';
@@ -21,12 +21,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../support/open_app.dart';
 
 void main() {
-  // Step 1: a basket with one dish, so the total reads as a real order.
-  final cartOverride = cartProvider.overrideWith(_FixtureCart.new);
+  // Step 1: a checkout draft with one dish, so the total reads as a real order.
+  final draftOverride = checkoutDraftProvider.overrideWith(_FixtureDraft.new);
 
   // Step 2: a saved place plus two zones, as the live API would send them.
   final overrides = [
-    cartOverride,
+    draftOverride,
     savedPinProvider.overrideWith(
       (ref) async => const DeliveryPin(label: 'Chalet 14 - Mugore Wing', zone: 'mugore', lat: -0.6, lng: 30.6),
     ),
@@ -68,13 +68,11 @@ void main() {
   }
 }
 
-/// A test-only cart holding one dish at its price, so the bottom bar shows an order.
-class _FixtureCart extends CartController {
+/// A test-only checkout draft holding one dish at its price, so the bottom bar shows an order.
+class _FixtureDraft extends CheckoutDraftNotifier {
   @override
-  Cart build() => (
+  CheckoutDraft? build() => const CheckoutDraft(
     outlet: 'kahwa',
-    lines: const [
-      CartLine(itemId: 'pizza', name: 'Wood-fired Artisanal Pizza', quantity: 1, options: [], unitPrice: 24000),
-    ],
+    lines: [DishLine(itemId: 'pizza', name: 'Wood-fired Artisanal Pizza', quantity: 1, options: [], unitPrice: 24000)],
   );
 }

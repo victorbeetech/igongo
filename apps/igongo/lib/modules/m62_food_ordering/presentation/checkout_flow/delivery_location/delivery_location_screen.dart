@@ -10,10 +10,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../shared/format/ugx.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/button/igongo_button.dart';
-import '../../../application/cart_controller.dart';
+import '../../../application/checkout_draft_provider.dart';
 import '../../../application/orders_providers.dart';
 import '../../../application/saved_pin_providers.dart';
-import '../../../domain/cart_total.dart';
 import '../../../domain/delivery_pin.dart';
 import '../../../domain/delivery_zone.dart';
 import '../checkout_app_bar.dart';
@@ -55,7 +54,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final cart = ref.watch(cartProvider);
+    final draft = ref.watch(checkoutDraftProvider);
     final saved = ref.watch(savedPinProvider);
     final zones = ref.watch(zonesProvider);
     return Scaffold(
@@ -78,7 +77,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
           ...zones.when(
             loading: () => [const _ListLoading()],
             error: (e, _) => [_ListError(onRetry: () => ref.invalidate(zonesProvider))],
-            data: (list) => _zoneWidgets(list, saved.valueOrNull, cart),
+            data: (list) => _zoneWidgets(list, saved.valueOrNull, draft),
           ),
           const SizedBox(height: IgongoSpace.md),
           // Step 3: the runner's instructions and contact.
@@ -91,8 +90,8 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
           final zone = _zoneFor(list, choice);
           final canGo = choice != null;
           return DeliveryLocationBottomBar(
-            itemCount: cart.lines.fold(0, (n, l) => n + l.quantity),
-            itemsTotalLabel: ugx(cartTotalOf(cart)),
+            itemCount: _itemCount(draft),
+            itemsTotalLabel: ugx(draft?.subtotal ?? 0),
             deliveryLabel: zone == null || zone.fee == 0 ? 'Free delivery' : 'Delivery ${ugx(zone.fee)}',
             canContinue: canGo,
             onContinue: () => widget.onDeliver(choice!),
@@ -102,6 +101,10 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
       ),
     );
   }
+
+  /// How many dishes the order holds: the sum of each line's quantity.
+  static int _itemCount(CheckoutDraft? draft) =>
+      draft == null ? 0 : draft.lines.fold(0, (n, l) => n + l.quantity);
 
   /// The option the guest ends up on: their tap, else their saved place, else the first zone.
   String? _effectiveChoice(List<DeliveryZone> zones, DeliveryPin? saved) {
@@ -121,7 +124,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
   }
 
   /// Builds the banner, the saved place and one card per zone.
-  List<Widget> _zoneWidgets(List<DeliveryZone> zones, DeliveryPin? saved, Cart cart) {
+  List<Widget> _zoneWidgets(List<DeliveryZone> zones, DeliveryPin? saved, CheckoutDraft? draft) {
     final palette = context.palette;
     final choice = _effectiveChoice(zones, saved);
     final zone = _zoneFor(zones, choice);
@@ -159,7 +162,7 @@ class _DeliveryLocationScreenState extends ConsumerState<DeliveryLocationScreen>
         const SizedBox(height: IgongoSpace.md),
       ],
       // Step 5: the total is read in the bottom bar; nothing else here.
-      if (cart.lines.isEmpty)
+      if (draft == null || draft.lines.isEmpty)
         Text('Your basket is empty.', style: context.text.bodySmall?.copyWith(color: palette.textMuted)),
     ];
   }
