@@ -1,5 +1,5 @@
 // The profile card that overlaps the banner: the avatar, the name with a
-// verified mark, the email, the account chip and room, and the Edit pill.
+// verified mark, the email, the account chip, and the Edit pill.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,15 +19,11 @@ class ProfileCard extends StatelessWidget {
   /// The person's sign-in email (may be empty).
   final String email;
 
-  /// True for staff accounts, which get a different label and no room line.
+  /// True for staff accounts, which get a different account label than guests.
   final bool isStaff;
 
   /// Opens the account form.
   final VoidCallback onEdit;
-
-  // PLACEHOLDER: the room number is not in the session yet. Replace the dash
-  // with the guest's room once the stay is wired.
-  static const _roomPlaceholder = '—';
 
   @override
   Widget build(BuildContext context) {
@@ -65,26 +61,11 @@ class ProfileCard extends StatelessWidget {
                 if (email.isNotEmpty)
                   Text(email, style: context.text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: IgongoSpace.xs),
-                // Step 2b: the account chip and, for a guest, the room.
-                Row(
-                  children: [
-                    ProfilePill(
-                      label: isStaff ? 'Staff account' : 'Guest account',
-                      fill: p.surfaceAlt,
-                      foreground: p.text,
-                    ),
-                    if (!isStaff) ...[
-                      const SizedBox(width: IgongoSpace.xs),
-                      Flexible(
-                        child: Text(
-                          '• Room $_roomPlaceholder',
-                          style: context.text.labelSmall?.copyWith(color: p.textMuted),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ],
+                // Step 2b: the account chip, staff or guest.
+                ProfilePill(
+                  label: isStaff ? 'Staff account' : 'Guest account',
+                  fill: p.surfaceAlt,
+                  foreground: p.text,
                 ),
               ],
             ),
