@@ -241,6 +241,9 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     );
   }
 
+  /// The payment method the guest chose on the payment step, passed on to the pay sheet.
+  String? _payMethod;
+
   /// True when the server's rules want money before or at ordering for [type].
   bool _paysNow(String type) {
     final pay = ref.read(orderingRulesProvider).valueOrNull?.types[type]?.payment;
@@ -299,6 +302,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         choice = await _choosePayment();
         if (choice == null || !mounted) return;
         payLabel = _methodName(choice.method);
+        _payMethod = choice.method;
       }
       final reviewed = await _reviewOrder(choice, payLabel, payLater: !paysNow);
       if (reviewed != true || !mounted) return;
@@ -330,6 +334,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           label: 'Order ${order.number}',
           owed: order.owed,
           outlet: widget.outlet,
+          // The method chosen on the payment step is already selected in the pay sheet.
+          preselect: _payMethod,
         );
         ref.invalidate(myOrdersProvider);
       } else if (type == 'delivery') {
