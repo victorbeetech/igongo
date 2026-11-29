@@ -15,18 +15,23 @@ import '../domain/dish_line.dart';
 import '../domain/dish_pricing.dart';
 import '../domain/menu_item.dart';
 import '../domain/option_group.dart';
+import '../domain/spice_level.dart';
 import 'checkout_sheet.dart';
 import 'dish/dish_hero.dart';
 import 'dish/dish_note_field.dart';
 import 'dish/dish_option_section.dart';
 import 'dish/dish_order_bar.dart';
 import 'dish/dish_overview_card.dart';
+import 'dish/dish_spice_picker.dart';
 import 'dish/dish_top_bar.dart';
 
 /// Opens [item]'s info page over the current screen (it has a Back arrow).
 /// [outlet] is the venue the dish is ordered from.
-Future<void> openItemPage(BuildContext context, MenuItem item, String outlet) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ItemPage(item: item, outlet: outlet)));
+Future<void> openItemPage(BuildContext context, MenuItem item, String outlet) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => ItemPage(item: item, outlet: outlet),
+  ),
+);
 
 /// The info page for [item].
 class ItemPage extends StatefulWidget {
@@ -47,7 +52,6 @@ class _ItemPageState extends State<ItemPage> {
   /// Height of the photo, in logical pixels.
   static const _heroHeight = 300.0;
 
-
   /// The most dishes one order may hold for this dish.
   static const _maxQuantity = 20;
 
@@ -62,6 +66,9 @@ class _ItemPageState extends State<ItemPage> {
 
   /// The picked choice keys per option group.
   DishPicks _picks = {};
+
+  /// The heat the guest wants, Mild unless changed.
+  SpiceLevel _spice = SpiceLevel.mild;
 
   @override
   void dispose() {
@@ -88,15 +95,15 @@ class _ItemPageState extends State<ItemPage> {
       showIgongoToast(context, 'Pick ${missing.first.name}.');
       return;
     }
-    // Step 2: the one-dish order: the count, the picks, the unit price with them, and the note (or none).
-    final note = _note.text.trim();
+    // Step 2: the one-dish order: the count, the picks, the unit price with them, and the kitchen note (heat first).
+    final note = kitchenNote(_spice, _note.text);
     final line = DishLine(
       itemId: item.id,
       name: item.name,
       quantity: _quantity,
       options: dishOrderOptions(_picks),
       unitPrice: dishUnitPrice(item, _picks),
-      notes: note.isEmpty ? null : note,
+      notes: note,
     );
     // Step 3: checkout opens over this page. When the order is placed, this page closes too.
     final placed = await openCheckoutSheet(context, outlet: widget.outlet, lines: [line]);
@@ -135,6 +142,8 @@ class _ItemPageState extends State<ItemPage> {
                       ),
                     ],
                     const SizedBox(height: IgongoSpace.lg),
+                    DishSpicePicker(picked: _spice, onPick: (s) => setState(() => _spice = s)),
+                    const SizedBox(height: IgongoSpace.lg),
                     DishNoteField(controller: _note),
                   ],
                 ),
@@ -142,12 +151,7 @@ class _ItemPageState extends State<ItemPage> {
             ],
           ),
           // Layer 2: the top bar floats over the photo.
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: DishTopBar(onBack: () => Navigator.of(context).maybePop()),
-          ),
+          Positioned(top: 0, left: 0, right: 0, child: DishTopBar(onBack: () => Navigator.of(context).maybePop())),
           // Layer 3: the order bar sits at the bottom.
           Positioned(
             left: 0,

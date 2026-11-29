@@ -20,27 +20,31 @@ class DishTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     // The palette gives the text and border colours used on the bar.
     final palette = context.palette;
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg, vertical: IgongoSpace.sm),
-        child: Row(
-          children: [
-            // Step 1: Back, in a round frame.
-            DishGlassFrame(
-              child: BackButton(color: palette.text, onPressed: onBack),
-            ),
-            const SizedBox(width: IgongoSpace.md),
-            // Step 2: the page title, in the brand heading face from the theme.
-            Expanded(
-              child: Text(
-                'Dish Details',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.titleMedium?.copyWith(color: palette.text),
+    // The bar has its own background, so scrolled content never shows through the title.
+    return ColoredBox(
+      color: palette.background,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg, vertical: IgongoSpace.sm),
+          child: Row(
+            children: [
+              // Step 1: Back, in a round frame.
+              DishGlassFrame(
+                child: BackButton(color: palette.text, onPressed: onBack),
               ),
-            ),
-          ],
+              const SizedBox(width: IgongoSpace.md),
+              // Step 2: the page title, in the brand heading face from the theme.
+              Expanded(
+                child: Text(
+                  'Dish Details',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.titleMedium?.copyWith(color: palette.text),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
