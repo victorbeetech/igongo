@@ -18,7 +18,8 @@ const double kDishPhotoHeight = 96;
 const double kDishCardPadding = 10;
 
 /// The height of the text area under the picture (name, price row and Order button with their spacing).
-const double kDishBodyHeight = 104;
+/// It is fixed so every card in the grid is the same size, whatever the name.
+const double kDishBodyHeight = 124;
 
 /// The height of the small buttons (View and Order), 28 pixels in the design.
 const double kDishButtonHeight = 28;
@@ -59,6 +60,7 @@ class DishCard extends StatelessWidget {
     final p = context.palette;
     final text = context.text;
     // Step 1: the card frame, a soft white tile with a thin border and a light shadow.
+    // The whole card is also a tap target: tapping the picture or the name opens the same dish page.
     return Container(
       decoration: BoxDecoration(
         color: p.surface,
@@ -67,101 +69,108 @@ class DishCard extends StatelessWidget {
         boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.06), blurRadius: 4, offset: const Offset(0, 1))],
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Step 2: the picture with the two corner pills (prep time left, tag right).
-          SizedBox(
-            height: kDishPhotoHeight,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                PhotoSlot(width: double.infinity, height: kDishPhotoHeight, asset: photo, icon: Icons.restaurant_outlined),
-                // Step 2a: the soft dark fade over the bottom of the picture, so the pills read.
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.bottomCenter,
-                      end: Alignment.topCenter,
-                      colors: [Color(0x80000000), Color(0x00000000)],
-                    ),
-                  ),
-                ),
-                if (prepLabel != null)
-                  Positioned(
-                    top: IgongoSpace.sm,
-                    left: IgongoSpace.sm,
-                    child: _CornerPill(
-                      text: prepLabel!,
-                      icon: Icons.timer_outlined,
-                      iconColor: p.accent,
-                      background: const Color(0x99000000),
-                      foreground: const Color(0xFFFFFFFF),
-                    ),
-                  ),
-                if (tag != null)
-                  Positioned(
-                    top: IgongoSpace.sm,
-                    right: IgongoSpace.sm,
-                    child: _CornerPill(text: tag!, background: p.primary, foreground: p.onPrimary, bold: true),
-                  ),
-              ],
-            ),
-          ),
-          // Step 3: the name, the price and the two buttons, in the design's order and gaps.
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(kDishCardPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      child: InkWell(
+        onTap: onOpen,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Step 2: the picture with the two corner pills (prep time left, tag right).
+            SizedBox(
+              height: kDishPhotoHeight,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: p.text),
-                  ),
-                  const Spacer(),
-                  // Step 3a: the price row, with the currency small and the amount bold, and the View button on the right.
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text('UGX', style: text.labelSmall?.copyWith(fontWeight: FontWeight.w500, color: p.primaryText)),
-                            const SizedBox(width: IgongoSpace.xs),
-                            Flexible(
-                              child: Text(
-                                amount,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700, color: p.primaryText),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      _SmallButton(
-                        label: 'View',
-                        icon: Icons.visibility_outlined,
-                        onPressed: onOpen,
-                        filled: false,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: IgongoSpace.sm),
-                  // Step 3b: the full-width Order button in the brand red.
-                  SizedBox(
+                  PhotoSlot(
                     width: double.infinity,
-                    child: _SmallButton(label: 'Order', icon: Icons.add, onPressed: onOpen, filled: true),
+                    height: kDishPhotoHeight,
+                    asset: photo,
+                    icon: Icons.restaurant_outlined,
                   ),
+                  // Step 2a: the soft dark fade over the bottom of the picture, so the pills read.
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [Color(0x80000000), Color(0x00000000)],
+                      ),
+                    ),
+                  ),
+                  if (prepLabel != null)
+                    Positioned(
+                      top: IgongoSpace.sm,
+                      left: IgongoSpace.sm,
+                      child: _CornerPill(
+                        text: prepLabel!,
+                        icon: Icons.timer_outlined,
+                        iconColor: p.accent,
+                        background: const Color(0x99000000),
+                        foreground: const Color(0xFFFFFFFF),
+                      ),
+                    ),
+                  if (tag != null)
+                    Positioned(
+                      top: IgongoSpace.sm,
+                      right: IgongoSpace.sm,
+                      child: _CornerPill(text: tag!, background: p.primary, foreground: p.onPrimary, bold: true),
+                    ),
                 ],
               ),
             ),
-          ),
-        ],
+            // Step 3: the name, the price and the two buttons, in the design's order and gaps.
+            SizedBox(
+              height: kDishBodyHeight,
+              child: Padding(
+                padding: const EdgeInsets.all(kDishCardPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: p.text),
+                    ),
+                    // Step 3a: the price row, with the currency small and the amount bold, and the View button on the right.
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Text(
+                                'UGX',
+                                style: text.labelSmall?.copyWith(fontWeight: FontWeight.w500, color: p.primaryText),
+                              ),
+                              const SizedBox(width: IgongoSpace.xs),
+                              Flexible(
+                                child: Text(
+                                  amount,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700, color: p.primaryText),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        _SmallButton(label: 'View', icon: Icons.visibility_outlined, onPressed: onOpen, filled: false),
+                      ],
+                    ),
+                    const SizedBox(height: IgongoSpace.sm),
+                    // Step 3b: the full-width Order button in the brand red.
+                    SizedBox(
+                      width: double.infinity,
+                      child: _SmallButton(label: 'Order', icon: Icons.add, onPressed: onOpen, filled: true),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
