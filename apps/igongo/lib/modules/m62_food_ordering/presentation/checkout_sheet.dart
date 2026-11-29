@@ -261,6 +261,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           payment: choice,
           paymentLabel: payLabel,
           payLater: payLater,
+          quote: _quote,
+          deliveryMinutes: ref.read(zonesProvider).valueOrNull?.where((z) => z.zone == _zone).firstOrNull?.minutes ?? 0,
           onPlace: () => Navigator.of(routeContext).pop(true),
         ),
       ),

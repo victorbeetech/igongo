@@ -14,6 +14,7 @@ import 'package:igongo/modules/m62_food_ordering/application/orders_providers.da
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_choice.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_track.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/dish_line.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/payment_choice.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_tracking/live_tracker_screen.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/review/review_order_screen.dart';
@@ -52,6 +53,8 @@ void main() {
               delivery: const DeliveryChoice(zone: 'biharwe', place: 'Chalet 14 - Mugore Wing'),
               payment: const PaymentChoice(method: 'mtn_momo', phone: '0770000000'),
               paymentLabel: 'MTN MoMo',
+              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, readyAt: ''),
+              deliveryMinutes: 30,
               onPlace: () {},
             ),
           ),
@@ -59,10 +62,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       // Step 6: compare with the picture saved for this mode.
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/$modeName/checkout_review_order.png'),
-      );
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$modeName/checkout_review_order.png'));
     });
 
     testWidgets('live tracker on a phone, $modeName', (tester) async {
@@ -80,10 +80,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('goldens/$modeName/checkout_live_tracker.png'),
-      );
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$modeName/checkout_live_tracker.png'));
     });
   }
 }

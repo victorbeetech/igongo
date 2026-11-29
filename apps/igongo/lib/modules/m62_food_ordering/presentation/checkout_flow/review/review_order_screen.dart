@@ -12,6 +12,7 @@ import '../../../../../shared/ui/button/igongo_button.dart';
 import '../../../../../shared/ui/text/limited_text.dart';
 import '../../../application/checkout_draft_provider.dart';
 import '../../../domain/delivery_choice.dart';
+import '../../../domain/order_quote.dart';
 import '../../../domain/payment_choice.dart';
 import '../checkout_app_bar.dart';
 import '../delivery_location/checkout_three_step_indicator.dart';
@@ -27,6 +28,8 @@ class ReviewOrderScreen extends StatelessWidget {
     required this.paymentLabel,
     required this.onPlace,
     this.payLater = false,
+    this.quote,
+    this.deliveryMinutes = 0,
     this.busy = false,
   });
 
@@ -50,6 +53,12 @@ class ReviewOrderScreen extends StatelessWidget {
 
   /// True when the guest pays on delivery, so no payment choice is needed here.
   final bool payLater;
+
+  /// The server's price for this order (discount, fees, total), or null until it is quoted.
+  final OrderQuote? quote;
+
+  /// Usual minutes on the road for the chosen zone, or zero when the zone gives none.
+  final int deliveryMinutes;
 
   @override
   Widget build(BuildContext context) {
@@ -87,18 +96,20 @@ class ReviewOrderScreen extends StatelessWidget {
                 ),
               ),
           const SizedBox(height: IgongoSpace.md),
-          // Step 4: where it goes, when the order is for delivery.
+          // Step 4: where it goes, and how long it takes, when the order is for delivery.
           if (delivery != null) _Row(label: 'Deliver to', value: delivery!.place),
-          // Step 5: how it is paid.
+          if (delivery != null && deliveryMinutes > 0) _Row(label: 'Est. arrival', value: '$deliveryMinutes mins'),
+          // Step 5: how it is paid, with the method's first letter as its badge.
           _Row(
             label: 'Payment',
             value: payLater
                 ? 'Pay on delivery'
                 : (payment == null ? 'Not chosen yet' : (paymentLabel ?? payment!.method)),
+            leading: payLater || payment == null ? null : _MethodBadge(name: paymentLabel ?? payment!.method),
           ),
           const SizedBox(height: IgongoSpace.md),
-          // Step 6: the total the guest pays now.
-          _Row(label: 'Total', value: ugx(draft?.subtotal ?? 0), strong: true),
+          // Step 6: the summary from the server's quote; the lines come only when it is known.
+          ..._summaryRows(context),
           const SizedBox(height: IgongoSpace.xl),
           // Step 7: the main button, disabled until the order can be sent.
           IgongoButton(
@@ -113,10 +124,57 @@ class ReviewOrderScreen extends StatelessWidget {
   }
 }
 
+extension on ReviewOrderScreen {
+  /// The summary rows: subtotal, discount, delivery, container and the total. Without a quote, only the subtotal and a note.
+  List<Widget> _summaryRows(BuildContext context) {
+    final palette = context.palette;
+    final subtotal = draft?.subtotal ?? 0;
+    final q = quote;
+    if (q == null) {
+      return [
+        _Row(label: 'Subtotal', value: ugx(subtotal)),
+        _Row(label: 'Total', value: ugx(subtotal), strong: true),
+        Text(
+          'Delivery fee is confirmed when you place the order.',
+          style: context.text.bodySmall?.copyWith(color: palette.textMuted),
+        ),
+      ];
+    }
+    return [
+      _Row(label: 'Subtotal', value: ugx(q.subtotal)),
+      if (q.discount > 0) _Row(label: 'Discount', value: '- ${ugx(q.discount)}'),
+      _Row(label: 'Delivery fee', value: q.deliveryFee == 0 ? 'Complimentary' : ugx(q.deliveryFee)),
+      if (q.containerFee > 0) _Row(label: 'Container', value: ugx(q.containerFee)),
+      const SizedBox(height: IgongoSpace.sm),
+      _Row(label: 'Total', value: ugx(q.total), strong: true),
+    ];
+  }
+}
+
+/// A round badge with the first letter of a payment method's name.
+class _MethodBadge extends StatelessWidget {
+  /// Creates the badge for [name].
+  const _MethodBadge({required this.name});
+
+  /// The method's display name.
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final letter = name.isEmpty ? '?' : name.substring(0, 1).toUpperCase();
+    return CircleAvatar(
+      radius: 12,
+      backgroundColor: palette.primary,
+      child: Text(letter, style: context.text.labelSmall?.copyWith(color: palette.onPrimary)),
+    );
+  }
+}
+
 /// One label and value line in the review.
 class _Row extends StatelessWidget {
   /// Creates the row.
-  const _Row({required this.label, required this.value, this.strong = false});
+  const _Row({required this.label, required this.value, this.strong = false, this.leading});
 
   /// The label on the left, such as "Payment".
   final String label;
@@ -126,6 +184,9 @@ class _Row extends StatelessWidget {
 
   /// True to show the value in the bold title style.
   final bool strong;
+
+  /// An optional widget before the value, such as a payment badge.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -141,10 +202,18 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: LimitedText(
-                value,
-                maxLines: 2,
-                style: strong ? context.text.titleMedium : context.text.bodyMedium,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: IgongoSpace.xs)],
+                  Flexible(
+                    child: LimitedText(
+                      value,
+                      maxLines: 2,
+                      style: strong ? context.text.titleMedium : context.text.bodyMedium,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
