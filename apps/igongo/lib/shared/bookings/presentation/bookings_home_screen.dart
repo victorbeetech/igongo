@@ -40,6 +40,9 @@ class BookingsHomeScreen extends ConsumerWidget {
   /// The number of the My receipts screen.
   static const _receiptsId = 'S78-06';
 
+  /// The booking calendar (module 85), opened from the calendar badge.
+  static const _calendarId = 'S85-01';
+
   /// The food ordering screen (used for Room Order).
   static const _foodId = 'S62-01';
 
@@ -81,6 +84,7 @@ class BookingsHomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: IgongoSpace.xxl),
               children: [
                 BookingsHomeHeader(
+                  onCalendar: () => screen.open(_calendarId),
                   onReceipts: () => screen.open(_receiptsId),
                   onHistory: () => screen.open(_myBookingsId),
                 ),

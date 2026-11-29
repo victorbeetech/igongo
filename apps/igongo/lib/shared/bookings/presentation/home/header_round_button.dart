@@ -1,5 +1,5 @@
 // A round white icon button for the Bookings title row (receipts and history).
-// It keeps a 44 pixel touch target around a 36 pixel circle.
+// It keeps a 48 pixel touch target around a 36 pixel circle.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,10 +31,10 @@ class HeaderRoundButton extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onPressed,
-          // Step 1: a 44 pixel tap area, with the visible circle centred in it.
+          // Step 1: a 48 pixel tap area (the accessibility minimum), with the visible circle centred in it.
           child: SizedBox(
-            width: 44,
-            height: 44,
+            width: 48,
+            height: 48,
             child: Center(
               child: DecoratedBox(
                 decoration: BoxDecoration(

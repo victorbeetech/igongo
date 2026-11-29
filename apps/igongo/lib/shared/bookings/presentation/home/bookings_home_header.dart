@@ -9,8 +9,11 @@ import 'header_round_button.dart';
 
 /// The Bookings tab header.
 class BookingsHomeHeader extends StatelessWidget {
-  /// Creates the header; [onReceipts] opens the receipts, [onHistory] the transaction history.
-  const BookingsHomeHeader({super.key, required this.onReceipts, required this.onHistory});
+  /// Creates the header; [onCalendar] opens the booking calendar, [onReceipts] the receipts, [onHistory] the transaction history.
+  const BookingsHomeHeader({super.key, required this.onCalendar, required this.onReceipts, required this.onHistory});
+
+  /// Opens the booking calendar (the calendar badge is a tap target).
+  final VoidCallback onCalendar;
 
   /// Opens the receipts.
   final VoidCallback onReceipts;
@@ -27,12 +30,25 @@ class BookingsHomeHeader extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.sm, IgongoSpace.sm, IgongoSpace.sm),
         child: Row(
           children: [
-            // Step 1: the calendar badge, then the title (it may wrap on large text).
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(color: p.primaryContainer, borderRadius: BorderRadius.circular(IgongoRadius.md)),
-              child: Icon(Icons.calendar_month_outlined, size: 20, color: p.primaryText),
+            // Step 1: the calendar badge (it opens the booking calendar), then the title (it may wrap on large text).
+            Tooltip(
+              message: 'Booking calendar',
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(IgongoRadius.md),
+                  onTap: onCalendar,
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: p.primaryContainer,
+                      borderRadius: BorderRadius.circular(IgongoRadius.md),
+                    ),
+                    child: Icon(Icons.calendar_month_outlined, size: 20, color: p.primaryText),
+                  ),
+                ),
+              ),
             ),
             const SizedBox(width: IgongoSpace.sm),
             Expanded(

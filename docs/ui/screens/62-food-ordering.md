@@ -8,9 +8,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="s62-01"></a>S62-01 | Food home | App, Public | `/food-ordering/food-home` | Outlets, menus and offers for the guest | Role home, [S00-04 Explore as guest home](00-app-shell.md#s00-04), [S00-23 Client view home](00-app-shell.md#s00-23) | S62-02 Outlet menu, S62-16 Ordering settings |
 | <a id="s62-02"></a>S62-02 | Outlet menu | App, Public | `/food-ordering/outlet-menu` | Items by section with photos and prices | S62-01 Food home | S62-03 Item detail |
-| <a id="s62-03"></a>S62-03 | Item detail | App, Public | `/food-ordering/item-detail/:id` | Options, portion, extras, notes and allergies | S62-02 Outlet menu | S62-04 Cart |
-| <a id="s62-04"></a>S62-04 | Cart | App, Public | `/food-ordering/cart` | Items, notes, order type and ready time estimate | S62-03 Item detail, [S64-05 Table QR menu](64-tables-dinein.md#s64-05) | D62-01 Edit cart item, S62-05 Order type |
-| <a id="s62-05"></a>S62-05 | Order type | App, Public | `/food-ordering/order-type` | Delivery, room service, dine-in, takeaway or pre-order | S62-04 Cart | S62-06 Pre-order arrival time, S62-07 Delivery address, S62-08 Checkout |
+| <a id="s62-03"></a>S62-03 | Item detail | App, Public | `/food-ordering/item-detail/:id` | Options, portion, extras, notes and allergies, and the Order now button | S62-02 Outlet menu | S62-05 Order type |
+| <a id="s62-05"></a>S62-05 | Order type | App, Public | `/food-ordering/order-type` | Delivery, room service, dine-in, takeaway or pre-order | S62-03 Item detail (Order now) | S62-06 Pre-order arrival time, S62-07 Delivery address, S62-08 Checkout |
 | <a id="s62-06"></a>S62-06 | Pre-order arrival time | App, Public | `/food-ordering/pre-order-arrival-time` | Pick arrival time and what is paid now | S62-05 Order type | S62-08 Checkout |
 | <a id="s62-07"></a>S62-07 | Delivery address | App, Public | `/food-ordering/delivery-address` | Address or a spot on the grounds, on a map | S62-05 Order type | S62-08 Checkout |
 | <a id="s62-08"></a>S62-08 | Checkout | App, Public | `/food-ordering/checkout` | Payment choice, deposit, charge to room or corporate account | S62-05 Order type, S62-06 Pre-order arrival time, S62-07 Delivery address | D62-04 Kitchen busy, [S77-01 Pay](77-payments.md#s77-01) |
@@ -27,7 +26,6 @@
 
 | No. | Dialog | What it is for | Opened from |
 | --- | --- | --- | --- |
-| <a id="d62-01"></a>D62-01 | Edit cart item | Change options or quantity | S62-04 Cart |
 | <a id="d62-02"></a>D62-02 | Cancel order | Reason, and refund rules shown | S62-10 Track order |
 | <a id="d62-03"></a>D62-03 | Void item | Staff voids an item with reason and approval | S62-13 Order detail |
 | <a id="d62-04"></a>D62-04 | Kitchen busy | Show a later ready time before paying | S62-08 Checkout |

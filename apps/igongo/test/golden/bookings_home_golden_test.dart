@@ -70,7 +70,7 @@ void main() {
                 // Step 3: the page in the same order as the screen: title, banner, WhatsApp card, pills, cards.
                 body: ListView(
                   children: [
-                    BookingsHomeHeader(onReceipts: () {}, onHistory: () {}),
+                    BookingsHomeHeader(onCalendar: () {}, onReceipts: () {}, onHistory: () {}),
                     const BookingsHero(
                       place: 'Mbarara, Uganda',
                       title: 'Experience the Regal Spirit of Ankole',
