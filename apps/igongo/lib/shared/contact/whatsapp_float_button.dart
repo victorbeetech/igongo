@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/theme_context.dart';
 import '../ui/whatsapp/whatsapp_icon.dart';
 import 'open_whatsapp_chat.dart';
-import 'whatsapp_number.dart';
+import 'whatsapp_number_provider.dart';
 
 /// The floating WhatsApp button: the WhatsApp glyph inside a round themed disc.
 class WhatsappFloatButton extends ConsumerWidget {
@@ -25,25 +25,24 @@ class WhatsappFloatButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Step 1: no number set (or not loaded yet) means no button at all.
-    final hasNumber = ref.watch(whatsappNumberProvider).valueOrNull != null;
-    if (!hasNumber) return const SizedBox.shrink();
+    // Step 1: no number set yet means no button (it would have nothing to open).
+    if (ref.watch(hotelWhatsappDigitsProvider).isEmpty) return const SizedBox.shrink();
     // Step 2: read the theme colours for the current mode (light or dark).
     final p = context.palette;
     return FloatingActionButton(
       tooltip: 'Chat with us on WhatsApp',
       // No hero animation: only one of these exists, and a hero would clash between pages.
       heroTag: null,
-      // Step 3: the round disc takes the theme's surface colour, so it follows light and dark mode.
+      // Step 2: the round disc takes the theme's surface colour, so it follows light and dark mode.
       backgroundColor: p.surface,
-      // Step 4: a soft shadow lifts the disc off the page (the same shadow idea as the cards).
+      // Step 3: a soft shadow lifts the disc off the page (the same shadow idea as the cards).
       elevation: 6,
       focusElevation: 8,
       hoverElevation: 8,
       highlightElevation: 8,
       shape: const CircleBorder(),
       onPressed: () => openWhatsappChat(context, ref),
-      // Step 5: the WhatsApp glyph in its own green, centred inside the disc.
+      // Step 4: the WhatsApp glyph in its own green, centred inside the disc.
       child: const WhatsappIcon(size: _iconSize),
     );
   }

@@ -8,13 +8,13 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/app/catalog/catalog_index.dart';
 import 'package:igongo/app/igongo_app.dart';
+import 'package:igongo/modules/m10_notifications/application/inbox_providers.dart';
+import 'package:igongo/modules/m10_notifications/domain/inbox_page.dart';
 import 'package:igongo/shared/session/session_controller.dart';
-import 'package:igongo/shared/contact/whatsapp_number.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/guest_session.dart';
 import '../support/open_app.dart';
-import '../support/whatsapp_fixture.dart';
 
 void main() {
   // Step 1: the two modes the Updates screen is checked in.
@@ -30,9 +30,10 @@ void main() {
         CatalogIndex.instance.locationOf(CatalogIndex.instance.screens['S00-28']!),
         mode: mode,
         preview: false,
+        // A fixed empty inbox, so the picture never depends on the network.
         overrides: [
           sessionProvider.overrideWith(FakeGuestSession.new),
-          whatsappNumberProvider.overrideWith((ref) async => testWhatsappNumber),
+          inboxProvider.overrideWith((ref) async => const InboxPage(items: [], unreadCount: 0)),
         ],
       );
       // Step 4: compare with the approved picture.

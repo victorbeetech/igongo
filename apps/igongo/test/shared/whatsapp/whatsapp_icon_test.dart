@@ -1,14 +1,14 @@
 // WhatsappIcon: draws the green WhatsApp SVG at the requested size. The guest's one
-// WhatsApp button is the floating button in the bottom corner. The button only shows
-// once the super admin has set a number, so the test sets a fixture number.
+// WhatsApp button is the floating button in the bottom corner.
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:igongo/shared/contact/whatsapp_float_button.dart';
-import 'package:igongo/shared/contact/whatsapp_number.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo/shared/ui/whatsapp/whatsapp_icon.dart';
+
+import '../../support/public_settings_fixture.dart';
 
 import '../../support/pump_component.dart';
 
@@ -22,32 +22,23 @@ void main() {
   });
 
   bothModes('the WhatsApp button is one floating button with the WhatsApp icon', (tester, dark) async {
-    // A fixture number (not the hotel's), so the button is shown.
     await pumpComponent(
       tester,
-      ProviderScope(
-        overrides: [whatsappNumberProvider.overrideWith((ref) async => '256700000000')],
-        child: const WhatsappFloatButton(),
-      ),
+      ProviderScope(overrides: [publicSettingsFixture()], child: const WhatsappFloatButton()),
       dark: dark,
     );
-    await tester.pump();
     expect(find.byType(WhatsappIcon), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsOneWidget);
     expect(find.byIcon(Icons.chat_bubble_outline), findsNothing);
   });
 
-  bothModes('the WhatsApp button is hidden when no number is set', (tester, dark) async {
-    // No number from the super admin: the button must not appear at all.
+  bothModes('the WhatsApp button is hidden until the super admin sets a number', (tester, dark) async {
+    // The public settings with no WhatsApp number: the button has nothing to open, so it is not drawn.
     await pumpComponent(
       tester,
-      ProviderScope(
-        overrides: [whatsappNumberProvider.overrideWith((ref) async => null)],
-        child: const WhatsappFloatButton(),
-      ),
+      ProviderScope(overrides: [publicSettingsFixture(emptyPublicSettings)], child: const WhatsappFloatButton()),
       dark: dark,
     );
-    await tester.pump();
     expect(find.byType(FloatingActionButton), findsNothing);
   });
 }

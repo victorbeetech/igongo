@@ -241,7 +241,7 @@ Several PARTLY rows depend on PR #34, #36, #37 and #38, which are not merged. Th
 | 11.4 | Bookings screens: hero, Hotel Booking card, 9-tile grid, shortcuts, Recent Bookings | PARTLY | PR #34 (draft) | Two store screenshot tests stale; owner checks on Mac before merge |
 | 11.5 | Guest Home replaced with owner's design: greeting with location and bell, kitchen cards every 2 s, Today at Igongo below the fold | PARTLY | PR #40 (draft, not run) | Promo card has no source yet (owner to decide API or super admin list); owner accepts before merge |
 | 11.6 | "This weekend" promo card | NEEDS OWNER | PR #40 | Decide source |
-| 11.7 | WhatsApp buttons open WhatsApp with the number the super admin sets (Business settings > Hotel profile > Whatsapp). No number is built in: buttons stay hidden or disabled until it is set | DONE | this PR | Owner types the number in the admin |
+| 11.7 | WhatsApp button uses 0793128137 by default (256793128137 in links), super admin can change | PARTLY | PR #40 and PR #34 | Owner checks |
 | 11.8 | No dead code; comment everything; reuse existing widgets (owner rule for Home) | PARTLY | Rule sent to Home thread | Review in PR #40 |
 | 11.9 | Owner rule: merge only after owner accepts a preview | DONE (rule) | Owner message 27 Nov 01:11 UTC | Keep for every screen |
 | 11.10 | One Mac command per branch, each with its folder | DONE | Chat 27 Nov 01:03 UTC | Owner runs |
