@@ -17,6 +17,10 @@ const hotel = z.object({
   email: z.string().max(120),
   tin: z.string().max(40),
   registration: z.string().max(80),
+  /** The guest Wi-Fi network name ("" hides the Wi-Fi line on the app's Home footer). */
+  wifiNetwork: z.string().max(60),
+  /** The guest Wi-Fi password ("" for an open network). WPA passwords are at most 63 characters. */
+  wifiPassword: z.string().max(63),
 });
 
 /** Branding shown on the login screen, receipts and the apps. */
@@ -46,7 +50,7 @@ export const SECTION_NAMES = Object.keys(SETTINGS_SECTIONS) as SettingsSection[]
 
 /** Starting values, used until the super admin saves a section. */
 export const SETTINGS_DEFAULTS: { [K in SettingsSection]: z.infer<(typeof SETTINGS_SECTIONS)[K]> } = {
-  hotel: { name: "Igongo Country Hotel & Cultural Centre", shortName: "Igongo", address: "Mbarara, Uganda", phone: "", whatsapp: "256793128137", email: "", tin: "", registration: "" },
+  hotel: { name: "Igongo Country Hotel & Cultural Centre", shortName: "Igongo", address: "Km 12 Mbarara-Masaka Highway, Biharwe", phone: "", whatsapp: "256793128137", email: "", tin: "", registration: "", wifiNetwork: "", wifiPassword: "" },
   branding: { logo: "stacked", announcement: "", loginWelcome: "Welcome to Igongo", minimumAppVersion: "0.0.0" },
   regional: { timeZone: "Africa/Kampala", currency: "UGX", dateFormat: "DD/MM/YYYY", businessDayCutoff: "04:00", financialYearStartMonth: 7 },
 };

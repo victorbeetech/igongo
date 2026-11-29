@@ -6,6 +6,7 @@ import { SecretBox, toBase64 } from "@igongo/core";
 import { DrizzleConsoleStore, listModules, moduleSwitchReader, readSection, secretReader, setModuleState } from "../src";
 import { listSecrets, setSecret } from "../src/application/use-cases/secrets";
 import { updateSection } from "../src/application/use-cases/settings";
+import { PUBLIC_SECTIONS } from "../src/domain/settings-sections";
 import { freshDb } from "./helpers";
 
 async function setup() {
@@ -33,6 +34,19 @@ describe("settings", () => {
     await updateSection(store, ctx, "branding", { announcement: "Pool closed today" });
     expect((await readSection(store, "branding"))["announcement"]).toBe("Pool closed today");
     await expect(updateSection(store, ctx, "regional", { currency: "shillings" })).rejects.toThrow(/currency/);
+  });
+
+  it("saves the guest Wi-Fi network and password in the hotel profile, and refuses a password over 63 characters", async () => {
+    const { store, ctx } = await setup();
+    // Step 1: nothing is set by default, so the app hides the Wi-Fi line.
+    expect(await readSection(store, "hotel")).toMatchObject({ wifiNetwork: "", wifiPassword: "" });
+    // Step 2: the super admin saves a network and password, and they read back.
+    await updateSection(store, ctx, "hotel", { wifiNetwork: "Igongo-Guest", wifiPassword: "welcome2026" });
+    expect(await readSection(store, "hotel")).toMatchObject({ wifiNetwork: "Igongo-Guest", wifiPassword: "welcome2026" });
+    // Step 3: a password longer than the WPA limit is refused.
+    await expect(updateSection(store, ctx, "hotel", { wifiPassword: "x".repeat(64) })).rejects.toThrow(/wifiPassword/);
+    // Step 4: the hotel section is one of the public sections, so every guest's app reads the saved Wi-Fi from /public/settings.
+    expect(PUBLIC_SECTIONS).toContain("hotel");
   });
 });
 
