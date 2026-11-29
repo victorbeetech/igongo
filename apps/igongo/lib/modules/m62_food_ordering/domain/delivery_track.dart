@@ -2,11 +2,19 @@
 // give the rider at the door.
 
 import '../../../shared/api/api_client.dart';
+import 'track_order.dart';
 
 /// A delivery's tracking.
 class DeliveryTrack {
   /// Creates the tracking.
-  const DeliveryTrack({required this.status, required this.code, required this.minutes, this.riderName, this.eta});
+  const DeliveryTrack({
+    required this.status,
+    required this.code,
+    required this.minutes,
+    this.riderName,
+    this.eta,
+    this.order,
+  });
 
   /// Reads it from the API's JSON.
   factory DeliveryTrack.fromJson(Json json) => DeliveryTrack(
@@ -15,6 +23,7 @@ class DeliveryTrack {
     minutes: (json['minutes'] as num?)?.toInt() ?? 0,
     riderName: json['riderName'] as String?,
     eta: json['eta'] as String?,
+    order: json['order'] is Json ? TrackOrder.fromJson(json['order'] as Json) : null,
   );
 
   /// The job's status.
@@ -31,4 +40,7 @@ class DeliveryTrack {
 
   /// When it should arrive (ISO time), once a rider has it.
   final String? eta;
+
+  /// The food order's lines, money and room; null for anything that is not food.
+  final TrackOrder? order;
 }

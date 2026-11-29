@@ -7,10 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../shared/format/ugx.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/button/igongo_button.dart';
 import '../../../application/orders_providers.dart';
 import '../../../domain/delivery_track.dart';
+import '../../../domain/track_order.dart';
 import '../checkout_app_bar.dart';
 import '../checkout_section_card.dart';
 
@@ -148,6 +150,16 @@ class _TrackBody extends StatelessWidget {
             ],
           ),
         ),
+        // Step 5: the order's lines and money, when the delivery is a food order.
+        if (track.order case final order?) ...[
+          const SizedBox(height: IgongoSpace.md),
+          _OrderCard(order: order),
+        ],
+        // Step 6: where the rider takes it, when the order says so.
+        if (track.order case final order? when order.room != null || order.notes != null) ...[
+          const SizedBox(height: IgongoSpace.md),
+          _DestinationCard(order: order),
+        ],
         const SizedBox(height: IgongoSpace.lg),
         IgongoButton(
           label: 'Return to resort home',
@@ -166,6 +178,120 @@ class _TrackBody extends StatelessWidget {
     if (s.contains('out') || s.contains('way') || s.contains('rider')) return 2;
     if (s.contains('prepar') || s.contains('kitchen') || s.contains('cook')) return 1;
     return 0;
+  }
+}
+
+/// The payment method's words for the tracker's "paid with" pill, by its key.
+String _paidWithLabel(String key) => switch (key) {
+  'mtn_momo' => 'MTN MoMo',
+  'airtel_money' => 'Airtel Money',
+  'card' => 'Card',
+  'bank_transfer' => 'Bank transfer',
+  'cash' => 'Cash',
+  'room_charge' => 'Room charge',
+  'corporate_account' => 'Corporate account',
+  _ => key,
+};
+
+/// The order's lines as ordered, the paid-with pill and the total.
+class _OrderCard extends StatelessWidget {
+  /// Creates the card for [order].
+  const _OrderCard({required this.order});
+
+  /// The food order to show.
+  final TrackOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return CheckoutSectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Your Order', style: context.text.titleSmall),
+          const SizedBox(height: IgongoSpace.md),
+          // Step 1: one row per line, the quantity and name, its options under it, and its total on the right.
+          for (final line in order.lines) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text('${line.quantity} × ${line.name}', style: context.text.bodyMedium),
+                ),
+                const SizedBox(width: IgongoSpace.sm),
+                Text(ugx(line.lineTotal), style: context.text.bodyMedium),
+              ],
+            ),
+            if (line.options.isNotEmpty)
+              Text(
+                line.options.join(', '),
+                style: context.text.bodySmall?.copyWith(color: palette.textMuted),
+              ),
+            const SizedBox(height: IgongoSpace.sm),
+          ],
+          const Divider(height: IgongoSpace.lg),
+          // Step 2: who paid, as a pill, when a payment has come in.
+          if (order.paidBy != null)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: palette.success.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(IgongoRadius.pill),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: 2),
+                  child: Text(
+                    'Paid with ${_paidWithLabel(order.paidBy!)}',
+                    style: context.text.labelSmall?.copyWith(color: palette.success, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ),
+          const SizedBox(height: IgongoSpace.sm),
+          // Step 3: the total, with VAT included in the price.
+          Row(
+            children: [
+              Expanded(child: Text('Total', style: context.text.titleSmall)),
+              Text(ugx(order.total), style: context.text.titleSmall),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The room and the guest's notes, for the rider.
+class _DestinationCard extends StatelessWidget {
+  /// Creates the card for [order].
+  const _DestinationCard({required this.order});
+
+  /// The food order to show.
+  final TrackOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return CheckoutSectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Delivering To', style: context.text.titleSmall),
+          // Step 1: the room, when the order has one.
+          if (order.room != null) ...[
+            const SizedBox(height: IgongoSpace.sm),
+            Text('Room ${order.room}', style: context.text.bodyMedium),
+          ],
+          // Step 2: the guest's instructions for the rider, when given.
+          if (order.notes != null) ...[
+            const SizedBox(height: IgongoSpace.sm),
+            Text('Instructions', style: context.text.labelSmall?.copyWith(color: palette.textMuted)),
+            Text(order.notes!, style: context.text.bodyMedium),
+          ],
+        ],
+      ),
+    );
   }
 }
 

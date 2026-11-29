@@ -142,10 +142,18 @@ describe("the food side", () => {
     expect(((await grace.call("GET", `/api/delivery/track/job/${foodJob}`)).body as { rider: unknown }).rider).toBeNull();
     await rider.call("POST", `/api/delivery/jobs/${foodJob}/pickup`);
     await rider.call("POST", "/api/delivery/rider/location", { lat: -0.6072, lng: 30.6545 });
-    const track = (await grace.call("GET", `/api/delivery/track/${order.id}`)).body as { code: string; rider: { lat: number }; eta: string; steps: { step: string; done: boolean }[] };
+    const track = (await grace.call("GET", `/api/delivery/track/${order.id}`)).body as { code: string; rider: { lat: number }; eta: string; steps: { step: string; done: boolean }[]; order: { total: number; paid: number; paidBy: string | null; room: string | null; notes: string | null; lines: { name: string; quantity: number; lineTotal: number; options: string[] }[] } | null };
     expect(track.rider.lat).toBeCloseTo(-0.6072);
     expect(track.eta).toBeTruthy();
     expect(track.steps.map((s) => s.done)).toEqual([true, true, true, false]);
+    // The tracker's order: the lines as ordered, the total, what is paid and by whom, and no room or notes given.
+    expect(track.order).toMatchObject({ total: order.total, paid: order.total, paidBy: "cash", room: null, notes: null });
+    expect(track.order?.lines).toEqual([expect.objectContaining({ name: "Fried beef", quantity: 1, options: ["1 kg"] })]);
+    // The line is the 1 kg portion; the total adds the Kakoba delivery fee on top of it.
+    expect(track.order?.lines[0]?.lineTotal).toBe(38000);
+    expect(order.total).toBeGreaterThan(38000);
+    // A parcel has no food order behind it.
+    expect(((await grace.call("GET", `/api/delivery/track/job/${parcel.id}`)).body as { order: unknown }).order).toBeNull();
     expect((await grace.call("GET", `/api/orders/${order.id}`)).body).toMatchObject({ status: "on_the_way" });
     // Tom sees none of it.
     expect((await tom.call("GET", `/api/delivery/track/job/${foodJob}`)).status).toBe(403);
