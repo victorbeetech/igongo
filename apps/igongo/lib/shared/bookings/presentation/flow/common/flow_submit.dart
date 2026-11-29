@@ -15,7 +15,7 @@ import '../../booking_next.dart';
 /// One line of a designed flow's choice: an offering and how many units to book.
 typedef FlowLine = ({Offering offering, int units});
 
-/// Books each line in [lines] (only those with units), on [date] (`YYYY-MM-DD`) and [slot] for the first,
+/// Books each line in [lines] (only those with units), on [date] (`YYYY-MM-DD`, with [endDate] as the check-out for stays) and [slot] for the first,
 /// then opens the next step for the first line's booking.
 Future<void> submitFlowBooking(
   BuildContext context,
@@ -23,6 +23,7 @@ Future<void> submitFlowBooking(
   BookingPlace place, {
   required List<FlowLine> lines,
   String? date,
+  String? endDate,
   String? slot,
   String? notes,
 }) async {
@@ -33,7 +34,7 @@ Future<void> submitFlowBooking(
     final api = ref.read(bookingsApiProvider(place));
     // Step 2: the main booking, on the day and slot picked.
     final main = booked.first;
-    final booking = await api.book(offeringId: main.offering.id, units: main.units, date: date, slot: slot, notes: notes);
+    final booking = await api.book(offeringId: main.offering.id, units: main.units, date: date, endDate: endDate, slot: slot, notes: notes);
     // Step 3: the other lines, each its own booking.
     for (final line in booked.skip(1)) {
       await api.book(offeringId: line.offering.id, units: line.units);

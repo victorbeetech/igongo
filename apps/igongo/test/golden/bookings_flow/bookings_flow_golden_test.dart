@@ -1,7 +1,8 @@
 // Golden (screenshot) tests for the booking-flow screens built from the new
 // designs: museum booking review, event room selection, safari dates and
-// guests, spa payment and confirmation, pool accommodation, stay room choice,
-// primary guest details and the boarding pass confirmation. Each screen is
+// guests, spa payment and confirmation, pool accommodation, primary guest
+// details and the boarding pass confirmation. The stay room choice is live
+// from the room API, so its picture is in test/golden/spa_flow-style tests. Each screen is
 // drawn on a large phone, tall enough to show the top of the screen, in light
 // and dark mode. Regenerate with
 // `flutter test --update-goldens --tags golden test/golden/bookings_flow`.
@@ -16,7 +17,6 @@ import 'package:igongo/shared/bookings/presentation/flow/common/flow_dates.dart'
 import 'package:igongo/shared/bookings/presentation/flow/screens/boarding_pass_confirmation_screen.dart';
 import 'package:igongo/shared/bookings/presentation/flow/screens/cottage_guest_details_screen.dart';
 import 'package:igongo/shared/bookings/presentation/flow/screens/safari_dates_guests_screen.dart';
-import 'package:igongo/shared/bookings/presentation/flow/screens/stay_room_guest_details_screen.dart';
 import 'package:igongo/shared/theme/igongo_theme.dart';
 
 import '../../support/open_app.dart';
@@ -30,7 +30,6 @@ void main() {
   // Step 1: each screen, paired with the file name its picture is saved under.
   final screens = <String, Widget Function()>{
     'safari_dates_guests': () => const SafariDatesGuestsScreen(),
-    'stay_room_guest_details': () => const StayRoomGuestDetailsScreen(),
     'cottage_guest_details': () => const CottageGuestDetailsScreen(),
     'boarding_pass_confirmation': () => const BoardingPassConfirmationScreen(),
   };
