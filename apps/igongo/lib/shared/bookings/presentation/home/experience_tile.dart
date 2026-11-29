@@ -11,11 +11,14 @@ import 'experience_style.dart';
 
 /// One card from the super admin's Resort Experiences list.
 class ExperienceTile extends StatelessWidget {
-  /// Creates the card for [experience].
-  const ExperienceTile({super.key, required this.experience});
+  /// Creates the card for [experience]; [onTap] opens it (null leaves it still).
+  const ExperienceTile({super.key, required this.experience, this.onTap});
 
   /// What the card shows.
   final ResortExperience experience;
+
+  /// Called when the card is pressed.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -25,80 +28,85 @@ class ExperienceTile extends StatelessWidget {
     return Semantics(
       label: experience.title,
       excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: p.surface,
-          borderRadius: radius,
-          border: Border.all(color: p.border),
-          boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 4))],
-        ),
-        child: ClipRRect(
-          borderRadius: radius,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Step 2: the picture area (112 pixels tall, as on the design) with its badge chip in the top left.
-              SizedBox(
-                height: 112,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ColoredBox(
-                      color: p.surfaceAlt,
-                      child: Center(child: Icon(experienceIcon(experience.icon), size: 28, color: p.textMuted)),
-                    ),
-                    if (experience.badge.isNotEmpty)
-                      Positioned(
-                        top: IgongoSpace.sm,
-                        left: IgongoSpace.sm,
-                        child: _Badge(text: experience.badge, fill: experienceBadgeColour(p, experience.icon)),
+      button: onTap != null,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: p.surface,
+            borderRadius: radius,
+            border: Border.all(color: p.border),
+            boxShadow: [BoxShadow(color: p.text.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 4))],
+          ),
+          child: ClipRRect(
+            borderRadius: radius,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Step 2: the picture area (112 pixels tall, as on the design) with its badge chip in the top left.
+                SizedBox(
+                  height: 112,
+                  width: double.infinity,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ColoredBox(
+                        color: p.surfaceAlt,
+                        child: Center(child: Icon(experienceIcon(experience.icon), size: 28, color: p.textMuted)),
                       ),
-                  ],
-                ),
-              ),
-              // Step 3: the name and its line, then the price row; the body grows with its text, so nothing is cut off.
-              Padding(
-                padding: const EdgeInsets.all(IgongoSpace.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: IgongoSpace.sm,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: IgongoSpace.xxs,
-                      children: [
-                        Row(
-                          spacing: IgongoSpace.xs,
-                          children: [
-                            Icon(experienceIcon(experience.icon), size: 14, color: p.primaryText),
-                            Expanded(
-                              child: Text(
-                                experience.title,
-                                style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
+                      if (experience.badge.isNotEmpty)
+                        Positioned(
+                          top: IgongoSpace.sm,
+                          left: IgongoSpace.sm,
+                          child: _Badge(text: experience.badge, fill: experienceBadgeColour(p, experience.icon)),
                         ),
-                        if (experience.subtitle.isNotEmpty)
-                          Text(
-                            experience.subtitle,
-                            style: context.text.labelSmall?.copyWith(color: p.textMuted),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                      ],
-                    ),
-                    if (experience.priceLabel.isNotEmpty || experience.priceText.isNotEmpty)
-                      _PriceRow(label: experience.priceLabel, price: experience.priceText),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                // Step 3: the name and its line, then the price row; the body grows with its text, so nothing is cut off.
+                Padding(
+                  padding: const EdgeInsets.all(IgongoSpace.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: IgongoSpace.sm,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: IgongoSpace.xxs,
+                        children: [
+                          Row(
+                            spacing: IgongoSpace.xs,
+                            children: [
+                              Icon(experienceIcon(experience.icon), size: 14, color: p.primaryText),
+                              Expanded(
+                                child: Text(
+                                  experience.title,
+                                  style: context.text.labelLarge?.copyWith(color: p.text, fontWeight: FontWeight.w700),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (experience.subtitle.isNotEmpty)
+                            Text(
+                              experience.subtitle,
+                              style: context.text.labelSmall?.copyWith(color: p.textMuted),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
+                      ),
+                      if (experience.priceLabel.isNotEmpty || experience.priceText.isNotEmpty)
+                        _PriceRow(label: experience.priceLabel, price: experience.priceText),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -122,11 +130,12 @@ class _PriceRow extends StatelessWidget {
     final p = context.palette;
     return Container(
       padding: const EdgeInsets.only(top: IgongoSpace.sm),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: p.border)),
+      ),
       child: Row(
         children: [
-          if (label.isNotEmpty)
-            Text(label, style: context.text.labelSmall?.copyWith(color: p.textMuted), maxLines: 1),
+          if (label.isNotEmpty) Text(label, style: context.text.labelSmall?.copyWith(color: p.textMuted), maxLines: 1),
           const Spacer(),
           // The price is always shown in full: on a narrow phone it wraps onto a second line rather than being cut off.
           Flexible(
@@ -159,7 +168,10 @@ class _Badge extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(maxWidth: 140),
       padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: IgongoSpace.xxs),
-      decoration: BoxDecoration(color: fill.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+      decoration: BoxDecoration(
+        color: fill.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(IgongoRadius.pill),
+      ),
       child: Text(
         text,
         style: context.text.labelSmall?.copyWith(color: p.onPrimary, fontWeight: FontWeight.w600),
