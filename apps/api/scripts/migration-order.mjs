@@ -87,6 +87,8 @@ export const MODULES = [
   "spa",
   "venues-equipment",
   "tables-dinein",
+  // The services catalogue copies the demo services of the booking modules above, so it comes after them.
+  "services-catalog",
   "app-builder",
   "card-designs",
 ];

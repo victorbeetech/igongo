@@ -14,6 +14,7 @@
  *   /api/pool/*       pool passes and lessons                module 71
  *   /api/shop/*       crafts and bookshop                    module 73
  *   /api/spa/*        spa treatments (Humura)                module 72
+ *   /api/services/*   the admin-managed services catalogue    module 85
  *   /api/venues/*     venues and equipment hire              module 70
  *   /api/tables/*     table reservations                     module 64
  */
@@ -29,6 +30,7 @@ import { museumRouter } from "@igongo/museum";
 import { paymentsRouter } from "@igongo/payments";
 import { poolRouter } from "@igongo/pool";
 import { roomBookingsRouter } from "@igongo/room-bookings";
+import { servicesRouter } from "@igongo/services-catalog";
 import { spaRouter } from "@igongo/spa";
 import { tablesDineinRouter } from "@igongo/tables-dinein";
 import { venuesEquipmentRouter } from "@igongo/venues-equipment";
@@ -57,4 +59,6 @@ export function mountGuestRoutes(app: Hono<ApiEnv>) {
   mount(app, "spa", "spa", spaRouter(booking("spa")));
   mount(app, "venues", "venues-equipment", venuesEquipmentRouter(booking("venues-equipment")));
   mount(app, "tables", "tables-dinein", tablesDineinRouter(booking("tables-dinein")));
+  // The admin-managed services catalogue: list, add, edit, hide and delete, plus booking and payment.
+  mount(app, "services", "services", servicesRouter((c) => guests(c).services()));
 }

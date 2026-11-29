@@ -33,6 +33,7 @@ import { poolDeps } from "@igongo/pool";
 import { promoDesk, promotionsVouchersDeps } from "@igongo/promotions-vouchers";
 import { roomBookingsDeps } from "@igongo/room-bookings";
 import { spaDeps } from "@igongo/spa";
+import { DrizzleServiceCatalog, servicesBookingDeps, type ServicesDeps } from "@igongo/services-catalog";
 import { tablesDineinDeps } from "@igongo/tables-dinein";
 import { venuesEquipmentDeps } from "@igongo/venues-equipment";
 
@@ -44,6 +45,7 @@ export const BOOKING_MODULES = {
   pool: poolDeps,
   "crafts-bookshop": craftsBookshopDeps,
   spa: spaDeps,
+  services: servicesBookingDeps,
   "venues-equipment": venuesEquipmentDeps,
   "tables-dinein": tablesDineinDeps,
 } as const;
@@ -127,6 +129,11 @@ export class GuestServices {
   /** One booking module's deps. */
   booking(key: BookingModuleKey): BookingsDeps {
     return { ...BOOKING_MODULES[key](this.db, this.change), ticketKey: this.ticketKey };
+  }
+
+  /** The services catalogue: the super admin's catalogue and the booking deps on the same table. */
+  services(): ServicesDeps {
+    return { catalogue: { catalog: new DrizzleServiceCatalog(this.db), change: this.change }, booking: this.booking("services") };
   }
 
   payments(): PaymentsDeps {
