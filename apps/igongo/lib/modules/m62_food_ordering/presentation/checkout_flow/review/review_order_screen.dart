@@ -113,8 +113,8 @@ class ReviewOrderScreen extends StatelessWidget {
           const SizedBox(height: IgongoSpace.xl),
           // Step 7: the main button, disabled until the order can be sent.
           IgongoButton(
-            label: busy ? 'Placing order...' : 'Place order',
-            icon: Icons.check,
+            label: busy ? 'Placing order...' : 'Place your order',
+            icon: Icons.arrow_forward,
             expand: true,
             onPressed: canPlace ? onPlace : null,
           ),
