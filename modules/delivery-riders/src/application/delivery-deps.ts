@@ -18,6 +18,8 @@ export interface DeliveryDeps {
    * left out; its deliveries still work here.
    */
   trackers: Partial<Record<DeliverySource, SourceTracker>>;
+  /** The rider's phone number from their staff profile, or null (the guest's tracker shows a call button only then). */
+  riderPhone?: (userId: string) => Promise<string | null>;
   /** Pushes to the guest and the rider (Notifications), or nothing when it is not set up. */
   notify: UserNotifier;
   change: ChangeContext;

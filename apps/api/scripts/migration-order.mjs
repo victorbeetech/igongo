@@ -24,10 +24,13 @@ export const MODULES = [
   // Guests and riders (build step 3).
   "crm-guests",
   "menu-catalogue",
+  "guest-content",
+  "points-rewards",
   "food-ordering",
   "delivery-riders",
   "payments",
   "room-bookings",
+  "booking-calendar",
   "museum",
   "events-conferences",
   "pool",
@@ -87,6 +90,8 @@ export const MODULES = [
   "spa",
   "venues-equipment",
   "tables-dinein",
+  // The services catalogue copies the demo services of the booking modules above, so it comes after them.
+  "services-catalog",
   "app-builder",
   "card-designs",
 ];

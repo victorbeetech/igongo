@@ -23,10 +23,24 @@ export interface OptionGroup {
   choices: OptionChoice[];
 }
 
+/** One day's open and close times as `HH:MM` (24 hour, hotel time), or null for a closed day. */
+export interface OutletDayHours {
+  open: string;
+  close: string;
+}
+
 /** An outlet that sells food, such as the main restaurant or the pool bar. */
 export interface OutletRef {
   key: string;
   name: string;
+  /** Seven days, Sunday first; null when no hours are set (always open). */
+  hours?: (OutletDayHours | null)[] | null;
+  /** Shut by staff right now, whatever the hours say. */
+  temporarilyClosed?: boolean;
+  /** Shown to guests while the venue is temporarily closed, such as "Closed for stocktake". */
+  closedNote?: string | null;
+  /** A short line about the venue for guests, such as "Fresh roasts and garden breakfasts". */
+  description?: string | null;
 }
 
 /** A menu item as other modules see it. */

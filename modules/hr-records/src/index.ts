@@ -5,6 +5,7 @@
 
 export type { StaffRepository } from "./application/ports/staff-repository";
 export { enrolStaff, STAFF_BASE_ROLE_KEY } from "./application/use-cases/enrol-staff";
+export { resolveLinkedAccount } from "./application/use-cases/resolve-linked-account";
 export { updateStaff } from "./application/use-cases/update-staff";
 export { staffRecordMatcher } from "./application/use-cases/staff-record-matcher";
 export type { StaffDraft, StaffMember } from "./domain/staff-member";

@@ -1,4 +1,4 @@
-// Golden (screenshot) tests for the "From our kitchen" grid on the guest home: two
+// Golden (screenshot) tests for the "From Our Hearth" grid on the guest home: two
 // dishes per row, two rows, at most four cards. Compared pixel by pixel with the
 // images in test/golden/goldens/guest_home/, in light and dark mode. Update with:
 //
@@ -12,7 +12,7 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/app/igongo_app.dart';
-import 'package:igongo/modules/m00_app_shell/presentation/role_home/guest/guest_dish_card.dart';
+import 'package:igongo/modules/m00_app_shell/presentation/role_home/guest/guest_dish_tile.dart';
 import 'package:igongo/modules/m62_food_ordering/application/orders_providers.dart';
 import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_zone.dart';
@@ -26,6 +26,7 @@ import 'package:igongo/shared/session/session_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/guest_session.dart';
+import '../support/home_content_fixture.dart';
 import '../support/open_app.dart';
 
 /// Fixture dishes: five, so the test can check that the home shows only four.
@@ -83,6 +84,7 @@ Future<void> _openHome(
     overrides: [
       sessionProvider.overrideWith(FakeGuestSession.new),
       ordersApiProvider.overrideWithValue(_FixtureApi(count)),
+      homeContentFixture(),
     ],
   );
   // Step 1: let the outlet and its menu load: pump in small steps until the dishes are in the tree
@@ -92,7 +94,7 @@ Future<void> _openHome(
   }
   // Step 2: the quick actions push the dish grid below the fold, so drag the page down
   // in steps until the first dish card is built.
-  for (var i = 0; i < 40 && find.byType(GuestDishCard).evaluate().isEmpty; i++) {
+  for (var i = 0; i < 40 && find.byType(GuestDishTile).evaluate().isEmpty; i++) {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
     await tester.pump(const Duration(milliseconds: 100));
   }
@@ -112,7 +114,7 @@ void main() {
       await _openHome(tester, count: 5, mode: ThemeMode.light, size: size);
       // Step 1: any overflow or layout error would be reported here.
       expect(tester.takeException(), isNull);
-      expect(find.byType(GuestDishCard), findsNWidgets(4));
+      expect(find.byType(GuestDishTile), findsNWidgets(4));
     });
   }
 
@@ -121,21 +123,21 @@ void main() {
       testWidgets('five dishes show four cards, two by two', (tester) async {
         await _openHome(tester, count: 5, mode: mode);
         // Step 1: the grid holds at most four cards.
-        expect(find.byType(GuestDishCard), findsNWidgets(4));
+        expect(find.byType(GuestDishTile), findsNWidgets(4));
         await expectLater(find.byType(IgongoApp), matchesGoldenFile('goldens/guest_home/$modeName/dishes_four.png'));
       });
 
       testWidgets('three dishes show two rows, the second with one card', (tester) async {
         await _openHome(tester, count: 3, mode: mode);
         // Step 1: three real cards, and no empty card in the grid.
-        expect(find.byType(GuestDishCard), findsNWidgets(3));
+        expect(find.byType(GuestDishTile), findsNWidgets(3));
         await expectLater(find.byType(IgongoApp), matchesGoldenFile('goldens/guest_home/$modeName/dishes_three.png'));
       });
 
       testWidgets('one dish shows one card in the first row', (tester) async {
         await _openHome(tester, count: 1, mode: mode);
         // Step 1: one card, the rest of the grid left empty.
-        expect(find.byType(GuestDishCard), findsOneWidget);
+        expect(find.byType(GuestDishTile), findsOneWidget);
         await expectLater(find.byType(IgongoApp), matchesGoldenFile('goldens/guest_home/$modeName/dishes_one.png'));
       });
     });

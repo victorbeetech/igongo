@@ -64,4 +64,24 @@ void main() {
     expect(find.text('Time'), findsOneWidget);
     expect(find.text('All day'), findsOneWidget);
   });
+
+  bothModes('a confirmed booking with nothing paid says pay on arrival', (tester, dark) async {
+    const b = Booking(
+      id: '9',
+      code: 'SPA-1',
+      qr: 'IGG:SPA-1',
+      offeringName: 'Spa treatment',
+      units: 1,
+      total: 150000,
+      paid: 0,
+      status: 'confirmed',
+      date: '2025-05-03',
+    );
+    await pumpComponent(
+      tester,
+      const BookingTicketCard(booking: b, place: _rooms),
+      dark: dark,
+    );
+    expect(find.textContaining('Pay on arrival'), findsOneWidget);
+  });
 }
