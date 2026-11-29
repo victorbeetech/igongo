@@ -25,7 +25,7 @@ class RoundIconButton extends StatelessWidget {
   final String tooltip;
 
   /// Called when the button is tapped.
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   /// True shows a small alert dot in the corner (for example, new notifications).
   final bool showDot;

@@ -57,7 +57,7 @@ class ContactChannelCard extends StatelessWidget {
   final Color actionTextColor;
 
   /// What the action button does.
-  final VoidCallback onAction;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {

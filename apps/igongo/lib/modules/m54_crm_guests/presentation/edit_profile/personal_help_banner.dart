@@ -6,6 +6,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/contact/open_whatsapp_chat.dart';
+import '../../../../../shared/contact/whatsapp_number.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/card/igongo_card.dart';
 import '../../../../../shared/ui/icons/round_icon_button.dart';
@@ -18,6 +19,8 @@ class PersonalHelpBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
+    // Step 1: no number set means the chat button is disabled (not removed, so the banner keeps its layout).
+    final hasNumber = ref.watch(whatsappNumberProvider).valueOrNull != null;
     return IgongoCard(
       color: p.surfaceAlt,
       padding: const EdgeInsets.all(IgongoSpace.md),
@@ -42,11 +45,11 @@ class PersonalHelpBanner extends ConsumerWidget {
               ],
             ),
           ),
-          // Step 3: the button that opens the WhatsApp chat.
+          // Step 3: the button that opens the WhatsApp chat (null onPressed disables it).
           RoundIconButton(
             icon: Icons.forum_outlined,
             tooltip: 'Chat with the Igongo front desk on WhatsApp',
-            onPressed: () => openWhatsappChat(context, ref),
+            onPressed: hasNumber ? () => openWhatsappChat(context, ref) : null,
           ),
         ],
       ),

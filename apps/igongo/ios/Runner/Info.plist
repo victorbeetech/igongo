@@ -96,5 +96,11 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Lets url_launcher check that WhatsApp (and the browser) can open the wa.me chat link. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>whatsapp</string>
+	</array>
 </dict>
 </plist>

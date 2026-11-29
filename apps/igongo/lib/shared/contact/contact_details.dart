@@ -4,8 +4,8 @@
 // them as final, so they are listed as an open question in docs/NEEDS-YOU.md.
 // Change them here, in this one file, and the screen updates.
 //
-// The WhatsApp chat itself does not use [whatsappDisplay]: it opens the number the
-// super admin sets on the server (see shared/contact/whatsapp_number.dart).
+// The WhatsApp chat does not use a constant here: it opens the number the super admin
+// sets on the server (see shared/contact/whatsapp_number.dart).
 
 /// The hotel's contact numbers and addresses. Read-only constants, no logic.
 abstract final class ContactDetails {
@@ -23,9 +23,6 @@ abstract final class ContactDetails {
 
   /// The reservations email address.
   static const String reservationsEmail = 'reservations@igongo.co.ug';
-
-  /// The WhatsApp concierge number as people read it (placeholder only, see above).
-  static const String whatsappDisplay = '+256 772 123 456';
 
   /// The hotel and cultural grounds address shown in the location strip.
   static const String location = 'Mbarara - Masaka Highway, Biharwe, Mbarara, Uganda';

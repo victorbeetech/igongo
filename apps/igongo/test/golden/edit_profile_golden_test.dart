@@ -11,10 +11,12 @@ import 'package:igongo/app/igongo_app.dart';
 import 'package:igongo/modules/m54_crm_guests/application/crm_providers.dart';
 import 'package:igongo/modules/m54_crm_guests/domain/guest_profile.dart';
 import 'package:igongo/shared/session/session_controller.dart';
+import 'package:igongo/shared/contact/whatsapp_number.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/guest_session.dart';
 import '../support/open_app.dart';
+import '../support/whatsapp_fixture.dart';
 
 void main() {
   // Step 1: the two modes and the two phone sizes every Edit Profile image is made in.
@@ -47,6 +49,7 @@ void main() {
           overrides: [
             sessionProvider.overrideWith(FakeGuestSession.new),
             myProfileProvider.overrideWith((ref) async => profile),
+            whatsappNumberProvider.overrideWith((ref) async => testWhatsappNumber),
           ],
         );
         // Step 5: compare with the approved picture.

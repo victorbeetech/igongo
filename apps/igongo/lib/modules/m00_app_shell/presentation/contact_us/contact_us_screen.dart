@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../shared/contact/contact_details.dart';
 import '../../../../shared/contact/contact_launchers.dart';
 import '../../../../shared/contact/open_whatsapp_chat.dart';
+import '../../../../shared/contact/whatsapp_number.dart';
 
 import '../../../../shared/theme/theme.dart';
 import '../../../../shared/ui/contact/contact_channel_card.dart';
@@ -22,6 +23,8 @@ class ContactUsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Step 0: the WhatsApp number from the super admin's setting (null until it is set).
+    final number = ref.watch(whatsappNumberProvider).valueOrNull;
     // Step 1: read the theme colours for the page.
     final p = context.palette;
     return SingleChildScrollView(
@@ -85,13 +88,14 @@ class ContactUsScreen extends ConsumerWidget {
             title: 'Chat on WhatsApp',
             chip: 'Live',
             chipLive: true,
-            detail: '${ContactDetails.whatsappDisplay} • Instant chat with Guest Butler',
+            // Step 2: the detail shows the number the super admin set (or a note when none is set yet).
+            detail: '${number == null ? 'Number not set yet' : whatsappDisplay(number)} • Instant chat with Guest Butler',
             actionLabel: 'Open WhatsApp',
             actionIcon: Icons.chat_bubble_outline,
             actionColor: p.success,
             actionTextColor: p.onPrimary,
-            // The WhatsApp chat uses the number the super admin set, not the placeholder above.
-            onAction: () => openWhatsappChat(context, ref),
+            // Step 3: the button is disabled until the super admin sets a number.
+            onAction: number == null ? null : () => openWhatsappChat(context, ref),
           ),
           const SizedBox(height: IgongoSpace.lg),
           // Step 5: the location strip at the foot of the page.

@@ -7,6 +7,7 @@ import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../contact/open_whatsapp_chat.dart';
+import '../../../contact/whatsapp_number.dart';
 import '../../../theme/theme.dart';
 import '../../../ui/card/soft_card.dart';
 import '../../../ui/whatsapp/whatsapp_icon.dart';
@@ -18,16 +19,18 @@ class BookOnWhatsappCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Step 1: with no number set, the card is hidden rather than offering a dead button.
+    if (ref.watch(whatsappNumberProvider).valueOrNull == null) return const SizedBox.shrink();
     final p = context.palette;
     return SoftCard(
       padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.md, vertical: IgongoSpace.sm),
-      // Step 1: the whole row opens the WhatsApp chat.
+      // Step 2: the whole row opens the WhatsApp chat.
       onTap: () => openWhatsappChat(context, ref),
       child: Row(
         spacing: IgongoSpace.sm,
         children: [
           const WhatsappIcon(size: 28),
-          // Step 2: one line of copy, shrinking with large text instead of wrapping into a tall card.
+          // Step 3: one line of copy, shrinking with large text instead of wrapping into a tall card.
           Expanded(
             child: Text(
               'No stay yet? Make a reservation on WhatsApp.',

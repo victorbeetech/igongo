@@ -8,6 +8,9 @@ import 'package:igongo/shared/clock/app_clock.dart';
 import 'package:igongo/shared/preferences/preferences.dart';
 import 'package:igongo/shared/states/view_state.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:igongo/shared/contact/whatsapp_number.dart';
+
+import 'whatsapp_fixture.dart';
 
 /// The pinned time for every test: 09:00 in the hotel's time zone (UTC+3), so
 /// the guest greeting always reads "Good morning" and the screenshots never change.
@@ -43,7 +46,7 @@ Future<void> openApp(
   if (role != null) prefs.roleKey = role;
   // Step 2: a fresh app each time, so nothing carries over between screens.
   await tester.pumpWidget(
-    IgongoApp(key: UniqueKey(), initialLocation: location, preferences: prefs, overrides: [_pinnedClock, ...overrides]),
+    IgongoApp(key: UniqueKey(), initialLocation: location, preferences: prefs, overrides: [_pinnedClock, _whatsappFixture, ...overrides]),
   );
   // Step 3: a few frames for the theme; animations are not waited for (they loop).
   await tester.pump(const Duration(milliseconds: 50));
@@ -56,3 +59,6 @@ Future<void> openApp(
   });
   await tester.pump(const Duration(milliseconds: 300));
 }
+
+/// Gives every app test the fixture WhatsApp number, so the WhatsApp buttons show as in the design.
+final Override _whatsappFixture = whatsappNumberProvider.overrideWith((ref) async => testWhatsappNumber);
