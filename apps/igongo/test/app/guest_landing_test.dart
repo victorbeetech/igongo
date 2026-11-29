@@ -27,13 +27,13 @@ void main() {
     expect(find.byType(RoleDrawer), findsNothing);
     // Step 2b: the meals slideshow replaces the old "Today's menu" words.
     expect(find.text("Today's menu"), findsNothing);
-    // The two-row quick actions push the dish row below the fold, so scroll down to it first.
+    // The dish block ("From Our Hearth") sits below the experiences grid, so scroll down to it first.
     await tester.scrollUntilVisible(
-      find.bySemanticsLabel('Meals to order'),
+      find.text('From Our Hearth'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.bySemanticsLabel('Meals to order'), findsOneWidget);
+    expect(find.text('From Our Hearth'), findsOneWidget);
     // Step 3: no super admin Preview button for a guest.
     expect(find.byTooltip('Preview'), findsNothing);
   });
