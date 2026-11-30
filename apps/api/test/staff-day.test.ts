@@ -162,4 +162,24 @@ describe("a staff member's day", () => {
     expect((await hr("GET", "/api/notices")).status).toBe(200);
     expect((await hr("GET", "/api/hr/staff")).status).toBe(200);
   });
+
+  it("tells one NFC tap what the chip is: a card with its holder, a wristband, or an unknown chip", async () => {
+    const { hr, person } = await hotel();
+    // Sam holds card C-00001; Gail on the gate can tap; Sam cannot see other people's cards.
+    const sam = await person("Sam", "kitchen");
+    const gate = await person("Gail", "security", ["role_gatekeeper"]);
+    const card = (await hr("POST", "/api/cards", { uid: "04:b1:c2:d3:e4:f5:01" })).body as { cardId: string };
+    await hr("POST", `/api/cards/${card.cardId}/issue`, { staffId: sam.staff.staffId });
+    // An event wristband, band 2, encoded and assigned to a gala.
+    const events = (await person("Eve", "events", ["role_events-manager"])).call;
+    await events("POST", "/api/wristbands/register-range", { from: 1, to: 5 });
+    await events("POST", "/api/wristbands/assign-range", { from: 1, to: 5, eventKey: "gala", eventName: "Gala" });
+    expect((await events("PATCH", "/api/wristbands/2", { uid: "04:f0:e1:d2:c3:b4:02" })).status).toBe(200);
+    // One tap per chip: the card shows its holder, the band its event, anything else is unknown.
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04:B1:C2:D3:E4:F5:01" })).body).toMatchObject({ kind: "staff-card", card: { cardNumber: "C-00001", status: "active" }, holder: { name: "Sam" } });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04F0E1D2C3B402" })).body).toMatchObject({ kind: "wristband", band: { bandNumber: 2, status: "assigned", eventName: "Gala" } });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04AAAAAAAAAAAA" })).body).toEqual({ kind: "unknown", uid: "04AAAAAAAAAAAA" });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "not a uid" })).status).toBe(400);
+    expect((await sam.call("POST", "/api/nfc/tap", { uid: "04B1C2D3E4F501" })).status).toBe(403);
+  });
 });

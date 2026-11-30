@@ -11,6 +11,7 @@
  *   /api/daily-reports/*  daily reports and sign-off           module 38
  *   /api/staff-meals/*    canteen meals                        module 32
  *   /api/notices/*        notice board                         module 49
+ *   /api/nfc/tap          one tap, any chip (card, band)       module 16
  */
 
 import { attendanceRouter } from "@igongo/attendance";
@@ -21,6 +22,7 @@ import { noticesRouter } from "@igongo/notice-board";
 import { designsRouter } from "@igongo/card-designs";
 import { cardsRouter } from "@igongo/staff-cards";
 import { mealsRouter } from "@igongo/staff-meals";
+import { nfcTapRouter } from "./nfc-tap-router";
 import { wristbandsRouter } from "@igongo/wristbands";
 import type { Context, Hono } from "hono";
 import type { ApiEnv } from "../../shell/api-env";
@@ -42,4 +44,6 @@ export function mountStaffRoutes(app: Hono<ApiEnv>) {
   mount(app, "daily-reports", "daily-reports", reportsRouter((c) => services(c).staff.reports(services(c).change)));
   mount(app, "staff-meals", "staff-meals", mealsRouter((c) => services(c).staff.meals(services(c).change)));
   mount(app, "notices", "notice-board", noticesRouter((c) => services(c).staff.notices(services(c).change)));
+  // The tap hub reads cards and wristbands only through their ports.
+  mount(app, "nfc", "staff-cards", nfcTapRouter((c) => ({ cards: services(c).staff.cards(), bands: services(c).staff.bands(), staff: services(c).staff.staff() })));
 }
