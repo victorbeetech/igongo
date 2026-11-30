@@ -33,6 +33,7 @@ import 'guest/guest_section_title.dart';
 import 'guest/guest_services_sheet.dart';
 import 'guest/guest_whatsapp_strip.dart';
 import 'guest/guest_status_strip.dart';
+import '../../../../shared/nfc/scan_mode_tiles.dart';
 import 'guest/guest_top_bar.dart';
 import 'role_header.dart';
 import 'staff_base/staff_home_header.dart';
@@ -164,6 +165,9 @@ class RoleHomeScreen extends ConsumerWidget {
               ],
             ),
           ),
+          // The NFC scan modes: pick one, then every tap on a card does it (meals, clock, who holds a card).
+          const SectionHeader('NFC scan'),
+          const ScanModeTiles(),
         ],
       ],
     );

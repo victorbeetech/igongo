@@ -312,3 +312,17 @@ Note for Claude: the menu names come from Cloudflare's current documentation and
 **Why Claude could not do it:** safaris are run by your separate Apex HTI system, not by a module in this app, so there is no safari data to show or book until the app connects to it.
 
 **Needed from you:** the Apex HTI connection details (its API address, how the app signs in, and the list of safari trips with prices and dates). Once you send them, the safari screen is connected to that system.
+
+---
+
+## NFC scan modes: real phone test before the pitch (30 Nov 2026)
+
+**Status:** the scan modes (Meals, Attendance, Who holds this card, Salary) and the tap route are built and tested with the mock reader. Nothing has been read on a real chip from the cloud.
+
+**Why Claude could not do it:** the cloud has no NFC and cannot run a phone.
+
+**Steps:**
+1. On the NFC phone, sign in as a supervisor, open **NFC scan** on the home, and start **Meals**. Tap one staff card: "ate" should show.
+2. Tap a blank card in **Who holds this card**: "Card not assigned" should show, with **Assign to a person**.
+3. iPhone only: in developer.apple.com > Identifiers > `ug.co.igongo.igongo`, tick **NFC Tag Reading**, then rebuild (see [MAC-STEPS.md](MAC-STEPS.md)). Without it, use **Type the card number instead**.
+4. Full script: [NFC-DEMO.md](NFC-DEMO.md).
