@@ -25,7 +25,7 @@ import '../application/orders_providers.dart';
 import 'checkout_flow/order_tracking/live_tracker_screen.dart';
 import '../domain/order.dart';
 import '../domain/order_type.dart';
-import 'checkout_sheet.dart';
+import 'checkout_flow/open_checkout.dart';
 import 'rate_order_sheet.dart';
 
 /// The guest's orders.
@@ -57,7 +57,7 @@ class MyOrdersScreen extends ConsumerWidget {
         return;
       }
       if (again.missing.isNotEmpty) showIgongoToast(context, 'Not available today: ${again.missing.join(', ')}');
-      await openCheckoutSheet(context, outlet: again.outlet, lines: again.lines);
+      await openCheckout(context, outlet: again.outlet, lines: again.lines);
     } on Exception catch (e) {
       if (context.mounted) showIgongoToast(context, '$e');
     }

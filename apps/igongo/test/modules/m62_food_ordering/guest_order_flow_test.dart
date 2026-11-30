@@ -11,7 +11,7 @@ import 'package:igongo/modules/m62_food_ordering/data/orders_api.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/order_quote.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_tracking/live_tracker_screen.dart';
 import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/review/review_order_screen.dart';
-import 'package:igongo/modules/m62_food_ordering/presentation/checkout_sheet.dart';
+import 'package:igongo/modules/m62_food_ordering/presentation/checkout_flow/order_type/order_type_screen.dart';
 import 'package:igongo/shared/screens/parts/screen_list_view.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/menu_item.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/ordering_rules.dart';
@@ -204,7 +204,7 @@ Future<void> _openCheckout(WidgetTester tester) async {
 }
 
 /// Finds [text] inside the open checkout sheet only (the food screen behind it shows the same words).
-Finder _inSheet(String text) => find.descendant(of: find.byType(CheckoutSheet), matching: find.text(text));
+Finder _inSheet(String text) => find.descendant(of: find.byType(OrderTypeScreen), matching: find.text(text));
 
 /// Scrolls [finder] into view inside the checkout sheet, then taps it.
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
@@ -239,7 +239,7 @@ void main() {
     // Step 3: choose takeaway, place the order.
     await tester.tap(_inSheet('Takeaway'));
     await _settle(tester);
-    await tester.tap(_inSheet('Place order'));
+    await tester.tap(_inSheet('Continue'));
     await _settle(tester);
     // Step 4: the review step comes next; placing from it opens the live tracker for every order type.
     await _tapVisible(tester, find.text('PLACE YOUR ORDER').last);
@@ -328,7 +328,7 @@ void main() {
     // Order now checks this dish out: checkout opens with it, its add-on, its note and the total.
     await tester.tap(find.textContaining('Order Now'));
     await _settle(tester);
-    expect(find.byType(CheckoutSheet), findsOneWidget);
+    expect(find.byType(OrderTypeScreen), findsOneWidget);
     // The checkout is a full page now, so the dish page behind it is offstage: only the checkout's "1 × Grilled tilapia" line shows.
     expect(find.textContaining('Grilled tilapia'), findsOneWidget);
     expect(find.textContaining('UGX 34,000'), findsWidgets);
@@ -340,7 +340,7 @@ void main() {
     expect(find.text('What time are you coming?'), findsOneWidget);
     // A table is needed too; with it typed, the order still waits for a time.
     await tester.enterText(find.widgetWithText(TextField, 'Table'), '4');
-    await _tapVisible(tester, _inSheet('Place order'));
+    await _tapVisible(tester, _inSheet('Continue'));
     expect(find.text('Choose what time you are coming.'), findsOneWidget);
   });
 
@@ -352,22 +352,18 @@ void main() {
     expect(find.textContaining('About UGX 6,000 before delivery (container included)'), findsOneWidget);
   });
 
-  testWidgets('delivery asks the guest to confirm the location before ordering', (tester) async {
+  testWidgets('delivery needs a place, then the location step, review and the live tracker', (tester) async {
     await _openCheckout(tester);
     await _tapVisible(tester, _inSheet('Delivery'));
+    // Without a place the order is refused on the first step.
+    await _tapVisible(tester, _inSheet('Continue'));
+    expect(find.text('Choose the delivery place.'), findsOneWidget);
+    // The delivery place step: choose the zone and deliver to this location.
+    await _tapVisible(tester, _inSheet('Choose delivery place'));
     await _tapVisible(tester, find.textContaining('Lodge grounds'));
-    await tester.enterText(find.widgetWithText(TextField, 'Where to deliver'), 'Pool terrace');
-    await _settle(tester);
-    // Not confirmed yet: the order is refused.
-    await _tapVisible(tester, _inSheet('Place order'));
-    expect(find.text('Confirm the delivery location.'), findsOneWidget);
-    // Confirm the location, then the order goes through.
-    await _tapVisible(tester, find.textContaining('Confirm delivery to Lodge grounds: Pool terrace'));
-    // The refused order's toast sits over the bottom button; let it leave before placing the order.
-    await tester.pump(const Duration(seconds: 5));
-    await _settle(tester);
-    await _tapVisible(tester, _inSheet('Place order'));
-    // The review step opens for a pay-later delivery; placing it there opens the live tracker.
+    await _tapVisible(tester, find.text('DELIVER TO THIS LOCATION'));
+    // Back on the first step with the place chosen: continue to review, then place the order.
+    await _tapVisible(tester, _inSheet('Continue'));
     expect(find.byType(ReviewOrderScreen), findsOneWidget);
     await _tapVisible(tester, find.descendant(of: find.byType(ReviewOrderScreen), matching: find.text('PLACE YOUR ORDER')).first);
     // The live tracker opens for the new delivery (its title is Live Tracker).

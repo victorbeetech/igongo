@@ -10,6 +10,8 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/modules/m62_food_ordering/application/checkout_draft_provider.dart';
+import 'package:igongo/modules/m62_food_ordering/application/checkout_form_provider.dart';
+import 'package:igongo/modules/m62_food_ordering/domain/checkout_form.dart';
 import 'package:igongo/modules/m62_food_ordering/application/orders_providers.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_choice.dart';
 import 'package:igongo/modules/m62_food_ordering/domain/delivery_track.dart';
@@ -27,6 +29,9 @@ import '../../support/open_app.dart';
 void main() {
   // Step 1: a checkout draft with one dish, so the review shows a real order.
   final draftOverride = checkoutDraftProvider.overrideWith(_FixtureDraft.new);
+  // The review reads the form (a delivery with a place and a payment) and the server's quote, both fixed here.
+  final reviewFormOverride = checkoutFormProvider.overrideWith(_FixtureForm.new);
+  final reviewQuoteOverride = checkoutQuoteProvider.overrideWith(_FixtureQuote.new);
 
   // Step 2: the tracker's delivery, as the live tracking API would send it.
   final trackOverride = trackProvider.overrideWith(
@@ -57,21 +62,13 @@ void main() {
       // Step 5: the review with a delivery place and a payment choice, under the app's theme.
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [draftOverride],
+          overrides: [draftOverride, reviewFormOverride, reviewQuoteOverride],
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: IgongoTheme.light,
             darkTheme: IgongoTheme.dark,
             themeMode: mode,
-            home: ReviewOrderScreen(
-              draft: _fixtureDraft,
-              delivery: const DeliveryChoice(zone: 'biharwe', place: 'Chalet 14 - Mugore Wing'),
-              payment: const PaymentChoice(method: 'mtn_momo', phone: '0770000000'),
-              paymentLabel: 'MTN MoMo',
-              quote: const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, tax: 3661, readyAt: ''),
-              deliveryMinutes: 30,
-              onPlace: () {},
-            ),
+            home: const ReviewOrderScreen(payLater: false),
           ),
         ),
       );
@@ -110,4 +107,21 @@ const _fixtureDraft = CheckoutDraft(
 class _FixtureDraft extends CheckoutDraftNotifier {
   @override
   CheckoutDraft? build() => _fixtureDraft;
+}
+
+/// The checkout form for the review picture: a delivery to a place, paid with MTN MoMo.
+class _FixtureForm extends CheckoutFormNotifier {
+  @override
+  CheckoutForm build() => const CheckoutForm(
+    type: 'delivery',
+    delivery: DeliveryChoice(zone: 'biharwe', place: 'Chalet 14 - Mugore Wing'),
+    payment: PaymentChoice(method: 'mtn_momo', phone: '0770000000'),
+    paymentLabel: 'MTN MoMo',
+  );
+}
+
+/// The server's quote for the review picture: a delivery priced at the fixture draft's subtotal.
+class _FixtureQuote extends CheckoutQuoteNotifier {
+  @override
+  OrderQuote? build() => const OrderQuote(subtotal: 24000, discount: 0, deliveryFee: 0, total: 24000, tax: 3661, readyAt: '');
 }

@@ -1,78 +1,140 @@
 // Step 3 of checkout: review the order before it is placed, laid out as the
 // design: an order-ready card with the place button, the destination card, the
-// payment card, the selected dish, the order summary, and a sticky bottom bar
-// with the total and the same button. The screen reads nothing itself: the
-// caller passes the draft, the choices and the server's quote in.
+// payment card, the guest's details (notes, allergies, promo code and points),
+// the selected dishes, the order summary, and a sticky bottom bar with the total
+// and the same button. The choices come from the checkout form and draft; the
+// order is placed by placeCheckoutOrder.
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../shared/format/request_key.dart';
 import '../../../../../shared/format/ugx.dart';
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/button/igongo_button.dart';
 import '../../../../../shared/ui/text/limited_text.dart';
+import '../../../../../shared/ui/toast/igongo_toast.dart';
+import '../../../application/checkout_body.dart';
 import '../../../application/checkout_draft_provider.dart';
-import '../../../domain/delivery_choice.dart';
+import '../../../application/checkout_form_provider.dart';
+import '../../../application/orders_providers.dart';
+import '../../../domain/checkout_form.dart';
 import '../../../domain/order_quote.dart';
-import '../../../domain/payment_choice.dart';
 import '../checkout_app_bar.dart';
 import '../checkout_section_card.dart';
 import '../delivery_location/checkout_three_step_indicator.dart';
+import 'order_details_card.dart';
+import 'place_checkout_order.dart';
 
-/// The review and place-order step.
-class ReviewOrderScreen extends StatelessWidget {
-  /// Creates the screen. [onPlace] runs when the guest taps "Place your order".
-  const ReviewOrderScreen({
-    super.key,
-    required this.draft,
-    required this.delivery,
-    required this.payment,
-    required this.paymentLabel,
-    required this.onPlace,
-    this.payLater = false,
-    this.quote,
-    this.deliveryMinutes = 0,
-    this.busy = false,
-  });
+/// The review and place-order step. It reads the draft and the form; the guest's
+/// details (notes, allergies, promo code) are typed here and priced on "Apply".
+class ReviewOrderScreen extends ConsumerStatefulWidget {
+  /// Creates the step. [payLater] is true when the guest pays on delivery, so no payment is chosen here.
+  const ReviewOrderScreen({super.key, required this.payLater});
 
-  /// The order under checkout, or null when there is none.
-  final CheckoutDraft? draft;
-
-  /// The delivery place from step 1, or null when the order is not for delivery.
-  final DeliveryChoice? delivery;
-
-  /// The payment choice from step 2, or null when none is chosen yet.
-  final PaymentChoice? payment;
-
-  /// The name of the chosen payment method, such as "MTN Mobile Money".
-  final String? paymentLabel;
-
-  /// Called when the guest taps the button.
-  final VoidCallback onPlace;
-
-  /// True when the guest pays on delivery, so no payment choice is needed here.
+  /// True when the guest pays on delivery, so no payment choice is needed.
   final bool payLater;
 
-  /// The server's price for this order (discount, fees, tax, total), or null until it is quoted.
-  final OrderQuote? quote;
+  @override
+  ConsumerState<ReviewOrderScreen> createState() => _ReviewOrderScreenState();
+}
 
-  /// Usual minutes on the road for the chosen zone, or zero when the zone gives none.
-  final int deliveryMinutes;
+class _ReviewOrderScreenState extends ConsumerState<ReviewOrderScreen> {
+  /// Kitchen notes the guest types here.
+  final _notes = TextEditingController();
 
-  /// True while the order is being sent, so the button shows it is working.
-  final bool busy;
+  /// Allergies the guest types here.
+  final _allergies = TextEditingController();
+
+  /// The promo code the guest types here.
+  final _promo = TextEditingController();
+
+  /// This checkout's key: the same order comes back if "Place your order" is tapped twice.
+  final _requestKey = newRequestKey();
+
+  /// True while the order is being sent (the button shows "PLACING ORDER...").
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Step 1: the typed details start from what the form already holds (empty on a new checkout).
+    final form = ref.read(checkoutFormProvider);
+    _notes.text = form.notes;
+    _allergies.text = form.allergies;
+    _promo.text = form.promoCode;
+  }
+
+  @override
+  void dispose() {
+    _notes.dispose();
+    _allergies.dispose();
+    _promo.dispose();
+    super.dispose();
+  }
+
+  /// Saves the typed notes, allergies and promo code into the form.
+  void _saveDetails() {
+    ref
+        .read(checkoutFormProvider.notifier)
+        .edit((f) => f.copyWith(notes: _notes.text, allergies: _allergies.text, promoCode: _promo.text));
+  }
+
+  /// Asks the server for the price with the promo code, and shows the quoted total.
+  Future<void> _applyCode() async {
+    // Step 1: keep the typed details, then ask for the price.
+    _saveDetails();
+    final draft = ref.read(checkoutDraftProvider);
+    if (draft == null) return;
+    try {
+      final quote = await ref.read(ordersApiProvider).quote(checkoutBody(draft, ref.read(checkoutFormProvider)));
+      if (!mounted) return;
+      ref.read(checkoutQuoteProvider.notifier).set(quote);
+    } on Exception catch (e) {
+      // Step 2: the price is unknown until the code works; the guest sees why.
+      if (!mounted) return;
+      ref.read(checkoutQuoteProvider.notifier).clear();
+      showIgongoToast(context, '$e');
+    }
+  }
+
+  /// Places the order: busy while it is sent, then the checkout closes (see placeCheckoutOrder).
+  Future<void> _place() async {
+    _saveDetails();
+    setState(() => _busy = true);
+    try {
+      await placeCheckoutOrder(context, ref, requestKey: _requestKey);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Where the order goes, as the destination card reads it, from the order type and its details.
+  String _destination(CheckoutForm form) => switch (form.type) {
+    'delivery' => form.delivery?.place ?? '',
+    'room_service' => 'Room ${form.place.trim()}',
+    'dine_in' => 'Table ${form.place.trim()}',
+    'takeaway' => 'Takeaway pickup',
+    _ => form.arriveAt == null ? 'As soon as possible' : TimeOfDay.fromDateTime(form.arriveAt!).format(context),
+  };
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final draft = ref.watch(checkoutDraftProvider);
+    final form = ref.watch(checkoutFormProvider);
+    final quote = ref.watch(checkoutQuoteProvider);
+    final zones = ref.watch(zonesProvider).valueOrNull ?? const [];
     final lines = draft?.lines ?? const [];
     // Step 1: the button works only when there is a basket and a way to pay.
-    final canPlace = lines.isNotEmpty && (payLater || payment != null) && !busy;
+    final canPlace = lines.isNotEmpty && (widget.payLater || form.payment != null) && !_busy;
     final total = quote?.total ?? draft?.subtotal ?? 0;
+    final minutes = zones.where((z) => z.zone == form.delivery?.zone).firstOrNull?.minutes ?? 0;
     return Scaffold(
       backgroundColor: palette.background,
       appBar: const CheckoutAppBar(title: 'Review & Itinerary Summary'),
-      bottomNavigationBar: _PlaceBar(total: total, canPlace: canPlace, busy: busy, onPlace: onPlace),
+      bottomNavigationBar: _PlaceBar(total: total, canPlace: canPlace, busy: _busy, onPlace: _place),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.sm, IgongoSpace.lg, IgongoSpace.lg),
         children: [
@@ -80,24 +142,35 @@ class ReviewOrderScreen extends StatelessWidget {
           const CheckoutThreeStepIndicator(currentStep: 3, names: ['1. Location', '2. Payment', '3. Place Order']),
           const SizedBox(height: IgongoSpace.lg),
           // Step 3: the order-ready card with the total and the place button.
-          _ReadyCard(total: total, canPlace: canPlace, busy: busy, onPlace: onPlace),
+          _ReadyCard(total: total, canPlace: canPlace, busy: _busy, onPlace: _place),
           const SizedBox(height: IgongoSpace.md),
           // Step 4: where it goes, and how long it takes.
-          if (delivery != null) _DestinationCard(place: delivery!.place, minutes: deliveryMinutes),
-          if (delivery != null) const SizedBox(height: IgongoSpace.md),
+          _DestinationCard(place: _destination(form), minutes: minutes),
+          const SizedBox(height: IgongoSpace.md),
           // Step 5: how it is paid.
           _PaymentCard(
-            name: payLater ? 'Pay on delivery' : (paymentLabel ?? payment?.method ?? 'Not chosen yet'),
-            phone: payLater ? null : payment?.phone,
+            name: widget.payLater ? 'Pay on delivery' : (form.paymentLabel ?? form.payment?.method ?? 'Not chosen yet'),
+            phone: widget.payLater ? null : form.payment?.phone,
           ),
           const SizedBox(height: IgongoSpace.md),
-          // Step 6: the dishes the guest is ordering.
+          // Step 6: the guest's notes, allergies, promo code and points.
+          OrderDetailsCard(
+            notes: _notes,
+            allergies: _allergies,
+            promo: _promo,
+            quote: quote,
+            usePoints: form.usePoints,
+            onApply: _applyCode,
+            onPoints: (v) => ref.read(checkoutFormProvider.notifier).edit((f) => f.copyWith(usePoints: v)),
+          ),
+          const SizedBox(height: IgongoSpace.md),
+          // Step 7: the dishes the guest is ordering.
           for (final line in lines) ...[
-            _DishCard(name: line.name, quantity: line.quantity, lineTotal: line.unitPrice * line.quantity),
+            _DishCard(name: line.name, quantity: line.quantity, lineTotal: line.lineTotal),
             const SizedBox(height: IgongoSpace.md),
           ],
-          // Step 7: the summary from the server's quote; its lines show only when it is known.
-          _SummaryCard(draft: draft, quote: quote, payable: payLater ? null : (paymentLabel ?? payment?.method)),
+          // Step 8: the summary from the server's quote; its lines show only when it is known.
+          _SummaryCard(draft: draft, quote: quote, payable: widget.payLater ? null : (form.paymentLabel ?? form.payment?.method)),
           const SizedBox(height: IgongoSpace.md),
         ],
       ),
