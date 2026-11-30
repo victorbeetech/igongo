@@ -16,7 +16,7 @@ import '../domain/dish_pricing.dart';
 import '../domain/menu_item.dart';
 import '../domain/option_group.dart';
 import '../domain/spice_level.dart';
-import 'checkout_sheet.dart';
+import 'checkout_flow/open_checkout.dart';
 import 'dish/dish_hero.dart';
 import 'dish/dish_note_field.dart';
 import 'dish/dish_option_section.dart';
@@ -106,7 +106,7 @@ class _ItemPageState extends State<ItemPage> {
       notes: note,
     );
     // Step 3: checkout opens over this page. When the order is placed, this page closes too.
-    final placed = await openCheckoutSheet(context, outlet: widget.outlet, lines: [line]);
+    final placed = await openCheckout(context, outlet: widget.outlet, lines: [line]);
     if (placed == true && mounted) Navigator.of(context).pop();
   }
 
