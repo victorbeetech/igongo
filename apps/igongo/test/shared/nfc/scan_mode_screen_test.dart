@@ -2,6 +2,8 @@
 // errors, with the reader loop still running when the screen closes. This
 // guards the dispose path that used `ref` after the widget was torn down.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,17 +17,26 @@ import 'package:igongo/shared/theme/theme.dart';
 
 /// A reader that never returns a tap until cancelled, so the loop is live when the screen closes.
 class _WaitingReader implements NfcReader {
-  /// Completer-free fake: a tap never arrives, and cancel is counted.
+  /// How many times cancel was called.
   int cancels = 0;
+
+  /// The pending read: completed with null by cancel, so no timer is left behind.
+  Completer<String?>? _pending;
 
   @override
   Future<bool> isAvailable() async => true;
 
   @override
-  Future<String?> readUid({String prompt = 'Hold the card near the phone'}) => Future<String?>.delayed(const Duration(days: 1), () => null);
+  Future<String?> readUid({String prompt = 'Hold the card near the phone'}) {
+    _pending = Completer<String?>();
+    return _pending!.future;
+  }
 
   @override
-  Future<void> cancel() async => cancels++;
+  Future<void> cancel() async {
+    cancels++;
+    if (_pending != null && !_pending!.isCompleted) _pending!.complete(null);
+  }
 }
 
 void main() {
