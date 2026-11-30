@@ -33,7 +33,7 @@ flutter build ipa --dart-define-from-file=config/firebase-app.json   # with push
 flutter build ipa                                                    # without push (still works)
 ```
 
-`flutter build ipa` signs and archives in one go. If it says "No signing certificate" or similar, do the Xcode way once:
+`flutter build ipa` signs and archives in one go. NFC is already on in the project (the NFC Tag Reading entitlement for NDEF and TAG is in `ios/Runner/Runner.entitlements`, and the App ID must have **NFC Tag Reading** ticked in the Apple developer portal, which Xcode does on the first archive). If it says "No signing certificate" or similar, do the Xcode way once:
 
 1. `open ios/Runner.xcworkspace`
 2. Left panel: click **Runner** (blue icon), then the **Runner** target, then **Signing & Capabilities**.
@@ -47,7 +47,13 @@ flutter build ipa                                                    # without p
 - In the Organizer: select the new archive > **Distribute App** > **App Store Connect** > **Upload** > keep the defaults > **Upload**.
 - 10 to 30 minutes later the build appears in App Store Connect > **Igongo** > **TestFlight**. Add testers there (Internal testing: up to 100 people on your team, no review).
 
-Each upload needs a higher build number: raise the `+N` in `version: 0.1.0+1` in `apps/igongo/pubspec.yaml` (for example `+2`), or ask Claude to.
+Each upload needs a higher build number. For iPhone, pass it on the command line so the Android build number stays small (Android rejects numbers above about 2.1 billion):
+
+```bash
+flutter build ipa --build-number=202611301800   # use the date and time of this build, same style as before
+```
+
+Use the date-style number (year, month, day, hour, minute), which is higher than the last upload. The last TestFlight builds were `202611231430` and `202611231405`.
 
 ## Android on Google Play (optional, later)
 
