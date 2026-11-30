@@ -20,7 +20,7 @@ Takes every food and drink order, from any channel and of any type: delivery, ro
 - The app (client view), WhatsApp, the website, phone call (staff enters it) and the waiter's phone at the table.
 
 ### The order
-- Cart with options, notes and allergies.
+- No cart. A dish opens its info page (options, notes, quantity); **Order now** goes straight to checkout for that one dish. Prices and totals are always worked out on the server, never trusted from the app.
 - Ready-time estimate from item prep times and kitchen load.
 - Pay now, pay a deposit, pay on arrival or charge to room (through APEX) or to a corporate account.
 - Order tracking for the guest: received, preparing, ready, on the way, delivered.

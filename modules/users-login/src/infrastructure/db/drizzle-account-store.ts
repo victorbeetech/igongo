@@ -5,7 +5,7 @@ import type { Database } from "@igongo/core";
 import type { AccountStore } from "../../application/ports/account-store";
 import type { AccountStatus } from "../../domain/account-status";
 import type { AccountSummary, SessionSummary } from "../../domain/account-summary";
-import { formatDisplayNumber } from "../../domain/display-number";
+import { formatDisplayNumber, isDisplayNumber } from "../../domain/display-number";
 import { account, session, user } from "./schema";
 
 export class DrizzleAccountStore implements AccountStore {
@@ -29,12 +29,22 @@ export class DrizzleAccountStore implements AccountStore {
     return (await this.withProviders(await this.db.select().from(user).where(eq(user.id, userId))))[0] ?? null;
   }
 
+  async getByDisplayNumber(displayId: string): Promise<AccountSummary | null> {
+    // Only a well-formed ID can match; anything else is simply not found.
+    if (!isDisplayNumber(displayId)) return null;
+    return (await this.withProviders(await this.db.select().from(user).where(eq(user.displayNumber, Number(displayId)))))[0] ?? null;
+  }
+
   async setStatus(userId: string, status: AccountStatus): Promise<void> {
     await this.db.update(user).set({ status, updatedAt: new Date() }).where(eq(user.id, userId));
   }
 
   async setKind(userId: string, kind: "staff" | "client"): Promise<void> {
     await this.db.update(user).set({ kind, updatedAt: new Date() }).where(eq(user.id, userId));
+  }
+
+  async setImage(userId: string, image: string): Promise<void> {
+    await this.db.update(user).set({ image, updatedAt: new Date() }).where(eq(user.id, userId));
   }
 
   async sessionsOf(userId: string): Promise<SessionSummary[]> {

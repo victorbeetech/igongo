@@ -11,7 +11,7 @@ import type { ConsoleStore } from "../ports/console-store";
 
 const alwaysOn = new Set<string>(ALWAYS_ON_MODULES);
 
-/** All 84 modules with their current state. */
+/** All 85 modules with their current state. */
 export async function listModules(store: ConsoleStore): Promise<ModuleRow[]> {
   const saved = new Map((await store.switches()).map((s) => [s.moduleKey, s]));
   return catalog.map((m) => ({

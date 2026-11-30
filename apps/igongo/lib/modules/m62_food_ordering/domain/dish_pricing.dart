@@ -1,5 +1,5 @@
 // The dish page's money and rules, kept out of the screen so they can be tested:
-// the price of one dish with its picks, the total for a quantity, the cart's
+// the price of one dish with its picks, the total for a quantity, the order's
 // option keys, and which required groups still need a pick.
 
 import 'menu_item.dart';
@@ -25,8 +25,8 @@ int dishUnitPrice(MenuItem item, DishPicks picks) {
 /// The total for [quantity] of the dish with [picks]: one price times how many.
 int dishTotal(MenuItem item, DishPicks picks, int quantity) => dishUnitPrice(item, picks) * quantity;
 
-/// The picks as cart option keys, `group:choice`, the form the cart and the API use.
-List<String> dishCartOptions(DishPicks picks) => [
+/// The picks as option keys, `group:choice`, the form the API takes.
+List<String> dishOrderOptions(DishPicks picks) => [
   for (final entry in picks.entries)
     for (final choice in entry.value) '${entry.key}:$choice',
 ];

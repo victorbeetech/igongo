@@ -155,6 +155,37 @@ describe("a staff member's day", () => {
     expect(((await events("GET", "/api/wristbands/scans")).body["items"] as unknown[]).length).toBe(4);
   });
 
+  it("enrols a guest by the ID on their profile: name and email fill in, and they become staff", async () => {
+    const { hr, owner, phone, client } = await hotel();
+    // A guest signs up in the app and reads the ID off their profile (6 to 10 digits).
+    const guest = phone();
+    const signUp = await guest("POST", "/api/auth/sign-up/email", { name: "Gina Okello", email: "gina@example.com", password: "Gina pass 1234" });
+    const userId = String((signUp.body["user"] as { id: string }).id);
+    const displayId = String(((await guest("GET", "/api/users/me")).body["account"] as { displayId: string }).displayId);
+    expect(displayId).toMatch(/^\d{6,10}$/);
+    // A guest account must have a verified email before it can be staff (Google and Apple sign-ups already are).
+    await client.exec(`UPDATE users_login."user" SET email_verified = true WHERE id = '${userId}'`);
+
+    // What the owner did first: the ID typed where the internal account ID goes. It links to no account, so it is refused.
+    const wrong = await hr("POST", "/api/hr/staff", { name: "Gina Okello", userId: displayId });
+    expect(wrong.status).toBe(404);
+    // Neither is a malformed ID accepted, nor one that nobody has.
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: "12345" })).status).toBe(400);
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: "9999999999" })).status).toBe(404);
+    // No name and no ID is refused.
+    expect((await hr("POST", "/api/hr/staff", { department: "kitchen" })).status).toBe(400);
+
+    // The ID alone: the name and email come from the account, and the account is linked.
+    const enrolled = await hr("POST", "/api/hr/staff", { accountNumber: displayId, department: "kitchen", jobTitle: "Waiter" });
+    expect(enrolled.status).toBe(201);
+    expect(enrolled.body).toMatchObject({ name: "Gina Okello", email: "gina@example.com", userId, department: "kitchen" });
+    // The account is now a staff account that holds the staff base role.
+    expect((await owner("GET", `/api/users/${userId}`)).body).toMatchObject({ kind: "staff" });
+    expect((await guest("GET", "/api/access/me")).body).toMatchObject({ isStaff: true });
+    // The same person cannot be enrolled twice.
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: displayId })).status).toBe(409);
+  });
+
   it("turns one module off without touching the others", async () => {
     const { owner, hr } = await hotel();
     expect((await owner("PATCH", "/api/admin/modules/attendance", { enabled: false })).status).toBe(200);

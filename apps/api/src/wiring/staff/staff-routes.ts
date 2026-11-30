@@ -18,6 +18,7 @@ import { attendanceRouter } from "@igongo/attendance";
 import type { ActorEnv } from "@igongo/core";
 import { reportsRouter } from "@igongo/daily-reports";
 import { hrRouter } from "@igongo/hr-records";
+import { accountLookup } from "./account-lookup";
 import { noticesRouter } from "@igongo/notice-board";
 import { designsRouter } from "@igongo/card-designs";
 import { cardsRouter } from "@igongo/staff-cards";
@@ -31,11 +32,11 @@ import { mountModule as mount } from "../mount-module";
 /** The shell's services and the caller's change context, from a module router's context. */
 function services(c: Context<ActorEnv>) {
   const s = (c as unknown as Context<ApiEnv>).var.services;
-  return { staff: s.staffModules(), change: s.changeContext(c.var.actor), roles: s.access() };
+  return { staff: s.staffModules(), change: s.changeContext(c.var.actor), roles: s.access(), accounts: accountLookup(s.accounts()) };
 }
 
 export function mountStaffRoutes(app: Hono<ApiEnv>) {
-  mount(app, "hr", "hr-records", hrRouter((c) => ({ staff: services(c).staff.staff(), roles: services(c).roles, change: services(c).change })));
+  mount(app, "hr", "hr-records", hrRouter((c) => ({ staff: services(c).staff.staff(), roles: services(c).roles, accounts: services(c).accounts, change: services(c).change })));
   // Card designs first, so `/api/cards/designs` is not read as a card ID.
   mount(app, "cards/designs", "staff-cards", designsRouter((c) => ({ store: services(c).staff.cardDesigns(), change: services(c).change })));
   mount(app, "cards", "staff-cards", cardsRouter((c) => ({ cards: services(c).staff.cards(), staff: services(c).staff.staff(), change: services(c).change })));
