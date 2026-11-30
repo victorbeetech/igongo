@@ -57,6 +57,9 @@ class NfcApi {
     return [for (final i in json['items'] as List<dynamic>) StaffPick.fromJson(i as Json)];
   }
 
+  /// A staff member's earnings statement (lifetime totals and payslips), for the salary mode.
+  Future<Json> earningsFor(String staffId) => _api.get('/api/earnings/staff/$staffId');
+
   /// Registers a blank card for an unregistered chip UID, and returns its card ID.
   Future<String> registerChip(String uid) async {
     final json = await _api.post('/api/cards', {'uid': uid});

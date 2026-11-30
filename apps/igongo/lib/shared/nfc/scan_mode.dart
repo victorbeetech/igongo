@@ -12,6 +12,9 @@ enum ScanMode {
   /// Each tap clocks the holder in or out at this phone's station.
   attendance('Attendance', 'Each tap clocks the staff member in or out.', Icons.schedule_outlined),
 
+  /// Each tap shows the holder's pay: net pay and payslip count (read only).
+  salary('Salary', 'Each tap shows the staff member\'s pay so far.', Icons.payments_outlined),
+
   /// Each tap shows who holds the card, and offers to assign a blank one.
   lookUp('Who holds this card', 'Each tap shows the holder, or assigns a blank card.', Icons.badge_outlined);
 

@@ -26,6 +26,7 @@ Future<ScanOutcome> performScan(ScanMode mode, NfcTap tap, NfcApi api, {required
     ScanMode.lookUp => _lookUp(tap, now),
     ScanMode.meals => _meal(tap, api, now),
     ScanMode.attendance => _clock(tap, api, now),
+    ScanMode.salary => _salary(tap, api, now),
   };
 }
 
@@ -95,6 +96,23 @@ Future<ScanOutcome> _clock(NfcTap tap, NfcApi api, DateTime now) async {
     );
   }
 }
+
+/// Shows the holder's lifetime net pay and how many payslips there are. Read only: nothing is paid or changed here.
+Future<ScanOutcome> _salary(NfcTap tap, NfcApi api, DateTime now) async {
+  final name = tap.holderName ?? 'Staff';
+  try {
+    final json = await api.earningsFor(tap.holderStaffId ?? '');
+    final lifetime = json['lifetime'] as Map<String, dynamic>? ?? const {};
+    final slips = (json['payslips'] as List<dynamic>? ?? const []).length;
+    final net = (lifetime['net'] as num? ?? 0).round();
+    return ScanOutcome(tone: OutcomeTone.done, title: '$name · ${_money(net)}', detail: 'Lifetime net pay · $slips payslip${slips == 1 ? '' : 's'}', tap: tap, at: now);
+  } on ApiException catch (e) {
+    return ScanOutcome(tone: OutcomeTone.error, title: 'Pay not shown', detail: e.message, tap: tap, at: now);
+  }
+}
+
+/// "UGX 1,250,000" for an amount in shillings.
+String _money(int amount) => 'UGX ${amount.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',')}';
 
 /// "08:05" for a time, using the phone's clock.
 String _clockText(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
