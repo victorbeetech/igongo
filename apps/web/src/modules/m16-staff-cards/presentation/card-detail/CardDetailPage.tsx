@@ -19,6 +19,7 @@ import { SelectInput } from "@/shared/ui/field/SelectInput";
 import { TextInput } from "@/shared/ui/field/TextInput";
 import { SectionHeader } from "@/shared/ui/section/SectionHeader";
 import { DataTable } from "@/shared/ui/table/DataTable";
+import { StaffIdCardPanel } from "@/modules/m16-staff-cards/presentation/staff-id-card/StaffIdCardPanel";
 
 /** The card detail page; the card ID is the last part of the address. */
 export function CardDetailPage({ screen }: { screen: ScreenContext }) {
@@ -50,6 +51,8 @@ function CardBody({ card, holder, history }: { card: StaffCardRecord; holder: St
         <div className="min-w-56 flex-1"><TextInput label="Chip UID (tap the card on the encoder)" value={uid} onChange={setUid} /></div>
         <Button type="submit" variant="secondary">Save chip UID</Button>
       </form>
+      {/* The printable Staff ID card, for the holder of this card. */}
+      <StaffIdCardPanel staffId={holder?.staffId ?? null} card={{ cardNumber: card.cardNumber, qr: card.qr, issuedAt: card.issuedAt }} />
       <SectionHeader title="History" />
       <DataTable rows={history} rowKey={(h) => h.id} columns={[{ label: "When", cell: (h) => new Date(h.at).toLocaleString() }, { label: "What", cell: (h) => h.action }]} />
     </div>
