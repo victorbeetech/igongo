@@ -15,8 +15,10 @@ import '../theme/theme.dart';
 import '../ui/button/igongo_button.dart';
 import '../ui/card/igongo_card.dart';
 import 'manual_card_entry.dart';
-import 'nfc_providers.dart';
+import 'nfc_api.dart';
 import 'nfc_provider.dart';
+import 'nfc_providers.dart';
+import 'nfc_reader.dart';
 import 'nfc_tap.dart';
 import 'scan_actions.dart';
 import 'scan_mode.dart';
@@ -51,16 +53,31 @@ class _ScanModeScreenState extends ConsumerState<ScanModeScreen> {
   /// A message when NFC cannot run on this phone (the manual entry still works).
   String? _notice;
 
+  /// The reader, read once when the screen opens. Dispose uses this, never `ref`,
+  /// because `ref` cannot be used while the widget is being torn down.
+  late final NfcReader _reader;
+
+  /// The API calls, also read once so a tap that finishes late never touches `ref`.
+  late final NfcApi _api;
+
+  @override
+  void initState() {
+    super.initState();
+    _reader = ref.read(nfcReaderProvider);
+    _api = ref.read(nfcApiProvider);
+  }
+
   @override
   void dispose() {
+    // Step 1: stop the reader loop and cancel any pending read, using the saved reader.
     _running = false;
-    ref.read(nfcReaderProvider).cancel();
+    unawaited(_reader.cancel());
     super.dispose();
   }
 
   /// Reads taps one after another until stopped.
   Future<void> _start() async {
-    final reader = ref.read(nfcReaderProvider);
+    final reader = _reader;
     // Step 1: NFC must be on. If not, say so and keep the manual entry open.
     if (!await reader.isAvailable()) {
       setState(() => _notice = 'NFC is off or missing on this phone. Switch NFC on in the phone settings, or type the card number.');
@@ -82,14 +99,14 @@ class _ScanModeScreenState extends ConsumerState<ScanModeScreen> {
   /// Stops reading taps.
   void _stop() {
     _running = false;
-    ref.read(nfcReaderProvider).cancel();
+    unawaited(_reader.cancel());
     setState(() {});
   }
 
   /// Looks up a tap, runs the mode on it, and adds the result to the list.
   Future<void> _handle(NfcTap seen) async {
     setState(() => _busy = true);
-    final api = ref.read(nfcApiProvider);
+    final api = _api;
     try {
       // Step 3: the tap lookup. Then the mode's own action.
       final tap = seen.uid != null ? await api.tap(uid: seen.uid) : seen;
@@ -110,7 +127,7 @@ class _ScanModeScreenState extends ConsumerState<ScanModeScreen> {
     final number = await askCardNumber(context);
     if (number == null || !mounted) return;
     setState(() => _busy = true);
-    final api = ref.read(nfcApiProvider);
+    final api = _api;
     try {
       final tap = await api.tap(cardNumber: number);
       final outcome = await performScan(widget.mode, tap, api, now: DateTime.now());
