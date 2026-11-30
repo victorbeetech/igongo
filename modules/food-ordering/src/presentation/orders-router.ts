@@ -1,14 +1,11 @@
 /**
  * Food Ordering HTTP routes, mounted by the gateway at `/api/orders`.
  *
- *   GET   /orders/rules           order types and rules, for the cart (S62-05)
+ *   GET   /orders/rules           order types and rules (S62-05)
  *   PUT   /orders/rules           change them (S62-16)
- *   POST  /orders/quote           price and ready time of a cart (S62-04, S62-06)
+ *   POST  /orders/quote           price and ready time of an order before placing it (S62-04, S62-06)
  *   POST  /orders                 place an order (S62-08), or take one for a guest (S62-14)
  *   GET   /orders/mine            my orders, each marked rated or not (S62-11)
- *   GET   /orders/cart            my saved cart (empty when none)
- *   PUT   /orders/cart            replace my saved cart (kept across app restarts)
- *   DELETE /orders/cart           empty my saved cart
  *   GET   /orders/location        my saved delivery pin, or null
  *   PUT   /orders/location        save my delivery pin (the map point)
  *   DELETE /orders/location       remove my saved delivery pin
@@ -20,14 +17,14 @@
  *   POST  /orders/:id/status      kitchen or front of house moves it on
  *   POST  /orders/:id/cancel      cancel, with a reason
  *   POST  /orders/:id/rating      the guest rates a delivered order (once)
- *   GET   /orders/:id/reorder     the same dishes at today's prices, for the cart
+ *   GET   /orders/:id/reorder     the same dishes at today's prices, to order again
  *
  * Someone else's order answers 403. Every price and total is worked out on
  * the server; the app's numbers are never used.
  */
 
 import { zValidator } from "@hono/zod-validator";
-import { actorOf, AppError, canForOthers, omitKey, recordChange, requirePermission, requireSignIn, requireStaffPermission, type ActorEnv } from "@igongo/core";
+import { actorOf, AppError, canForOthers, historyPage, omitKey, recordChange, requirePermission, requireSignIn, requireStaffPermission, type ActorEnv } from "@igongo/core";
 import type { Actor } from "@igongo/contracts/users-login";
 import { Hono, type Context } from "hono";
 import type { OrderingDeps } from "../application/ordering-deps";
@@ -35,15 +32,13 @@ import { advanceOrder, cancelOrder } from "../application/use-cases/change-order
 import { placeOrder } from "../application/use-cases/place-order";
 import { hideReview, rateOrder } from "../application/use-cases/rate-order";
 import { reorder } from "../application/use-cases/reorder";
-import { clearSavedCart, readSavedCart, saveCart } from "../application/use-cases/guest-cart";
 import { clearSavedLocation, readSavedLocation, saveLocation } from "../application/use-cases/guest-location";
 import { priceCart } from "../application/use-cases/price-cart";
 import { orderNumber, type Order } from "../domain/order";
 import type { OrderRating } from "../domain/order-rating";
 import { nextStatuses } from "../domain/order-flow";
 import { ORDER_PERMISSIONS as P } from "./permissions";
-import { savedCartBody } from "./cart-schemas";
-import { boardQuery, cancelBody, cartBody, hideBody, pinBody, placeBody, ratingBody, reviewsQuery, rulesBody, statusBody } from "./request-schemas";
+import { boardQuery, cancelBody, cartBody, hideBody, historyQuery, pinBody, placeBody, ratingBody, reviewsQuery, rulesBody, statusBody } from "./request-schemas";
 
 /** True when [actor] works the orders (board, kitchen or front of house). Guests hold these only as `own`. */
 const isOrderStaff = (actor: Actor) => [P.view, P.kitchen, P.kitchenView, P.edit].some((p) => canForOthers(actor, p));
@@ -81,7 +76,7 @@ export function ordersRouter(deps: (c: Context<ActorEnv>) => OrderingDeps) {
     })
     .post("/", requirePermission(P.create), zValidator("json", placeBody), async (c) => {
       const actor = actorOf(c);
-      const { customer, notes, allergies, table, ...cart } = c.req.valid("json");
+      const { customer, notes, allergies, table, pointsToSpend, ...cart } = c.req.valid("json");
       // Staff taking an order for someone else name the customer; guests order for themselves.
       const forOther = !!customer && canForOthers(actor, P.create);
       if (customer && !forOther) throw new AppError("permission_denied", "Only staff can take orders for other people.");
@@ -89,27 +84,20 @@ export function ordersRouter(deps: (c: Context<ActorEnv>) => OrderingDeps) {
         ...cartOf(cart),
         customer: forOther ? { userId: null, name: customer.name, phone: customer.phone ?? null } : { userId: actor.userId, name: actor.name, phone: null },
         channel: forOther ? "staff" : "app",
-        ...(notes ? { notes } : {}), ...(allergies ? { allergies } : {}), ...(table ? { table } : {}),
+        ...(notes ? { notes } : {}), ...(allergies ? { allergies } : {}), ...(table ? { table } : {}), ...(pointsToSpend ? { pointsToSpend } : {}),
       });
       return c.json(shown(order), 201);
     })
-    .get("/mine", requireSignIn, async (c) => {
+    // My orders, one page at a time: read one row more than the page to learn whether an older page exists.
+    .get("/mine", requireSignIn, zValidator("query", historyQuery), async (c) => {
       const d = deps(c);
-      const items = await d.orders.list({ userId: actorOf(c).userId, limit: 100 });
-      const rated = await d.ratings.ratedAmong(items.map((o) => o.id));
-      return c.json({ items: items.map((o) => ({ ...shown(o), rated: rated.has(o.id) })) });
+      const { before, limit } = c.req.valid("query");
+      const rows = await d.orders.list({ userId: actorOf(c).userId, ...(before ? { before: new Date(before) } : {}), limit: limit + 1 });
+      const page = historyPage(rows, limit);
+      const rated = await d.ratings.ratedAmong(page.items.map((o) => o.id));
+      return c.json({ items: page.items.map((o) => ({ ...shown(o), rated: rated.has(o.id) })), nextBefore: page.nextBefore });
     })
-    // Saved cart: always the caller's own (the user ID comes from the session, never the URL or body).
-    .get("/cart", requireSignIn, async (c) => c.json(await readSavedCart(deps(c), actorOf(c).userId)))
-    .put("/cart", requireSignIn, zValidator("json", savedCartBody), async (c) => {
-      const body = c.req.valid("json");
-      return c.json(await saveCart(deps(c), actorOf(c).userId, body.outlet, body.lines));
-    })
-    .delete("/cart", requireSignIn, async (c) => {
-      await clearSavedCart(deps(c), actorOf(c).userId);
-      return c.body(null, 204);
-    })
-    // Saved delivery pin: always the caller's own, as with the cart above.
+    // Saved delivery pin: always the caller's own (the user ID comes from the session, never the URL or body).
     .get("/location", requireSignIn, async (c) => c.json(await readSavedLocation(deps(c), actorOf(c).userId)))
     .put("/location", requireSignIn, zValidator("json", pinBody), async (c) => c.json(await saveLocation(deps(c), actorOf(c).userId, c.req.valid("json"))))
     .delete("/location", requireSignIn, async (c) => {

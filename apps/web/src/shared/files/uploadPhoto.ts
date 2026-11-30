@@ -5,7 +5,7 @@ import { api } from "@/shared/api/apiClient";
 import { API_URL } from "@/shared/api/apiConfig";
 
 /** Reads [file] as base64, without the `data:...;base64,` start. */
-function base64Of(file: File): Promise<string> {
+export function base64Of(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");

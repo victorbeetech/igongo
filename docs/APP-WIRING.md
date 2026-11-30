@@ -44,13 +44,13 @@ Updated 26 Nov 2026 (second pass). Made from the app's own screen list, so it ma
 | 22 HR Staff Records | 5 | 1 | Staff directory, Staff profile, Staff documents, Job history |
 | 23 Recruitment | 2 | 2 | - |
 | 24 Onboarding & Exit | 4 | 4 | - |
-| 25 Attendance | 8 | 2 | Attendance today, On site now, Attendance detail, Corrections, Overtime |
+| 25 Attendance | 8 | 4 | Attendance detail, Corrections, Overtime |
 | 26 Shifts & Rosters | 4 | 4 | - |
 | 27 Leave Management | 4 | 4 | - |
 | 29 Payslips & Lifetime Earnings | 4 | 4 | - |
 | 30 Advances & Loans | 4 | 3 | Advance requests |
 | 31 Bonuses & Rewards | 4 | 2 | Give reward, Rewards list |
-| 32 Staff Meals | 5 | 2 | Canteen screen, Meals today, Meal forecast |
+| 32 Staff Meals | 5 | 3 | Canteen screen, Meal forecast |
 | 33 Performance & Appraisals | 3 | 3 | - |
 | 34 Training & Certificates | 5 | 5 | - |
 | 35 Discipline & Cases | 1 | 1 | - |
@@ -97,4 +97,4 @@ Updated 26 Nov 2026 (second pass). Made from the app's own screen list, so it ma
 | 81 Reports & Analytics | 3 | 3 | - |
 | 84 Stock & Inventory | 11 | 10 | Item detail |
 
-Total: 361 screens in the app, 248 with live data.
+Total: 361 screens in the app, 251 with live data.

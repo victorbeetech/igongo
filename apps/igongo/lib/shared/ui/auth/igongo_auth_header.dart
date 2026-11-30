@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../bar/wavy_bottom_clipper.dart';
 import '../logo/igongo_logo.dart';
+import '../logo/uploaded_logo.dart';
 import 'auth_assets.dart';
 
 /// The Auth header: photo, red gradient, wave edge and floating logo card.
@@ -100,7 +101,7 @@ class IgongoAuthHeader extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg, vertical: IgongoSpace.sm),
-                  child: IgongoLogo(shape: LogoShape.horizontal, height: logoHeight),
+                  child: UploadedLogo(shape: LogoShape.horizontal, height: logoHeight),
                 ),
               ),
             ),

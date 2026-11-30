@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../shared/theme/theme.dart';
 import '../../../../../shared/ui/logo/igongo_logo.dart';
+import '../../../../../shared/ui/logo/uploaded_logo.dart';
 
 /// The logo chip for a hero photo.
 class OnboardingEmblemChip extends StatelessWidget {
@@ -27,7 +28,7 @@ class OnboardingEmblemChip extends StatelessWidget {
         spacing: IgongoSpace.sm,
         children: [
           // Step 2: the horizontal logo, drawn from the brand kit, never redrawn.
-          const IgongoLogo(shape: LogoShape.horizontal, height: 28),
+          const UploadedLogo(shape: LogoShape.horizontal, height: 28),
           if (label != null) Text(label!, style: context.text.labelLarge?.copyWith(color: p.primaryText)),
         ],
       ),

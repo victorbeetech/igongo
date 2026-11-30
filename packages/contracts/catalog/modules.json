@@ -502,5 +502,11 @@
     "key": "stock-inventory",
     "name": "Stock & Inventory",
     "group": "Operations"
+  },
+  {
+    "number": 86,
+    "key": "services",
+    "name": "Services Catalogue",
+    "group": "Guests and sales"
   }
 ]

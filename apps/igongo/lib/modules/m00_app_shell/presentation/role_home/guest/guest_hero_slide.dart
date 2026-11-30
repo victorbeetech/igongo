@@ -1,32 +1,58 @@
-// One slide of the hero carousel: the placeholder fill, a dark gradient for the text,
-// the tag and bookmark on top, the title and price at the bottom, and a Book a room button.
+// One slide of the hero carousel, filled from a banner the super admin set: the banner's
+// picture (a brand-red fill when there is none or it fails to load), a dark gradient for
+// the text, the "Featured" badge at the top left, the title and subtitle at the bottom
+// left, and a red pill button with an arrow under them, as the design shows.
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../shared/api/api_config.dart';
+import '../../../../../shared/hotel/domain/hotel_content_item.dart';
 import '../../../../../shared/theme/theme.dart';
-import '../../../../../shared/ui/photo/guest_photo.dart';
-import 'guest_hero_stay.dart';
+import '../../../../../shared/ui/text/limited_text.dart';
 
-/// One featured stay as a full-size slide. [onBook] opens the room list.
+/// The badge words on every slide (the design's badge; the banner has no tag of its own yet).
+const _badgeLabel = 'Featured';
+
+/// The words on the pill button under each slide.
+const _buttonLabel = 'Explore';
+
+/// One banner as a full-size slide. [onTap] runs the slide's button.
 class GuestHeroSlide extends StatelessWidget {
-  /// Creates the slide for [stay].
-  const GuestHeroSlide({super.key, required this.stay, required this.onBook});
+  /// Creates the slide for [banner].
+  const GuestHeroSlide({super.key, required this.banner, required this.onTap});
 
-  /// The words shown on this slide.
-  final GuestHeroStay stay;
+  /// The super admin's banner shown on this slide.
+  final HotelContentItem banner;
 
-  /// Called when the Book a room button is tapped.
-  final VoidCallback onBook;
+  /// Called when the slide's button is tapped.
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    // Step 1: the banner's picture from the files API, or the brand-red fill when it has none.
+    final hasPicture = banner.imageFileId.isNotEmpty;
+    final fill = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [p.primary, p.primaryDark],
+        ),
+      ),
+    );
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Step 1: the demo picture for this stay (a placeholder if the picture cannot load).
-        GuestPhoto(asset: stay.asset, label: stay.title),
+        if (hasPicture)
+          Image.network(
+            '$igongoApiUrl/api/files/${banner.imageFileId}',
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fill,
+          )
+        else
+          fill,
         // Step 2: a dark gradient from the bottom, so the text reads on any picture.
         DecoratedBox(
           decoration: BoxDecoration(
@@ -37,35 +63,22 @@ class GuestHeroSlide extends StatelessWidget {
             ),
           ),
         ),
-        // Step 3: the tag at the top left and the bookmark at the top right.
+        // Step 3: the badge at the top left.
         Positioned(
           top: IgongoSpace.md,
           left: IgongoSpace.md,
-          right: IgongoSpace.md,
-          child: Row(
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(color: p.primary, borderRadius: BorderRadius.circular(IgongoRadius.pill)),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: IgongoSpace.xxs),
-                  child: Text(
-                    stay.tag,
-                    style: context.text.labelSmall?.copyWith(color: p.onPrimary, fontWeight: FontWeight.w700),
-                  ),
-                ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: p.primary, borderRadius: BorderRadius.circular(IgongoRadius.pill)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.sm, vertical: IgongoSpace.xxs),
+              child: Text(
+                _badgeLabel,
+                style: context.text.labelSmall?.copyWith(color: p.onPrimary, fontWeight: FontWeight.w700),
               ),
-              const Spacer(),
-              // The bookmark is a placeholder: it does nothing until saving is wired.
-              IconButton.filled(
-                tooltip: 'Save',
-                onPressed: () {},
-                style: IconButton.styleFrom(backgroundColor: p.primaryDark, foregroundColor: p.onPrimary),
-                icon: const Icon(Icons.bookmark_border, size: IgongoSpace.lg),
-              ),
-            ],
+            ),
           ),
         ),
-        // Step 4: the eyebrow, title, description, price and the Book a room button at the bottom.
+        // Step 4: the title (two lines at most) and the subtitle (three at most), then the button.
         Positioned(
           left: IgongoSpace.md,
           right: IgongoSpace.md,
@@ -74,52 +87,31 @@ class GuestHeroSlide extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Icon(Icons.star_outline, size: IgongoSpace.md, color: p.onPrimary),
-                  const SizedBox(width: IgongoSpace.xxs),
-                  Text(
-                    stay.eyebrow,
-                    style: context.text.labelSmall?.copyWith(
-                      color: p.onPrimary,
-                      letterSpacing: 1.1,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: IgongoSpace.xxs),
-              Text(
-                stay.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              LimitedText(
+                banner.title,
+                maxLines: 2,
                 style: context.text.titleMedium?.copyWith(color: p.onPrimary, fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: IgongoSpace.xxs),
-              Text(
-                stay.description,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.bodySmall?.copyWith(color: p.onPrimary),
-              ),
+              if (banner.subtitle.isNotEmpty) ...[
+                const SizedBox(height: IgongoSpace.xxs),
+                LimitedText(
+                  banner.subtitle,
+                  maxLines: 3,
+                  style: context.text.bodySmall?.copyWith(color: p.onPrimary),
+                ),
+              ],
               const SizedBox(height: IgongoSpace.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      stay.price,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.text.labelMedium?.copyWith(color: p.onPrimary),
-                    ),
-                  ),
-                  FilledButton(
-                    onPressed: onBook,
-                    // Step 4a: a light button with the Igongo red words; red on light reads in both modes.
-                    style: FilledButton.styleFrom(backgroundColor: p.onPrimary, foregroundColor: p.primary),
-                    child: Text('Book a room', style: context.text.labelLarge?.copyWith(color: p.primary, fontWeight: FontWeight.w700)),
-                  ),
-                ],
+              // Step 4a: the red pill button with an arrow, as the design shows.
+              FilledButton.icon(
+                onPressed: onTap,
+                icon: const Icon(Icons.arrow_forward, size: IgongoSpace.md),
+                label: Text(_buttonLabel, style: context.text.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+                style: FilledButton.styleFrom(
+                  backgroundColor: p.primary,
+                  foregroundColor: p.onPrimary,
+                  minimumSize: const Size(0, IgongoTouch.minimum),
+                  shape: const StadiumBorder(),
+                ),
               ),
             ],
           ),

@@ -2,11 +2,23 @@
 // give the rider at the door.
 
 import '../../../shared/api/api_client.dart';
+import 'track_coords.dart';
+import 'track_order.dart';
 
 /// A delivery's tracking.
 class DeliveryTrack {
   /// Creates the tracking.
-  const DeliveryTrack({required this.status, required this.code, required this.minutes, this.riderName, this.eta});
+  const DeliveryTrack({
+    required this.status,
+    required this.code,
+    required this.minutes,
+    this.riderName,
+    this.eta,
+    this.order,
+    this.riderPhone,
+    this.rider,
+    this.destination,
+  });
 
   /// Reads it from the API's JSON.
   factory DeliveryTrack.fromJson(Json json) => DeliveryTrack(
@@ -15,6 +27,10 @@ class DeliveryTrack {
     minutes: (json['minutes'] as num?)?.toInt() ?? 0,
     riderName: json['riderName'] as String?,
     eta: json['eta'] as String?,
+    order: json['order'] is Json ? TrackOrder.fromJson(json['order'] as Json) : null,
+    riderPhone: json['riderPhone'] as String?,
+    rider: TrackCoords.fromJson(json['rider']),
+    destination: TrackCoords.fromJson(json['destination']),
   );
 
   /// The job's status.
@@ -31,4 +47,16 @@ class DeliveryTrack {
 
   /// When it should arrive (ISO time), once a rider has it.
   final String? eta;
+
+  /// The food order's lines, money and room; null for anything that is not food.
+  final TrackOrder? order;
+
+  /// The rider's phone number, for the call button; null when the rider's profile has none.
+  final String? riderPhone;
+
+  /// The rider's last position, only while the delivery is on the road.
+  final TrackCoords? rider;
+
+  /// Where the delivery goes, when the place has a map point.
+  final TrackCoords? destination;
 }
