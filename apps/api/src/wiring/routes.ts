@@ -39,6 +39,7 @@ import { mountManagerRoutes } from "./managers/manager-routes";
 import { mountRecordRoutes } from "./operations/record-routes";
 import { mountStockRoutes } from "./operations/stock-routes";
 import { mountStaffRoutes } from "./staff/staff-routes";
+import { mountPortalRoute } from "./staff/portal-route";
 
 /** The shell's context, seen through a module router's narrower type. */
 const api = (c: Context<ActorEnv>) => c as unknown as Context<ApiEnv>;
@@ -94,6 +95,8 @@ export function mountRoutes(app: Hono<ApiEnv>) {
   app.use("/api/notifications/*", moduleGate("notifications"));
   app.route("/api/notifications", createNotificationsRouter());
   mountStaffRoutes(app);
+  // The public card portal (no sign-in), read-only.
+  mountPortalRoute(app);
   mountGuestRoutes(app);
   mountManagerRoutes(app);
   mountRecordRoutes(app);

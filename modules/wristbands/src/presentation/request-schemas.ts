@@ -36,3 +36,6 @@ export const listQuery = z.object({
 
 /** `GET /wristbands/scans`. */
 export const scansQuery = z.object({ eventKey: eventKey.optional(), limit: z.coerce.number().int().min(1).max(500).default(100) });
+
+/** `GET /wristbands/tap?qr=`: the QR text read from a tapped band's link. */
+export const tapQuery = z.object({ qr: z.string().trim().min(1).max(300) });
