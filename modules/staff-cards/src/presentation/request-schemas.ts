@@ -31,3 +31,6 @@ export const listQuery = z.object({
   limit: z.coerce.number().int().min(1).max(200).default(50),
   offset: z.coerce.number().int().min(0).default(0),
 });
+
+/** `GET /cards/tap?qr=`: the QR text read from a tapped card's link. */
+export const tapQuery = z.object({ qr: z.string().trim().min(1).max(300) });

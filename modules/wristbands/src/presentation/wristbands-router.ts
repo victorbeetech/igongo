@@ -2,6 +2,7 @@
  * Wristbands HTTP routes, mounted by the gateway at `/api/wristbands`.
  *
  *   GET    /wristbands/summary          stock and bands out per event (S17-01, S17-02)
+ *   GET    /wristbands/tap?qr=          public profile for a tapped band link (no sign-in, no scan logged)
  *   GET    /wristbands                  list, by status, event or range (S17-05)
  *   POST   /wristbands/register-range   register new bands once (S17-03)
  *   POST   /wristbands/assign-range     give a range to an event (S17-06)
@@ -21,10 +22,11 @@ import { updateBand } from "../application/use-cases/mark-band";
 import { registerRange } from "../application/use-cases/register-range";
 import { resetRange } from "../application/use-cases/reset-range";
 import { scanBand } from "../application/use-cases/scan-band";
-import { bandQrText } from "../domain/band-codes";
+import { bandQrText, parseBandQr } from "../domain/band-codes";
+import { bandTapProfileOf } from "../domain/band-tap-profile";
 import type { Wristband } from "../domain/wristband";
 import { BAND_PERMISSIONS as P } from "./permissions";
-import { assignBody, listQuery, registerBody, resetBody, scanBody, scansQuery, updateBody } from "./request-schemas";
+import { assignBody, listQuery, registerBody, resetBody, scanBody, scansQuery, tapQuery, updateBody } from "./request-schemas";
 
 /** What the routes need, built per request by the gateway. */
 export interface WristbandsDeps {
@@ -48,6 +50,13 @@ function numberParam(c: Context<ActorEnv>): number {
 export function wristbandsRouter(deps: (c: Context<ActorEnv>) => WristbandsDeps) {
   return new Hono<ActorEnv>()
     .get("/summary", requirePermission(P.view), async (c) => c.json(await deps(c).bands.summary()))
+    // Public: what a stranger sees when they tap a band's link. Reads only; no scan is logged.
+    .get("/tap", zValidator("query", tapQuery), async (c) => {
+      const code = parseBandQr(c.req.valid("query").qr);
+      const band = code ? await deps(c).bands.get(code.bandNumber) : null;
+      if (!band || band.qrToken !== code?.qrToken) throw new AppError("not_found", "This wristband is not registered.");
+      return c.json(bandTapProfileOf(band));
+    })
     .get("/", requirePermission(P.view), zValidator("query", listQuery), async (c) => {
       const { from, to, ...rest } = c.req.valid("query");
       const items = await deps(c).bands.list({ ...rest, ...(from && to ? { range: { from, to } } : {}) });

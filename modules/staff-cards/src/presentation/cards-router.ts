@@ -6,6 +6,7 @@
  *   GET   /cards               the cards list (S16-08)
  *   POST  /cards               register a blank card (S16-13)
  *   POST  /cards/resolve       who owns this card (S16-15, S16-16, S16-17)
+ *   GET   /cards/tap?qr=       public profile for a tapped card link (no sign-in)
  *   GET   /cards/:id           detail with holder and history (S16-09)
  *   POST  /cards/:id/issue     give it to a staff member (S16-10)
  *   POST  /cards/:id/encode    link the NFC chip (S16-13)
@@ -26,8 +27,9 @@ import { resetCard } from "../application/use-cases/reset-card";
 import { findCard } from "../application/use-cases/resolve-card";
 import type { Card } from "../domain/card";
 import { cardQrText } from "../domain/card-codes";
+import { tapProfileOf } from "../domain/tap-profile";
 import { CARD_PERMISSIONS as P } from "./permissions";
-import { encodeBody, issueBody, listQuery, registerBody, scanBody } from "./request-schemas";
+import { encodeBody, issueBody, listQuery, registerBody, scanBody, tapQuery } from "./request-schemas";
 
 /** What the routes need, built per request by the gateway. */
 export interface CardsDeps {
@@ -69,6 +71,13 @@ export function cardsRouter(deps: (c: Context<ActorEnv>) => CardsDeps) {
         const card = await findCard(d.cards, c.req.valid("json"));
         if (!card) throw new AppError("not_found", "This card is not registered.");
         return c.json({ card: view(card), holder: card.staffId ? await d.staff.byId(card.staffId) : null });
+      })
+      // Public: what a stranger sees when they tap a card's link. Only the public profile is returned.
+      .get("/tap", zValidator("query", tapQuery), async (c) => {
+        const d = deps(c);
+        const card = await findCard(d.cards, { qr: c.req.valid("query").qr });
+        if (!card) throw new AppError("not_found", "This card is not registered.");
+        return c.json(tapProfileOf(card, card.staffId ? await d.staff.byId(card.staffId) : null));
       })
       .get("/:id", requirePermission(P.view), async (c) => {
         const d = deps(c);
