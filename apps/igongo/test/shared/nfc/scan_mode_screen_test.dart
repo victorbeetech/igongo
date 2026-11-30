@@ -4,7 +4,6 @@
 
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:igongo/shared/api/api_client.dart';
@@ -14,6 +13,7 @@ import 'package:igongo/shared/nfc/scan_mode.dart';
 import 'package:igongo/shared/nfc/scan_mode_screen.dart';
 import 'package:igongo/shared/session/session_controller.dart';
 import 'package:igongo/shared/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reader that never returns a tap until cancelled, so the loop is live when the screen closes.
 class _WaitingReader implements NfcReader {
