@@ -12,6 +12,7 @@ Everything in this script runs on real data from the API. No sample rows. The de
 | Attendance | Clocks the holder in or out at "Phone scan", with the time and a "late" flag. A double tap is refused. | `POST /api/attendance/station-clock` |
 | Who holds this card | Shows the holder, or for a wristband its event and status. Unassigned cards offer **Assign to a person**. | `POST /api/nfc/tap` |
 | Salary | Shows the holder's lifetime net pay and payslip count. Read only. | `GET /api/earnings/staff/:id` |
+| Enrol cards | Batch enrolling: each blank card gets a person from its **Assign to a person** button, and the scanner stays on. A held card is left alone. | `POST /api/nfc/tap`, `POST /api/cards`, `POST /api/cards/:id/issue` |
 
 Every mode also handles:
 
@@ -41,6 +42,28 @@ Steps on stage:
 6. **Already owned.** Tap the same card again in this mode: its holder shows. Tap **Move to someone else**, pick another person: the dialog says it will move, confirm.
 7. **Unknown chip and typed fallback.** Tap a chip nobody registered: "Chip not registered", then assign. Then tap **Type the card number instead** and enter `C-00001`: the same result, with no chip needed.
 8. **Wristband.** In *Who holds this card*, tap a wristband: its number, status and event. In *Meals*, the same tap says "Use a staff card".
+
+## How to enrol cards (tap by tap)
+
+Do the staff member first, then the card, then scan.
+
+**On the phone (admin or supervisor):**
+
+1. Open the app and go to the home. Under **NFC scan**, tap **Enrol cards**.
+2. Tap **Start scanning**.
+3. Hold a blank card to the phone. The result says **Chip not registered** or **Card not assigned**.
+4. Tap **Assign to a person** on that result card.
+5. Type the staff name or number and tap **Search staff**. Tap the right person, then **Give card**.
+6. The scanner is still on. Tap the next blank card and repeat from step 4. A card already held says **Already held by** and is left alone.
+7. Tap **Stop scanning** when done. To move a held card, use **Who holds this card**.
+
+**On the web (admin):**
+
+1. Open **Staff cards**. Type the card's chip UID (from the phone's result) in **Enrol a card**, then tap **Enrol card to stock**.
+2. Open the new card from the list. Under **Issue this card to**, choose the person and tap **Issue card**.
+3. The printable Staff ID card for that person is on the same page. Print it with **Print card**.
+
+**The full set-up order:** create the staff member, print their Staff ID card, enrol the card (phone or web), then scan for meals and attendance.
 
 ## What needs the owner's hands
 
