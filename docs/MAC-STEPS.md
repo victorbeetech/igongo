@@ -33,7 +33,7 @@ flutter build ipa --dart-define-from-file=config/firebase-app.json   # with push
 flutter build ipa                                                    # without push (still works)
 ```
 
-`flutter build ipa` signs and archives in one go. NFC is already on in the project (the NFC Tag Reading entitlement for NDEF and TAG is in `ios/Runner/Runner.entitlements`, and the App ID must have **NFC Tag Reading** ticked in the Apple developer portal, which Xcode does on the first archive). If it says "No signing certificate" or similar, do the Xcode way once:
+`flutter build ipa` signs and archives in one go. NFC is already on in the project (the NFC Tag Reading entitlement for TAG is in `ios/Runner/Runner.entitlements`; NDEF is not used and must not be listed, because App Store Connect rejects it with error 90778, and the App ID must have **NFC Tag Reading** ticked in the Apple developer portal, which Xcode does on the first archive). If it says "No signing certificate" or similar, do the Xcode way once:
 
 1. `open ios/Runner.xcworkspace`
 2. Left panel: click **Runner** (blue icon), then the **Runner** target, then **Signing & Capabilities**.
@@ -50,10 +50,10 @@ flutter build ipa                                                    # without p
 Each upload needs a higher build number. For iPhone, pass it on the command line so the Android build number stays small (Android rejects numbers above about 2.1 billion):
 
 ```bash
-flutter build ipa --build-number=202611301800   # use the date and time of this build, same style as before
+flutter build ipa --build-number=202611302140   # the fix build for the NFC error (90778); use a newer date-time for later builds
 ```
 
-Use the date-style number (year, month, day, hour, minute), which is higher than the last upload. The last TestFlight builds were `202611231430` and `202611231405`.
+Use the date-style number (year, month, day, hour, minute), which is higher than the last upload. The last TestFlight builds were `202611231430` and `202611231405`. The build that failed with error 90778 (NDEF in the NFC entitlement) was never accepted, so `202611302140` is safe to use.
 
 ## Android on Google Play (optional, later)
 
