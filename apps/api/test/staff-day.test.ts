@@ -211,6 +211,9 @@ describe("a staff member's day", () => {
     expect((await gate.call("POST", "/api/nfc/tap", { uid: "04F0E1D2C3B402" })).body).toMatchObject({ kind: "wristband", band: { bandNumber: 2, status: "assigned", eventName: "Gala" } });
     expect((await gate.call("POST", "/api/nfc/tap", { uid: "04AAAAAAAAAAAA" })).body).toEqual({ kind: "unknown", uid: "04AAAAAAAAAAAA" });
     expect((await gate.call("POST", "/api/nfc/tap", { uid: "not a uid" })).status).toBe(400);
+    // No chip to tap? Typing the card number finds the same card, with the QR text for the actions.
+    expect((await gate.call("POST", "/api/nfc/tap", { cardNumber: "c-00001" })).body).toMatchObject({ kind: "staff-card", holder: { name: "Sam" } });
+    expect(((await gate.call("POST", "/api/nfc/tap", { cardNumber: "C-00001" })).body["card"] as { qr: string }).qr).toMatch(/.+/);
     expect((await sam.call("POST", "/api/nfc/tap", { uid: "04B1C2D3E4F501" })).status).toBe(403);
   });
 });
