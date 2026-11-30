@@ -36,7 +36,11 @@ abstract final class ViewRules {
     // A staff account always has the base role, even when its role list came back empty.
     final fallback = session.isStaff ? 'staff-base' : 'guest';
     final key = known.firstWhere((k) => !_baseRoles.contains(k), orElse: () => known.isEmpty ? fallback : known.first);
-    return roles[key]!;
+    final picked = roles[key]!;
+    // A staff account never draws the guest role, even when its only known role key is the guest one.
+    // That made a staff member's home open the guest menu ("Guest / Client") after switching to the staff app.
+    if (session.isStaff && picked.isClient) return roles['staff-base'] ?? picked;
+    return picked;
   }
 
   /// The state every screen shows: the previewed one for the super admin, else normal.

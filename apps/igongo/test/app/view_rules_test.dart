@@ -36,4 +36,10 @@ void main() {
     final role = ViewRules.role(prefs, _person(isStaff: true, roleKeys: const ['staff-base', 'receptionist']));
     expect(role.key, 'receptionist');
   });
+
+  test('a staff account whose only known role is the guest role still gets a staff role, never the guest menu', () {
+    final role = ViewRules.role(prefs, _person(isStaff: true, roleKeys: const ['guest']));
+    expect(role.key, 'staff-base');
+    expect(role.isClient, isFalse);
+  });
 }
