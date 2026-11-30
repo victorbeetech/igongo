@@ -209,9 +209,14 @@ class MyProfileScreen extends ConsumerWidget {
               if (session.isStaff)
                 ProfileActionRow(
                   title: 'Switch to client view',
+                  subtitle: 'See the app as a guest',
                   icon: Icons.swap_horiz,
                   tone: ProfileRowTone.neutral,
-                  onTap: () => screen.open('S00-23'),
+                  // Same switch as Switch to Guest App on this screen: flip to the guest app, then open its home.
+                  onTap: () {
+                    ref.read(staffViewProvider.notifier).state = false;
+                    screen.open('S00-21');
+                  },
                 ),
               if (!session.isStaff && actions.allowSelfDelete)
                 ProfileActionRow(

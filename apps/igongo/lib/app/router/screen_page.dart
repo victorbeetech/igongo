@@ -13,6 +13,7 @@ import '../../shared/screens/platform/web_only_layout.dart';
 import '../../shared/screens/screen_layout.dart';
 import '../../shared/states/state_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/states/view_state.dart';
 import '../catalog/catalog_index.dart';
 import '../navigation/open_target.dart';
@@ -59,7 +60,8 @@ class _ScreenPageState extends ConsumerState<ScreenPage> {
     // The real person's role and state; the preview choices only for the super admin.
     final session = ref.watch(sessionProvider).valueOrNull;
     final state = ViewRules.state(prefs, session);
-    final role = ViewRules.role(prefs, session);
+    // The staff switch decides the guest or staff role, so the body matches the bar.
+    final role = ViewRules.role(prefs, session, staffView: ref.watch(staffViewProvider));
     final screen = ScreenContext(
       spec: spec,
       module: module,

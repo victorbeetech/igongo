@@ -42,4 +42,13 @@ void main() {
     expect(role.key, 'staff-base');
     expect(role.isClient, isFalse);
   });
+
+  test('a staff member in the guest app gets the guest role, and in the staff app the staff role', () {
+    final staff = _person(isStaff: true, roleKeys: const ['staff-base', 'receptionist']);
+    expect(ViewRules.role(prefs, staff, staffView: false).key, 'guest');
+    expect(ViewRules.role(prefs, staff, staffView: true).key, 'receptionist');
+    // Switching back and forth gives the right role each time.
+    expect(ViewRules.role(prefs, staff, staffView: false).isClient, isTrue);
+    expect(ViewRules.role(prefs, staff, staffView: true).isClient, isFalse);
+  });
 }
