@@ -31,6 +31,9 @@ class BottomBar extends ConsumerWidget {
   static const _me = ('S00-31', 'Me', Icons.person_outline);
   static const _food = ('S62-01', 'Food', Icons.restaurant_outlined);
   static const _bookings = ('S67-01', 'Bookings', Icons.event_available_outlined);
+  // Step 0: the staff base tabs from the Everyone portal design: Tasks and the Notice board sit between Home and Me.
+  static const _tasks = ('S42-01', 'Tasks', Icons.checklist_outlined);
+  static const _notice = ('S49-01', 'Notice', Icons.campaign_outlined);
 
   /// The guest tabs, always the same.
   static const _guestTabs = <_Tab>[_home, _food, _bookings, _me];
@@ -96,7 +99,8 @@ class BottomBar extends ConsumerWidget {
         .where(index.screens.containsKey)
         .take(3)
         .toList();
-    if (set.isEmpty) return const [_home, _me];
+    // Step 1: with no layout tabs yet, a staff member gets the base four: Home, Tasks, Notice board and Me.
+    if (set.isEmpty) return const [_home, _tasks, _notice, _me];
     return [_home, for (final id in set) (id, index.nameOf(id), ModuleIcons.of(index.screens[id]!.module)), _me];
   }
 }
