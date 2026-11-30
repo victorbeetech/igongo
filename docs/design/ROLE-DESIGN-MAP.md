@@ -10,8 +10,8 @@ Every role in docs/roles (121 role files) mapped to a Stitch family in design/st
 | Department managers | igongo_department_managers_family_portal | 16 | Not started |
 | Leadership | igongo_leadership_family_portal | 5 | Not started |
 | Guests and clients | igongo_guests_and_clients_family_portal (and _updated) | 3 | Guest app, separate work |
-| Partners and suppliers | none | 5 | **No design. Needs a design or your decision** |
-| System | none | 2 | **No design. Needs a decision (system accounts may not need a portal)** |
+| Partners and suppliers | none | 5 | Out of scope for portals (confirmed) |
+| System | none | 2 | Out of scope for portals (confirmed) |
 
 Design folders not tied to a role level: image.png_1 to image.png_7 (screens without a family, to check), igongo_heritage_portal (design rules).
 
