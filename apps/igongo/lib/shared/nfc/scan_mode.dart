@@ -16,7 +16,10 @@ enum ScanMode {
   salary('Salary', 'Each tap shows the staff member\'s pay so far.', Icons.payments_outlined),
 
   /// Each tap shows who holds the card, and offers to assign a blank one.
-  lookUp('Who holds this card', 'Each tap shows the holder, or assigns a blank card.', Icons.badge_outlined);
+  lookUp('Who holds this card', 'Each tap shows the holder, or assigns a blank card.', Icons.badge_outlined),
+
+  /// Batch enrolling: the reader stays on, and each blank card gets a person from its Assign button.
+  enrol('Enrol cards', 'Tap a blank card, pick the person, then tap the next card.', Icons.how_to_reg_outlined);
 
   /// Creates a mode.
   const ScanMode(this.label, this.help, this.icon);

@@ -27,7 +27,24 @@ Future<ScanOutcome> performScan(ScanMode mode, NfcTap tap, NfcApi api, {required
     ScanMode.meals => _meal(tap, api, now),
     ScanMode.attendance => _clock(tap, api, now),
     ScanMode.salary => _salary(tap, api, now),
+    ScanMode.enrol => _enrolCheck(tap, now),
   };
+}
+
+/// Enrol mode on a card that already has a holder: say who holds it and stop there (moving needs Who holds this card).
+ScanOutcome _enrolCheck(NfcTap tap, DateTime now) {
+  // Step 1: a held card is left alone in batch enrolling, so nobody is moved by accident.
+  if (tap.holderStaffId != null) {
+    return ScanOutcome(
+      tone: OutcomeTone.already,
+      title: 'Already held by ${tap.holderName ?? 'someone'}',
+      detail: '${tap.cardNumber ?? 'This card'} is enrolled. Move it in Who holds this card.',
+      tap: tap,
+      at: now,
+    );
+  }
+  // Step 2: a card with no holder is handled by performScan's first steps, so this only guards the switch.
+  return ScanOutcome(tone: OutcomeTone.needsCard, title: 'Card not assigned', detail: 'Assign it to a person to enrol it.', tap: tap, at: now);
 }
 
 /// Shows who holds the card (or the wristband's event).

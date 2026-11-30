@@ -46,6 +46,7 @@ function CardBody({ card, holder, history }: { card: StaffCardRecord; holder: St
           {card.status === "active" && <Button variant="danger" onClick={() => act.mutate({ action: "lost" })}>Report lost</Button>}
         </div>
       </Card>
+      {/* Enrol step 2: a card in stock is given to a person here. */}
       {card.status === "unassigned" && <IssueForm onIssue={(staffId) => act.mutate({ action: "issue", body: { staffId } })} busy={act.isPending} />}
       <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); act.mutate({ action: "encode", body: { uid } }); }}>
         <div className="min-w-56 flex-1"><TextInput label="Chip UID (tap the card on the encoder)" value={uid} onChange={setUid} /></div>
