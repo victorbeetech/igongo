@@ -17,12 +17,10 @@ import '../../../../shared/services/services_place.dart';
 import '../../../../shared/home_content/application/home_content_provider.dart';
 import '../../../../shared/home_content/domain/home_content.dart';
 import '../../../../shared/session/session_controller.dart';
-import '../../../../shared/screens/home/tile_grid.dart';
 import '../../../../shared/screens/parts/screen_list_view.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/icons/module_icons.dart';
 import '../../../../shared/ui/section/section_header.dart';
-import '../../../../shared/ui/tile/home_tile.dart';
 import 'guest/guest_hero_section.dart';
 import 'guest/guest_contact_footer.dart';
 import 'guest/guest_dish_section.dart';
@@ -36,6 +34,7 @@ import 'guest/guest_status_strip.dart';
 import 'guest/guest_top_bar.dart';
 import 'role_header.dart';
 import 'staff_base/staff_home_header.dart';
+import 'staff_base/staff_base_tiles.dart';
 import 'staff_base/staff_pulse_card.dart';
 
 /// The home screen of the current role.
@@ -149,20 +148,11 @@ class RoleHomeScreen extends ConsumerWidget {
           // Step 6: the contact footer.
           const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: GuestContactFooter()),
         ] else ...[
-          // Staff: the role's tiles, then the staff shortcuts.
+          // Staff: the role's tiles, two to a row, each reading its own real data.
           const SectionHeader('Operational Tiles'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
-            child: TileGrid(
-              children: [
-                for (final tile in role.tiles)
-                  HomeTile(
-                    label: tile.label,
-                    icon: ModuleIcons.of(tile.screenId.substring(1, 3)),
-                    onTap: () => screen.open(tile.screenId),
-                  ),
-              ],
-            ),
+            child: StaffBaseTiles(tiles: role.tiles, onOpen: screen.open),
           ),
         ],
       ],
