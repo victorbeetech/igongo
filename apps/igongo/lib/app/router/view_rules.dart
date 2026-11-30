@@ -26,11 +26,14 @@ abstract final class ViewRules {
       prefs.previewMode && (session == null || session.isSuperAdmin);
 
   /// The role whose home and menu show.
-  static RoleSpec role(AppPreferences prefs, Session? session) {
+  /// [staffView] is the staff member's switch: false shows the guest app (the guest role), true the staff app.
+  static RoleSpec role(AppPreferences prefs, Session? session, {bool staffView = true}) {
     final roles = CatalogIndex.instance.roles;
     if (previewOn(prefs, session)) return roles[prefs.roleKey] ?? CatalogIndex.instance.defaultRole;
     if (session == null) return roles['guest']!;
     if (session.isSuperAdmin) return roles['super-admin'] ?? CatalogIndex.instance.defaultRole;
+    // A staff member in the guest app sees the guest home and menu, whatever their staff roles are.
+    if (session.isStaff && !staffView) return roles['guest']!;
     // The person's most specific role the app knows, else their base role.
     final known = session.roleKeys.where(roles.containsKey).toList();
     // A staff account always has the base role, even when its role list came back empty.
