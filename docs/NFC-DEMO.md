@@ -12,6 +12,7 @@ Everything in this script runs on real data from the API. No sample rows. The de
 | Attendance | Clocks the holder in or out at "Phone scan", with the time and a "late" flag. A double tap is refused. | `POST /api/attendance/station-clock` |
 | Who holds this card | Shows the holder, or for a wristband its event and status. Unassigned cards offer **Assign to a person**. | `POST /api/nfc/tap` |
 | Salary | Shows the holder's lifetime net pay and payslip count. Read only. | `GET /api/earnings/staff/:id` |
+| Guest check-in | Opens the ticket check screen (read first). A guest's signed ticket QR shows Valid, Used, Forged, Cancelled or Not paid. Check-in is allowed only when the verdict is Valid, and the server enforces it. A typed booking number can't check a guest in. | `POST /api/rooms/tickets/verify`, `POST /api/rooms/tickets/check-in` |
 | Enrol cards | Batch enrolling: each blank card gets a person from its **Assign to a person** button, and the scanner stays on. A held card is left alone. | `POST /api/nfc/tap`, `POST /api/cards`, `POST /api/cards/:id/issue` |
 
 Every mode also handles:
@@ -73,6 +74,8 @@ Do the staff member first, then the card, then scan.
 - **Projector:** show the phone with a screen mirror, or read the result cards aloud.
 
 ## Not built yet (say so on stage, if asked)
+
+- **Guest check-in by chip.** Guest check-in uses the signed ticket QR, not a chip. Linking a guest's card or wristband to their booking is the next step, after the other modes.
 
 - **Leave, shift check, access, guest check-in, room and orders modes.** The endpoints for them are not mapped in the NFC tap yet. Each would be one value in `scan_mode.dart` and one case in `scan_actions.dart`.
 - **Mark salary paid.** The Salary mode only shows pay. Marking it paid is a separate step that needs its own confirmation.
