@@ -21,7 +21,6 @@ import '../../../../shared/screens/home/tile_grid.dart';
 import '../../../../shared/screens/parts/screen_list_view.dart';
 import '../../../../shared/ui/button/igongo_button.dart';
 import '../../../../shared/ui/icons/module_icons.dart';
-import '../../../../shared/ui/list_row/igongo_list_row.dart';
 import '../../../../shared/ui/section/section_header.dart';
 import '../../../../shared/ui/tile/home_tile.dart';
 import 'guest/guest_hero_section.dart';
@@ -36,7 +35,8 @@ import 'guest/guest_whatsapp_strip.dart';
 import 'guest/guest_status_strip.dart';
 import 'guest/guest_top_bar.dart';
 import 'role_header.dart';
-import 'role_shortcuts.dart';
+import 'staff_base/staff_home_header.dart';
+import 'staff_base/staff_pulse_card.dart';
 
 /// The home screen of the current role.
 class RoleHomeScreen extends ConsumerWidget {
@@ -94,6 +94,11 @@ class RoleHomeScreen extends ConsumerWidget {
             padding: EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.sm, IgongoSpace.lg, 0),
             child: GuestStatusStrip(),
           ),
+        ] else if (session != null) ...[
+          // Step 1a: the staff header and the base pulse card, as the Everyone base portal design shows.
+          StaffHomeHeader(session: session, onBell: () => screen.open('S00-28')),
+          const SizedBox(height: IgongoSpace.md),
+          StaffPulseCard(session: session, roleName: role.name, tileCount: role.tiles.length),
         ] else
           Padding(
             padding: const EdgeInsets.all(IgongoSpace.lg),
@@ -145,7 +150,7 @@ class RoleHomeScreen extends ConsumerWidget {
           const Padding(padding: EdgeInsets.all(IgongoSpace.lg), child: GuestContactFooter()),
         ] else ...[
           // Staff: the role's tiles, then the staff shortcuts.
-          const SectionHeader('Today'),
+          const SectionHeader('Operational Tiles'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg),
             child: TileGrid(
@@ -159,13 +164,6 @@ class RoleHomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SectionHeader('Shortcuts'),
-          for (final s in RoleShortcut.staff)
-            IgongoListRow(
-              title: s.label,
-              leading: Icon(ModuleIcons.of(s.targetId.substring(1, 3))),
-              onTap: () => screen.open(s.targetId),
-            ),
         ],
       ],
     );
