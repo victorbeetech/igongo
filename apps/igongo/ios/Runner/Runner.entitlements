@@ -5,7 +5,8 @@
      automatic signing does that the first time it archives.
      - aps-environment: push notifications (module 10). Xcode switches it to
        "production" when the app is archived for the App Store.
-     - nfc.readersession.formats: reading the NFC staff cards and wristbands (NDEF and TAG).
+     - nfc.readersession.formats: reading the NFC staff cards and wristbands by tag
+       (TAG only: Apple rejects NDEF with SDK 27 on the App Store upload).
      - applesignin: Sign in with Apple (module 04, Users & Login). -->
 <plist version="1.0">
 <dict>
@@ -13,7 +14,6 @@
 	<string>development</string>
 	<key>com.apple.developer.nfc.readersession.formats</key>
 	<array>
-		<string>NDEF</string>
 		<string>TAG</string>
 	</array>
 	<key>com.apple.developer.applesignin</key>
