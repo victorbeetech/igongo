@@ -243,6 +243,35 @@ No key is written in the repository. The code is `modules/payments/src/infrastru
 
 **Exact steps:** send the final numbers and address. Claude then changes them in one file, `apps/igongo/lib/shared/contact/contact_details.dart`. For the WhatsApp number, the super admin sets it in the web settings (Hotel profile, "Whatsapp").
 
+---
+
+## Demo content and stand-in photos (1 Dec 2026)
+
+**Status:** the live API now holds believable Igongo Country Hotel content. Prices include VAT 18%. Nothing is hard-coded: change any of it in the super admin.
+
+**Photos to replace:** each record below uses a stand-in photo from the app's bundled hotel photos (`apps/igongo/assets/photos/`). Upload the real photo in the super admin for the record, then it replaces the stand-in.
+
+| Record | Stand-in photo |
+|---|---|
+| Dish: Grilled tilapia with matooke | food-fish.jpg |
+| Dish: Chicken grill with chips | food-dish.jpg |
+| Dish: Fish luwombo | food-fish-plated.jpg |
+| Dish: other 16 dishes | none (tinted box) until you upload photos |
+| Service: Executive room | room-deluxe.jpg |
+| Service: Chalet | hotel-cottages.jpg |
+| Service: Erijukiro Museum | museum-desk.jpg |
+| Service: Eclipse Hill | hotel-monument.jpg |
+| Service: Heated pool | hotel-pool.jpg |
+| Service: Spa and sauna | room-bathroom-shower.jpg |
+| Service: Conferences, weddings and banquets | hotel-gardens.jpg |
+| Service: Craft Village | igongo-hut.jpg |
+| Service: Safari (hidden until Apex HTI) | hotel-cattle-statue.jpg |
+
+**Names to confirm:** the restaurant "Kaahwa Kanuzire" was renamed "Kahwa Restaurant" for the demo. Confirm the three restaurant names with the hotel.
+
+**Prices to confirm:** Executive room UGX 450,000 a night, Chalet UGX 350,000 a night, museum UGX 20,000 a person, heated pool UGX 10,000 a day pass, spa and sauna UGX 60,000 a session. Eclipse Hill, conferences and Safari are on enquiry (price 0).
+
+**Home hero carousel (app change needed):** the Home hero carousel is a hard-coded demo list in the app (`apps/igongo/lib/modules/m00_app_shell/presentation/role_home/guest/guest_hero_stay.dart`). It does not read the API's hero banners, so editing banners in the super admin will not change it. Fixing that needs an app change to read the live list, then a rebuild.
 ## Security review (28 Nov 2026)
 
 Full results: [SECURITY-CHECKLIST.md](SECURITY-CHECKLIST.md).
