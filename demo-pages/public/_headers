@@ -1,0 +1,3 @@
+# Keeps the demo pages out of search engines while they are shared by link.
+/*
+  X-Robots-Tag: noindex, nofollow
