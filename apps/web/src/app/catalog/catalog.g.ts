@@ -1924,7 +1924,7 @@ export const allRoles: RoleSpec[] = [
     "level": "Guests and clients",
     "tiles": [
       [
-        "Book a room",
+        "Order now",
         "S67-01"
       ],
       [
