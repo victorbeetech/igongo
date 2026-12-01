@@ -5,12 +5,19 @@
  * on Mondays; a pool attendant cannot see reports at all.
  */
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { runScheduledReports } from "../src/shell/run-scheduled-reports";
 import { testApi, testEnv } from "./helpers";
 
 describe("saved reports", () => {
+  // Freeze the clock at 03:00 UTC on 1 Dec, before the 7 AM Kampala job, so the
+  // by-hand run below is not counted as today's scheduled run. Real time would
+  // make this test pass only in the early morning.
+  afterEach(() => vi.useRealTimers());
+
   it("saves, runs by hand and on schedule, and keeps every run", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T03:00:00Z"));
     // A hotel with a super admin and one pool attendant.
     const t = await testApi();
     // The owner: set-up claimed and 2-step on, as the console requires.
