@@ -5,19 +5,25 @@
  * on Mondays; a pool attendant cannot see reports at all.
  */
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runScheduledReports } from "../src/shell/run-scheduled-reports";
 import { testApi, testEnv } from "./helpers";
 
 describe("saved reports", () => {
-  // Freeze the clock at 03:00 UTC on 1 Dec, before the 7 AM Kampala job, so the
-  // by-hand run below is not counted as today's scheduled run. Real time would
-  // make this test pass only in the early morning.
-  afterEach(() => vi.useRealTimers());
+  // Fix the clock (only Date, so PGlite and the HTTP layer still run normally)
+  // to 30 Nov 2026 noon UTC. The by-hand run is stamped with this clock, so it
+  // falls on a different hotel day from the 7 AM runs below. Without the fix the
+  // test depended on the real date and failed once the real clock passed 04:00 UTC.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-30T12:00:00Z"));
+  });
+  // Put the real clock back for the other test files.
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it("saves, runs by hand and on schedule, and keeps every run", async () => {
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-12-01T03:00:00Z"));
     // A hotel with a super admin and one pool attendant.
     const t = await testApi();
     // The owner: set-up claimed and 2-step on, as the console requires.
