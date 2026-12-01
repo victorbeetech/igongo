@@ -9,11 +9,13 @@
  */
 
 import { zValidator } from "@hono/zod-validator";
+import type { AccountLookup } from "@igongo/contracts/hr-records";
 import type { RoleAssigner } from "@igongo/contracts/roles-permissions";
 import { actorOf, AppError, recordChange, requirePermission, scopeReaches, staffScope, type ActorEnv, type ChangeContext } from "@igongo/core";
 import { Hono, type Context } from "hono";
 import type { StaffRepository } from "../application/ports/staff-repository";
-import { enrolStaff } from "../application/use-cases/enrol-staff";
+import { enrolStaff, type EnrolStaffInput } from "../application/use-cases/enrol-staff";
+import { resolveLinkedAccount } from "../application/use-cases/resolve-linked-account";
 import { updateStaff } from "../application/use-cases/update-staff";
 import { HR_PERMISSIONS as P } from "./permissions";
 import { enrolBody, searchQuery, updateBody } from "./request-schemas";
@@ -22,6 +24,8 @@ import { enrolBody, searchQuery, updateBody } from "./request-schemas";
 export interface HrDeps {
   staff: StaffRepository;
   roles: RoleAssigner;
+  /** Finds an account by the person's ID, from Users & Login. */
+  accounts: AccountLookup;
   change: ChangeContext;
 }
 
@@ -51,7 +55,9 @@ export function hrRouter(deps: (c: Context<ActorEnv>) => HrDeps) {
         return c.json({ items: await deps(c).staff.search(filter) });
       })
       .post("/staff", requirePermission(P.create), zValidator("json", enrolBody), async (c) => {
-        return c.json(await enrolStaff(deps(c), deps(c).change, c.req.valid("json")), 201);
+        // The person's ID (if typed) finds the account and fills in name and email.
+        const input = await resolveLinkedAccount(deps(c).accounts, c.req.valid("json"), { fillDetails: true });
+        return c.json(await enrolStaff(deps(c), deps(c).change, input as EnrolStaffInput), 201);
       })
       .get("/staff/:id", async (c) => {
         const scope = await viewScope(c);
@@ -65,7 +71,8 @@ export function hrRouter(deps: (c: Context<ActorEnv>) => HrDeps) {
         return c.json(member);
       })
       .patch("/staff/:id", requirePermission(P.edit), zValidator("json", updateBody), async (c) => {
-        return c.json(await updateStaff(deps(c), deps(c).change, c.req.param("id"), c.req.valid("json")));
+        const input = await resolveLinkedAccount(deps(c).accounts, c.req.valid("json"), { fillDetails: false });
+        return c.json(await updateStaff(deps(c), deps(c).change, c.req.param("id"), input));
       })
   );
 }

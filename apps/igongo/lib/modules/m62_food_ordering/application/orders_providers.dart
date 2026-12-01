@@ -16,8 +16,10 @@ import '../domain/outlet.dart';
 /// The food APIs on the app's client.
 final ordersApiProvider = Provider((ref) => OrdersApi(ref.watch(apiClientProvider)));
 
-/// Outlets guests may order from.
-final outletsProvider = FutureProvider.autoDispose<List<Outlet>>((ref) {
+/// The venues guests may order from: exactly the super admin's venues that are
+/// switched on, as the server sends them. No sample venue is ever added here, so
+/// the Food venue carousel never shows a venue the hotel did not set up.
+final outletsProvider = FutureProvider.autoDispose<List<Outlet>>((ref) async {
   ref.watch(sessionProvider);
   return ref.watch(ordersApiProvider).outlets();
 });

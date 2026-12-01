@@ -155,11 +155,65 @@ describe("a staff member's day", () => {
     expect(((await events("GET", "/api/wristbands/scans")).body["items"] as unknown[]).length).toBe(4);
   });
 
+  it("enrols a guest by the ID on their profile: name and email fill in, and they become staff", async () => {
+    const { hr, owner, phone, client } = await hotel();
+    // A guest signs up in the app and reads the ID off their profile (6 to 10 digits).
+    const guest = phone();
+    const signUp = await guest("POST", "/api/auth/sign-up/email", { name: "Gina Okello", email: "gina@example.com", password: "Gina pass 1234" });
+    const userId = String((signUp.body["user"] as { id: string }).id);
+    const displayId = String(((await guest("GET", "/api/users/me")).body["account"] as { displayId: string }).displayId);
+    expect(displayId).toMatch(/^\d{6,10}$/);
+    // A guest account must have a verified email before it can be staff (Google and Apple sign-ups already are).
+    await client.exec(`UPDATE users_login."user" SET email_verified = true WHERE id = '${userId}'`);
+
+    // What the owner did first: the ID typed where the internal account ID goes. It links to no account, so it is refused.
+    const wrong = await hr("POST", "/api/hr/staff", { name: "Gina Okello", userId: displayId });
+    expect(wrong.status).toBe(404);
+    // Neither is a malformed ID accepted, nor one that nobody has.
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: "12345" })).status).toBe(400);
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: "9999999999" })).status).toBe(404);
+    // No name and no ID is refused.
+    expect((await hr("POST", "/api/hr/staff", { department: "kitchen" })).status).toBe(400);
+
+    // The ID alone: the name and email come from the account, and the account is linked.
+    const enrolled = await hr("POST", "/api/hr/staff", { accountNumber: displayId, department: "kitchen", jobTitle: "Waiter" });
+    expect(enrolled.status).toBe(201);
+    expect(enrolled.body).toMatchObject({ name: "Gina Okello", email: "gina@example.com", userId, department: "kitchen" });
+    // The account is now a staff account that holds the staff base role.
+    expect((await owner("GET", `/api/users/${userId}`)).body).toMatchObject({ kind: "staff" });
+    expect((await guest("GET", "/api/access/me")).body).toMatchObject({ isStaff: true });
+    // The same person cannot be enrolled twice.
+    expect((await hr("POST", "/api/hr/staff", { accountNumber: displayId })).status).toBe(409);
+  });
+
   it("turns one module off without touching the others", async () => {
     const { owner, hr } = await hotel();
     expect((await owner("PATCH", "/api/admin/modules/attendance", { enabled: false })).status).toBe(200);
     expect((await hr("GET", "/api/attendance/board")).body).toMatchObject({ error: "module_disabled" });
     expect((await hr("GET", "/api/notices")).status).toBe(200);
     expect((await hr("GET", "/api/hr/staff")).status).toBe(200);
+  });
+
+  it("tells one NFC tap what the chip is: a card with its holder, a wristband, or an unknown chip", async () => {
+    const { hr, person } = await hotel();
+    // Sam holds card C-00001; Gail on the gate can tap; Sam cannot see other people's cards.
+    const sam = await person("Sam", "kitchen");
+    const gate = await person("Gail", "security", ["role_gatekeeper"]);
+    const card = (await hr("POST", "/api/cards", { uid: "04:b1:c2:d3:e4:f5:01" })).body as { cardId: string };
+    await hr("POST", `/api/cards/${card.cardId}/issue`, { staffId: sam.staff.staffId });
+    // An event wristband, band 2, encoded and assigned to a gala.
+    const events = (await person("Eve", "events", ["role_events-manager"])).call;
+    await events("POST", "/api/wristbands/register-range", { from: 1, to: 5 });
+    await events("POST", "/api/wristbands/assign-range", { from: 1, to: 5, eventKey: "gala", eventName: "Gala" });
+    expect((await events("PATCH", "/api/wristbands/2", { uid: "04:f0:e1:d2:c3:b4:02" })).status).toBe(200);
+    // One tap per chip: the card shows its holder, the band its event, anything else is unknown.
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04:B1:C2:D3:E4:F5:01" })).body).toMatchObject({ kind: "staff-card", card: { cardNumber: "C-00001", status: "active" }, holder: { name: "Sam" } });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04F0E1D2C3B402" })).body).toMatchObject({ kind: "wristband", band: { bandNumber: 2, status: "assigned", eventName: "Gala" } });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "04AAAAAAAAAAAA" })).body).toEqual({ kind: "unknown", uid: "04AAAAAAAAAAAA" });
+    expect((await gate.call("POST", "/api/nfc/tap", { uid: "not a uid" })).status).toBe(400);
+    // No chip to tap? Typing the card number finds the same card, with the QR text for the actions.
+    expect((await gate.call("POST", "/api/nfc/tap", { cardNumber: "c-00001" })).body).toMatchObject({ kind: "staff-card", holder: { name: "Sam" } });
+    expect(((await gate.call("POST", "/api/nfc/tap", { cardNumber: "C-00001" })).body["card"] as { qr: string }).qr).toMatch(/.+/);
+    expect((await sam.call("POST", "/api/nfc/tap", { uid: "04B1C2D3E4F501" })).status).toBe(403);
   });
 });

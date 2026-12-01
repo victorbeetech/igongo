@@ -13,12 +13,14 @@ import '../../shared/screens/platform/web_only_layout.dart';
 import '../../shared/screens/screen_layout.dart';
 import '../../shared/states/state_view.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/states/view_state.dart';
 import '../catalog/catalog_index.dart';
 import '../navigation/open_target.dart';
 import '../shell/app_shell.dart';
 import '../shell/chrome_rules.dart';
 import 'view_rules.dart';
+import 'hand_made_screens.dart';
 
 /// The page for one screen of the inventory.
 class ScreenPage extends ConsumerStatefulWidget {
@@ -58,7 +60,8 @@ class _ScreenPageState extends ConsumerState<ScreenPage> {
     // The real person's role and state; the preview choices only for the super admin.
     final session = ref.watch(sessionProvider).valueOrNull;
     final state = ViewRules.state(prefs, session);
-    final role = ViewRules.role(prefs, session);
+    // The staff switch decides the guest or staff role, so the body matches the bar.
+    final role = ViewRules.role(prefs, session, staffView: ref.watch(staffViewProvider));
     final screen = ScreenContext(
       spec: spec,
       module: module,
@@ -69,7 +72,8 @@ class _ScreenPageState extends ConsumerState<ScreenPage> {
     );
 
     // Step 2: the content: web-only notice, the previewed state, a hand-made screen or the shared layout.
-    final override = module.overrides[spec.id];
+    // A module's own hand-made screen wins; otherwise the app's registry is checked.
+    final override = module.overrides[spec.id] ?? handMadeScreens[spec.id];
     final Widget body;
     if (!spec.inApp) {
       body = WebOnlyLayout(screen);

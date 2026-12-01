@@ -1,5 +1,5 @@
 "use client";
-// S01-02 Modules list: all 84 modules by group, each with its on/off switch
+// S01-02 Modules list: all 85 modules by group, each with its on/off switch
 // and maintenance switch. Core modules cannot be switched off. Changes take
 // effect at once and are recorded in the Audit Trail.
 

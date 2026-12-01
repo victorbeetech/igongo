@@ -13,6 +13,7 @@ import '../../shared/catalog/module_matches.dart';
 import '../../shared/layout/application/layout_providers.dart';
 import '../../shared/preferences/preferences.dart';
 import '../../shared/session/session_controller.dart';
+import '../../shared/session/staff_view.dart';
 import '../../shared/theme/theme.dart';
 import '../../shared/ui/icons/module_icons.dart';
 import '../../shared/ui/logo/igongo_logo.dart';
@@ -40,7 +41,7 @@ class _RoleDrawerState extends ConsumerState<RoleDrawer> {
   Widget build(BuildContext context) {
     // Step 1: the role and the modules it reaches.
     final index = CatalogIndex.instance;
-    final role = ViewRules.role(PreferencesScope.of(context), ref.watch(sessionProvider).valueOrNull);
+    final role = ViewRules.role(PreferencesScope.of(context), ref.watch(sessionProvider).valueOrNull, staffView: ref.watch(staffViewProvider));
     final layout = ref.watch(myLayoutProvider).valueOrNull;
     final everything = role.key == 'super-admin';
     final modules = layout == null

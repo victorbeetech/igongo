@@ -12,12 +12,14 @@ import 'package:igongo/shared/theme/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/open_app.dart';
+import '../support/public_settings_fixture.dart';
 
 /// Shows [dialog] over a plain screen in [theme], for a picture of just the dialog.
 Future<void> _pumpDialog(WidgetTester tester, ThemeData theme, Widget dialog) async {
   usePhoneWindow(tester, width: 390, height: 844, ratio: 2);
   await tester.pumpWidget(
     ProviderScope(
+      overrides: [publicSettingsFixture()],
       child: MaterialApp(
         theme: theme,
         home: Builder(
