@@ -989,7 +989,7 @@ const allRoles = <RoleSpec>[
     name: 'Guest / Client',
     level: 'Guests and clients',
     tiles: [
-      RoleTile('Book a room', 'S67-01'),
+      RoleTile('Order now', 'S67-01'),
       RoleTile('Order food (delivery, dine-in, takeaway or pre-order)', 'S62-01'),
       RoleTile('Book a table', 'S64-04'),
       RoleTile('Museum and tours', 'S68-01'),
