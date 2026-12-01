@@ -6,7 +6,7 @@ import type { MenuItem } from "../src/domain/menu-item";
 
 /** A dish with defaults; [over] changes what a test needs. */
 const dish = (over: Partial<MenuItem>): MenuItem => ({
-  id: "itm_1", outlet: "main", section: "Grill", name: "Fried beef", description: null, price: 20000, prepMinutes: 30,
+  id: "itm_1", outlet: "main", section: "Grill", name: "Fried beef", description: null, price: 20000, prepMinutes: 30, calories: null, serves: null, compareAtPrice: null,
   options: [], tags: [], allergens: [], photoUrl: null, active: true, visibleToClients: true, outOfStockOn: null, sortOrder: 0,
   updatedAt: new Date("2026-11-27T10:00:00Z"), ...over,
 });

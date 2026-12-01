@@ -2,6 +2,7 @@
 // home with a way to sign in, no sample records anywhere, and no Preview panel.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/open_app.dart';
 
@@ -11,7 +12,8 @@ void main() {
     await openApp(tester, '/home', preview: false);
     expect(find.textContaining('Good '), findsOneWidget);
     expect(find.text('Sign in or create an account'), findsOneWidget);
-    expect(find.text('Book a room'), findsOneWidget);
+    // The hero's button is the filled 'Explore' pill under the banner's title.
+    expect(find.widgetWithText(FilledButton, 'Explore'), findsOneWidget);
     // No staff shortcuts, no role switch, no preview panel.
     expect(find.text('Shortcuts'), findsNothing);
     expect(find.byTooltip('Preview'), findsNothing);

@@ -37,8 +37,8 @@ export function CardsListPage({ screen }: { screen: ScreenContext }) {
           </div>
         )}
         <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); register.mutate(uid ? { uid } : {}, { onSuccess: () => setUid("") }); }}>
-          <div className="min-w-56 flex-1"><TextInput label="New blank card: chip UID (optional, tap it on the reader)" value={uid} onChange={setUid} /></div>
-          <Button type="submit" disabled={register.isPending}>Add card to stock</Button>
+          <div className="min-w-56 flex-1"><TextInput label="Enrol a card: its chip UID (from the phone's Enrol cards mode)" value={uid} onChange={setUid} /></div>
+          <Button type="submit" disabled={register.isPending}>Enrol card to stock</Button>
         </form>
         <FilterChips label="Status" options={FILTERS.map(([w]) => w)} value={filter} onChange={setFilter} />
         <LiveData query={cards} name="Cards" isEmpty={(d) => d.items.length === 0}>

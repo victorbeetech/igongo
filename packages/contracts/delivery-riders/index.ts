@@ -4,7 +4,7 @@
  * uses this; it never reads the delivery tables.
  */
 
-import type { OrderRef } from "../food-ordering";
+import type { OrderRef, OrderTrackDetails } from "../food-ordering";
 
 /** A delivery zone's fee and travel time. */
 export interface ZoneQuote {
@@ -38,6 +38,8 @@ export interface DeliveryDesk {
  */
 export interface SourceTracker {
   advance(recordId: string, step: "on_the_way" | "delivered"): Promise<void>;
+  /** What the guest's tracker shows of the record (food: its lines, money and room). Null when there is none. */
+  details?(recordId: string): Promise<OrderTrackDetails | null>;
 }
 
 /** Events this module emits. */

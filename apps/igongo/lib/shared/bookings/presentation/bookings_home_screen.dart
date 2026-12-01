@@ -1,7 +1,8 @@
-// The Bookings home (the Bookings tab), laid out as the design: a title row, the
-// picture slideshow, the active reservation card, pill tabs, the eight Resort
-// Experiences tiles and "Your Itinerary & Bookings". Bookings come from the real
-// API; the pictures are placeholders until the hotel sends them.
+// The Bookings home (the Bookings tab), laid out as the design: the title row,
+// the banner, the WhatsApp card (or the next stay's card), the Resort Experiences
+// cards and the floating chat button. The receipts, bookings and calendar are
+// opened from the title row's buttons, so there is no tab row between them. Everything comes from the
+// API and the super admin's settings; nothing is sample data.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:igongo_tokens/igongo_tokens.dart';
@@ -9,27 +10,27 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../catalog/catalog.dart';
 import '../../format/day_key.dart';
+import '../../public_settings/application/public_settings_provider.dart';
+import '../../services/services_experiences.dart';
+import '../../services/services_navigation.dart';
+import '../../services/services_place.dart';
 import '../../theme/theme.dart';
 import '../application/bookings_providers.dart';
 import '../domain/booking.dart';
 import '../domain/booking_place.dart';
-import '../domain/resort_experiences.dart';
-import '../domain/placeholder_copy.dart';
-import 'booking_hero.dart';
-import 'home/hero_chips.dart';
 import 'home/active_reservation_card.dart';
 import 'home/book_on_whatsapp_card.dart';
-import 'home/booking_segment_tabs.dart';
+import 'home/bookings_hero.dart';
 import 'home/bookings_home_header.dart';
-import 'home/itinerary_section.dart';
+import 'home/floating_concierge_button.dart';
 import 'home/resort_experiences_grid.dart';
 
 /// The Bookings home for [screen]; [rooms] is where the stays live in the API.
 class BookingsHomeScreen extends ConsumerWidget {
-  /// Creates the home; tiles open their screens through `screen.open`.
+  /// Creates the home; tiles and buttons open their screens through `screen.open`.
   const BookingsHomeScreen(this.screen, this.rooms, {super.key});
 
-  /// The screen's context, for opening the tiles and My bookings.
+  /// The screen's context, for opening the tiles and buttons.
   final ScreenContext screen;
 
   /// The room booking place (the next stay and the bookings list come from it).
@@ -41,7 +42,8 @@ class BookingsHomeScreen extends ConsumerWidget {
   /// The number of the My receipts screen.
   static const _receiptsId = 'S78-06';
 
-  /// The room booking screen.
+  /// The booking calendar (module 85), opened from the calendar badge.
+  static const _calendarId = 'S85-01';
 
   /// The food ordering screen (used for Room Order).
   static const _foodId = 'S62-01';
@@ -58,100 +60,73 @@ class BookingsHomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Signed out or still loading: the sections just show their empty states.
+    // Step 1: read the live data. Each one may still be loading or failed; the screen shows that per part.
+    final settings = ref.watch(publicSettingsProvider);
+    // The services catalogue: the cards on this tab come from the same list as Home.
+    final services = ref.watch(offeringsProvider(servicesPlace));
     final all = ref.watch(myBookingsProvider(rooms)).valueOrNull ?? const <Booking>[];
-    // Newest first for the itinerary list.
-    final recent = [...all]..sort((a, b) => (b.date ?? '').compareTo(a.date ?? ''));
+    final s = settings.valueOrNull;
     final stay = nextStay(all, DateTime.now());
     return ColoredBox(
-      // The warm cream page of the design (a theme token, dark in dark mode).
+      // The page colour: the warm cream page (a dark page in dark mode).
       color: context.palette.warmCream,
       child: Stack(
         children: [
-          // Step 1: the page: the title row above the scrolling content.
-          Column(
-            children: [
-              BookingsHomeHeader(onReceipts: () => screen.open(_receiptsId)),
-              Expanded(
-                child: ListView(
-                  padding: EdgeInsets.zero,
-                  children: [
-                    // Step 2: the picture slideshow with its place and theme chips.
-                    Stack(
-                      children: [
-                        const BookingHero(),
-                        const Positioned(
-                          top: IgongoSpace.md,
-                          left: IgongoSpace.md,
-                          child: HeroPlaceChip(text: heroPlaceName),
-                        ),
-                        const Positioned(
-                          bottom: 72,
-                          left: IgongoSpace.md,
-                          child: HeroThemeChip(text: heroThemeLabel),
-                        ),
-                        // The headline sits over the picture, above the page dots, as on the design.
-                        Positioned(
-                          left: IgongoSpace.md,
-                          right: IgongoSpace.md,
-                          bottom: 36,
-                          child: Text(
-                            'Experience the Regal Spirit of Ankole',
-                            style: context.text.headlineSmall?.copyWith(
-                              color: context.palette.onPrimary,
-                              shadows: [Shadow(color: context.palette.text.withValues(alpha: 0.5), blurRadius: 8)],
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(IgongoSpace.md),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: IgongoSpace.md,
-                        children: [
-                          // Step 3: the active reservation (the next stay) with its three actions.
-                          // With no stay, a short WhatsApp call to action; with a stay, the card.
-                          if (stay == null)
-                            const BookOnWhatsappCard()
-                          else
-                            ActiveReservationCard(
-                              stay: stay,
-                              // The next stay comes from the room module, so it is a room.
-                              isRoomStay: true,
-                              onDigitalKey: () => screen.open(_myBookingsId),
-                              onRoomOrder: () => screen.open(_foodId),
-                              onManage: () => screen.open(_myBookingsId),
-                              onEventDetails: () => screen.open(_myBookingsId),
-                              onVenue: () => screen.open(_myBookingsId),
-                            ),
-                          // Step 4: the pill tabs.
-                          BookingSegmentTabs(
-                            activeCount: stay == null ? 0 : 1,
-                            receiptCount: all.length,
-                            open: screen.open,
-                          ),
-                          // Step 5: the eight resort experiences.
-                          ResortExperiencesGrid(experiences: resortExperiences, open: screen.open),
-                          // Step 6: the itinerary (the real bookings).
-                          ItinerarySection(
-                            bookings: recent,
-                            onOpen: () => screen.open(_myBookingsId),
-                            onReceipt: () => screen.open(_receiptsId),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+          // Step 2: the scrolling page, which can be pulled down to reload.
+          RefreshIndicator(
+            onRefresh: () => _refresh(ref),
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: IgongoSpace.xxl),
+              children: [
+                BookingsHomeHeader(
+                  onCalendar: () => screen.open(_calendarId),
+                  onReceipts: () => screen.open(_receiptsId),
+                  onHistory: () => screen.open(_myBookingsId),
                 ),
-              ),
-            ],
+                // Step 3: the banner; its words come from the settings.
+                BookingsHero(
+                  place: s?.address ?? '',
+                  title: s?.bannerTitle ?? '',
+                  subtitle: s?.bannerSubtitle ?? '',
+                  tag: s?.bannerTag ?? '',
+                ),
+                // Step 4: the WhatsApp call to action, or the next stay's card when there is one.
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: IgongoSpace.lg, vertical: IgongoSpace.sm),
+                  child: stay == null
+                      ? const BookOnWhatsappCard()
+                      : ActiveReservationCard(
+                          stay: stay,
+                          // The next stay comes from the room module, so it is a room.
+                          isRoomStay: true,
+                          onDigitalKey: () => screen.open(_myBookingsId),
+                          onRoomOrder: () => screen.open(_foodId),
+                          onManage: () => screen.open(_myBookingsId),
+                          onEventDetails: () => screen.open(_myBookingsId),
+                          onVenue: () => screen.open(_myBookingsId),
+                        ),
+                ),
+                // Step 5: the Resort Experiences cards: one per service in the services catalogue. Each opens the services list.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(IgongoSpace.lg, IgongoSpace.lg, IgongoSpace.lg, 0),
+                  child: ResortExperiencesGrid(
+                    experiences: services.whenData(experiencesOf),
+                    onOpen: () => openServiceList(context, screen),
+                  ),
+                ),
+              ],
+            ),
           ),
+          // Step 6: the floating chat button, just above the bottom of the page.
+          const Positioned(right: IgongoSpace.lg, bottom: IgongoSpace.lg, child: FloatingConcierge()),
         ],
       ),
     );
+  }
+
+  /// Reloads the settings and the bookings (pull to refresh).
+  Future<void> _refresh(WidgetRef ref) async {
+    ref.invalidate(publicSettingsProvider);
+    ref.invalidate(myBookingsProvider(rooms));
   }
 }

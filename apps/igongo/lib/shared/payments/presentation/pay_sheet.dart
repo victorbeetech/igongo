@@ -31,11 +31,13 @@ Future<bool> showPaySheet(
   required String label,
   required int owed,
   String? outlet,
+  String? preselect,
 }) async {
   final paid = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => PaySheet(module: module, recordId: recordId, label: label, owed: owed, outlet: outlet),
+    builder: (_) =>
+        PaySheet(module: module, recordId: recordId, label: label, owed: owed, outlet: outlet, preselect: preselect),
   );
   return paid ?? false;
 }
@@ -50,7 +52,11 @@ class PaySheet extends ConsumerStatefulWidget {
     required this.label,
     required this.owed,
     this.outlet,
+    this.preselect,
   });
+
+  /// The method the guest already chose before checkout, or null; it is selected here without asking again.
+  final String? preselect;
 
   /// The selling module, such as `food-ordering`.
   final String module;
@@ -87,8 +93,20 @@ class _PaySheetState extends ConsumerState<PaySheet> {
   }
 
   /// Starts the payment, then checks it every 4 seconds while it is pending.
+  /// The pre-chosen method among [methods], or null when it is not listed or is only a preview.
+  PayMethod? _preselected(List<PayMethod>? methods) {
+    final key = widget.preselect;
+    if (key == null || methods == null) return null;
+    for (final m in methods) {
+      if (m.method == key && !m.preview) return m;
+    }
+    return null;
+  }
+
   Future<void> _pay() async {
-    final method = _method;
+    final method =
+        _method ??
+        _preselected(ref.read(payMethodsProvider((module: widget.module, outlet: widget.outlet))).valueOrNull);
     if (method == null) return;
     if (method.needsPhone && _phone.text.trim().isEmpty) {
       setState(() => _error = 'Type the phone number that will pay.');
@@ -137,6 +155,8 @@ class _PaySheetState extends ConsumerState<PaySheet> {
   @override
   Widget build(BuildContext context) {
     final methods = ref.watch(payMethodsProvider((module: widget.module, outlet: widget.outlet)));
+    // Step 1: the method in use is the guest's tap, else the one they chose before checkout.
+    final current = _method ?? _preselected(methods.valueOrNull);
     final payment = _payment;
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -165,7 +185,7 @@ class _PaySheetState extends ConsumerState<PaySheet> {
                           for (final m in list)
                             ChoiceChip(
                               label: Text(m.preview ? '${m.name} · Preview' : m.name),
-                              selected: _method?.method == m.method,
+                              selected: current?.method == m.method,
                               // A preview method is shown, never chosen.
                               onSelected: m.preview ? null : (_) => setState(() => _method = m),
                             ),
@@ -176,18 +196,18 @@ class _PaySheetState extends ConsumerState<PaySheet> {
                           'Preview: not connected yet. These open once the hotel adds its keys.',
                           style: context.text.bodySmall,
                         ),
-                      if (_method?.needsPhone ?? false)
+                      if (current?.needsPhone ?? false)
                         IgongoField(
                           label: 'Phone number',
                           hint: '07XX XXX XXX',
                           controller: _phone,
                           keyboardType: TextInputType.phone,
                         ),
-                      if (_method?.kind == 'staff') const Text('Staff will confirm this when you pay at the desk.'),
+                      if (current?.kind == 'staff') const Text('Staff will confirm this when you pay at the desk.'),
                       IgongoButton(
                         label: _busy ? 'Starting…' : 'Pay now',
                         expand: true,
-                        onPressed: _busy || _method == null ? null : _pay,
+                        onPressed: _busy || current == null ? null : _pay,
                       ),
                     ],
             )

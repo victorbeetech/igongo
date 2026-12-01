@@ -5,7 +5,6 @@
 
 import 'package:igongo_tokens/igongo_tokens.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../format/day_key.dart';
 import '../../format/day_label.dart';
@@ -13,6 +12,7 @@ import '../../format/ugx.dart';
 import '../../theme/theme.dart';
 import '../../ui/ticket/barcode_strip.dart';
 import '../../ui/ticket/dashed_divider.dart';
+import '../../ui/ticket/ticket_qr_code.dart';
 import '../domain/booking.dart';
 import '../domain/booking_place.dart';
 
@@ -95,12 +95,10 @@ class BookingTicketCard extends StatelessWidget {
             child: Column(
               spacing: IgongoSpace.md,
               children: [
-                _QrPanel(data: booking.qr, size: _qrSize),
+                TicketQrCode(data: booking.qr, size: _qrSize),
                 BarcodeStrip(code: booking.code, height: IgongoSpace.xl),
-                Text(
-                  '${ugx(booking.paid)} paid of ${ugx(booking.total)}',
-                  style: t.bodySmall?.copyWith(color: p.textMuted),
-                ),
+                // Step 4a: what is paid, or that the guest pays on arrival.
+                Text(_paymentWords(booking), style: t.bodySmall?.copyWith(color: p.textMuted)),
                 Text('Show this at the door.', style: t.bodySmall?.copyWith(color: p.textMuted)),
               ],
             ),
@@ -109,6 +107,17 @@ class BookingTicketCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The payment line under the QR: "Pay on arrival", "Paid in full", "No payment needed" or "paid of total".
+String _paymentWords(Booking booking) {
+  // Step 1: nothing to charge for a free booking.
+  if (booking.total <= 0) return 'No payment needed';
+  // Step 2: a confirmed booking with nothing paid is paid at the door.
+  if (booking.payOnArrival) return 'Pay on arrival: ${ugx(booking.total)}';
+  // Step 3: everything paid, or part paid so far.
+  if (booking.paidInFull) return '${ugx(booking.total)} paid in full';
+  return '${ugx(booking.paid)} paid of ${ugx(booking.total)}';
 }
 
 /// One labelled value on the ticket, such as "Check-in" and "Tue, 28 Apr".
@@ -158,28 +167,4 @@ class _TearLine extends StatelessWidget {
       ],
     );
   }
-}
-
-/// The QR code on a light panel, so it scans the same in light and dark mode.
-class _QrPanel extends StatelessWidget {
-  /// Creates the panel for [data].
-  const _QrPanel({required this.data, required this.size});
-
-  /// The text the code holds.
-  final String data;
-
-  /// The square's size.
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(IgongoSpace.sm),
-    decoration: BoxDecoration(color: IgongoColorsLight.surface, borderRadius: BorderRadius.circular(IgongoRadius.md)),
-    child: QrImageView(
-      data: data,
-      size: size,
-      eyeStyle: const QrEyeStyle(color: IgongoColorsLight.brandInk),
-      dataModuleStyle: const QrDataModuleStyle(color: IgongoColorsLight.brandInk),
-    ),
-  );
 }

@@ -2,7 +2,7 @@
   "name": "@igongo/food-ordering",
   "version": "0.1.0",
   "private": true,
-  "description": "Food Ordering (module 62) API: carts and orders of every type (delivery, room service, dine-in, takeaway, pre-order with arrival time), ready times, tracking, the staff orders board and the super admin's ordering rules.",
+  "description": "Food Ordering (module 62) API: orders of every type (delivery, room service, dine-in, takeaway, pre-order with arrival time), ready times, tracking, the staff orders board and the super admin's ordering rules.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
