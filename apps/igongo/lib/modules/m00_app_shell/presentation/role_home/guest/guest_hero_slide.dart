@@ -33,6 +33,8 @@ class GuestHeroSlide extends StatelessWidget {
     final p = context.palette;
     // Step 1: the banner's picture from the files API, or the brand-red fill when it has none.
     final hasPicture = banner.imageFileId.isNotEmpty;
+    // A bundled picture is stored as an asset path, such as assets/photos/....
+    final isBundled = banner.imageFileId.startsWith('assets/');
     final fill = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -45,7 +47,10 @@ class GuestHeroSlide extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (hasPicture)
+        // Step 1b: a bundled picture (an asset path) is read from the app; an uploaded one from the API.
+        if (isBundled)
+          Image.asset(banner.imageFileId, fit: BoxFit.cover, errorBuilder: (_, _, _) => fill)
+        else if (hasPicture)
           Image.network(
             '$igongoApiUrl/api/files/${banner.imageFileId}',
             fit: BoxFit.cover,
