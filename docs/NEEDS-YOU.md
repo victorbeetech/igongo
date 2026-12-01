@@ -242,3 +242,11 @@ No key is written in the repository. The code is `modules/payments/src/infrastru
 - Address: Mbarara - Masaka Highway, Biharwe, Mbarara, Uganda
 
 **Exact steps:** send the final numbers and address. Claude then changes them in one file, `apps/igongo/lib/shared/contact/contact_details.dart`. For the WhatsApp number, the super admin sets it in the web settings (Hotel profile, "Whatsapp").
+
+---
+
+## Service covers: stand-ins still in use (1 Dec 2026)
+
+All 9 services have a cover. Owner photos are used for Executive room, Chalet, Erijukiro Museum, Eclipse Hill and Craft Village. These use stand-in photos from the bundled set until the owner sends real ones: Conferences, weddings and banquets (hotel gardens), Heated pool (hotel pool), Safari (cattle statue), and Spa and sauna (bathroom shower).
+
+**Steps:** send the real photo for each, then Claude replaces the cover on the matching service record.
