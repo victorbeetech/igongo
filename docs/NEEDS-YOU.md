@@ -245,8 +245,6 @@ No key is written in the repository. The code is `modules/payments/src/infrastru
 
 ---
 
-## Service covers: stand-ins still in use (1 Dec 2026)
+## Service covers (1 Dec 2026)
 
-All 9 services have a cover. Owner photos are used for Executive room, Chalet, Erijukiro Museum, Eclipse Hill and Craft Village. These use stand-in photos from the bundled set until the owner sends real ones: Conferences, weddings and banquets (hotel gardens), Heated pool (hotel pool), Safari (cattle statue), and Spa and sauna (bathroom shower).
-
-**Steps:** send the real photo for each, then Claude replaces the cover on the matching service record.
+All 9 services use the owner's real photos now. Each cover is a bundled file in `apps/igongo/assets/photos/owner-*.jpg`. To change one later, send a new photo and Claude swaps it on the service record.
