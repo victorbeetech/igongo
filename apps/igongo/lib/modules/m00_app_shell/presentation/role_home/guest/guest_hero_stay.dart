@@ -34,6 +34,22 @@ class GuestHeroStay {
   /// The demo stays the carousel slides through, in order.
   static const demo = <GuestHeroStay>[
     GuestHeroStay(
+      asset: 'assets/photos/owner-promo-buffet.jpg',
+      tag: 'Offer',
+      eyebrow: 'KAAHWA KANU ZIRE',
+      title: 'Daily buffet',
+      description: 'All you can eat, UGX 45,000',
+      price: 'UGX 45,000',
+    ),
+    GuestHeroStay(
+      asset: 'assets/photos/owner-promo-pizza-wednesday.jpg',
+      tag: 'Every Wednesday',
+      eyebrow: 'PIZZA',
+      title: 'Pizza Wednesday',
+      description: 'Buy 1 get 1 free at UGX 38,000',
+      price: 'UGX 38,000',
+    ),
+    GuestHeroStay(
       asset: 'assets/photos/owner-banner-welcome.jpg',
       tag: 'Featured',
       eyebrow: 'WELCOME',
